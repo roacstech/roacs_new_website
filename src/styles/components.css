@@ -2885,28 +2885,33 @@ p {
 
 .contact-hero-banner-wrap {
   position: relative;
-  min-height: 200px;
+  width: 100%;
+  aspect-ratio: 4 / 1;
+  min-height: 320px;
+  max-height: 480px;
   display: flex;
   align-items: center;
   background-color: #FFFFFF;
   overflow: hidden;
 }
 
-@media (min-width: 1024px) {
+@media (max-width: 1024px) {
   .contact-hero-banner-wrap {
-    min-height: 230px;
+    min-height: 300px;
   }
 }
 
-@media (min-width: 1440px) {
+@media (max-width: 768px) {
   .contact-hero-banner-wrap {
-    min-height: 250px;
+    aspect-ratio: auto;
+    min-height: 280px;
+    padding: 2rem 0;
   }
 }
 
 .contact-hero-content {
-  max-width: 520px;
-  padding-left: clamp(1rem, 3.5vw, 3.25rem);
+  max-width: 560px;
+  padding-left: clamp(1.25rem, 4vw, 4rem);
 }
 
 .contact-hero-gradient-text {

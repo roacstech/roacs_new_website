@@ -86,18 +86,29 @@ export default function ContactPage() {
   };
 
   return (
-    <div style={{ backgroundColor: "#FFFFFF", minHeight: "100vh", position: "relative", overflow: "hidden" }}>
+    <div
+      style={{
+        backgroundColor: "#FFFFFF",
+        backgroundImage: "linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 50%, #FFFFFF 100%)",
+        minHeight: "100vh",
+        position: "relative",
+        overflow: "hidden",
+      }}
+    >
       {/* =========================================================================
           HERO SECTION: Panoramic Banner with World Map, Location Pins & 3D Mail
           ========================================================================= */}
       <section className="contact-hero-banner-wrap">
-        {/* Panoramic Background Banner */}
+        {/* Panoramic Background Banner - Displayed Fully */}
         <div
           style={{
             position: "absolute",
             inset: 0,
             pointerEvents: "none",
             zIndex: 1,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
           }}
         >
           <Image
@@ -108,13 +119,13 @@ export default function ContactPage() {
             quality={100}
             sizes="100vw"
             style={{
-              objectFit: "cover",
-              objectPosition: "left center",
+              objectFit: "contain",
+              objectPosition: "center",
             }}
           />
         </div>
 
-        <Container wide style={{ position: "relative", zIndex: 2, padding: "1.75rem 0 1.5rem 0" }}>
+        <Container wide style={{ position: "relative", zIndex: 2, padding: "2.25rem 0 2rem 0" }}>
           <motion.div
             className="contact-hero-content"
             initial={{ opacity: 0, x: -16 }}
@@ -129,12 +140,12 @@ export default function ContactPage() {
               style={{
                 display: "inline-flex",
                 alignItems: "center",
-                gap: "0.45rem",
+                gap: "0.5rem",
                 color: "#ED1918",
                 fontWeight: 700,
-                fontSize: "0.78rem",
+                fontSize: "0.825rem",
                 letterSpacing: "0.08em",
-                marginBottom: "0.45rem",
+                marginBottom: "0.6rem",
                 textTransform: "uppercase",
               }}
             >
@@ -143,7 +154,7 @@ export default function ContactPage() {
                 animate={{ y: [0, -2.5, 0] }}
                 transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
               >
-                <Mail size={13} color="#ED1918" strokeWidth={2.4} />
+                <Mail size={14} color="#ED1918" strokeWidth={2.4} />
               </motion.div>
               <span>CONTACT US</span>
             </motion.div>
@@ -154,12 +165,12 @@ export default function ContactPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
               style={{
-                fontSize: "clamp(1.55rem, 2.75vw, 2.2rem)",
+                fontSize: "clamp(1.85rem, 3.2vw, 2.5rem)",
                 fontWeight: 800,
                 color: "#0F172A",
                 lineHeight: 1.2,
                 letterSpacing: "-0.03em",
-                marginBottom: "0.5rem",
+                marginBottom: "0.75rem",
               }}
             >
               Let&apos;s Build Something{" "}
@@ -172,10 +183,10 @@ export default function ContactPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
               style={{
-                fontSize: "0.88rem",
+                fontSize: "0.92rem",
                 color: "#64748B",
-                lineHeight: 1.5,
-                maxWidth: "450px",
+                lineHeight: 1.55,
+                maxWidth: "470px",
                 margin: 0,
               }}
             >
