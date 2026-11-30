@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { Container } from "@/components/common/Container";
 import { 
   MapPin, 
@@ -95,9 +96,17 @@ export default function ContactPage() {
         </div>
 
         <Container wide style={{ position: "relative", zIndex: 2, padding: "3rem 0 2.5rem 0" }}>
-          <div style={{ maxWidth: "560px" }}>
-            {/* Red Tag Badge */}
-            <div
+          <motion.div
+            className="contact-hero-content"
+            initial={{ opacity: 0, x: -16 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          >
+            {/* Red Tag Badge with Micro-Float */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -110,24 +119,21 @@ export default function ContactPage() {
                 textTransform: "uppercase",
               }}
             >
-              <div
-                style={{
-                  width: "26px",
-                  height: "26px",
-                  borderRadius: "6px",
-                  backgroundColor: "rgba(237, 25, 24, 0.08)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
+              <motion.div
+                className="contact-badge-icon"
+                animate={{ y: [0, -2.5, 0] }}
+                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
               >
                 <Mail size={14} color="#ED1918" strokeWidth={2.4} />
-              </div>
+              </motion.div>
               <span>CONTACT US</span>
-            </div>
+            </motion.div>
 
-            {/* Main Headline */}
-            <h1
+            {/* Main Headline with Animated Gradient Accent */}
+            <motion.h1
+              initial={{ opacity: 0, y: 22 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
               style={{
                 fontSize: "clamp(2rem, 3.8vw, 2.75rem)",
                 fontWeight: 800,
@@ -137,11 +143,15 @@ export default function ContactPage() {
                 marginBottom: "0.85rem",
               }}
             >
-              Let&apos;s Build Something Great Together
-            </h1>
+              Let&apos;s Build Something{" "}
+              <span className="contact-hero-gradient-text">Great Together</span>
+            </motion.h1>
 
             {/* Description */}
-            <p
+            <motion.p
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
               style={{
                 fontSize: "0.95rem",
                 color: "#64748B",
@@ -152,8 +162,8 @@ export default function ContactPage() {
             >
               We&apos;d love to hear from you. Whether you have a question, a project idea,
               or just want to say hello — our team is here to help.
-            </p>
-          </div>
+            </motion.p>
+          </motion.div>
         </Container>
       </section>
 
@@ -166,7 +176,14 @@ export default function ContactPage() {
             {/* -------------------------------------------------------------------
                 LEFT CARD: Our Locations
                 ------------------------------------------------------------------- */}
-            <div className="contact-card" style={{ padding: "2.25rem 2rem" }}>
+            <motion.div
+              className="contact-card"
+              style={{ padding: "2.25rem 2rem" }}
+              initial={{ opacity: 0, y: 32 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.65, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+            >
               {/* Header */}
               <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", marginBottom: "0.35rem" }}>
                 <MapPin size={21} color="#ED1918" strokeWidth={2.4} />
@@ -179,21 +196,10 @@ export default function ContactPage() {
               </p>
 
               {/* Location Rows List */}
-              <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem", flex: 1 }}>
+              <div style={{ display: "flex", flexDirection: "column", gap: "1.1rem", flex: 1 }}>
                 {/* 1. USA */}
-                <div style={{ display: "flex", gap: "0.9rem", alignItems: "flex-start" }}>
-                  <div
-                    style={{
-                      width: "38px",
-                      height: "38px",
-                      borderRadius: "10px",
-                      backgroundColor: "rgba(237, 25, 24, 0.08)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      flexShrink: 0,
-                    }}
-                  >
+                <div className="contact-location-item">
+                  <div className="contact-location-icon-box">
                     <MapPin size={18} color="#ED1918" strokeWidth={2.3} />
                   </div>
                   <div>
@@ -208,19 +214,8 @@ export default function ContactPage() {
                 </div>
 
                 {/* 2. Chile */}
-                <div style={{ display: "flex", gap: "0.9rem", alignItems: "flex-start" }}>
-                  <div
-                    style={{
-                      width: "38px",
-                      height: "38px",
-                      borderRadius: "10px",
-                      backgroundColor: "rgba(237, 25, 24, 0.08)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      flexShrink: 0,
-                    }}
-                  >
+                <div className="contact-location-item">
+                  <div className="contact-location-icon-box">
                     <Mail size={18} color="#ED1918" strokeWidth={2.3} />
                   </div>
                   <div>
@@ -235,19 +230,8 @@ export default function ContactPage() {
                 </div>
 
                 {/* 3. Reunion */}
-                <div style={{ display: "flex", gap: "0.9rem", alignItems: "flex-start" }}>
-                  <div
-                    style={{
-                      width: "38px",
-                      height: "38px",
-                      borderRadius: "10px",
-                      backgroundColor: "rgba(237, 25, 24, 0.08)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      flexShrink: 0,
-                    }}
-                  >
+                <div className="contact-location-item">
+                  <div className="contact-location-icon-box">
                     <Briefcase size={18} color="#ED1918" strokeWidth={2.3} />
                   </div>
                   <div>
@@ -262,19 +246,8 @@ export default function ContactPage() {
                 </div>
 
                 {/* 4. India */}
-                <div style={{ display: "flex", gap: "0.9rem", alignItems: "flex-start" }}>
-                  <div
-                    style={{
-                      width: "38px",
-                      height: "38px",
-                      borderRadius: "10px",
-                      backgroundColor: "rgba(237, 25, 24, 0.08)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      flexShrink: 0,
-                    }}
-                  >
+                <div className="contact-location-item">
+                  <div className="contact-location-icon-box">
                     <Phone size={18} color="#ED1918" strokeWidth={2.3} />
                   </div>
                   <div>
@@ -291,18 +264,7 @@ export default function ContactPage() {
               </div>
 
               {/* Bottom Assistance Card matching mockup */}
-              <div
-                style={{
-                  marginTop: "1.75rem",
-                  padding: "0.95rem 1.15rem",
-                  borderRadius: "14px",
-                  backgroundColor: "rgba(237, 25, 24, 0.05)",
-                  border: "1px solid rgba(237, 25, 24, 0.12)",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "0.85rem",
-                }}
-              >
+              <div className="contact-assistance-box">
                 <div
                   style={{
                     width: "36px",
@@ -333,12 +295,19 @@ export default function ContactPage() {
                   </div>
                 </div>
               </div>
-            </div>
+            </motion.div>
 
             {/* -------------------------------------------------------------------
                 RIGHT CARD: Send Us a Message
                 ------------------------------------------------------------------- */}
-            <div className="contact-card" style={{ padding: "2.25rem 2.25rem" }}>
+            <motion.div
+              className="contact-card"
+              style={{ padding: "2.25rem 2.25rem" }}
+              initial={{ opacity: 0, y: 32 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.65, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            >
               {/* Header */}
               <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", marginBottom: "0.35rem" }}>
                 <MessageSquare size={21} color="#ED1918" strokeWidth={2.4} />
@@ -605,13 +574,19 @@ export default function ContactPage() {
                   </div>
                 </form>
               )}
-            </div>
+            </motion.div>
           </div>
 
           {/* =====================================================================
               BOTTOM SECTION: Trust Badges Ribbon (3 Columns with Dividers)
               ===================================================================== */}
-          <div className="contact-trust-bar">
+          <motion.div
+            className="contact-trust-bar"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-20px" }}
+            transition={{ duration: 0.65, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+          >
             {/* 1. Trusted Partner */}
             <div className="contact-trust-item">
               <ShieldCheck size={26} color="#ED1918" strokeWidth={2.2} />
@@ -656,12 +631,12 @@ export default function ContactPage() {
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
         </Container>
       </section>
 
       {/* Decorative concentric arcs in bottom right matching mockup */}
-      <svg
+      <motion.svg
         viewBox="0 0 240 240"
         style={{
           position: "absolute",
@@ -673,11 +648,13 @@ export default function ContactPage() {
           zIndex: 1,
         }}
         fill="none"
+        animate={{ rotate: 360 }}
+        transition={{ duration: 75, repeat: Infinity, ease: "linear" }}
       >
-        <circle cx="200" cy="200" r="140" stroke="rgba(237, 25, 24, 0.08)" strokeWidth="2" />
+        <circle cx="200" cy="200" r="140" stroke="rgba(237, 25, 24, 0.08)" strokeWidth="2" strokeDasharray="6 6" />
         <circle cx="200" cy="200" r="90" stroke="rgba(237, 25, 24, 0.06)" strokeWidth="2" />
-        <circle cx="200" cy="200" r="45" stroke="rgba(237, 25, 24, 0.04)" strokeWidth="2" />
-      </svg>
+        <circle cx="200" cy="200" r="45" stroke="rgba(237, 25, 24, 0.04)" strokeWidth="2" strokeDasharray="3 3" />
+      </motion.svg>
     </div>
   );
 }
