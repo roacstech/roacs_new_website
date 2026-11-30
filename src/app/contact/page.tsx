@@ -138,7 +138,7 @@ export default function ContactPage() {
           top: 0,
           left: 0,
           right: 0,
-          height: "640px",
+          height: "680px",
           pointerEvents: "none",
           zIndex: 0,
         }}
@@ -157,21 +157,21 @@ export default function ContactPage() {
         />
       </div>
 
-      {/* Background Graphic: Bottom Skyline, Waves & Map Silhouette (Till Top of Footer) */}
+      {/* Background Graphic: Bottom Waves & Curves (Till Top of Footer) */}
       <div
         style={{
           position: "absolute",
           bottom: 0,
           left: 0,
           right: 0,
-          height: "360px",
+          height: "380px",
           pointerEvents: "none",
           zIndex: 0,
         }}
       >
         <Image
           src="/images/contact/contact-bg-bottom.png"
-          alt="Contact Background Skyline"
+          alt="Contact Background Waves & Curves"
           fill
           priority
           quality={100}
