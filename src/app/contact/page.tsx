@@ -167,7 +167,7 @@ export default function ContactPage() {
         <Container wide>
           <div className="contact-main-grid">
             {/* -------------------------------------------------------------------
-                LEFT CARD: Our Contact Details & Global Locations
+                LEFT CARD: Our Locations & Direct Channels
                 ------------------------------------------------------------------- */}
             <motion.div
               className="contact-card"
@@ -181,77 +181,15 @@ export default function ContactPage() {
               <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", marginBottom: "0.35rem" }}>
                 <MapPin size={21} color="#ED1918" strokeWidth={2.4} />
                 <h2 style={{ fontSize: "1.22rem", fontWeight: 800, color: "#0F172A", margin: 0 }}>
-                  Our Contact Details
+                  Our Locations
                 </h2>
               </div>
-              <p style={{ fontSize: "0.825rem", color: "#64748B", margin: "0 0 1.35rem 0", lineHeight: 1.5 }}>
+              <p style={{ fontSize: "0.825rem", color: "#64748B", margin: "0 0 1.4rem 0", lineHeight: 1.5 }}>
                 Find us at our global offices or reach out to our team directly.
               </p>
 
-              {/* DIRECT CHANNELS (Call Us & Email Us) matching mockup */}
-              <div style={{ display: "flex", flexDirection: "column", gap: "0.85rem", marginBottom: "1.35rem" }}>
-                {/* 1. Call Us */}
-                <div className="contact-direct-channel">
-                  <div className="contact-direct-icon-wrap">
-                    <PhoneCall size={26} color="#ED1918" strokeWidth={2.2} />
-                  </div>
-                  <div>
-                    <div style={{ fontSize: "0.825rem", fontWeight: 700, color: "#ED1918", marginBottom: "0.2rem" }}>
-                      Call Us
-                    </div>
-                    <div style={{ fontSize: "0.95rem", fontWeight: 800, color: "#0F172A", lineHeight: 1.55 }}>
-                      <div>
-                        USA:{" "}
-                        <a href="tel:+13203162929" className="contact-direct-link">
-                          (+1) 320-316-2929
-                        </a>
-                      </div>
-                      <div>
-                        IND:{" "}
-                        <a href="tel:+919363282216" className="contact-direct-link">
-                          (+91) 93632 82216
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* 2. Email Us */}
-                <div className="contact-direct-channel">
-                  <div className="contact-direct-icon-wrap">
-                    <Mail size={26} color="#ED1918" strokeWidth={2.2} />
-                  </div>
-                  <div>
-                    <div style={{ fontSize: "0.825rem", fontWeight: 700, color: "#ED1918", marginBottom: "0.2rem" }}>
-                      Email Us
-                    </div>
-                    <div style={{ fontSize: "0.98rem", fontWeight: 800, color: "#0F172A" }}>
-                      <a href="mailto:info@roacs.com" className="contact-direct-link">
-                        info@roacs.com
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Subtle Divider */}
-              <div style={{ height: "1px", backgroundColor: "#EEF2F6", margin: "0 0 1.25rem 0" }} />
-
-              {/* GLOBAL LOCATIONS */}
-              <div
-                style={{
-                  fontSize: "0.75rem",
-                  fontWeight: 800,
-                  color: "#94A3B8",
-                  letterSpacing: "0.08em",
-                  textTransform: "uppercase",
-                  marginBottom: "0.85rem",
-                }}
-              >
-                Our Locations
-              </div>
-
-              <div style={{ display: "flex", flexDirection: "column", gap: "0.95rem", flex: 1 }}>
+              {/* GLOBAL LOCATIONS (USA, Chile, Reunion, India) */}
+              <div style={{ display: "flex", flexDirection: "column", gap: "0.95rem" }}>
                 {/* 1. USA */}
                 <div className="contact-location-item">
                   <div className="contact-location-icon-box">
@@ -313,6 +251,68 @@ export default function ContactPage() {
                       82, KRM Residency,<br />
                       Sarcarsamakulam, Kovilpalayam, Coimbatore,<br />
                       Tamil Nadu - 641107
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Subtle Divider */}
+              <div style={{ height: "1px", backgroundColor: "#EEF2F6", margin: "1.35rem 0 1.15rem 0" }} />
+
+              {/* DIRECT CHANNELS (Call Us & Email Us) */}
+              <div
+                style={{
+                  fontSize: "0.75rem",
+                  fontWeight: 800,
+                  color: "#94A3B8",
+                  letterSpacing: "0.08em",
+                  textTransform: "uppercase",
+                  marginBottom: "0.85rem",
+                }}
+              >
+                Direct Contact
+              </div>
+
+              <div style={{ display: "flex", flexDirection: "column", gap: "0.85rem", marginTop: "auto" }}>
+                {/* 1. Call Us */}
+                <div className="contact-direct-channel">
+                  <div className="contact-direct-icon-wrap">
+                    <PhoneCall size={26} color="#ED1918" strokeWidth={2.2} />
+                  </div>
+                  <div>
+                    <div style={{ fontSize: "0.825rem", fontWeight: 700, color: "#ED1918", marginBottom: "0.2rem" }}>
+                      Call Us
+                    </div>
+                    <div style={{ fontSize: "0.95rem", fontWeight: 800, color: "#0F172A", lineHeight: 1.55 }}>
+                      <div>
+                        USA:{" "}
+                        <a href="tel:+13203162929" className="contact-direct-link">
+                          (+1) 320-316-2929
+                        </a>
+                      </div>
+                      <div>
+                        IND:{" "}
+                        <a href="tel:+919363282216" className="contact-direct-link">
+                          (+91) 93632 82216
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* 2. Email Us */}
+                <div className="contact-direct-channel">
+                  <div className="contact-direct-icon-wrap">
+                    <Mail size={26} color="#ED1918" strokeWidth={2.2} />
+                  </div>
+                  <div>
+                    <div style={{ fontSize: "0.825rem", fontWeight: 700, color: "#ED1918", marginBottom: "0.2rem" }}>
+                      Email Us
+                    </div>
+                    <div style={{ fontSize: "0.98rem", fontWeight: 800, color: "#0F172A" }}>
+                      <a href="mailto:info@roacs.com" className="contact-direct-link">
+                        info@roacs.com
+                      </a>
                     </div>
                   </div>
                 </div>
