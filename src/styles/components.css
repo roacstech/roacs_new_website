@@ -3088,14 +3088,5 @@ p {
     width: 100%;
     justify-content: center;
   }
-
-  .contact-office-banner-flex {
-    flex-direction: column !important;
-  }
-
-  .contact-office-banner-img {
-    height: 120px !important;
-    width: 100% !important;
-  }
 }
 

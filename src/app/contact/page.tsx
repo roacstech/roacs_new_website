@@ -213,7 +213,7 @@ export default function ContactPage() {
             {/* -------------------------------------------------------------------
                 LEFT CARD: Our Contact Details
                 ------------------------------------------------------------------- */}
-            <div className="contact-card" style={{ padding: "2.25rem 2rem 2rem 2rem" }}>
+            <div className="contact-card" style={{ padding: "2.5rem 2.25rem" }}>
               {/* Header */}
               <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", marginBottom: "0.35rem" }}>
                 <MapPin size={22} color="#ED1918" strokeWidth={2.5} />
@@ -221,12 +221,12 @@ export default function ContactPage() {
                   Our Contact Details
                 </h2>
               </div>
-              <p style={{ fontSize: "0.85rem", color: "#64748B", margin: "0 0 2rem 0", lineHeight: 1.5 }}>
+              <p style={{ fontSize: "0.85rem", color: "#64748B", margin: "0 0 2.25rem 0", lineHeight: 1.5 }}>
                 Find us at our office or connect with us through other channels.
               </p>
 
               {/* Contact Items List */}
-              <div style={{ display: "flex", flexDirection: "column", gap: "1.65rem" }}>
+              <div style={{ display: "flex", flexDirection: "column", gap: "2rem" }}>
                 {/* 1. Our Location */}
                 <div style={{ display: "flex", gap: "1rem", alignItems: "flex-start" }}>
                   <div
@@ -399,100 +399,6 @@ export default function ContactPage() {
                       Stay connected for updates
                     </div>
                   </div>
-                </div>
-              </div>
-
-              {/* Bottom Office Banner matching screenshot */}
-              <div
-                style={{
-                  marginTop: "2.25rem",
-                  borderRadius: "14px",
-                  overflow: "hidden",
-                  position: "relative",
-                  display: "flex",
-                  backgroundColor: "#0B192C",
-                  boxShadow: "0 6px 16px rgba(0, 0, 0, 0.08)",
-                }}
-                className="contact-office-banner-flex"
-              >
-                {/* Office photo */}
-                <div
-                  style={{
-                    position: "relative",
-                    width: "55%",
-                    minHeight: "125px",
-                  }}
-                  className="contact-office-banner-img"
-                >
-                  <Image
-                    src="/images/contact/office-building.jpg"
-                    alt="Roacs Commercial Headquarters"
-                    fill
-                    sizes="(max-width: 768px) 100vw, 240px"
-                    style={{ objectFit: "cover", objectPosition: "center" }}
-                  />
-                  {/* Red Pin Badge */}
-                  <div
-                    style={{
-                      position: "absolute",
-                      top: "8px",
-                      left: "8px",
-                      width: "24px",
-                      height: "24px",
-                      borderRadius: "50%",
-                      backgroundColor: "#FFFFFF",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      boxShadow: "0 2px 6px rgba(0,0,0,0.25)",
-                      zIndex: 2,
-                    }}
-                  >
-                    <MapPin size={13} color="#ED1918" />
-                  </div>
-                </div>
-
-                {/* Dark Navy Info Box */}
-                <div
-                  style={{
-                    width: "45%",
-                    padding: "1rem 0.95rem",
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "center",
-                    backgroundColor: "#0B192C",
-                  }}
-                >
-                  <div style={{ fontSize: "0.92rem", fontWeight: 700, color: "#FFFFFF", marginBottom: "0.2rem" }}>
-                    Our Office
-                  </div>
-                  <div style={{ fontSize: "0.72rem", color: "#94A3B8", lineHeight: 1.35, marginBottom: "0.65rem" }}>
-                    A place where ideas turn into impact.
-                  </div>
-                  <a
-                    href="https://maps.google.com/?q=3417+3rd+St+N,+Saint+Cloud+MN+56303"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "4px",
-                      backgroundColor: "#FFFFFF",
-                      color: "#0F172A",
-                      padding: "0.35rem 0.75rem",
-                      borderRadius: "9999px",
-                      fontSize: "0.72rem",
-                      fontWeight: 700,
-                      textDecoration: "none",
-                      width: "fit-content",
-                      transition: "transform 0.2s ease",
-                    }}
-                    onMouseEnter={(e) => (e.currentTarget.style.transform = "translateX(2px)")}
-                    onMouseLeave={(e) => (e.currentTarget.style.transform = "translateX(0)")}
-                  >
-                    <span>Get Directions</span>
-                    <ArrowRight size={11} />
-                  </a>
                 </div>
               </div>
             </div>
