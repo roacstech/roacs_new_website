@@ -2990,15 +2990,7 @@ p {
   display: flex;
   gap: 1.15rem;
   align-items: flex-start;
-  padding: 0.75rem 0.85rem;
-  margin: -0.25rem -0.5rem;
-  border-radius: 12px;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease;
-}
-
-.contact-direct-channel:hover {
-  transform: translateX(4px);
-  background-color: rgba(237, 25, 24, 0.035);
+  padding: 0.35rem 0;
 }
 
 .contact-direct-icon-wrap {
@@ -3007,11 +2999,6 @@ p {
   justify-content: center;
   flex-shrink: 0;
   padding-top: 3px;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.contact-direct-channel:hover .contact-direct-icon-wrap {
-  transform: scale(1.12);
 }
 
 .contact-direct-link {
@@ -3028,16 +3015,7 @@ p {
   display: flex;
   gap: 0.9rem;
   align-items: flex-start;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease;
-  border-radius: 10px;
-  padding: 0.35rem 0.5rem;
-  margin: -0.35rem -0.5rem;
   cursor: default;
-}
-
-.contact-location-item:hover {
-  transform: translateX(4px);
-  background-color: rgba(237, 25, 24, 0.035);
 }
 
 .contact-location-icon-box {
@@ -3049,13 +3027,6 @@ p {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.contact-location-item:hover .contact-location-icon-box {
-  transform: scale(1.08);
-  background-color: rgba(237, 25, 24, 0.15);
-  box-shadow: 0 4px 12px rgba(237, 25, 24, 0.18);
 }
 
 .contact-assistance-box {
