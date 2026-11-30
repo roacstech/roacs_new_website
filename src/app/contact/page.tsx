@@ -291,7 +291,7 @@ export default function ContactPage() {
                       transition={{ duration: 0.2 }}
                     >
                       <div className="contact-office-icon-box">
-                        <IconComponent size={18} color="#ED1918" strokeWidth={2.3} />
+                        <IconComponent size={20} color="#ED1918" strokeWidth={2.3} />
                       </div>
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div
@@ -339,7 +339,7 @@ export default function ContactPage() {
                   transition={{ duration: 0.2 }}
                 >
                   <div className="contact-office-icon-box">
-                    <PhoneCall size={18} color="#ED1918" strokeWidth={2.3} />
+                    <PhoneCall size={20} color="#ED1918" strokeWidth={2.3} />
                   </div>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontSize: "0.78rem", fontWeight: 700, color: "#ED1918", marginBottom: "0.15rem" }}>
@@ -369,7 +369,7 @@ export default function ContactPage() {
                   transition={{ duration: 0.2 }}
                 >
                   <div className="contact-office-icon-box">
-                    <Mail size={18} color="#ED1918" strokeWidth={2.3} />
+                    <Mail size={20} color="#ED1918" strokeWidth={2.3} />
                   </div>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontSize: "0.78rem", fontWeight: 700, color: "#ED1918", marginBottom: "0.15rem" }}>
