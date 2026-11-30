@@ -227,7 +227,7 @@ export default function ContactPage() {
 
               {/* Contact Items List */}
               <div style={{ display: "flex", flexDirection: "column", gap: "2rem" }}>
-                {/* 1. Our Location */}
+                {/* 1. Our Locations */}
                 <div style={{ display: "flex", gap: "1rem", alignItems: "flex-start" }}>
                   <div
                     style={{
@@ -239,17 +239,62 @@ export default function ContactPage() {
                       alignItems: "center",
                       justifyContent: "center",
                       flexShrink: 0,
+                      marginTop: "0.15rem",
                     }}
                   >
                     <MapPin size={20} color="#ED1918" strokeWidth={2.3} />
                   </div>
-                  <div>
-                    <div style={{ fontSize: "0.92rem", fontWeight: 700, color: "#0F172A", marginBottom: "0.2rem" }}>
-                      Our Location
+                  <div style={{ flex: 1 }}>
+                    <div style={{ fontSize: "0.95rem", fontWeight: 700, color: "#ED1918", marginBottom: "0.65rem" }}>
+                      Our Locations
                     </div>
-                    <div style={{ fontSize: "0.85rem", color: "#64748B", lineHeight: 1.45 }}>
-                      3417 3rd St N<br />
-                      Saint Cloud MN 56303.
+                    <div style={{ display: "flex", flexDirection: "column", gap: "0.85rem" }}>
+                      {/* USA */}
+                      <div>
+                        <div style={{ fontSize: "0.875rem", fontWeight: 700, color: "#0F172A", marginBottom: "0.15rem" }}>
+                          USA:
+                        </div>
+                        <div style={{ fontSize: "0.85rem", color: "#64748B", lineHeight: 1.45 }}>
+                          3417 3rd St N<br />
+                          Saint Cloud MN 56303.
+                        </div>
+                      </div>
+
+                      {/* Chile */}
+                      <div style={{ borderTop: "1px solid rgba(0, 0, 0, 0.06)", paddingTop: "0.75rem" }}>
+                        <div style={{ fontSize: "0.875rem", fontWeight: 700, color: "#0F172A", marginBottom: "0.15rem" }}>
+                          Chile:
+                        </div>
+                        <div style={{ fontSize: "0.85rem", color: "#64748B", lineHeight: 1.45 }}>
+                          860, Santiago,<br />
+                          Región Metropolitana de Santiago,<br />
+                          Chile
+                        </div>
+                      </div>
+
+                      {/* Reunion */}
+                      <div style={{ borderTop: "1px solid rgba(0, 0, 0, 0.06)", paddingTop: "0.75rem" }}>
+                        <div style={{ fontSize: "0.875rem", fontWeight: 700, color: "#0F172A", marginBottom: "0.15rem" }}>
+                          Reunion:
+                        </div>
+                        <div style={{ fontSize: "0.85rem", color: "#64748B", lineHeight: 1.45 }}>
+                          670, chemin Lagourgue,<br />
+                          97440 Saint-Andre, Réunion island.
+                        </div>
+                      </div>
+
+                      {/* India */}
+                      <div style={{ borderTop: "1px solid rgba(0, 0, 0, 0.06)", paddingTop: "0.75rem" }}>
+                        <div style={{ fontSize: "0.875rem", fontWeight: 700, color: "#0F172A", marginBottom: "0.15rem" }}>
+                          India:
+                        </div>
+                        <div style={{ fontSize: "0.85rem", color: "#64748B", lineHeight: 1.45 }}>
+                          82, KRM Residency,<br />
+                          Sarcarsamakulam,<br />
+                          Kovilpalayam, Coimbatore,<br />
+                          Tamil Nadu - 641107
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
