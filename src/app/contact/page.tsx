@@ -6,10 +6,12 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Container } from "@/components/common/Container";
 import { 
   MapPin, 
+  Building2,
+  Globe,
+  Compass,
   Mail, 
-  Phone, 
   PhoneCall,
-  Briefcase,
+  Copy,
   MessageSquare,
   ArrowRight,
   ShieldCheck,
@@ -33,7 +35,55 @@ export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
   const [isSubjectOpen, setIsSubjectOpen] = useState(false);
+  const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
   const subjectDropdownRef = useRef<HTMLDivElement>(null);
+
+  const officeLocations = [
+    {
+      country: "USA",
+      flag: "🇺🇸",
+      role: "Americas HQ",
+      icon: Building2,
+      address: "3417 3rd St N",
+      city: "Saint Cloud, MN 56303",
+      fullAddress: "3417 3rd St N, Saint Cloud, MN 56303",
+    },
+    {
+      country: "Chile",
+      flag: "🇨🇱",
+      role: "LATAM Hub",
+      icon: Globe,
+      address: "860, Santiago",
+      city: "Región Metropolitana de Santiago, Chile",
+      fullAddress: "860, Santiago, Región Metropolitana de Santiago, Chile",
+    },
+    {
+      country: "Reunion",
+      flag: "🇷🇪",
+      role: "Indian Ocean Hub",
+      icon: Compass,
+      address: "670, chemin Lagourgue",
+      city: "97440 Saint-Andre, Réunion Island",
+      fullAddress: "670, chemin Lagourgue, 97440 Saint-Andre, Réunion Island",
+    },
+    {
+      country: "India",
+      flag: "🇮🇳",
+      role: "Global R&D Hub",
+      icon: MapPin,
+      address: "82, KRM Residency, Sarcarsamakulam",
+      city: "Kovilpalayam, Coimbatore, TN - 641107",
+      fullAddress: "82, KRM Residency, Sarcarsamakulam, Kovilpalayam, Coimbatore, Tamil Nadu - 641107",
+    },
+  ];
+
+  const handleCopyAddress = (address: string, index: number) => {
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      navigator.clipboard.writeText(address);
+      setCopiedIndex(index);
+      setTimeout(() => setCopiedIndex(null), 2000);
+    }
+  };
 
   const subjectOptions = [
     "Custom Software Development",
@@ -247,80 +297,78 @@ export default function ContactPage() {
                   Our Locations
                 </h2>
               </div>
-              <p style={{ fontSize: "0.825rem", color: "#64748B", margin: "0 0 1.4rem 0", lineHeight: 1.5 }}>
+              <p style={{ fontSize: "0.825rem", color: "#64748B", margin: "0 0 1.25rem 0", lineHeight: 1.5 }}>
                 Find us at our global offices or reach out to our team directly.
               </p>
 
               {/* GLOBAL LOCATIONS (USA, Chile, Reunion, India) */}
-              <div style={{ display: "flex", flexDirection: "column", gap: "0.95rem" }}>
-                {/* 1. USA */}
-                <div className="contact-location-item">
-                  <div className="contact-location-icon-box">
-                    <MapPin size={18} color="#ED1918" strokeWidth={2.3} />
-                  </div>
-                  <div>
-                    <div style={{ fontSize: "0.88rem", fontWeight: 700, color: "#0F172A", marginBottom: "0.15rem" }}>
-                      USA:
-                    </div>
-                    <div style={{ fontSize: "0.825rem", color: "#64748B", lineHeight: 1.45 }}>
-                      3417 3rd St N<br />
-                      Saint Cloud MN 56303.
-                    </div>
-                  </div>
-                </div>
-
-                {/* 2. Chile */}
-                <div className="contact-location-item">
-                  <div className="contact-location-icon-box">
-                    <Mail size={18} color="#ED1918" strokeWidth={2.3} />
-                  </div>
-                  <div>
-                    <div style={{ fontSize: "0.88rem", fontWeight: 700, color: "#0F172A", marginBottom: "0.15rem" }}>
-                      Chile:
-                    </div>
-                    <div style={{ fontSize: "0.825rem", color: "#64748B", lineHeight: 1.45 }}>
-                      860, Santiago,<br />
-                      Región Metropolitana de Santiago, Chile
-                    </div>
-                  </div>
-                </div>
-
-                {/* 3. Reunion */}
-                <div className="contact-location-item">
-                  <div className="contact-location-icon-box">
-                    <Briefcase size={18} color="#ED1918" strokeWidth={2.3} />
-                  </div>
-                  <div>
-                    <div style={{ fontSize: "0.88rem", fontWeight: 700, color: "#0F172A", marginBottom: "0.15rem" }}>
-                      Reunion:
-                    </div>
-                    <div style={{ fontSize: "0.825rem", color: "#64748B", lineHeight: 1.45 }}>
-                      670, chemin Lagourgue,<br />
-                      97440 Saint-Andre, Réunion island.
-                    </div>
-                  </div>
-                </div>
-
-                {/* 4. India */}
-                <div className="contact-location-item">
-                  <div className="contact-location-icon-box">
-                    <Phone size={18} color="#ED1918" strokeWidth={2.3} />
-                  </div>
-                  <div>
-                    <div style={{ fontSize: "0.88rem", fontWeight: 700, color: "#0F172A", marginBottom: "0.15rem" }}>
-                      India:
-                    </div>
-                    <div style={{ fontSize: "0.825rem", color: "#64748B", lineHeight: 1.45 }}>
-                      82, KRM Residency,<br />
-                      Sarcarsamakulam, Kovilpalayam, Coimbatore,<br />
-                      Tamil Nadu - 641107
-                    </div>
-                  </div>
-                </div>
+              <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+                {officeLocations.map((loc, idx) => {
+                  const IconComponent = loc.icon;
+                  const isCopied = copiedIndex === idx;
+                  return (
+                    <motion.div
+                      key={loc.country}
+                      className="contact-office-card"
+                      whileHover={{ y: -2 }}
+                      transition={{ duration: 0.2 }}
+                    >
+                      <div className="contact-office-icon-box">
+                        <IconComponent size={18} color="#ED1918" strokeWidth={2.3} />
+                      </div>
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <div
+                          style={{
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "space-between",
+                            gap: "0.5rem",
+                            marginBottom: "0.2rem",
+                          }}
+                        >
+                          <div style={{ display: "flex", alignItems: "center", gap: "0.45rem" }}>
+                            <span style={{ fontSize: "1rem" }} role="img" aria-label={loc.country}>
+                              {loc.flag}
+                            </span>
+                            <span style={{ fontSize: "0.88rem", fontWeight: 800, color: "#0F172A" }}>
+                              {loc.country}
+                            </span>
+                          </div>
+                          <div style={{ display: "flex", alignItems: "center", gap: "0.4rem" }}>
+                            <span className="contact-office-tag">{loc.role}</span>
+                            <button
+                              type="button"
+                              onClick={() => handleCopyAddress(loc.fullAddress, idx)}
+                              className="contact-copy-btn"
+                              title="Copy full address"
+                              aria-label={`Copy address for ${loc.country}`}
+                            >
+                              {isCopied ? (
+                                <>
+                                  <Check size={12} color="#16A34A" strokeWidth={2.5} />
+                                  <span style={{ color: "#16A34A" }}>Copied</span>
+                                </>
+                              ) : (
+                                <>
+                                  <Copy size={12} strokeWidth={2.2} />
+                                  <span>Copy</span>
+                                </>
+                              )}
+                            </button>
+                          </div>
+                        </div>
+                        <div style={{ fontSize: "0.8rem", color: "#64748B", lineHeight: 1.45 }}>
+                          <div>{loc.address}</div>
+                          <div>{loc.city}</div>
+                        </div>
+                      </div>
+                    </motion.div>
+                  );
+                })}
               </div>
 
               {/* Subtle Divider */}
-              <div style={{ height: "1px", backgroundColor: "#EEF2F6", margin: "1.35rem 0 1.15rem 0" }} />
+              <div style={{ height: "1px", backgroundColor: "#EEF2F6", margin: "1.25rem 0 1rem 0" }} />
 
               {/* DIRECT CHANNELS (Call Us & Email Us) */}
               <div
@@ -330,23 +378,27 @@ export default function ContactPage() {
                   color: "#94A3B8",
                   letterSpacing: "0.08em",
                   textTransform: "uppercase",
-                  marginBottom: "0.85rem",
+                  marginBottom: "0.75rem",
                 }}
               >
                 Direct Contact
               </div>
 
-              <div style={{ display: "flex", flexDirection: "column", gap: "0.85rem", marginTop: "auto" }}>
+              <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
                 {/* 1. Call Us */}
-                <div className="contact-direct-channel">
-                  <div className="contact-direct-icon-wrap">
-                    <PhoneCall size={26} color="#ED1918" strokeWidth={2.2} />
+                <motion.div
+                  className="contact-direct-card"
+                  whileHover={{ y: -2 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <div className="contact-office-icon-box">
+                    <PhoneCall size={18} color="#ED1918" strokeWidth={2.3} />
                   </div>
-                  <div>
-                    <div style={{ fontSize: "0.825rem", fontWeight: 700, color: "#ED1918", marginBottom: "0.2rem" }}>
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div style={{ fontSize: "0.78rem", fontWeight: 700, color: "#ED1918", marginBottom: "0.15rem" }}>
                       Call Us
                     </div>
-                    <div style={{ fontSize: "0.95rem", fontWeight: 800, color: "#0F172A", lineHeight: 1.55 }}>
+                    <div style={{ fontSize: "0.86rem", fontWeight: 700, color: "#0F172A", lineHeight: 1.5 }}>
                       <div>
                         USA:{" "}
                         <a href="tel:+13203162929" className="contact-direct-link">
@@ -361,24 +413,28 @@ export default function ContactPage() {
                       </div>
                     </div>
                   </div>
-                </div>
+                </motion.div>
 
                 {/* 2. Email Us */}
-                <div className="contact-direct-channel">
-                  <div className="contact-direct-icon-wrap">
-                    <Mail size={26} color="#ED1918" strokeWidth={2.2} />
+                <motion.div
+                  className="contact-direct-card"
+                  whileHover={{ y: -2 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <div className="contact-office-icon-box">
+                    <Mail size={18} color="#ED1918" strokeWidth={2.3} />
                   </div>
-                  <div>
-                    <div style={{ fontSize: "0.825rem", fontWeight: 700, color: "#ED1918", marginBottom: "0.2rem" }}>
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div style={{ fontSize: "0.78rem", fontWeight: 700, color: "#ED1918", marginBottom: "0.15rem" }}>
                       Email Us
                     </div>
-                    <div style={{ fontSize: "0.98rem", fontWeight: 800, color: "#0F172A" }}>
+                    <div style={{ fontSize: "0.9rem", fontWeight: 700, color: "#0F172A" }}>
                       <a href="mailto:info@roacs.com" className="contact-direct-link">
                         info@roacs.com
                       </a>
                     </div>
                   </div>
-                </div>
+                </motion.div>
               </div>
             </motion.div>
 

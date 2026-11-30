@@ -2997,6 +2997,95 @@ p {
   color: #ED1918 !important;
 }
 
+.contact-office-card {
+  position: relative;
+  background: #FFFFFF;
+  border: 1px solid #EEF2F6;
+  border-radius: 12px;
+  padding: 0.8rem 0.95rem;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+}
+
+.contact-office-card:hover {
+  border-color: rgba(237, 25, 24, 0.28);
+  box-shadow: 0 8px 22px -4px rgba(237, 25, 24, 0.08), 0 2px 6px -1px rgba(0, 0, 0, 0.02);
+}
+
+.contact-office-icon-box {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background-color: rgba(237, 25, 24, 0.07);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.contact-office-card:hover .contact-office-icon-box,
+.contact-direct-card:hover .contact-office-icon-box {
+  transform: scale(1.08);
+  background-color: rgba(237, 25, 24, 0.12);
+}
+
+.contact-office-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  background-color: #F1F5F9;
+  color: #475569;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.contact-office-card:hover .contact-office-tag {
+  background-color: rgba(237, 25, 24, 0.08);
+  color: #ED1918;
+}
+
+.contact-copy-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem 0.45rem;
+  border-radius: 6px;
+  color: #94A3B8;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  font-family: inherit;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.contact-copy-btn:hover {
+  color: #ED1918;
+  background-color: rgba(237, 25, 24, 0.06);
+}
+
+.contact-direct-card {
+  background: #FFFFFF;
+  border: 1px solid #EEF2F6;
+  border-radius: 12px;
+  padding: 0.8rem 0.95rem;
+  display: flex;
+  gap: 0.85rem;
+  align-items: center;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.contact-direct-card:hover {
+  border-color: rgba(237, 25, 24, 0.28);
+  box-shadow: 0 8px 22px -4px rgba(237, 25, 24, 0.08), 0 2px 6px -1px rgba(0, 0, 0, 0.02);
+}
+
 .contact-location-item {
   display: flex;
   gap: 0.9rem;
