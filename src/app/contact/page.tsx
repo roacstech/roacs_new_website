@@ -75,15 +75,15 @@ export default function ContactPage() {
           }}
         >
           <Image
-            src="/images/contact/contact-world-banner.jpg"
+            src="/images/contact/contact-world-banner-4k.jpg"
             alt="Roacs Global Network & Connectivity"
             fill
             priority
-            quality={95}
+            quality={100}
             sizes="100vw"
             style={{
               objectFit: "cover",
-              objectPosition: "center right",
+              objectPosition: "left center",
             }}
           />
         </div>

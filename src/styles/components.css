@@ -2885,11 +2885,23 @@ p {
 
 .contact-hero-banner-wrap {
   position: relative;
-  min-height: 280px;
+  min-height: 320px;
   display: flex;
   align-items: center;
   background-color: #FFFFFF;
   overflow: hidden;
+}
+
+@media (min-width: 1024px) {
+  .contact-hero-banner-wrap {
+    min-height: 340px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .contact-hero-banner-wrap {
+    min-height: 360px;
+  }
 }
 
 .contact-hero-content {
