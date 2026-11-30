@@ -396,15 +396,8 @@ export default function ContactPage() {
                     </div>
                   )}
 
-                  {/* Row 1: Your Name* & Your Email* */}
-                  <div
-                    style={{
-                      display: "grid",
-                      gridTemplateColumns: "1fr 1fr",
-                      gap: "1.25rem",
-                    }}
-                    className="contact-form-grid-2"
-                  >
+                  {/* Single Line Row: Your Name*, Your Email*, Your Phone*, Subject* */}
+                  <div className="contact-form-row-4">
                     <div>
                       <label
                         style={{
@@ -448,17 +441,7 @@ export default function ContactPage() {
                         className="contact-form-input"
                       />
                     </div>
-                  </div>
 
-                  {/* Row 2: Your Phone* & Subject* */}
-                  <div
-                    style={{
-                      display: "grid",
-                      gridTemplateColumns: "1fr 1fr",
-                      gap: "1.25rem",
-                    }}
-                    className="contact-form-grid-2"
-                  >
                     <div>
                       <label
                         style={{

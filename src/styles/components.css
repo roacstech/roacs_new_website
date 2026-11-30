@@ -3076,10 +3076,22 @@ p {
   border-color: rgba(237, 25, 24, 0.3);
 }
 
+.contact-form-row-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.15rem;
+}
+
+.contact-form-row-4 > div {
+  min-width: 0;
+}
+
 .contact-form-input,
 .contact-form-select,
 .contact-form-textarea {
   width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   padding: 0.725rem 0.95rem;
   border: 1px solid #E2E8F0;
   border-radius: 7px;
@@ -3168,6 +3180,10 @@ p {
     grid-template-columns: 1fr;
   }
 
+  .contact-form-row-4 {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
   .contact-trust-bar {
     grid-template-columns: 1fr;
     gap: 1.75rem;
@@ -3194,6 +3210,7 @@ p {
     padding-left: 0;
   }
 
+  .contact-form-row-4,
   .contact-form-grid-2 {
     grid-template-columns: 1fr !important;
   }
