@@ -88,7 +88,7 @@ export default function ContactPage() {
           />
         </div>
 
-        <Container wide style={{ position: "relative", zIndex: 2, padding: "3rem 0 2.5rem 0" }}>
+        <Container wide style={{ position: "relative", zIndex: 2, padding: "1.75rem 0 1.5rem 0" }}>
           <motion.div
             className="contact-hero-content"
             initial={{ opacity: 0, x: -16 }}
@@ -103,12 +103,12 @@ export default function ContactPage() {
               style={{
                 display: "inline-flex",
                 alignItems: "center",
-                gap: "0.5rem",
+                gap: "0.45rem",
                 color: "#ED1918",
                 fontWeight: 700,
-                fontSize: "0.825rem",
+                fontSize: "0.78rem",
                 letterSpacing: "0.08em",
-                marginBottom: "0.65rem",
+                marginBottom: "0.45rem",
                 textTransform: "uppercase",
               }}
             >
@@ -117,7 +117,7 @@ export default function ContactPage() {
                 animate={{ y: [0, -2.5, 0] }}
                 transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
               >
-                <Mail size={14} color="#ED1918" strokeWidth={2.4} />
+                <Mail size={13} color="#ED1918" strokeWidth={2.4} />
               </motion.div>
               <span>CONTACT US</span>
             </motion.div>
@@ -128,12 +128,12 @@ export default function ContactPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
               style={{
-                fontSize: "clamp(2rem, 3.8vw, 2.75rem)",
+                fontSize: "clamp(1.55rem, 2.75vw, 2.2rem)",
                 fontWeight: 800,
                 color: "#0F172A",
-                lineHeight: 1.18,
+                lineHeight: 1.2,
                 letterSpacing: "-0.03em",
-                marginBottom: "0.85rem",
+                marginBottom: "0.5rem",
               }}
             >
               Let&apos;s Build Something{" "}
@@ -146,10 +146,10 @@ export default function ContactPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
               style={{
-                fontSize: "0.95rem",
+                fontSize: "0.88rem",
                 color: "#64748B",
-                lineHeight: 1.6,
-                maxWidth: "480px",
+                lineHeight: 1.5,
+                maxWidth: "450px",
                 margin: 0,
               }}
             >
