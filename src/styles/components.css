@@ -3064,6 +3064,79 @@ p {
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+.contact-custom-select-trigger {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0.725rem 0.95rem;
+  border: 1px solid #E2E8F0;
+  border-radius: 7px;
+  font-size: 0.85rem;
+  color: #0F172A;
+  background-color: #FFFFFF;
+  outline: none;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-custom-select-trigger.active,
+.contact-custom-select-trigger:focus {
+  border-color: #ED1918;
+  box-shadow: 0 0 0 3px rgba(237, 25, 24, 0.1);
+}
+
+.contact-custom-select-menu {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  right: 0;
+  z-index: 60;
+  background-color: #FFFFFF;
+  border: 1px solid rgba(237, 25, 24, 0.25);
+  border-radius: 10px;
+  padding: 0.35rem;
+  box-shadow: 0 14px 34px -6px rgba(15, 23, 42, 0.14), 0 4px 12px -2px rgba(237, 25, 24, 0.08);
+  list-style: none;
+  margin: 0;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.contact-custom-select-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #0F172A;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.contact-custom-select-item:hover {
+  background-color: rgba(237, 25, 24, 0.08);
+  color: #ED1918;
+  font-weight: 600;
+}
+
+.contact-custom-select-item.selected {
+  background-color: #ED1918;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.contact-custom-select-item.selected:hover {
+  background-color: #D01211;
+  color: #FFFFFF;
+}
+
 .contact-form-input::placeholder,
 .contact-form-textarea::placeholder {
   color: #94A3B8;

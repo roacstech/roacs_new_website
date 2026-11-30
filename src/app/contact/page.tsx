@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Container } from "@/components/common/Container";
 import { 
   MapPin, 
@@ -16,7 +16,9 @@ import {
   Zap,
   Handshake,
   CheckCircle2,
-  AlertCircle
+  AlertCircle,
+  ChevronDown,
+  Check
 } from "lucide-react";
 
 export default function ContactPage() {
@@ -30,6 +32,30 @@ export default function ContactPage() {
 
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
+  const [isSubjectOpen, setIsSubjectOpen] = useState(false);
+  const subjectDropdownRef = useRef<HTMLDivElement>(null);
+
+  const subjectOptions = [
+    "Custom Software Development",
+    "Cloud & DevOps Architecture",
+    "Material Management Platform",
+    "UI/UX Engineering & Design",
+    "Enterprise IT Automation",
+    "General Consultation",
+  ];
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        subjectDropdownRef.current &&
+        !subjectDropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsSubjectOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -465,8 +491,8 @@ export default function ContactPage() {
                     />
                   </div>
 
-                  {/* Field 4: Subject* */}
-                  <div>
+                  {/* Field 4: Subject* (Custom Red-Themed Dropdown) */}
+                  <div ref={subjectDropdownRef} style={{ position: "relative" }}>
                     <label
                       style={{
                         display: "block",
@@ -478,23 +504,73 @@ export default function ContactPage() {
                     >
                       Subject*
                     </label>
-                    <select
+
+                    {/* Hidden input to guarantee HTML5 form validation */}
+                    <input
+                      type="text"
                       required
+                      tabIndex={-1}
                       value={formData.subject}
-                      onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                      className="contact-form-select"
-                      style={{ cursor: "pointer" }}
+                      onChange={() => {}}
+                      style={{
+                        opacity: 0,
+                        width: "1px",
+                        height: "1px",
+                        position: "absolute",
+                        bottom: 0,
+                        left: "1rem",
+                        pointerEvents: "none",
+                      }}
+                    />
+
+                    {/* Custom Themed Dropdown Trigger */}
+                    <button
+                      type="button"
+                      onClick={() => setIsSubjectOpen((prev) => !prev)}
+                      className={`contact-custom-select-trigger ${isSubjectOpen ? "active" : ""}`}
                     >
-                      <option value="" disabled>
-                        Select a subject
-                      </option>
-                      <option value="Custom Software Development">Custom Software Development</option>
-                      <option value="Cloud & DevOps Architecture">Cloud &amp; DevOps Architecture</option>
-                      <option value="Material Management Platform">Material Management Platform</option>
-                      <option value="UI/UX Engineering & Design">UI/UX Engineering &amp; Design</option>
-                      <option value="Enterprise IT Automation">Enterprise IT Automation</option>
-                      <option value="General Consultation">General Consultation</option>
-                    </select>
+                      <span style={{ color: formData.subject ? "#0F172A" : "#94A3B8" }}>
+                        {formData.subject || "Select a subject"}
+                      </span>
+                      <ChevronDown
+                        size={16}
+                        color={isSubjectOpen ? "#ED1918" : "#64748B"}
+                        style={{
+                          transition: "transform 0.2s ease, color 0.2s ease",
+                          transform: isSubjectOpen ? "rotate(180deg)" : "rotate(0deg)",
+                        }}
+                      />
+                    </button>
+
+                    {/* Custom Themed Options Menu */}
+                    <AnimatePresence>
+                      {isSubjectOpen && (
+                        <motion.ul
+                          className="contact-custom-select-menu"
+                          initial={{ opacity: 0, y: -6, scale: 0.98 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          exit={{ opacity: 0, y: -6, scale: 0.98 }}
+                          transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                        >
+                          {subjectOptions.map((option) => {
+                            const isSelected = formData.subject === option;
+                            return (
+                              <li
+                                key={option}
+                                className={`contact-custom-select-item ${isSelected ? "selected" : ""}`}
+                                onClick={() => {
+                                  setFormData({ ...formData, subject: option });
+                                  setIsSubjectOpen(false);
+                                }}
+                              >
+                                <span>{option}</span>
+                                {isSelected && <Check size={15} color="#FFFFFF" strokeWidth={2.5} />}
+                              </li>
+                            );
+                          })}
+                        </motion.ul>
+                      )}
+                    </AnimatePresence>
                   </div>
 
                   {/* Row 3: Your Message* */}
