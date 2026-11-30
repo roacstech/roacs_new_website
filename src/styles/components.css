@@ -2883,35 +2883,16 @@ p {
    Modern Contact Page UI Styles (Matching Reference Design)
    ========================================================================= */
 
-.contact-hero-banner-wrap {
+.contact-page-root {
   position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 1;
-  min-height: 320px;
-  max-height: 480px;
-  display: flex;
-  align-items: center;
+  min-height: 100vh;
   background-color: #FFFFFF;
   overflow: hidden;
 }
 
-@media (max-width: 1024px) {
-  .contact-hero-banner-wrap {
-    min-height: 300px;
-  }
-}
-
-@media (max-width: 768px) {
-  .contact-hero-banner-wrap {
-    aspect-ratio: auto;
-    min-height: 280px;
-    padding: 2rem 0;
-  }
-}
-
 .contact-hero-content {
-  max-width: 560px;
-  padding-left: clamp(1.25rem, 4vw, 4rem);
+  max-width: 580px;
+  padding-left: clamp(1rem, 3.5vw, 3.5rem);
 }
 
 .contact-hero-gradient-text {

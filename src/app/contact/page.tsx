@@ -89,43 +89,69 @@ export default function ContactPage() {
     <div
       style={{
         backgroundColor: "#FFFFFF",
-        backgroundImage: "linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 50%, #FFFFFF 100%)",
         minHeight: "100vh",
         position: "relative",
         overflow: "hidden",
       }}
+      className="contact-page-root"
     >
-      {/* =========================================================================
-          HERO SECTION: Panoramic Banner with World Map, Location Pins & 3D Mail
-          ========================================================================= */}
-      <section className="contact-hero-banner-wrap">
-        {/* Panoramic Background Banner - Displayed Fully */}
-        <div
+      {/* Background Graphic: Top Illustration (World Map, 3D Envelope, Red Pins & Arcs) */}
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          height: "640px",
+          pointerEvents: "none",
+          zIndex: 0,
+        }}
+      >
+        <Image
+          src="/images/contact/contact-bg-top.png"
+          alt="Contact Background Map & Mail"
+          fill
+          priority
+          quality={100}
+          sizes="100vw"
           style={{
-            position: "absolute",
-            inset: 0,
-            pointerEvents: "none",
-            zIndex: 1,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
+            objectFit: "cover",
+            objectPosition: "top right",
           }}
-        >
-          <Image
-            src="/images/contact/contact-world-banner-4k.jpg"
-            alt="Roacs Global Network & Connectivity"
-            fill
-            priority
-            quality={100}
-            sizes="100vw"
-            style={{
-              objectFit: "contain",
-              objectPosition: "center",
-            }}
-          />
-        </div>
+        />
+      </div>
 
-        <Container wide style={{ position: "relative", zIndex: 2, padding: "2.25rem 0 2rem 0" }}>
+      {/* Background Graphic: Bottom Skyline, Waves & Map Silhouette (Till Top of Footer) */}
+      <div
+        style={{
+          position: "absolute",
+          bottom: 0,
+          left: 0,
+          right: 0,
+          height: "360px",
+          pointerEvents: "none",
+          zIndex: 0,
+        }}
+      >
+        <Image
+          src="/images/contact/contact-bg-bottom.png"
+          alt="Contact Background Skyline"
+          fill
+          priority
+          quality={100}
+          sizes="100vw"
+          style={{
+            objectFit: "cover",
+            objectPosition: "bottom center",
+          }}
+        />
+      </div>
+
+      {/* =========================================================================
+          HERO SECTION: Headline & Description over the Top Graphic
+          ========================================================================= */}
+      <section style={{ position: "relative", zIndex: 1, padding: "3.5rem 0 1.25rem 0" }}>
+        <Container wide>
           <motion.div
             className="contact-hero-content"
             initial={{ opacity: 0, x: -16 }}
@@ -165,12 +191,12 @@ export default function ContactPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
               style={{
-                fontSize: "clamp(1.85rem, 3.2vw, 2.5rem)",
+                fontSize: "clamp(2rem, 3.8vw, 2.75rem)",
                 fontWeight: 800,
                 color: "#0F172A",
-                lineHeight: 1.2,
+                lineHeight: 1.18,
                 letterSpacing: "-0.03em",
-                marginBottom: "0.75rem",
+                marginBottom: "0.85rem",
               }}
             >
               Let&apos;s Build Something{" "}
@@ -183,10 +209,10 @@ export default function ContactPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
               style={{
-                fontSize: "0.92rem",
+                fontSize: "0.95rem",
                 color: "#64748B",
-                lineHeight: 1.55,
-                maxWidth: "470px",
+                lineHeight: 1.6,
+                maxWidth: "480px",
                 margin: 0,
               }}
             >
@@ -200,7 +226,7 @@ export default function ContactPage() {
       {/* =========================================================================
           MAIN SECTION: 2-Card Grid (Our Locations + Send Us a Message)
           ========================================================================= */}
-      <section style={{ padding: "1.25rem 0 2rem 0", position: "relative", zIndex: 2 }}>
+      <section style={{ padding: "1.25rem 0 3.5rem 0", position: "relative", zIndex: 1 }}>
         <Container wide>
           <div className="contact-main-grid">
             {/* -------------------------------------------------------------------
@@ -686,27 +712,6 @@ export default function ContactPage() {
           </motion.div>
         </Container>
       </section>
-
-      {/* Decorative concentric arcs in bottom right matching mockup */}
-      <motion.svg
-        viewBox="0 0 240 240"
-        style={{
-          position: "absolute",
-          right: "-40px",
-          bottom: "-40px",
-          width: "200px",
-          height: "200px",
-          pointerEvents: "none",
-          zIndex: 1,
-        }}
-        fill="none"
-        animate={{ rotate: 360 }}
-        transition={{ duration: 75, repeat: Infinity, ease: "linear" }}
-      >
-        <circle cx="200" cy="200" r="140" stroke="rgba(237, 25, 24, 0.08)" strokeWidth="2" strokeDasharray="6 6" />
-        <circle cx="200" cy="200" r="90" stroke="rgba(237, 25, 24, 0.06)" strokeWidth="2" />
-        <circle cx="200" cy="200" r="45" stroke="rgba(237, 25, 24, 0.04)" strokeWidth="2" strokeDasharray="3 3" />
-      </motion.svg>
     </div>
   );
 }
