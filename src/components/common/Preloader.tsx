@@ -9,7 +9,7 @@ export function Preloader() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
+    const mountTimer = setTimeout(() => setMounted(true), 0);
 
     // Lock body scrolling while loading so footer cannot peek or scroll into view
     const originalOverflow = document.body.style.overflow;
@@ -27,6 +27,7 @@ export function Preloader() {
     }, 2500);
 
     return () => {
+      clearTimeout(mountTimer);
       clearTimeout(fadeTimer);
       clearTimeout(hideTimer);
       document.body.style.overflow = originalOverflow || "";
