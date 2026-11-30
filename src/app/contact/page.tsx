@@ -81,19 +81,19 @@ export default function ContactPage() {
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
-                  gap: "0.55rem",
+                  gap: "0.5rem",
                   color: "#ED1918",
                   fontWeight: 700,
-                  fontSize: "0.85rem",
+                  fontSize: "0.78rem",
                   letterSpacing: "0.08em",
-                  marginBottom: "0.75rem",
+                  marginBottom: "0.5rem",
                   textTransform: "uppercase",
                 }}
               >
                 <div
                   style={{
-                    width: "28px",
-                    height: "28px",
+                    width: "24px",
+                    height: "24px",
                     borderRadius: "6px",
                     backgroundColor: "rgba(237, 25, 24, 0.08)",
                     display: "flex",
@@ -101,7 +101,7 @@ export default function ContactPage() {
                     justifyContent: "center",
                   }}
                 >
-                  <Mail size={15} color="#ED1918" strokeWidth={2.4} />
+                  <Mail size={13} color="#ED1918" strokeWidth={2.4} />
                 </div>
                 <span>CONTACT US</span>
               </div>
@@ -109,12 +109,12 @@ export default function ContactPage() {
               {/* Main Headline */}
               <h1
                 style={{
-                  fontSize: "clamp(2.15rem, 4.2vw, 3.1rem)",
+                  fontSize: "clamp(1.75rem, 3.2vw, 2.35rem)",
                   fontWeight: 800,
                   color: "#0F172A",
-                  lineHeight: 1.18,
-                  letterSpacing: "-0.03em",
-                  marginBottom: "1rem",
+                  lineHeight: 1.2,
+                  letterSpacing: "-0.025em",
+                  marginBottom: "0.6rem",
                 }}
               >
                 Let&apos;s Build Something Great Together
@@ -123,10 +123,10 @@ export default function ContactPage() {
               {/* Description */}
               <p
                 style={{
-                  fontSize: "1.025rem",
+                  fontSize: "0.92rem",
                   color: "#64748B",
-                  lineHeight: 1.65,
-                  maxWidth: "560px",
+                  lineHeight: 1.55,
+                  maxWidth: "480px",
                   margin: 0,
                 }}
               >
@@ -142,30 +142,30 @@ export default function ContactPage() {
                 viewBox="0 0 360 360"
                 style={{
                   position: "absolute",
-                  right: "-50px",
+                  right: "-30px",
                   top: "50%",
                   transform: "translateY(-50%)",
-                  width: "420px",
-                  height: "420px",
+                  width: "300px",
+                  height: "300px",
                   pointerEvents: "none",
                   zIndex: 1,
                 }}
                 fill="none"
               >
-                <circle cx="180" cy="180" r="75" stroke="rgba(237, 25, 24, 0.12)" strokeWidth="1.5" />
-                <circle cx="180" cy="180" r="120" stroke="rgba(237, 25, 24, 0.08)" strokeWidth="1.5" />
-                <circle cx="180" cy="180" r="165" stroke="rgba(237, 25, 24, 0.04)" strokeWidth="1.5" />
+                <circle cx="180" cy="180" r="60" stroke="rgba(237, 25, 24, 0.12)" strokeWidth="1.5" />
+                <circle cx="180" cy="180" r="100" stroke="rgba(237, 25, 24, 0.08)" strokeWidth="1.5" />
+                <circle cx="180" cy="180" r="140" stroke="rgba(237, 25, 24, 0.04)" strokeWidth="1.5" />
               </svg>
 
               {/* Soft ambient blur glow */}
               <div
                 style={{
                   position: "absolute",
-                  width: "280px",
-                  height: "180px",
+                  width: "200px",
+                  height: "120px",
                   borderRadius: "50%",
                   background: "radial-gradient(circle, rgba(37, 99, 235, 0.1) 0%, rgba(237, 25, 24, 0.08) 50%, transparent 75%)",
-                  filter: "blur(35px)",
+                  filter: "blur(28px)",
                   pointerEvents: "none",
                   zIndex: 1,
                 }}
@@ -177,7 +177,7 @@ export default function ContactPage() {
                   position: "relative",
                   zIndex: 2,
                   width: "100%",
-                  maxWidth: "420px",
+                  maxWidth: "320px",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -186,16 +186,16 @@ export default function ContactPage() {
                 <Image
                   src="/images/contact/contact-hero-3d.png"
                   alt="Contact Us - 3D Laptop with notification badge and chat bubble"
-                  width={420}
-                  height={220}
+                  width={320}
+                  height={160}
                   priority
                   quality={95}
                   style={{
                     width: "100%",
                     height: "auto",
-                    maxHeight: "220px",
+                    maxHeight: "160px",
                     objectFit: "contain",
-                    filter: "drop-shadow(0 14px 28px rgba(15, 23, 42, 0.08))",
+                    filter: "drop-shadow(0 10px 20px rgba(15, 23, 42, 0.07))",
                   }}
                 />
               </div>
@@ -207,26 +207,26 @@ export default function ContactPage() {
       {/* =========================================================================
           MAIN SECTION: 2-Card Grid (Contact Details + Send Us a Message)
           ========================================================================= */}
-      <section style={{ padding: "1.5rem 0 2rem 0" }}>
+      <section style={{ padding: "0.75rem 0 1.5rem 0" }}>
         <Container wide>
           <div className="contact-main-grid">
             {/* -------------------------------------------------------------------
                 LEFT CARD: Our Contact Details
                 ------------------------------------------------------------------- */}
-            <div className="contact-card" style={{ padding: "2.5rem 2.25rem" }}>
+            <div className="contact-card" style={{ padding: "2rem 1.85rem" }}>
               {/* Header */}
-              <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", marginBottom: "0.35rem" }}>
-                <MapPin size={22} color="#ED1918" strokeWidth={2.5} />
-                <h2 style={{ fontSize: "1.28rem", fontWeight: 800, color: "#0F172A", margin: 0 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", marginBottom: "0.3rem" }}>
+                <MapPin size={20} color="#ED1918" strokeWidth={2.4} />
+                <h2 style={{ fontSize: "1.18rem", fontWeight: 800, color: "#0F172A", margin: 0 }}>
                   Our Contact Details
                 </h2>
               </div>
-              <p style={{ fontSize: "0.85rem", color: "#64748B", margin: "0 0 2.25rem 0", lineHeight: 1.5 }}>
+              <p style={{ fontSize: "0.825rem", color: "#64748B", margin: "0 0 1.5rem 0", lineHeight: 1.5 }}>
                 Find us at our office or connect with us through other channels.
               </p>
 
               {/* Contact Items List */}
-              <div style={{ display: "flex", flexDirection: "column", gap: "2rem" }}>
+              <div style={{ display: "flex", flexDirection: "column", gap: "1.35rem" }}>
                 {/* 1. Our Locations */}
                 <div style={{ display: "flex", gap: "1rem", alignItems: "flex-start" }}>
                   <div
@@ -451,33 +451,33 @@ export default function ContactPage() {
             {/* -------------------------------------------------------------------
                 RIGHT CARD: Send Us a Message
                 ------------------------------------------------------------------- */}
-            <div className="contact-card" style={{ padding: "2.25rem 2.5rem 2.5rem 2.5rem" }}>
+            <div className="contact-card" style={{ padding: "2rem 2.15rem" }}>
               {/* Header */}
-              <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", marginBottom: "0.35rem" }}>
-                <MessageSquare size={22} color="#ED1918" strokeWidth={2.5} />
-                <h2 style={{ fontSize: "1.28rem", fontWeight: 800, color: "#0F172A", margin: 0 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", marginBottom: "0.3rem" }}>
+                <MessageSquare size={20} color="#ED1918" strokeWidth={2.4} />
+                <h2 style={{ fontSize: "1.18rem", fontWeight: 800, color: "#0F172A", margin: 0 }}>
                   Send Us a Message
                 </h2>
               </div>
-              <p style={{ fontSize: "0.85rem", color: "#64748B", margin: "0 0 2rem 0", lineHeight: 1.5 }}>
+              <p style={{ fontSize: "0.825rem", color: "#64748B", margin: "0 0 1.5rem 0", lineHeight: 1.5 }}>
                 Have a question or need assistance? Fill out the form below and we&apos;ll get back to you shortly.
               </p>
 
               {submitted ? (
                 <div
                   style={{
-                    padding: "3rem 2rem",
+                    padding: "2.5rem 2rem",
                     borderRadius: "14px",
                     backgroundColor: "rgba(16, 185, 129, 0.06)",
                     border: "1px solid rgba(16, 185, 129, 0.25)",
                     textAlign: "center",
                   }}
                 >
-                  <CheckCircle2 size={44} color="#10B981" style={{ margin: "0 auto 1.25rem" }} />
-                  <h3 style={{ fontSize: "1.35rem", fontWeight: 800, color: "#0F172A", marginBottom: "0.5rem" }}>
+                  <CheckCircle2 size={40} color="#10B981" style={{ margin: "0 auto 1rem" }} />
+                  <h3 style={{ fontSize: "1.25rem", fontWeight: 800, color: "#0F172A", marginBottom: "0.4rem" }}>
                     Thank You! Your Message Is Ready
                   </h3>
-                  <p style={{ fontSize: "0.95rem", color: "#64748B", maxWidth: "480px", margin: "0 auto 1.75rem auto", lineHeight: 1.6 }}>
+                  <p style={{ fontSize: "0.9rem", color: "#64748B", maxWidth: "480px", margin: "0 auto 1.5rem auto", lineHeight: 1.55 }}>
                     Your email client has been prepared with your message addressed to <strong>hello@roacs.com</strong>.
                     Our team typically responds within a few business hours.
                   </p>
@@ -490,11 +490,11 @@ export default function ContactPage() {
                     className="contact-submit-btn"
                   >
                     <span>Send Another Message</span>
-                    <ArrowRight size={15} />
+                    <ArrowRight size={14} />
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
+                <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
                   {error && (
                     <div
                       style={{
@@ -646,7 +646,7 @@ export default function ContactPage() {
                     </label>
                     <textarea
                       required
-                      rows={5}
+                      rows={4}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder="Tell us about your project..."
@@ -662,7 +662,7 @@ export default function ContactPage() {
                       alignItems: "center",
                       justifyContent: "space-between",
                       gap: "1rem",
-                      marginTop: "0.75rem",
+                      marginTop: "0.5rem",
                     }}
                     className="contact-form-footer"
                   >
@@ -707,7 +707,7 @@ export default function ContactPage() {
 
                     <button type="submit" className="contact-submit-btn">
                       <span>Send Message</span>
-                      <ArrowRight size={15} />
+                      <ArrowRight size={14} />
                     </button>
                   </div>
                 </form>
@@ -721,12 +721,12 @@ export default function ContactPage() {
           <div className="contact-trust-bar">
             {/* 1. Trusted Partner */}
             <div className="contact-trust-item">
-              <ShieldCheck size={28} color="#ED1918" strokeWidth={2.2} />
+              <ShieldCheck size={24} color="#ED1918" strokeWidth={2.2} />
               <div>
-                <div style={{ fontSize: "0.95rem", fontWeight: 800, color: "#0F172A", lineHeight: 1.2 }}>
+                <div style={{ fontSize: "0.9rem", fontWeight: 800, color: "#0F172A", lineHeight: 1.2 }}>
                   Trusted Partner
                 </div>
-                <div style={{ fontSize: "0.82rem", color: "#64748B", marginTop: "0.15rem" }}>
+                <div style={{ fontSize: "0.78rem", color: "#64748B", marginTop: "0.15rem" }}>
                   Your data is safe with us
                 </div>
               </div>
@@ -737,12 +737,12 @@ export default function ContactPage() {
 
             {/* 2. Quick Response */}
             <div className="contact-trust-item">
-              <Zap size={28} color="#ED1918" strokeWidth={2.2} />
+              <Zap size={24} color="#ED1918" strokeWidth={2.2} />
               <div>
-                <div style={{ fontSize: "0.95rem", fontWeight: 800, color: "#0F172A", lineHeight: 1.2 }}>
+                <div style={{ fontSize: "0.9rem", fontWeight: 800, color: "#0F172A", lineHeight: 1.2 }}>
                   Quick Response
                 </div>
-                <div style={{ fontSize: "0.82rem", color: "#64748B", marginTop: "0.15rem" }}>
+                <div style={{ fontSize: "0.78rem", color: "#64748B", marginTop: "0.15rem" }}>
                   We&apos;ll get back to you soon
                 </div>
               </div>
@@ -753,12 +753,12 @@ export default function ContactPage() {
 
             {/* 3. Dedicated Support */}
             <div className="contact-trust-item">
-              <Handshake size={28} color="#ED1918" strokeWidth={2.2} />
+              <Handshake size={24} color="#ED1918" strokeWidth={2.2} />
               <div>
-                <div style={{ fontSize: "0.95rem", fontWeight: 800, color: "#0F172A", lineHeight: 1.2 }}>
+                <div style={{ fontSize: "0.9rem", fontWeight: 800, color: "#0F172A", lineHeight: 1.2 }}>
                   Dedicated Support
                 </div>
-                <div style={{ fontSize: "0.82rem", color: "#64748B", marginTop: "0.15rem" }}>
+                <div style={{ fontSize: "0.78rem", color: "#64748B", marginTop: "0.15rem" }}>
                   Always ready to help
                 </div>
               </div>
