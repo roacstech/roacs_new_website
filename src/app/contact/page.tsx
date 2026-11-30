@@ -9,8 +9,8 @@ import {
   MapPin, 
   Mail, 
   Phone, 
+  PhoneCall,
   Briefcase,
-  Headphones,
   MessageSquare,
   ArrowRight,
   ShieldCheck,
@@ -62,7 +62,7 @@ export default function ContactPage() {
       `Message:\n${formData.message}`
     );
 
-    window.location.href = `mailto:hello@roacs.com?subject=${mailtoSubject}&body=${mailtoBody}`;
+    window.location.href = `mailto:info@roacs.com?subject=${mailtoSubject}&body=${mailtoBody}`;
     setSubmitted(true);
   };
 
@@ -174,7 +174,7 @@ export default function ContactPage() {
         <Container wide>
           <div className="contact-main-grid">
             {/* -------------------------------------------------------------------
-                LEFT CARD: Our Locations
+                LEFT CARD: Our Contact Details & Global Locations
                 ------------------------------------------------------------------- */}
             <motion.div
               className="contact-card"
@@ -188,15 +188,77 @@ export default function ContactPage() {
               <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", marginBottom: "0.35rem" }}>
                 <MapPin size={21} color="#ED1918" strokeWidth={2.4} />
                 <h2 style={{ fontSize: "1.22rem", fontWeight: 800, color: "#0F172A", margin: 0 }}>
-                  Our Locations
+                  Our Contact Details
                 </h2>
               </div>
-              <p style={{ fontSize: "0.825rem", color: "#64748B", margin: "0 0 1.75rem 0", lineHeight: 1.5 }}>
-                Find us at our office or connect with us through other channels.
+              <p style={{ fontSize: "0.825rem", color: "#64748B", margin: "0 0 1.35rem 0", lineHeight: 1.5 }}>
+                Find us at our global offices or reach out to our team directly.
               </p>
 
-              {/* Location Rows List */}
-              <div style={{ display: "flex", flexDirection: "column", gap: "1.1rem", flex: 1 }}>
+              {/* DIRECT CHANNELS (Call Us & Email Us) matching mockup */}
+              <div style={{ display: "flex", flexDirection: "column", gap: "0.85rem", marginBottom: "1.35rem" }}>
+                {/* 1. Call Us */}
+                <div className="contact-direct-channel">
+                  <div className="contact-direct-icon-wrap">
+                    <PhoneCall size={26} color="#ED1918" strokeWidth={2.2} />
+                  </div>
+                  <div>
+                    <div style={{ fontSize: "0.825rem", fontWeight: 700, color: "#ED1918", marginBottom: "0.2rem" }}>
+                      Call Us
+                    </div>
+                    <div style={{ fontSize: "0.95rem", fontWeight: 800, color: "#0F172A", lineHeight: 1.55 }}>
+                      <div>
+                        USA:{" "}
+                        <a href="tel:+13203162929" className="contact-direct-link">
+                          (+1) 320-316-2929
+                        </a>
+                      </div>
+                      <div>
+                        IND:{" "}
+                        <a href="tel:+919363282216" className="contact-direct-link">
+                          (+91) 93632 82216
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* 2. Email Us */}
+                <div className="contact-direct-channel">
+                  <div className="contact-direct-icon-wrap">
+                    <Mail size={26} color="#ED1918" strokeWidth={2.2} />
+                  </div>
+                  <div>
+                    <div style={{ fontSize: "0.825rem", fontWeight: 700, color: "#ED1918", marginBottom: "0.2rem" }}>
+                      Email Us
+                    </div>
+                    <div style={{ fontSize: "0.98rem", fontWeight: 800, color: "#0F172A" }}>
+                      <a href="mailto:info@roacs.com" className="contact-direct-link">
+                        info@roacs.com
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Subtle Divider */}
+              <div style={{ height: "1px", backgroundColor: "#EEF2F6", margin: "0 0 1.25rem 0" }} />
+
+              {/* GLOBAL LOCATIONS */}
+              <div
+                style={{
+                  fontSize: "0.75rem",
+                  fontWeight: 800,
+                  color: "#94A3B8",
+                  letterSpacing: "0.08em",
+                  textTransform: "uppercase",
+                  marginBottom: "0.85rem",
+                }}
+              >
+                Our Locations
+              </div>
+
+              <div style={{ display: "flex", flexDirection: "column", gap: "0.95rem", flex: 1 }}>
                 {/* 1. USA */}
                 <div className="contact-location-item">
                   <div className="contact-location-icon-box">
@@ -262,39 +324,6 @@ export default function ContactPage() {
                   </div>
                 </div>
               </div>
-
-              {/* Bottom Assistance Card matching mockup */}
-              <div className="contact-assistance-box">
-                <div
-                  style={{
-                    width: "36px",
-                    height: "36px",
-                    borderRadius: "10px",
-                    backgroundColor: "#FFFFFF",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    flexShrink: 0,
-                    boxShadow: "0 2px 6px rgba(237, 25, 24, 0.12)",
-                  }}
-                >
-                  <Headphones size={18} color="#ED1918" strokeWidth={2.3} />
-                </div>
-                <div>
-                  <div style={{ fontSize: "0.85rem", fontWeight: 700, color: "#0F172A", lineHeight: 1.3 }}>
-                    Need immediate assistance?
-                  </div>
-                  <div style={{ fontSize: "0.78rem", color: "#64748B", marginTop: "0.15rem" }}>
-                    Call us at{" "}
-                    <a
-                      href="tel:+919363282216"
-                      style={{ color: "#ED1918", fontWeight: 700, textDecoration: "none" }}
-                    >
-                      +91 93632 82216
-                    </a>
-                  </div>
-                </div>
-              </div>
             </motion.div>
 
             {/* -------------------------------------------------------------------
@@ -339,7 +368,7 @@ export default function ContactPage() {
                     Thank You! Your Message Is Ready
                   </h3>
                   <p style={{ fontSize: "0.92rem", color: "#64748B", maxWidth: "460px", margin: "0 auto 1.5rem auto", lineHeight: 1.55 }}>
-                    Your email client has been prepared with your message addressed to <strong>hello@roacs.com</strong>.
+                    Your email client has been prepared with your message addressed to <strong>info@roacs.com</strong>.
                     Our team typically responds within a few business hours.
                   </p>
                   <button
