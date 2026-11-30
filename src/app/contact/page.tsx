@@ -39,28 +39,24 @@ export default function ContactPage() {
   const officeLocations = [
     {
       country: "USA",
-      flag: "🇺🇸",
       icon: Building2,
       address: "3417 3rd St N",
       city: "Saint Cloud, MN 56303",
     },
     {
       country: "Chile",
-      flag: "🇨🇱",
       icon: Globe,
       address: "860, Santiago",
       city: "Región Metropolitana de Santiago, Chile",
     },
     {
       country: "Reunion",
-      flag: "🇷🇪",
       icon: Compass,
       address: "670, chemin Lagourgue",
       city: "97440 Saint-Andre, Réunion Island",
     },
     {
       country: "India",
-      flag: "🇮🇳",
       icon: MapPin,
       address: "82, KRM Residency, Sarcarsamakulam",
       city: "Kovilpalayam, Coimbatore, TN - 641107",
@@ -300,18 +296,13 @@ export default function ContactPage() {
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div
                           style={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: "0.45rem",
+                            fontSize: "0.88rem",
+                            fontWeight: 800,
+                            color: "#0F172A",
                             marginBottom: "0.2rem",
                           }}
                         >
-                          <span style={{ fontSize: "1rem" }} role="img" aria-label={loc.country}>
-                            {loc.flag}
-                          </span>
-                          <span style={{ fontSize: "0.88rem", fontWeight: 800, color: "#0F172A" }}>
-                            {loc.country}
-                          </span>
+                          {loc.country}:
                         </div>
                         <div style={{ fontSize: "0.8rem", color: "#64748B", lineHeight: 1.45 }}>
                           <div>{loc.address}</div>
