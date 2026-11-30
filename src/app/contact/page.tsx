@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { motion } from "framer-motion";
 import { Container } from "@/components/common/Container";
 import { 
@@ -29,7 +28,6 @@ export default function ContactPage() {
     message: "",
   });
 
-  const [agreedToPolicy, setAgreedToPolicy] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
 
@@ -39,11 +37,6 @@ export default function ContactPage() {
 
     if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
       setError("Please fill in your name, email, and message.");
-      return;
-    }
-
-    if (!agreedToPolicy) {
-      setError("Please agree to the privacy policy to proceed.");
       return;
     }
 
@@ -375,7 +368,6 @@ export default function ContactPage() {
                     onClick={() => {
                       setSubmitted(false);
                       setFormData({ name: "", email: "", phone: "", subject: "", message: "" });
-                      setAgreedToPolicy(false);
                     }}
                     className="contact-submit-btn"
                   >
@@ -545,57 +537,17 @@ export default function ContactPage() {
                     />
                   </div>
 
-                  {/* Row 4: Privacy Policy Agreement & Submit Button */}
+                  {/* Row 4: Submit Button */}
                   <div
                     style={{
                       display: "flex",
                       alignItems: "center",
-                      justifyContent: "space-between",
-                      gap: "1rem",
+                      justifyContent: "flex-end",
                       marginTop: "auto",
                       paddingTop: "0.5rem",
                     }}
                     className="contact-form-footer"
                   >
-                    <label
-                      style={{
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: "0.55rem",
-                        fontSize: "0.825rem",
-                        color: "#64748B",
-                        cursor: "pointer",
-                        userSelect: "none",
-                      }}
-                    >
-                      <input
-                        type="checkbox"
-                        required
-                        checked={agreedToPolicy}
-                        onChange={(e) => setAgreedToPolicy(e.target.checked)}
-                        style={{
-                          width: "16px",
-                          height: "16px",
-                          accentColor: "#ED1918",
-                          cursor: "pointer",
-                        }}
-                      />
-                      <span>
-                        I agree to the{" "}
-                        <Link
-                          href="/privacy"
-                          style={{
-                            color: "#ED1918",
-                            textDecoration: "underline",
-                            fontWeight: 500,
-                          }}
-                        >
-                          privacy policy
-                        </Link>
-                        .
-                      </span>
-                    </label>
-
                     <button type="submit" className="contact-submit-btn">
                       <span>Send Message</span>
                       <ArrowRight size={15} />
