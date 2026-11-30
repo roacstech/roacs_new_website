@@ -3049,27 +3049,6 @@ p {
   color: #ED1918;
 }
 
-.contact-copy-btn {
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  padding: 0.25rem 0.45rem;
-  border-radius: 6px;
-  color: #94A3B8;
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-  font-size: 0.72rem;
-  font-family: inherit;
-  font-weight: 600;
-  transition: all 0.2s ease;
-}
-
-.contact-copy-btn:hover {
-  color: #ED1918;
-  background-color: rgba(237, 25, 24, 0.06);
-}
-
 .contact-direct-card {
   background: #FFFFFF;
   border: 1px solid #EEF2F6;

@@ -11,7 +11,6 @@ import {
   Compass,
   Mail, 
   PhoneCall,
-  Copy,
   MessageSquare,
   ArrowRight,
   ShieldCheck,
@@ -35,7 +34,6 @@ export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
   const [isSubjectOpen, setIsSubjectOpen] = useState(false);
-  const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
   const subjectDropdownRef = useRef<HTMLDivElement>(null);
 
   const officeLocations = [
@@ -46,7 +44,6 @@ export default function ContactPage() {
       icon: Building2,
       address: "3417 3rd St N",
       city: "Saint Cloud, MN 56303",
-      fullAddress: "3417 3rd St N, Saint Cloud, MN 56303",
     },
     {
       country: "Chile",
@@ -55,7 +52,6 @@ export default function ContactPage() {
       icon: Globe,
       address: "860, Santiago",
       city: "Región Metropolitana de Santiago, Chile",
-      fullAddress: "860, Santiago, Región Metropolitana de Santiago, Chile",
     },
     {
       country: "Reunion",
@@ -64,7 +60,6 @@ export default function ContactPage() {
       icon: Compass,
       address: "670, chemin Lagourgue",
       city: "97440 Saint-Andre, Réunion Island",
-      fullAddress: "670, chemin Lagourgue, 97440 Saint-Andre, Réunion Island",
     },
     {
       country: "India",
@@ -73,17 +68,8 @@ export default function ContactPage() {
       icon: MapPin,
       address: "82, KRM Residency, Sarcarsamakulam",
       city: "Kovilpalayam, Coimbatore, TN - 641107",
-      fullAddress: "82, KRM Residency, Sarcarsamakulam, Kovilpalayam, Coimbatore, Tamil Nadu - 641107",
     },
   ];
-
-  const handleCopyAddress = (address: string, index: number) => {
-    if (typeof navigator !== "undefined" && navigator.clipboard) {
-      navigator.clipboard.writeText(address);
-      setCopiedIndex(index);
-      setTimeout(() => setCopiedIndex(null), 2000);
-    }
-  };
 
   const subjectOptions = [
     "Custom Software Development",
@@ -303,9 +289,8 @@ export default function ContactPage() {
 
               {/* GLOBAL LOCATIONS (USA, Chile, Reunion, India) */}
               <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
-                {officeLocations.map((loc, idx) => {
+                {officeLocations.map((loc) => {
                   const IconComponent = loc.icon;
-                  const isCopied = copiedIndex === idx;
                   return (
                     <motion.div
                       key={loc.country}
@@ -334,28 +319,7 @@ export default function ContactPage() {
                               {loc.country}
                             </span>
                           </div>
-                          <div style={{ display: "flex", alignItems: "center", gap: "0.4rem" }}>
-                            <span className="contact-office-tag">{loc.role}</span>
-                            <button
-                              type="button"
-                              onClick={() => handleCopyAddress(loc.fullAddress, idx)}
-                              className="contact-copy-btn"
-                              title="Copy full address"
-                              aria-label={`Copy address for ${loc.country}`}
-                            >
-                              {isCopied ? (
-                                <>
-                                  <Check size={12} color="#16A34A" strokeWidth={2.5} />
-                                  <span style={{ color: "#16A34A" }}>Copied</span>
-                                </>
-                              ) : (
-                                <>
-                                  <Copy size={12} strokeWidth={2.2} />
-                                  <span>Copy</span>
-                                </>
-                              )}
-                            </button>
-                          </div>
+                          <span className="contact-office-tag">{loc.role}</span>
                         </div>
                         <div style={{ fontSize: "0.8rem", color: "#64748B", lineHeight: 1.45 }}>
                           <div>{loc.address}</div>
