@@ -396,104 +396,105 @@ export default function ContactPage() {
                     </div>
                   )}
 
-                  {/* Single Line Row: Your Name*, Your Email*, Your Phone*, Subject* */}
-                  <div className="contact-form-row-4">
-                    <div>
-                      <label
-                        style={{
-                          display: "block",
-                          fontSize: "0.835rem",
-                          fontWeight: 700,
-                          color: "#0F172A",
-                          marginBottom: "0.4rem",
-                        }}
-                      >
-                        Your Name*
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        placeholder="Enter your name"
-                        className="contact-form-input"
-                      />
-                    </div>
+                  {/* Field 1: Your Name* */}
+                  <div>
+                    <label
+                      style={{
+                        display: "block",
+                        fontSize: "0.835rem",
+                        fontWeight: 700,
+                        color: "#0F172A",
+                        marginBottom: "0.4rem",
+                      }}
+                    >
+                      Your Name*
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      placeholder="Enter your name"
+                      className="contact-form-input"
+                    />
+                  </div>
 
-                    <div>
-                      <label
-                        style={{
-                          display: "block",
-                          fontSize: "0.835rem",
-                          fontWeight: 700,
-                          color: "#0F172A",
-                          marginBottom: "0.4rem",
-                        }}
-                      >
-                        Your Email*
-                      </label>
-                      <input
-                        type="email"
-                        required
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        placeholder="Enter your email address"
-                        className="contact-form-input"
-                      />
-                    </div>
+                  {/* Field 2: Your Email* */}
+                  <div>
+                    <label
+                      style={{
+                        display: "block",
+                        fontSize: "0.835rem",
+                        fontWeight: 700,
+                        color: "#0F172A",
+                        marginBottom: "0.4rem",
+                      }}
+                    >
+                      Your Email*
+                    </label>
+                    <input
+                      type="email"
+                      required
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      placeholder="Enter your email address"
+                      className="contact-form-input"
+                    />
+                  </div>
 
-                    <div>
-                      <label
-                        style={{
-                          display: "block",
-                          fontSize: "0.835rem",
-                          fontWeight: 700,
-                          color: "#0F172A",
-                          marginBottom: "0.4rem",
-                        }}
-                      >
-                        Your Phone*
-                      </label>
-                      <input
-                        type="tel"
-                        required
-                        value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        placeholder="Enter your phone number"
-                        className="contact-form-input"
-                      />
-                    </div>
+                  {/* Field 3: Your Phone* */}
+                  <div>
+                    <label
+                      style={{
+                        display: "block",
+                        fontSize: "0.835rem",
+                        fontWeight: 700,
+                        color: "#0F172A",
+                        marginBottom: "0.4rem",
+                      }}
+                    >
+                      Your Phone*
+                    </label>
+                    <input
+                      type="tel"
+                      required
+                      value={formData.phone}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      placeholder="Enter your phone number"
+                      className="contact-form-input"
+                    />
+                  </div>
 
-                    <div>
-                      <label
-                        style={{
-                          display: "block",
-                          fontSize: "0.835rem",
-                          fontWeight: 700,
-                          color: "#0F172A",
-                          marginBottom: "0.4rem",
-                        }}
-                      >
-                        Subject*
-                      </label>
-                      <select
-                        required
-                        value={formData.subject}
-                        onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                        className="contact-form-select"
-                        style={{ cursor: "pointer" }}
-                      >
-                        <option value="" disabled>
-                          Select a subject
-                        </option>
-                        <option value="Custom Software Development">Custom Software Development</option>
-                        <option value="Cloud & DevOps Architecture">Cloud &amp; DevOps Architecture</option>
-                        <option value="Material Management Platform">Material Management Platform</option>
-                        <option value="UI/UX Engineering & Design">UI/UX Engineering &amp; Design</option>
-                        <option value="Enterprise IT Automation">Enterprise IT Automation</option>
-                        <option value="General Consultation">General Consultation</option>
-                      </select>
-                    </div>
+                  {/* Field 4: Subject* */}
+                  <div>
+                    <label
+                      style={{
+                        display: "block",
+                        fontSize: "0.835rem",
+                        fontWeight: 700,
+                        color: "#0F172A",
+                        marginBottom: "0.4rem",
+                      }}
+                    >
+                      Subject*
+                    </label>
+                    <select
+                      required
+                      value={formData.subject}
+                      onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                      className="contact-form-select"
+                      style={{ cursor: "pointer" }}
+                    >
+                      <option value="" disabled>
+                        Select a subject
+                      </option>
+                      <option value="Custom Software Development">Custom Software Development</option>
+                      <option value="Cloud & DevOps Architecture">Cloud &amp; DevOps Architecture</option>
+                      <option value="Material Management Platform">Material Management Platform</option>
+                      <option value="UI/UX Engineering & Design">UI/UX Engineering &amp; Design</option>
+                      <option value="Enterprise IT Automation">Enterprise IT Automation</option>
+                      <option value="General Consultation">General Consultation</option>
+                    </select>
                   </div>
 
                   {/* Row 3: Your Message* */}
