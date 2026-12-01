@@ -39,7 +39,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
         position: "fixed",
         inset: 0,
         zIndex: 100005,
-        backgroundColor: "rgba(11, 20, 36, 0.75)",
+        backgroundColor: "rgba(6, 10, 20, 0.78)",
         backdropFilter: "blur(8px)",
         WebkitBackdropFilter: "blur(8px)",
         display: "flex",
@@ -53,8 +53,8 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
           maxWidth: "360px",
           height: "100%",
           maxHeight: "100dvh",
-          backgroundColor: "var(--color-primary-navy)",
-          borderLeft: "1px solid var(--border-dark)",
+          backgroundColor: "#3B3E44",
+          borderLeft: "1px solid rgba(255, 255, 255, 0.1)",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
@@ -72,7 +72,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
               alignItems: "center",
               justifyContent: "space-between",
               marginBottom: "1.75rem",
-              borderBottom: "1px solid var(--border-dark)",
+              borderBottom: "1px solid rgba(255, 255, 255, 0.1)",
               paddingBottom: "1.25rem",
             }}
           >
@@ -90,8 +90,8 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
               style={{
                 color: "#FFFFFF",
                 padding: "0.5rem",
-                borderRadius: "var(--radius-xs)",
-                border: "1px solid var(--border-dark)",
+                borderRadius: "8px",
+                border: "1px solid rgba(255, 255, 255, 0.16)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -103,42 +103,14 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             </button>
           </div>
 
-          {/* Nav Items */}
+          {/* Corporate Nav Items */}
           <div
             style={{
               display: "flex",
               flexDirection: "column",
-              gap: "0.4rem",
+              gap: "0.35rem",
             }}
           >
-            <Link
-              href="/"
-              onClick={onClose}
-              style={{
-                fontSize: "1.05rem",
-                fontWeight: 600,
-                color: pathname === "/" ? "var(--color-brand-accent)" : "#FFFFFF",
-                padding: "0.75rem 0",
-                borderBottom: "1px solid var(--border-dark-subtle)",
-              }}
-            >
-              Home
-            </Link>
-
-            <Link
-              href="/about"
-              onClick={onClose}
-              style={{
-                fontSize: "1.05rem",
-                fontWeight: 600,
-                color: pathname === "/about" ? "var(--color-brand-accent)" : "#FFFFFF",
-                padding: "0.75rem 0",
-                borderBottom: "1px solid var(--border-dark-subtle)",
-              }}
-            >
-              About
-            </Link>
-
             {/* Services Accordion */}
             <div>
               <div
@@ -147,12 +119,12 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "space-between",
-                  fontSize: "1.05rem",
+                  fontSize: "1.02rem",
                   fontWeight: 600,
-                  color: pathname?.startsWith("/services") ? "var(--color-brand-accent)" : "#FFFFFF",
+                  color: pathname?.startsWith("/services") ? "#FDCB58" : "#FFFFFF",
                   padding: "0.75rem 0",
                   cursor: "pointer",
-                  borderBottom: "1px solid var(--border-dark-subtle)",
+                  borderBottom: "1px solid rgba(255, 255, 255, 0.07)",
                 }}
               >
                 <span>Services</span>
@@ -173,7 +145,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                     paddingBottom: "0.5rem",
                     display: "flex",
                     flexDirection: "column",
-                    gap: "0.5rem",
+                    gap: "0.45rem",
                   }}
                 >
                   {servicesData.map((s) => (
@@ -183,7 +155,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                       onClick={onClose}
                       style={{
                         fontSize: "0.9rem",
-                        color: "var(--color-text-on-dark-muted)",
+                        color: "rgba(226, 232, 240, 0.8)",
                         padding: "0.35rem 0",
                       }}
                     >
@@ -196,7 +168,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                     style={{
                       fontSize: "0.9rem",
                       fontWeight: 600,
-                      color: "var(--color-brand-accent)",
+                      color: "#FDCB58",
                       paddingTop: "0.4rem",
                       display: "flex",
                       alignItems: "center",
@@ -218,12 +190,12 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "space-between",
-                  fontSize: "1.05rem",
+                  fontSize: "1.02rem",
                   fontWeight: 600,
-                  color: pathname?.startsWith("/material-management") ? "var(--color-brand-accent)" : "#FFFFFF",
+                  color: pathname?.startsWith("/material-management") ? "#FDCB58" : "#FFFFFF",
                   padding: "0.75rem 0",
                   cursor: "pointer",
-                  borderBottom: "1px solid var(--border-dark-subtle)",
+                  borderBottom: "1px solid rgba(255, 255, 255, 0.07)",
                 }}
               >
                 <span>Products</span>
@@ -259,7 +231,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                       padding: "0.4rem 0",
                     }}
                   >
-                    <Boxes size={16} color="var(--color-brand-accent)" />
+                    <Boxes size={16} color="#FDCB58" />
                     <span>Material Management</span>
                   </Link>
                 </div>
@@ -267,45 +239,59 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             </div>
 
             <Link
-              href="/projects"
+              href="/industries"
               onClick={onClose}
               style={{
-                fontSize: "1.05rem",
+                fontSize: "1.02rem",
                 fontWeight: 600,
-                color: pathname?.startsWith("/projects") ? "var(--color-brand-accent)" : "#FFFFFF",
+                color: pathname?.startsWith("/industries") ? "#FDCB58" : "#FFFFFF",
                 padding: "0.75rem 0",
-                borderBottom: "1px solid var(--border-dark-subtle)",
+                borderBottom: "1px solid rgba(255, 255, 255, 0.07)",
               }}
             >
-              Projects
+              Industries
             </Link>
 
             <Link
               href="/insights"
               onClick={onClose}
               style={{
-                fontSize: "1.05rem",
+                fontSize: "1.02rem",
                 fontWeight: 600,
-                color: pathname?.startsWith("/insights") ? "var(--color-brand-accent)" : "#FFFFFF",
+                color: pathname?.startsWith("/insights") ? "#FDCB58" : "#FFFFFF",
                 padding: "0.75rem 0",
-                borderBottom: "1px solid var(--border-dark-subtle)",
+                borderBottom: "1px solid rgba(255, 255, 255, 0.07)",
               }}
             >
               Blogs
             </Link>
 
             <Link
-              href="/contact"
+              href="/about"
               onClick={onClose}
               style={{
-                fontSize: "1.05rem",
+                fontSize: "1.02rem",
                 fontWeight: 600,
-                color: pathname === "/contact" ? "var(--color-brand-accent)" : "#FFFFFF",
+                color: pathname === "/about" ? "#FDCB58" : "#FFFFFF",
                 padding: "0.75rem 0",
-                borderBottom: "1px solid var(--border-dark-subtle)",
+                borderBottom: "1px solid rgba(255, 255, 255, 0.07)",
               }}
             >
-              Contact
+              About Roacs
+            </Link>
+
+            <Link
+              href="/faq"
+              onClick={onClose}
+              style={{
+                fontSize: "1.02rem",
+                fontWeight: 600,
+                color: pathname === "/faq" ? "#FDCB58" : "#FFFFFF",
+                padding: "0.75rem 0",
+                borderBottom: "1px solid rgba(255, 255, 255, 0.07)",
+              }}
+            >
+              FAQ
             </Link>
           </div>
         </div>
@@ -313,7 +299,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
         {/* Bottom Contact Details */}
         <div
           style={{
-            borderTop: "1px solid var(--border-dark)",
+            borderTop: "1px solid rgba(255, 255, 255, 0.1)",
             paddingTop: "1.5rem",
             marginTop: "1.5rem",
             display: "flex",
@@ -321,16 +307,16 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             gap: "0.85rem",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", fontSize: "0.85rem", color: "var(--color-text-on-dark-muted)" }}>
-            <Mail size={15} color="var(--color-brand-accent)" />
+          <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", fontSize: "0.85rem", color: "#94A3B8" }}>
+            <Mail size={15} color="#2EC4B6" />
             <a href="mailto:info@roacs.com" style={{ color: "inherit" }}>info@roacs.com</a>
           </div>
-          <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", fontSize: "0.85rem", color: "var(--color-text-on-dark-muted)" }}>
-            <Phone size={15} color="var(--color-brand-accent)" />
+          <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", fontSize: "0.85rem", color: "#94A3B8" }}>
+            <Phone size={15} color="#2EC4B6" />
             <span>USA: +1 320-316-2929</span>
           </div>
-          <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", fontSize: "0.85rem", color: "var(--color-text-on-dark-muted)" }}>
-            <Phone size={15} color="var(--color-brand-accent)" />
+          <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", fontSize: "0.85rem", color: "#94A3B8" }}>
+            <Phone size={15} color="#2EC4B6" />
             <span>IND: +91 98765 43210</span>
           </div>
 
@@ -339,11 +325,11 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             onClick={onClose}
             style={{
               marginTop: "0.5rem",
-              backgroundColor: "var(--color-brand-accent)",
+              backgroundColor: "#ED1918",
               color: "#FFFFFF",
               textAlign: "center",
-              padding: "0.75rem",
-              borderRadius: "var(--radius-sm)",
+              padding: "0.8rem",
+              borderRadius: "9999px",
               fontWeight: 700,
               fontSize: "0.9rem",
               textDecoration: "none",

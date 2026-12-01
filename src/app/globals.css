@@ -27,6 +27,20 @@ body {
   background: #94A3B8;
 }
 
+/* Hide main page scrollbar on Home Page while keeping scrolling active */
+html:has([data-home-page="true"]),
+html:has([data-home-page="true"]) body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html:has([data-home-page="true"])::-webkit-scrollbar,
+html:has([data-home-page="true"]) body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
 /* Selection Color */
 ::selection {
   background: rgba(237, 25, 24, 0.15);

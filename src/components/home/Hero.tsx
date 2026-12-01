@@ -1,132 +1,157 @@
 "use client";
 
-import React from "react";
+import React, { useRef, useEffect } from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { Container } from "@/components/common/Container";
+import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { Reveal } from "@/components/common/Reveal";
 import { ArrowRight } from "lucide-react";
 import { FlipHeadline } from "./FlipHeadline";
 
 export function Hero() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const shouldReduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (shouldReduceMotion && videoRef.current) {
+      videoRef.current.pause();
+    }
+  }, [shouldReduceMotion]);
+
+  // Parallax scroll across the hero height (no empty sticky gap):
+  // - Text moves upward faster first as you begin scrolling.
+  // - Video shifts downward slightly relative to the section so it holds longer, then scrolls away cleanly as the next section enters.
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+
+  const textY = useTransform(scrollYProgress, [0, 1], [0, -75]);
+  const textOpacity = useTransform(scrollYProgress, [0, 0.48, 0.9], [1, 1, 0]);
+  const videoY = useTransform(scrollYProgress, [0, 1], [0, 90]);
 
   return (
     <section
+      ref={sectionRef}
       className="hero-section"
       style={{
         position: "relative",
-        backgroundColor: "#FAFAFA",
-        backgroundImage: "url('/images/hero-mesh-gradient.jpg')",
-        backgroundPosition: "top center",
-        backgroundSize: "cover",
-        backgroundRepeat: "no-repeat",
-        color: "#0F172A",
-        minHeight: "calc(100vh - 68px)",
+        backgroundColor: "#0B1424",
+        color: "#FFFFFF",
+        minHeight: "100svh",
         display: "flex",
-        alignItems: "center",
+        flexDirection: "column",
         justifyContent: "center",
-        paddingTop: "2.5rem",
-        paddingBottom: "3rem",
+        paddingTop: "calc(70px + clamp(2rem, 4vh, 3.5rem))",
+        paddingBottom: "clamp(2.5rem, 5vh, 4rem)",
         overflow: "hidden",
-        borderBottom: "1px solid rgba(0, 0, 0, 0.08)",
+        borderBottom: "1px solid rgba(16, 29, 53, 0.25)",
       }}
     >
-      {/* Subtle Clean Tech Grid Overlay */}
+      {/* Full-Bleed Background Video (Counter-Parallax so text moves first, then video scrolls) */}
+      <motion.div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: "-12% 0 -12% 0",
+          zIndex: 0,
+          pointerEvents: "none",
+          y: shouldReduceMotion ? 0 : videoY,
+          willChange: "transform",
+        }}
+      >
+        <video
+          ref={videoRef}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          poster="/images/hero-mesh-gradient.jpg"
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            objectPosition: "center",
+          }}
+        >
+          <source src="/video/hero.mp4" type="video/mp4" />
+        </video>
+      </motion.div>
+
+      {/* Roacs Deep Navy Corporate Scrim for Crisp Centered Headline Legibility */}
       <div
+        aria-hidden="true"
         style={{
           position: "absolute",
           inset: 0,
-          backgroundImage: `
-            linear-gradient(to right, rgba(0, 0, 0, 0.02) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(0, 0, 0, 0.02) 1px, transparent 1px)
-          `,
-          backgroundSize: "48px 48px",
+          zIndex: 1,
           pointerEvents: "none",
-          opacity: 0.8,
+          background:
+            "radial-gradient(ellipse at center, rgba(11, 20, 36, 0.64) 0%, rgba(16, 29, 53, 0.8) 100%)",
         }}
       />
 
-      <Container wide>
-        {/* Centered Hero Content Matching Reference UI */}
-        <div
-          style={{
-            maxWidth: "1180px",
-            margin: "0 auto",
-            textAlign: "center",
-            position: "relative",
-            zIndex: 1,
-          }}
-        >
-          {/* Ambient Floating Icons Matching Reference UI (Image 5) */}
-          <div className="hero-floating-icon hero-float-server" title="Cloud & Server Architecture">
-            <Image
-              src="/images/hero/float-server-orange.png"
-              alt="Cloud Server Infrastructure"
-              width={56}
-              height={34}
-              priority
-              style={{ objectFit: "contain", width: "auto", height: "auto" }}
-            />
-          </div>
+      {/* Subtle Bottom Navy Vignette (Top stays open so transparent navbar shows full video) */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: 0,
+          zIndex: 1,
+          pointerEvents: "none",
+          background:
+            "linear-gradient(180deg, rgba(11, 20, 36, 0) 0%, rgba(11, 20, 36, 0) 62%, rgba(11, 20, 36, 0.82) 100%)",
+        }}
+      />
 
-          <div className="hero-floating-icon hero-float-doc" title="Enterprise Documentation">
-            <Image
-              src="/images/hero/float-doc-purple.png"
-              alt="System Documentation"
-              width={42}
-              height={52}
-              priority
-              style={{ objectFit: "contain", width: "auto", height: "auto" }}
-            />
-          </div>
+      {/* Subtle Architectural Box Grid Texture */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: 0,
+          zIndex: 1,
+          backgroundImage: `
+            linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px)
+          `,
+          backgroundSize: "52px 52px",
+          pointerEvents: "none",
+        }}
+      />
 
-          <div className="hero-floating-icon hero-float-bolt" title="High-Speed Execution">
-            <Image
-              src="/images/hero/float-bolt-blue.png"
-              alt="Lightning Fast Performance"
-              width={54}
-              height={45}
-              priority
-              style={{ objectFit: "contain", width: "auto", height: "auto" }}
-            />
-          </div>
-
-          <div className="hero-floating-icon hero-float-chart" title="Analytics & Growth">
-            <Image
-              src="/images/hero/float-chart-green.png"
-              alt="Business Growth Analytics"
-              width={64}
-              height={33}
-              priority
-              style={{ objectFit: "contain", width: "auto", height: "auto" }}
-            />
-          </div>
-
-          {/* Centered High-Impact Headline with Reference UI Font Colors */}
+      {/* Main Centered Corporate Editorial Content (Scrolls First) */}
+      <motion.div
+        style={{
+          position: "relative",
+          zIndex: 2,
+          width: "100%",
+          maxWidth: "1360px",
+          margin: "0 auto",
+          padding: "0 clamp(1.25rem, 3vw, 2.75rem)",
+          y: shouldReduceMotion ? 0 : textY,
+          opacity: shouldReduceMotion ? 1 : textOpacity,
+          willChange: "transform, opacity",
+        }}
+      >
+        <div style={{ maxWidth: "1200px", margin: "0 auto", textAlign: "center" }}>
           <Reveal delay={0.1}>
             <h1
               className="hero-heading"
               suppressHydrationWarning
               style={{
-                fontSize: "clamp(1.85rem, 5vw, 3.85rem)",
+                fontSize: "clamp(1.9rem, 3.85vw, 3.38rem)",
                 fontWeight: 800,
-                letterSpacing: "-0.035em",
-                lineHeight: 1.18,
-                marginBottom: "1rem",
-                color: "#0A0A0A",
+                letterSpacing: "0.005em",
+                wordSpacing: "0.03em",
+                lineHeight: 1.2,
+                marginBottom: "1.4rem",
+                color: "#FFFFFF",
                 wordBreak: "break-word",
               }}
             >
-              We Build Scalable{" "}
-              <span
-                style={{
-                  background: "linear-gradient(135deg, #9333EA 0%, #D946EF 45%, #F59E0B 100%)",
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                }}
-              >
-                Software
-              </span>
+              We Build Scalable Software
               <br className="hero-heading-br" />
               <span className="hero-headline-subwrap" suppressHydrationWarning>
                 That Drives <FlipHeadline />
@@ -134,25 +159,24 @@ export function Hero() {
             </h1>
           </Reveal>
 
-          {/* Centered Subtitle Copy */}
           <Reveal delay={0.2}>
             <p
               className="hero-subtitle"
               style={{
-                fontSize: "clamp(0.925rem, 3.6vw, 1.05rem)",
-                lineHeight: 1.6,
-                color: "#52525B",
-                marginBottom: "1.75rem",
-                maxWidth: "680px",
+                fontSize: "clamp(0.98rem, 1.35vw, 1.09rem)",
+                lineHeight: 1.7,
+                letterSpacing: "0.008em",
+                color: "rgba(226, 232, 240, 0.92)",
+                marginBottom: "2.25rem",
+                maxWidth: "780px",
                 marginLeft: "auto",
                 marginRight: "auto",
               }}
             >
-              At Roacs Corporation, we design and develop powerful SaaS platforms, web applications, and enterprise solutions that help businesses streamline operations and scale efficiently.
+              At Roacs Corporation, we design and engineer resilient SaaS platforms, intelligent automation systems, and enterprise cloud architectures that help organizations scale with confidence.
             </p>
           </Reveal>
 
-          {/* Centered CTA Button Group Styled Like Reference UI */}
           <Reveal delay={0.3}>
             <div
               className="hero-buttons-wrapper"
@@ -160,11 +184,10 @@ export function Hero() {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                gap: "1rem",
+                gap: "1.25rem",
                 flexWrap: "wrap",
               }}
             >
-              {/* Primary Black Capsule Button with Circle Arrow */}
               <Link
                 href="/contact"
                 className="hero-btn-primary"
@@ -173,45 +196,44 @@ export function Hero() {
                   alignItems: "center",
                   justifyContent: "center",
                   gap: "0.85rem",
-                  backgroundColor: "#18181B",
+                  backgroundColor: "#ED1918",
                   color: "#FFFFFF",
-                  padding: "0.6rem 0.75rem 0.6rem 1.6rem",
+                  padding: "0.58rem 0.65rem 0.58rem 1.55rem",
                   borderRadius: "9999px",
                   fontSize: "0.95rem",
-                  fontWeight: 600,
-                  boxShadow: "0 10px 25px -4px rgba(0, 0, 0, 0.28), 0 4px 10px -2px rgba(0, 0, 0, 0.15)",
+                  fontWeight: 700,
+                  letterSpacing: "0.01em",
+                  boxShadow: "0 10px 28px rgba(237, 25, 24, 0.35)",
                   transition: "all 0.2s cubic-bezier(0.16, 1, 0.3, 1)",
                   textDecoration: "none",
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = "translateY(-2px) scale(1.02)";
-                  e.currentTarget.style.backgroundColor = "#000000";
-                  e.currentTarget.style.boxShadow = "0 14px 30px -4px rgba(0, 0, 0, 0.38)";
+                  e.currentTarget.style.transform = "translateY(-2px)";
+                  e.currentTarget.style.backgroundColor = "#C81414";
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.transform = "translateY(0) scale(1)";
-                  e.currentTarget.style.backgroundColor = "#18181B";
-                  e.currentTarget.style.boxShadow = "0 10px 25px -4px rgba(0, 0, 0, 0.28)";
+                  e.currentTarget.style.transform = "translateY(0)";
+                  e.currentTarget.style.backgroundColor = "#ED1918";
                 }}
               >
-                <span>Get Started</span>
+                <span>Start a Conversation</span>
                 <div
                   style={{
                     width: "32px",
                     height: "32px",
                     borderRadius: "50%",
-                    backgroundColor: "#27272A",
+                    backgroundColor: "#FFFFFF",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    color: "#FFFFFF",
+                    color: "#ED1918",
+                    boxShadow: "0 2px 6px rgba(0, 0, 0, 0.14)",
                   }}
                 >
                   <ArrowRight size={15} />
                 </div>
               </Link>
 
-              {/* Secondary Clean Glass Pill Button */}
               <Link
                 href="/services"
                 className="hero-btn-secondary"
@@ -220,36 +242,36 @@ export function Hero() {
                   alignItems: "center",
                   justifyContent: "center",
                   gap: "0.5rem",
-                  backgroundColor: "rgba(255, 255, 255, 0.85)",
-                  color: "#18181B",
-                  border: "1px solid rgba(0, 0, 0, 0.12)",
-                  padding: "0.75rem 1.6rem",
+                  backgroundColor: "rgba(16, 29, 53, 0.55)",
+                  color: "#FFFFFF",
+                  border: "1px solid rgba(255, 255, 255, 0.28)",
+                  padding: "0.82rem 1.65rem",
                   borderRadius: "9999px",
                   fontSize: "0.95rem",
                   fontWeight: 600,
-                  boxShadow: "0 2px 8px rgba(0, 0, 0, 0.05)",
-                  backdropFilter: "blur(8px)",
-                  WebkitBackdropFilter: "blur(8px)",
+                  letterSpacing: "0.01em",
+                  backdropFilter: "blur(10px)",
+                  WebkitBackdropFilter: "blur(10px)",
                   transition: "all 0.2s ease",
                   textDecoration: "none",
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.transform = "translateY(-2px)";
-                  e.currentTarget.style.borderColor = "rgba(0, 0, 0, 0.25)";
-                  e.currentTarget.style.boxShadow = "0 6px 16px rgba(0, 0, 0, 0.08)";
+                  e.currentTarget.style.backgroundColor = "rgba(16, 29, 53, 0.85)";
+                  e.currentTarget.style.borderColor = "#2EC4B6";
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.transform = "translateY(0)";
-                  e.currentTarget.style.borderColor = "rgba(0, 0, 0, 0.12)";
-                  e.currentTarget.style.boxShadow = "0 2px 8px rgba(0, 0, 0, 0.05)";
+                  e.currentTarget.style.backgroundColor = "rgba(16, 29, 53, 0.55)";
+                  e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.28)";
                 }}
               >
-                <span>Explore Core Services</span>
+                <span>Explore What We Do</span>
               </Link>
             </div>
           </Reveal>
         </div>
-      </Container>
+      </motion.div>
     </section>
   );
 }
