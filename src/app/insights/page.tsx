@@ -19,7 +19,7 @@ export default function InsightsPage() {
       {/* Hero section with sleek 3D architectural glass banner matching the blog cards */}
       <section
         style={{
-          backgroundColor: "#EEF3FC",
+          backgroundColor: "#F5F6FA",
           color: "var(--color-primary-navy, #101D35)",
           paddingTop: "4.5rem",
           paddingBottom: "4.5rem",
@@ -56,7 +56,7 @@ export default function InsightsPage() {
               position: "absolute",
               inset: 0,
               background:
-                "linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0) 40%, rgba(232, 237, 247, 0.65) 100%)",
+                "linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0) 45%, rgba(243, 244, 248, 0.85) 100%)",
             }}
           />
         </div>
@@ -66,9 +66,9 @@ export default function InsightsPage() {
             <div style={{ marginBottom: "1.15rem" }}>
               <span
                 style={{
-                  backgroundColor: "rgba(9, 114, 211, 0.09)",
-                  border: "1px solid rgba(9, 114, 211, 0.22)",
-                  color: "#0972D3",
+                  backgroundColor: "rgba(237, 25, 24, 0.08)",
+                  border: "1px solid rgba(237, 25, 24, 0.22)",
+                  color: "#ED1918",
                   padding: "0.35rem 1.15rem",
                   borderRadius: "9999px",
                   fontSize: "0.78rem",
@@ -86,7 +86,7 @@ export default function InsightsPage() {
                     width: "6px",
                     height: "6px",
                     borderRadius: "50%",
-                    backgroundColor: "#0972D3",
+                    backgroundColor: "#ED1918",
                   }}
                 />
                 Latest Insights
@@ -105,7 +105,7 @@ export default function InsightsPage() {
               Technical viewpoints on building{" "}
               <span
                 style={{
-                  background: "linear-gradient(90deg, #0972D3 0%, #3B82F6 100%)",
+                  background: "linear-gradient(90deg, #ED1918 0%, #FF3B30 55%, #DC2626 100%)",
                   WebkitBackgroundClip: "text",
                   WebkitTextFillColor: "transparent",
                 }}
