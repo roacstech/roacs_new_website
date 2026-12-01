@@ -16,20 +16,20 @@ export default function InsightsPage() {
   return (
     <div style={{ backgroundColor: "#FFFFFF" }}>
 
-      {/* Hero section with clean, sharp whiteboard sketches & perfectly balanced visibility */}
+      {/* Hero section with sleek 3D architectural glass banner matching the blog cards */}
       <section
         style={{
-          backgroundColor: "#FFFFFF",
+          backgroundColor: "#EEF3FC",
           color: "var(--color-primary-navy, #101D35)",
-          paddingTop: "4.75rem",
-          paddingBottom: "4.75rem",
-          minHeight: "330px",
-          borderBottom: "1px solid rgba(0, 0, 0, 0.08)",
+          paddingTop: "4.5rem",
+          paddingBottom: "4.5rem",
+          minHeight: "320px",
+          borderBottom: "1px solid rgba(15, 23, 42, 0.05)",
           position: "relative",
           overflow: "hidden",
         }}
       >
-        {/* Background high-res whiteboard doodles banner */}
+        {/* Background 2560x620 HD 3D architectural glass banner */}
         <div
           style={{
             position: "absolute",
@@ -39,66 +39,86 @@ export default function InsightsPage() {
           }}
         >
           <Image
-            src="/images/insights/insights-hero-whiteboard.jpg"
-            alt="Engineering Concepts & Ideas Whiteboard"
+            src="/images/insights/insights-hero-glass-hd.jpg"
+            alt="Architectural Crystal Glass Insights Banner"
             fill
             priority
             quality={100}
             sizes="100vw"
             style={{
               objectFit: "cover",
-              objectPosition: "center 45%",
-              opacity: 0.95,
+              objectPosition: "center center",
             }}
           />
-          {/* Gentle translucent central veil: text is 100% crisp while all surrounding doodles are clearly visible */}
+          {/* Subtle top/bottom atmospheric blend into the card grid below */}
           <div
             style={{
               position: "absolute",
               inset: 0,
               background:
-                "radial-gradient(ellipse at center, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.58) 45%, rgba(255, 255, 255, 0.15) 80%, rgba(255, 255, 255, 0.02) 100%)",
+                "linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0) 40%, rgba(232, 237, 247, 0.65) 100%)",
             }}
           />
         </div>
 
         <Container style={{ position: "relative", zIndex: 2 }}>
-          <div style={{ maxWidth: "860px", margin: "0 auto", textAlign: "center" }}>
-            <div style={{ marginBottom: "1.25rem" }}>
+          <div style={{ maxWidth: "820px", margin: "0 auto", textAlign: "center" }}>
+            <div style={{ marginBottom: "1.15rem" }}>
               <span
                 style={{
-                  backgroundColor: "var(--color-primary-navy, #101D35)",
-                  color: "#FFFFFF",
-                  padding: "0.35rem 1.35rem",
+                  backgroundColor: "rgba(9, 114, 211, 0.09)",
+                  border: "1px solid rgba(9, 114, 211, 0.22)",
+                  color: "#0972D3",
+                  padding: "0.35rem 1.15rem",
                   borderRadius: "9999px",
-                  fontSize: "0.85rem",
+                  fontSize: "0.78rem",
                   fontWeight: 700,
-                  display: "inline-block",
-                  boxShadow: "0 4px 14px rgba(16, 29, 53, 0.18)",
-                  letterSpacing: "0.02em",
+                  textTransform: "uppercase",
+                  letterSpacing: "0.08em",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "0.45rem",
+                  backdropFilter: "blur(8px)",
                 }}
               >
-                Latest
+                <span
+                  style={{
+                    width: "6px",
+                    height: "6px",
+                    borderRadius: "50%",
+                    backgroundColor: "#0972D3",
+                  }}
+                />
+                Latest Insights
               </span>
             </div>
             <h1
               style={{
-                fontSize: "clamp(2.2rem, 5vw, 3.4rem)",
+                fontSize: "clamp(2.1rem, 4.6vw, 3.25rem)",
                 fontWeight: 800,
                 color: "var(--color-primary-navy, #101D35)",
                 marginBottom: "1rem",
-                lineHeight: 1.2,
-                letterSpacing: "-0.02em",
+                lineHeight: 1.18,
+                letterSpacing: "-0.025em",
               }}
             >
-              Technical viewpoints on building software that scales.
+              Technical viewpoints on building{" "}
+              <span
+                style={{
+                  background: "linear-gradient(90deg, #0972D3 0%, #3B82F6 100%)",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                }}
+              >
+                software that scales.
+              </span>
             </h1>
             <p
               style={{
-                fontSize: "1.125rem",
+                fontSize: "1.08rem",
                 color: "#475569",
-                lineHeight: 1.6,
-                maxWidth: "700px",
+                lineHeight: 1.65,
+                maxWidth: "660px",
                 margin: "0 auto",
                 fontWeight: 500,
               }}
