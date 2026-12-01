@@ -103,13 +103,7 @@ export default function InsightsPage() {
               }}
             >
               Technical viewpoints on building{" "}
-              <span
-                style={{
-                  background: "linear-gradient(90deg, #ED1918 0%, #FF3B30 55%, #DC2626 100%)",
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                }}
-              >
+              <span style={{ color: "#ED1918" }}>
                 software that scales.
               </span>
             </h1>
