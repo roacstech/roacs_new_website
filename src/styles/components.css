@@ -1604,6 +1604,217 @@ p {
   transform: scale(1.08);
 }
 
+/* ==========================================================================
+   Insights / Blogs Expandable Card Grid (Bottom-to-Top Hover Reveal)
+   ========================================================================== */
+.insights-grid-section {
+  background: linear-gradient(180deg, #E8EDF7 0%, #F1F4FA 55%, #E8EDF7 100%);
+  padding-top: 4.5rem;
+  padding-bottom: 5.5rem;
+}
+
+.insights-expand-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+@media (max-width: 1024px) {
+  .insights-expand-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .insights-expand-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.insight-expand-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 390px;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  text-decoration: none;
+  animation: blogFadeInUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition:
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+}
+
+.insight-expand-card:hover,
+.insight-expand-card:focus-visible {
+  box-shadow: 0 20px 44px -12px rgba(16, 29, 53, 0.16), 0 6px 16px -4px rgba(16, 29, 53, 0.06);
+  border-color: rgba(9, 114, 211, 0.2);
+  outline: none;
+}
+
+.insight-expand-media {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 210px;
+  overflow: hidden;
+  background-color: #E2E8F0;
+  z-index: 1;
+}
+
+.insight-expand-img {
+  object-fit: cover;
+  transition:
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s ease;
+}
+
+.insight-expand-card:hover .insight-expand-img,
+.insight-expand-card:focus-visible .insight-expand-img {
+  transform: scale(1.06);
+  opacity: 0.22;
+}
+
+.insight-expand-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 185px;
+  z-index: 2;
+  background-color: #FFFFFF;
+  padding: 1.3rem 1.5rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow: hidden;
+  transition:
+    height 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.insight-expand-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #E8ECF4 0%, #F4F6FA 48%, #FFFFFF 100%);
+  opacity: 1;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.insight-expand-card:hover .insight-expand-panel,
+.insight-expand-card:focus-visible .insight-expand-panel {
+  height: 100%;
+  padding: 1.55rem 1.5rem 1.2rem;
+}
+
+.insight-expand-card:hover .insight-expand-panel::before,
+.insight-expand-card:focus-visible .insight-expand-panel::before {
+  opacity: 0;
+}
+
+.insight-expand-top {
+  position: relative;
+  z-index: 1;
+}
+
+.insight-expand-category {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #0972D3;
+  margin-bottom: 0.4rem;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+}
+
+.insight-expand-title {
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: #0F172A;
+  line-height: 1.38;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.insight-expand-body {
+  position: relative;
+  z-index: 1;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  margin-top: 0;
+  transform: translateY(14px);
+  transition:
+    max-height 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    margin-top 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.insight-expand-card:hover .insight-expand-body,
+.insight-expand-card:focus-visible .insight-expand-body {
+  max-height: 210px;
+  opacity: 1;
+  margin-top: 0.85rem;
+  transform: translateY(0);
+  transition:
+    max-height 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s ease 0.1s,
+    transform 0.44s cubic-bezier(0.22, 1, 0.36, 1) 0.08s,
+    margin-top 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.insight-expand-excerpt {
+  font-size: 0.89rem;
+  line-height: 1.56;
+  color: #475569;
+  margin: 0 0 1.15rem 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.insight-expand-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #0972D3;
+}
+
+.insight-expand-arrow {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.insight-expand-card:hover .insight-expand-arrow,
+.insight-expand-card:focus-visible .insight-expand-arrow {
+  transform: translateX(4px);
+}
+
+.insight-expand-footer {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #475569;
+}
+
 
 /* Service Detail Page Premium Styles */
 .service-nav-item {
