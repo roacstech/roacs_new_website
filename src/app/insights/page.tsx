@@ -123,10 +123,12 @@ export default function InsightsPage() {
                 {/* Top Half: Cover Image */}
                 <div className="insight-expand-media">
                   <Image
-                    src={item.image || "/images/blog/blog-1.jpg"}
+                    src={item.image || "/images/blog/blog-hd-1.jpg"}
                     alt={item.title}
                     fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    priority={index < 3}
+                    quality={100}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 680px"
                     className="insight-expand-img"
                   />
                 </div>

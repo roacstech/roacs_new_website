@@ -56,7 +56,8 @@ export function InsightsSection() {
                         src={item.image}
                         alt={item.title}
                         fill
-                        sizes="(max-width: 768px) 100vw, 33vw"
+                        quality={100}
+                        sizes="(max-width: 768px) 100vw, 680px"
                         style={{
                           objectFit: "cover",
                           transition: "transform var(--transition-slow)",
