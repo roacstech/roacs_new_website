@@ -3,24 +3,31 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Container } from "@/components/common/Container";
+import { usePathname } from "next/navigation";
 import { Navigation } from "@/components/layout/Navigation";
 import { MobileMenu } from "@/components/layout/MobileMenu";
-import { Button } from "@/components/common/Button";
+import { ContactOverlay } from "@/components/layout/ContactOverlay";
 import { Menu, ArrowRight } from "lucide-react";
 
 export function Header() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [contactOpen, setContactOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      setScrolled(window.scrollY > 24);
     };
 
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  const isSeamlessHeroTop = isHome && !scrolled && !dropdownOpen;
 
   return (
     <>
@@ -31,115 +38,153 @@ export function Header() {
           left: 0,
           right: 0,
           width: "100%",
+          height: "70px",
+          display: "flex",
+          alignItems: "center",
           zIndex: 100000,
-          backgroundColor: scrolled ? "rgba(255, 255, 255, 0.92)" : "rgba(255, 255, 255, 0.85)",
-          backdropFilter: "blur(16px)",
-          WebkitBackdropFilter: "blur(16px)",
-          borderBottom: "1px solid rgba(0, 0, 0, 0.06)",
-          boxShadow: scrolled ? "0 4px 20px rgba(0, 0, 0, 0.05)" : "0 1px 3px rgba(0, 0, 0, 0.02)",
-          transition: "padding 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease",
-          padding: scrolled ? "0.65rem 0" : "0.85rem 0",
+          backgroundColor: isSeamlessHeroTop
+            ? "transparent"
+            : dropdownOpen
+            ? "rgba(59, 62, 68, 0.94)"
+            : "#3B3E44",
+          color: "#FFFFFF",
+          backdropFilter: dropdownOpen ? "blur(20px)" : "none",
+          WebkitBackdropFilter: dropdownOpen ? "blur(20px)" : "none",
+          borderBottom: isSeamlessHeroTop || dropdownOpen ? "1px solid transparent" : "1px solid #2D3036",
+          boxShadow: isSeamlessHeroTop || dropdownOpen ? "none" : "0 8px 24px rgba(0, 0, 0, 0.24)",
+          transition:
+            "background-color 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease",
           transform: "translate3d(0, 0, 0)",
           WebkitBackfaceVisibility: "hidden",
           backfaceVisibility: "hidden",
-          willChange: "padding, background-color, box-shadow",
+          willChange: "background-color, box-shadow",
         }}
       >
-        <Container wide>
+        <div
+          style={{
+            width: "100%",
+            maxWidth: "1360px",
+            margin: "0 auto",
+            padding: "0 clamp(1.75rem, 4.5vw, 4.5rem)",
+          }}
+        >
           <div
             style={{
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
+              gap: "1.5rem",
             }}
           >
-            {/* Brand Logo */}
-            <Link
-              href="/"
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "0.75rem",
-                textDecoration: "none",
-              }}
-              aria-label="Roacs Corporation Home"
-            >
-              <div
+            {/* Left Cluster: Original Roacs Logo + Corporate Links */}
+            <div style={{ display: "flex", alignItems: "center", gap: "2.75rem" }}>
+              <Link
+                href="/"
                 style={{
-                  position: "relative",
-                  width: "150px",
-                  height: "45px",
+                  display: "flex",
+                  alignItems: "center",
+                  textDecoration: "none",
+                  flexShrink: 0,
                 }}
+                aria-label="Roacs Corporation Home"
               >
-                <Image
-                  src="/logos/roacs-logo.png"
-                  alt="Roacs Corporation"
-                  fill
-                  sizes="150px"
-                  priority
-                  style={{ objectFit: "contain", objectPosition: "left center" }}
-                />
-              </div>
-            </Link>
+                <div
+                  style={{
+                    position: "relative",
+                    width: "145px",
+                    height: "44px",
+                  }}
+                >
+                  <Image
+                    src="/logos/roacs-logo.png"
+                    alt="Roacs Corporation"
+                    fill
+                    sizes="145px"
+                    priority
+                    style={{ objectFit: "contain", objectPosition: "left center" }}
+                  />
+                </div>
+              </Link>
 
-            {/* Desktop Navigation Links */}
-            <div className="desktop-nav-wrapper">
-              <Navigation />
+              <div className="desktop-nav-wrapper">
+                <Navigation onMenuOpenChange={setDropdownOpen} />
+              </div>
             </div>
 
-            {/* Right Action CTA & Mobile Trigger */}
-            <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
+            {/* Right Enterprise CTA & Mobile Trigger */}
+            <div style={{ display: "flex", alignItems: "center", gap: "0.9rem", flexShrink: 0 }}>
               <div className="desktop-cta-wrapper">
-                <Button
-                  href="/contact"
-                  variant="primary"
-                  size="sm"
-                  icon={<ArrowRight size={14} />}
+                <button
+                  type="button"
+                  onClick={() => setContactOpen(true)}
+                  className="corporate-header-cta"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "0.5rem",
+                    backgroundColor: "#E01918",
+                    color: "#FFFFFF",
+                    padding: "0.54rem 1.2rem",
+                    borderRadius: "9999px",
+                    fontSize: "0.875rem",
+                    fontWeight: 600,
+                    border: "none",
+                    cursor: "pointer",
+                    transition: "all 0.2s cubic-bezier(0.16, 1, 0.3, 1)",
+                    boxShadow: "none",
+                    whiteSpace: "nowrap",
+                  }}
                 >
-                  Contact Us
-                </Button>
+                  <span>Contact Us</span>
+                  <ArrowRight size={14} />
+                </button>
               </div>
 
-              {/* Mobile Hamburger Button */}
+              {/* Mobile Hamburger Trigger */}
               <button
                 className="mobile-menu-trigger"
                 onClick={() => setMobileMenuOpen(true)}
                 aria-label="Open Navigation Menu"
                 style={{
-                  color: "#101D35",
+                  color: "#FFFFFF",
                   padding: "0.5rem",
-                  borderRadius: "var(--radius-xs)",
-                  border: "1px solid rgba(16, 29, 53, 0.15)",
+                  borderRadius: "8px",
+                  border: "1px solid rgba(255, 255, 255, 0.18)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  backgroundColor: "rgba(16, 29, 53, 0.04)",
+                  backgroundColor: "rgba(255, 255, 255, 0.08)",
                 }}
               >
                 <Menu size={22} />
               </button>
             </div>
           </div>
-        </Container>
+        </div>
       </header>
 
-      {/* Preserve document flow height so page content never slips under the fixed header */}
-      <div
-        style={{
-          height: "68px",
-          width: "100%",
-          flexShrink: 0,
-        }}
-        aria-hidden="true"
-      />
-
-      {/* Responsive Visibility Styles */}
-      
+      {/* Only reserve top spacer on inner pages so the homepage hero video seamlessly flows behind the header from y=0 */}
+      {!isHome && (
+        <div
+          style={{
+            height: "70px",
+            width: "100%",
+            flexShrink: 0,
+          }}
+          aria-hidden="true"
+        />
+      )}
 
       {/* Mobile Drawer */}
       <MobileMenu
         isOpen={mobileMenuOpen}
         onClose={() => setMobileMenuOpen(false)}
+      />
+
+      {/* Metajive-style Staggered Top-to-Bottom Contact Overlay */}
+      <ContactOverlay
+        isOpen={contactOpen}
+        onClose={() => setContactOpen(false)}
       />
     </>
   );
