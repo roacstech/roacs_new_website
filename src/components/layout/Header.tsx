@@ -6,6 +6,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Navigation } from "@/components/layout/Navigation";
 import { MobileMenu } from "@/components/layout/MobileMenu";
+import { ContactOverlay } from "@/components/layout/ContactOverlay";
 import { Menu, ArrowRight } from "lucide-react";
 
 export function Header() {
@@ -14,6 +15,7 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [contactOpen, setContactOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -112,8 +114,9 @@ export function Header() {
             {/* Right Enterprise CTA & Mobile Trigger */}
             <div style={{ display: "flex", alignItems: "center", gap: "0.9rem", flexShrink: 0 }}>
               <div className="desktop-cta-wrapper">
-                <Link
-                  href="/contact"
+                <button
+                  type="button"
+                  onClick={() => setContactOpen(true)}
                   className="corporate-header-cta"
                   style={{
                     display: "inline-flex",
@@ -125,7 +128,8 @@ export function Header() {
                     borderRadius: "9999px",
                     fontSize: "0.875rem",
                     fontWeight: 600,
-                    textDecoration: "none",
+                    border: "none",
+                    cursor: "pointer",
                     transition: "all 0.2s cubic-bezier(0.16, 1, 0.3, 1)",
                     boxShadow: "none",
                     whiteSpace: "nowrap",
@@ -133,7 +137,7 @@ export function Header() {
                 >
                   <span>Contact Us</span>
                   <ArrowRight size={14} />
-                </Link>
+                </button>
               </div>
 
               {/* Mobile Hamburger Trigger */}
@@ -175,6 +179,12 @@ export function Header() {
       <MobileMenu
         isOpen={mobileMenuOpen}
         onClose={() => setMobileMenuOpen(false)}
+      />
+
+      {/* Metajive-style Staggered Top-to-Bottom Contact Overlay */}
+      <ContactOverlay
+        isOpen={contactOpen}
+        onClose={() => setContactOpen(false)}
       />
     </>
   );

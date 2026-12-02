@@ -144,55 +144,43 @@ export function LogoCloudSection() {
           padding: "0 clamp(1.5rem, 4vw, 3rem)",
         }}
       >
-        {/* Centered Single-Line Two-Tone Heading with Smooth Staggered Blur-Up Reveal */}
-        <div
+        {/* Minimal Tracked-Out Eyebrow Heading */}
+        <motion.p
+          initial={
+            shouldReduceMotion
+              ? { opacity: 1, y: 0 }
+              : { opacity: 0, y: 24 }
+          }
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "0px 0px -120px 0px" }}
+          transition={{ duration: 0.9, ease: [0.25, 0.46, 0.45, 0.94] }}
           style={{
             textAlign: "center",
-            marginBottom: "clamp(1.75rem, 3.5vw, 2.5rem)",
+            fontFamily: "var(--font-heading)",
+            fontSize: "0.78rem",
+            fontWeight: 600,
+            lineHeight: 1.4,
+            letterSpacing: "0.24em",
+            textTransform: "uppercase",
+            color: "#64748B",
+            margin: "0 0 clamp(1.75rem, 3vw, 2.35rem)",
           }}
         >
-          <h2
-            style={{
-              fontFamily: "var(--font-heading)",
-              fontSize: "clamp(1.6rem, 3.6vw, 2.85rem)",
-              fontWeight: 800,
-              lineHeight: 1.1,
-              letterSpacing: "-0.03em",
-              textTransform: "uppercase",
-              margin: 0,
-            }}
-          >
-            <motion.span
-              initial={
-                shouldReduceMotion
-                  ? { opacity: 1 }
-                  : { opacity: 0, y: 18, filter: "blur(8px)" }
-              }
-              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              viewport={{ once: true, amount: 0.5 }}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              style={{ display: "inline-block", color: "#0B1424" }}
-            >
-              TRUSTED BY
-            </motion.span>{" "}
-            <motion.span
-              initial={
-                shouldReduceMotion
-                  ? { opacity: 1 }
-                  : { opacity: 0, y: 18, filter: "blur(8px)" }
-              }
-              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              viewport={{ once: true, amount: 0.5 }}
-              transition={{ duration: 0.7, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-              style={{ display: "inline-block", color: "#CBD5E1" }}
-            >
-              GROWING BRANDS
-            </motion.span>
-          </h2>
-        </div>
+          TRUSTED BY US AND GLOBAL BRANDS
+        </motion.p>
 
         {/* Centered 2-Row Blur-Crossfade Logo Slots */}
-        <div className="logo-cloud-grid">
+        <motion.div
+          initial={
+            shouldReduceMotion
+              ? { opacity: 1, y: 0 }
+              : { opacity: 0, y: 36 }
+          }
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "0px 0px -120px 0px" }}
+          transition={{ duration: 0.9, delay: 0.08, ease: [0.25, 0.46, 0.45, 0.94] }}
+          className="logo-cloud-grid"
+        >
           {activeIndices.map((logoIdx, slotIdx) => {
             const logo = CLIENT_LOGOS[logoIdx];
             const rowIdx = Math.floor(slotIdx / 5);
@@ -255,7 +243,7 @@ export function LogoCloudSection() {
               </div>
             );
           })}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

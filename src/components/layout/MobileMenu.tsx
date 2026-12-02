@@ -127,7 +127,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                   borderBottom: "1px solid rgba(255, 255, 255, 0.07)",
                 }}
               >
-                <span>Services</span>
+                <span>What We Do</span>
                 <ChevronDown
                   size={16}
                   style={{
@@ -263,7 +263,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                 borderBottom: "1px solid rgba(255, 255, 255, 0.07)",
               }}
             >
-              Blogs
+              Insights
             </Link>
 
             <Link

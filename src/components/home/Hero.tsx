@@ -2,10 +2,11 @@
 
 import React, { useRef, useEffect } from "react";
 import Link from "next/link";
-import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
-import { Reveal } from "@/components/common/Reveal";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { FlipHeadline } from "./FlipHeadline";
+
+const AOS_EASE = [0.25, 0.46, 0.45, 0.94] as const;
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -18,46 +19,35 @@ export function Hero() {
     }
   }, [shouldReduceMotion]);
 
-  // Parallax scroll across the hero height (no empty sticky gap):
-  // - Text moves upward faster first as you begin scrolling.
-  // - Video shifts downward slightly relative to the section so it holds longer, then scrolls away cleanly as the next section enters.
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"],
-  });
-
-  const textY = useTransform(scrollYProgress, [0, 1], [0, -75]);
-  const textOpacity = useTransform(scrollYProgress, [0, 0.48, 0.9], [1, 1, 0]);
-  const videoY = useTransform(scrollYProgress, [0, 1], [0, 90]);
-
+  // Sticky Curtain: Hero video and text stay pinned while the 2nd section rises over them
   return (
     <section
       ref={sectionRef}
       className="hero-section"
       style={{
-        position: "relative",
+        position: "sticky",
+        top: 0,
+        zIndex: 0,
         backgroundColor: "#0B1424",
         color: "#FFFFFF",
-        minHeight: "100svh",
+        height: "100svh",
+        minHeight: "560px",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
         paddingTop: "calc(70px + clamp(2rem, 4vh, 3.5rem))",
         paddingBottom: "clamp(2.5rem, 5vh, 4rem)",
         overflow: "hidden",
-        borderBottom: "1px solid rgba(16, 29, 53, 0.25)",
       }}
     >
-      {/* Full-Bleed Background Video (Counter-Parallax so text moves first, then video scrolls) */}
-      <motion.div
+      {/* Full-Bleed Background Video (Stationary Behind Text & Incoming Banner) */}
+      <div
         aria-hidden="true"
         style={{
           position: "absolute",
-          inset: "-12% 0 -12% 0",
+          inset: 0,
           zIndex: 0,
           pointerEvents: "none",
-          y: shouldReduceMotion ? 0 : videoY,
-          willChange: "transform",
         }}
       >
         <video
@@ -73,11 +63,13 @@ export function Hero() {
             height: "100%",
             objectFit: "cover",
             objectPosition: "center",
+            transform: "translateZ(0)",
+            backfaceVisibility: "hidden",
           }}
         >
           <source src="/video/hero.mp4" type="video/mp4" />
         </video>
-      </motion.div>
+      </div>
 
       {/* Roacs Deep Navy Corporate Scrim for Crisp Centered Headline Legibility */}
       <div
@@ -121,8 +113,8 @@ export function Hero() {
         }}
       />
 
-      {/* Main Centered Corporate Editorial Content (Scrolls First) */}
-      <motion.div
+      {/* Main Centered Corporate Editorial Content (Pinned Sticky Behind Incoming Curtain) */}
+      <div
         style={{
           position: "relative",
           zIndex: 2,
@@ -130,13 +122,14 @@ export function Hero() {
           maxWidth: "1360px",
           margin: "0 auto",
           padding: "0 clamp(1.25rem, 3vw, 2.75rem)",
-          y: shouldReduceMotion ? 0 : textY,
-          opacity: shouldReduceMotion ? 1 : textOpacity,
-          willChange: "transform, opacity",
         }}
       >
         <div style={{ maxWidth: "1200px", margin: "0 auto", textAlign: "center" }}>
-          <Reveal delay={0.1}>
+          <motion.div
+            initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 36 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.08, ease: AOS_EASE }}
+          >
             <h1
               className="hero-heading"
               suppressHydrationWarning
@@ -157,9 +150,13 @@ export function Hero() {
                 That Drives <FlipHeadline />
               </span>
             </h1>
-          </Reveal>
+          </motion.div>
 
-          <Reveal delay={0.2}>
+          <motion.div
+            initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 36 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.18, ease: AOS_EASE }}
+          >
             <p
               className="hero-subtitle"
               style={{
@@ -175,9 +172,13 @@ export function Hero() {
             >
               At Roacs Corporation, we design and engineer resilient SaaS platforms, intelligent automation systems, and enterprise cloud architectures that help organizations scale with confidence.
             </p>
-          </Reveal>
+          </motion.div>
 
-          <Reveal delay={0.3}>
+          <motion.div
+            initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 36 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.28, ease: AOS_EASE }}
+          >
             <div
               className="hero-buttons-wrapper"
               style={{
@@ -242,7 +243,7 @@ export function Hero() {
                   alignItems: "center",
                   justifyContent: "center",
                   gap: "0.5rem",
-                  backgroundColor: "rgba(16, 29, 53, 0.55)",
+                  backgroundColor: "rgba(16, 29, 53, 0.72)",
                   color: "#FFFFFF",
                   border: "1px solid rgba(255, 255, 255, 0.28)",
                   padding: "0.82rem 1.65rem",
@@ -250,8 +251,6 @@ export function Hero() {
                   fontSize: "0.95rem",
                   fontWeight: 600,
                   letterSpacing: "0.01em",
-                  backdropFilter: "blur(10px)",
-                  WebkitBackdropFilter: "blur(10px)",
                   transition: "all 0.2s ease",
                   textDecoration: "none",
                 }}
@@ -269,9 +268,9 @@ export function Hero() {
                 <span>Explore What We Do</span>
               </Link>
             </div>
-          </Reveal>
+          </motion.div>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

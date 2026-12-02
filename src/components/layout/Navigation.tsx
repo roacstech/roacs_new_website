@@ -133,7 +133,10 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
           aria-expanded={openMenu === "services"}
           aria-haspopup="true"
         >
-          <span>Services</span>
+          <span className="nav-flip">
+            <span>What We Do</span>
+            <span aria-hidden="true">What We Do</span>
+          </span>
           <ChevronDown
             size={15}
             strokeWidth={2.25}
@@ -160,7 +163,10 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
           aria-expanded={openMenu === "products"}
           aria-haspopup="true"
         >
-          <span>Products</span>
+          <span className="nav-flip">
+            <span>Products</span>
+            <span aria-hidden="true">Products</span>
+          </span>
           <ChevronDown
             size={15}
             strokeWidth={2.25}
@@ -384,15 +390,21 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
         href="/industries"
         className={`nav-link ${pathname?.startsWith("/industries") ? "active" : ""}`}
       >
-        Industries
+        <span className="nav-flip">
+          <span>Industries</span>
+          <span aria-hidden="true">Industries</span>
+        </span>
       </Link>
 
-      {/* Blogs */}
+      {/* Insights */}
       <Link
         href="/insights"
         className={`nav-link ${pathname?.startsWith("/insights") ? "active" : ""}`}
       >
-        Blogs
+        <span className="nav-flip">
+          <span>Insights</span>
+          <span aria-hidden="true">Insights</span>
+        </span>
       </Link>
 
       {/* About Roacs */}
@@ -400,7 +412,10 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
         href="/about"
         className={`nav-link ${pathname === "/about" ? "active" : ""}`}
       >
-        About Roacs
+        <span className="nav-flip">
+          <span>About Roacs</span>
+          <span aria-hidden="true">About Roacs</span>
+        </span>
       </Link>
     </nav>
   );

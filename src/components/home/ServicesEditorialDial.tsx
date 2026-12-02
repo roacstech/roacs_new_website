@@ -151,7 +151,6 @@ const EDITORIAL_SERVICES: EditorialServiceItem[] = [
 ];
 
 const HEADER_HEIGHT = 70;
-const ARC_STEP_DEG = 20;
 const TOTAL_ITEMS = EDITORIAL_SERVICES.length;
 
 export function ServicesEditorialDial() {
@@ -161,7 +160,7 @@ export function ServicesEditorialDial() {
   const [isDesktop, setIsDesktop] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
 
-  // Continuous scroll-driven spring progress [0..1] for GPU dial rotation & progress bar
+  // Continuous scroll-driven spring progress [0..1] for progress bar & chapter sync
   const rawProgress = useMotionValue(0);
   const smoothProgress = useSpring(rawProgress, {
     stiffness: 220,
@@ -170,13 +169,6 @@ export function ServicesEditorialDial() {
     restDelta: 0.0005,
   });
 
-  // Rotate dial smoothly from 0deg (index 0 centered) to -(N-1)*20deg (index 4 centered)
-  const dialRotateDeg = useTransform(
-    smoothProgress,
-    [0, 1],
-    [0, -(TOTAL_ITEMS - 1) * ARC_STEP_DEG]
-  );
-  const dialRotateCss = useTransform(dialRotateDeg, (deg) => `${deg}deg`);
   const progressBarScaleX = useTransform(smoothProgress, [0, 1], [0.08, 1]);
 
   useEffect(() => {
@@ -253,28 +245,28 @@ export function ServicesEditorialDial() {
           <motion.span
             initial={
               shouldReduceMotion
-                ? { opacity: 1 }
-                : { opacity: 0, y: 16, filter: "blur(8px)" }
+                ? { opacity: 1, y: 0 }
+                : { opacity: 0, y: 28 }
             }
-            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            viewport={{ once: true, amount: 0.5 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "0px 0px -120px 0px" }}
+            transition={{ duration: 0.9, ease: [0.25, 0.46, 0.45, 0.94] }}
             style={{ display: "inline-block", color: "#FFFFFF" }}
           >
-            OUR
+            WHAT
           </motion.span>{" "}
           <motion.span
             initial={
               shouldReduceMotion
-                ? { opacity: 1 }
-                : { opacity: 0, y: 16, filter: "blur(8px)" }
+                ? { opacity: 1, y: 0 }
+                : { opacity: 0, y: 28 }
             }
-            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            viewport={{ once: true, amount: 0.5 }}
-            transition={{ duration: 0.65, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "0px 0px -120px 0px" }}
+            transition={{ duration: 0.9, delay: 0.1, ease: [0.25, 0.46, 0.45, 0.94] }}
             style={{ display: "inline-block", color: "rgba(255, 255, 255, 0.34)" }}
           >
-            SERVICES
+            WE DO
           </motion.span>
         </h2>
       </div>
@@ -304,94 +296,38 @@ export function ServicesEditorialDial() {
           <div className="edial-backdrop-vignette" />
         </div>
 
-        {/* Main Content Grid: Left Rotary Arc Dial + Right Editorial Spotlight */}
+        {/* Main Content Grid: Clean Horizontal Service Pills + Editorial Spotlight */}
         <div className="edial-container">
-          {/* Desktop Left Rotary Arc Dial (Clickable + Scroll-Synchronized) */}
-          {isDesktop ? (
-            <div className="edial-left-column">
-              {/* Static outer arc ring & active indicator dot */}
-              <div className="edial-arc-ring" aria-hidden="true" />
-              <div className="edial-arc-dot" aria-hidden="true" />
+          {/* Clickable Numbered Service Pills */}
+          <div className="edial-mobile-tabs" role="tablist" aria-label="Service chapters">
+            {EDITORIAL_SERVICES.map((item, idx) => {
+              const isActive = idx === activeIndex;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => handleSelectChapter(idx)}
+                  className={`edial-mobile-tab ${isActive ? "active" : ""}`}
+                >
+                  <span className="edial-mobile-tab-num">{item.number}</span>
+                  <span className="edial-mobile-tab-name">
+                    {item.navLabel.replace("\n", " ")}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
 
-              {/* Rotating numbered dial along the arc */}
-              <motion.div
-                className="edial-dial-wheel"
-                style={
-                  shouldReduceMotion
-                    ? {
-                        transform: `rotate(${-activeIndex * ARC_STEP_DEG}deg)`,
-                      }
-                    : {
-                        rotate: dialRotateCss,
-                        willChange: "transform",
-                      }
-                }
-              >
-                {EDITORIAL_SERVICES.map((item, idx) => {
-                  const isActive = idx === activeIndex;
-                  const angleDeg = idx * ARC_STEP_DEG;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => handleSelectChapter(idx)}
-                      aria-label={`Jump to ${item.number} ${item.navLabel.replace("\n", " ")}`}
-                      aria-current={isActive ? "step" : undefined}
-                      className={`edial-dial-btn ${isActive ? "active" : ""}`}
-                      style={{
-                        transform: `rotate(${angleDeg}deg) translateX(406px) translate(-50%, -50%)`,
-                      }}
-                    >
-                      <span className="edial-dial-num">{item.number}</span>
-                    </button>
-                  );
-                })}
-              </motion.div>
-
-              {/* Active Service Label beside the equator dot */}
-              <div className="edial-active-label-slot">
-                <AnimatePresence mode="wait">
-                  <motion.button
-                    key={activeService.id}
-                    type="button"
-                    onClick={() => handleSelectChapter(activeIndex)}
-                    initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -10 }}
-                    transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                    className="edial-active-label-btn"
-                  >
-                    {activeService.navLabel}
-                  </motion.button>
-                </AnimatePresence>
-              </div>
-            </div>
-          ) : (
-            /* Mobile & Tablet Clickable Numbered Pills */
-            <div className="edial-mobile-tabs" role="tablist" aria-label="Service chapters">
-              {EDITORIAL_SERVICES.map((item, idx) => {
-                const isActive = idx === activeIndex;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => handleSelectChapter(idx)}
-                    className={`edial-mobile-tab ${isActive ? "active" : ""}`}
-                  >
-                    <span className="edial-mobile-tab-num">{item.number}</span>
-                    <span className="edial-mobile-tab-name">
-                      {item.navLabel.replace("\n", " ")}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          )}
-
-          {/* Center-Right Chapter Editorial Content & Stat Box */}
-          <div className="edial-stage-content">
+          {/* Centered Chapter Editorial Content & Stat Box */}
+          <motion.div
+            className="edial-stage-content"
+            initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "0px 0px -120px 0px" }}
+            transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
+          >
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeService.id}
@@ -457,7 +393,7 @@ export function ServicesEditorialDial() {
                 </div>
               </motion.div>
             </AnimatePresence>
-          </div>
+          </motion.div>
         </div>
 
         {/* Bottom Scroll Indicator & Progress Bar */}
