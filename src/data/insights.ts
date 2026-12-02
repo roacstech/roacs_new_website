@@ -24,7 +24,7 @@ export const insightsData: InsightItem[] = [
     publishedDate: "15 Mar, 2026",
     author: "Roacs Team",
     authorRole: "Custom Software Practice",
-    image: "/images/blog/blog-hd-1.jpg",
+    image: "/images/blog/blog-cover-1.jpg",
     heroImage: "/images/insights/article-hero-red-rings.jpg",
     tags: ["custom-web", "enterprise", "scalability"]
   },
@@ -38,7 +38,7 @@ export const insightsData: InsightItem[] = [
     publishedDate: "10 Mar, 2026",
     author: "Roacs Team",
     authorRole: "Full Stack Architecture",
-    image: "/images/blog/blog-hd-2.jpg",
+    image: "/images/blog/blog-cover-2.jpg",
     heroImage: "/images/insights/article-hero-red-rings.jpg",
     tags: ["react", "nodejs", "fullstack"]
   },
@@ -52,7 +52,7 @@ export const insightsData: InsightItem[] = [
     publishedDate: "05 Mar, 2026",
     author: "Roacs Team",
     authorRole: "Cloud Infrastructure Practice",
-    image: "/images/blog/blog-hd-3.jpg",
+    image: "/images/blog/blog-cover-3.jpg",
     heroImage: "/images/insights/article-hero-red-rings.jpg",
     tags: ["cloud", "devops", "performance"]
   },
