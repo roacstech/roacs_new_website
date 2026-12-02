@@ -277,12 +277,12 @@ export function ArticleDetailView({
       <section
         style={{
           position: "relative",
-          backgroundColor: "#6B0407",
+          backgroundColor: "#8B0000",
           color: "#FFFFFF",
           paddingTop: "5rem",
           paddingBottom: "5.5rem",
           overflow: "hidden",
-          borderBottom: "1px solid rgba(255, 255, 255, 0.12)",
+          borderBottom: "1px solid rgba(255, 255, 255, 0.14)",
         }}
       >
         {/* Background Image */}
@@ -297,26 +297,6 @@ export function ArticleDetailView({
             objectFit: "cover",
             objectPosition: "center right",
             zIndex: 0,
-          }}
-        />
-
-        {/* Subtle Dark-Crimson Gradient Overlay (keeps golden rings vivid on right & text crisp on left) */}
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            background:
-              "linear-gradient(to right, rgba(64, 3, 6, 0.72) 0%, rgba(75, 4, 7, 0.42) 52%, rgba(75, 4, 7, 0.08) 100%)",
-            zIndex: 1,
-          }}
-        />
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            background:
-              "linear-gradient(to bottom, rgba(45, 2, 4, 0.18) 0%, rgba(45, 2, 4, 0.36) 100%)",
-            zIndex: 1,
           }}
         />
 
