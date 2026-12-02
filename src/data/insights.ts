@@ -66,7 +66,7 @@ export const insightsData: InsightItem[] = [
     publishedDate: "01 Mar, 2026",
     author: "Roacs Team",
     authorRole: "Application Security Engineering",
-    image: "/images/blog/blog-hd-4.jpg",
+    image: "/images/blog/blog-cover-4.jpg",
     heroImage: "/images/insights/article-hero-red-rings.jpg",
     tags: ["security", "owasp", "web-dev"]
   },
@@ -80,7 +80,7 @@ export const insightsData: InsightItem[] = [
     publishedDate: "25 Feb, 2026",
     author: "Roacs Team",
     authorRole: "DevOps & Automation Team",
-    image: "/images/blog/blog-hd-5.jpg",
+    image: "/images/blog/blog-cover-5.jpg",
     heroImage: "/images/insights/article-hero-red-rings.jpg",
     tags: ["devops", "cicd", "automation"]
   },
@@ -94,7 +94,7 @@ export const insightsData: InsightItem[] = [
     publishedDate: "20 Feb, 2026",
     author: "Roacs Team",
     authorRole: "Strategic Technology Advisory",
-    image: "/images/blog/blog-hd-6.jpg",
+    image: "/images/blog/blog-cover-6.jpg",
     heroImage: "/images/insights/article-hero-red-rings.jpg",
     tags: ["consultancy", "project-management", "it-strategy"]
   }
