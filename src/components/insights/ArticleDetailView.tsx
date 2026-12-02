@@ -277,20 +277,21 @@ export function ArticleDetailView({
       <section
         style={{
           position: "relative",
-          backgroundColor: "#0B1528",
+          backgroundColor: "#6B0407",
           color: "#FFFFFF",
           paddingTop: "5rem",
           paddingBottom: "5.5rem",
           overflow: "hidden",
-          borderBottom: "1px solid rgba(255, 255, 255, 0.08)",
+          borderBottom: "1px solid rgba(255, 255, 255, 0.12)",
         }}
       >
         {/* Background Image */}
         <Image
-          src={item.heroImage || "/images/insights/article-hero-bg.jpg"}
+          src="/images/insights/article-hero-red-rings.jpg"
           alt={item.title}
           fill
           priority
+          quality={100}
           sizes="100vw"
           style={{
             objectFit: "cover",
@@ -299,13 +300,13 @@ export function ArticleDetailView({
           }}
         />
 
-        {/* Dual Gradient Overlay */}
+        {/* Subtle Dark-Crimson Gradient Overlay (keeps golden rings vivid on right & text crisp on left) */}
         <div
           style={{
             position: "absolute",
             inset: 0,
             background:
-              "linear-gradient(to right, rgba(11, 21, 40, 0.95) 0%, rgba(11, 21, 40, 0.85) 50%, rgba(11, 21, 40, 0.45) 100%)",
+              "linear-gradient(to right, rgba(64, 3, 6, 0.72) 0%, rgba(75, 4, 7, 0.42) 52%, rgba(75, 4, 7, 0.08) 100%)",
             zIndex: 1,
           }}
         />
@@ -314,7 +315,7 @@ export function ArticleDetailView({
             position: "absolute",
             inset: 0,
             background:
-              "linear-gradient(to bottom, rgba(11, 21, 40, 0.3) 0%, rgba(11, 21, 40, 0.7) 100%)",
+              "linear-gradient(to bottom, rgba(45, 2, 4, 0.18) 0%, rgba(45, 2, 4, 0.36) 100%)",
             zIndex: 1,
           }}
         />
@@ -329,7 +330,7 @@ export function ArticleDetailView({
                 gap: "0.5rem",
                 fontSize: "0.875rem",
                 fontWeight: 600,
-                color: "#94A3B8",
+                color: "rgba(255, 255, 255, 0.85)",
                 transition: "color 0.2s ease",
               }}
               className="hover:text-white"
@@ -355,23 +356,24 @@ export function ArticleDetailView({
                   fontWeight: 700,
                   textTransform: "uppercase",
                   letterSpacing: "0.08em",
-                  color: "var(--color-brand-accent)",
-                  backgroundColor: "rgba(237, 25, 24, 0.12)",
-                  padding: "0.25rem 0.65rem",
+                  color: "#FFFFFF",
+                  backgroundColor: "rgba(255, 255, 255, 0.14)",
+                  padding: "0.28rem 0.75rem",
                   borderRadius: "4px",
-                  border: "1px solid rgba(237, 25, 24, 0.3)",
+                  border: "1px solid rgba(255, 255, 255, 0.28)",
+                  backdropFilter: "blur(8px)",
                 }}
               >
                 {item.category}
               </span>
-              <span style={{ color: "rgba(255, 255, 255, 0.4)" }}>&bull;</span>
+              <span style={{ color: "rgba(255, 255, 255, 0.55)" }}>&bull;</span>
               <div
                 style={{
                   display: "flex",
                   alignItems: "center",
                   gap: "0.35rem",
                   fontSize: "0.85rem",
-                  color: "#CBD5E1",
+                  color: "rgba(255, 255, 255, 0.9)",
                 }}
               >
                 <Clock size={14} />
@@ -387,7 +389,7 @@ export function ArticleDetailView({
                 marginBottom: "1.35rem",
                 lineHeight: 1.2,
                 letterSpacing: "-0.02em",
-                textShadow: "0 2px 10px rgba(0, 0, 0, 0.5)",
+                textShadow: "0 2px 14px rgba(0, 0, 0, 0.4)",
               }}
             >
               {item.title}
@@ -399,18 +401,18 @@ export function ArticleDetailView({
                 flexWrap: "wrap",
                 alignItems: "center",
                 gap: "1rem",
-                color: "#CBD5E1",
+                color: "rgba(255, 255, 255, 0.9)",
                 fontSize: "0.9rem",
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: "0.45rem" }}>
-                <User size={16} color="var(--color-brand-accent)" />
+                <User size={16} color="#FFE4E6" />
                 <span style={{ fontWeight: 600, color: "#FFFFFF" }}>{item.author}</span>
-                <span style={{ color: "#94A3B8" }}>({item.authorRole})</span>
+                <span style={{ color: "rgba(255, 255, 255, 0.78)" }}>({item.authorRole})</span>
               </div>
-              <span>&bull;</span>
+              <span style={{ color: "rgba(255, 255, 255, 0.55)" }}>&bull;</span>
               <div style={{ display: "flex", alignItems: "center", gap: "0.4rem" }}>
-                <Calendar size={15} color="var(--color-brand-accent)" />
+                <Calendar size={15} color="#FFE4E6" />
                 <span>{item.publishedDate}</span>
               </div>
             </div>

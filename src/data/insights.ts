@@ -25,7 +25,7 @@ export const insightsData: InsightItem[] = [
     author: "Roacs Team",
     authorRole: "Custom Software Practice",
     image: "/images/blog/blog-hd-1.jpg",
-    heroImage: "/images/insights/article-hero-bg.jpg",
+    heroImage: "/images/insights/article-hero-red-rings.jpg",
     tags: ["custom-web", "enterprise", "scalability"]
   },
   {
@@ -39,7 +39,7 @@ export const insightsData: InsightItem[] = [
     author: "Roacs Team",
     authorRole: "Full Stack Architecture",
     image: "/images/blog/blog-hd-2.jpg",
-    heroImage: "/images/insights/article-hero-react-node.jpg",
+    heroImage: "/images/insights/article-hero-red-rings.jpg",
     tags: ["react", "nodejs", "fullstack"]
   },
   {
@@ -53,7 +53,7 @@ export const insightsData: InsightItem[] = [
     author: "Roacs Team",
     authorRole: "Cloud Infrastructure Practice",
     image: "/images/blog/blog-hd-3.jpg",
-    heroImage: "/images/insights/article-hero-cloud.jpg",
+    heroImage: "/images/insights/article-hero-red-rings.jpg",
     tags: ["cloud", "devops", "performance"]
   },
   {
@@ -67,7 +67,7 @@ export const insightsData: InsightItem[] = [
     author: "Roacs Team",
     authorRole: "Application Security Engineering",
     image: "/images/blog/blog-hd-4.jpg",
-    heroImage: "/images/insights/article-hero-security.jpg",
+    heroImage: "/images/insights/article-hero-red-rings.jpg",
     tags: ["security", "owasp", "web-dev"]
   },
   {
@@ -81,7 +81,7 @@ export const insightsData: InsightItem[] = [
     author: "Roacs Team",
     authorRole: "DevOps & Automation Team",
     image: "/images/blog/blog-hd-5.jpg",
-    heroImage: "/images/insights/article-hero-devops.jpg",
+    heroImage: "/images/insights/article-hero-red-rings.jpg",
     tags: ["devops", "cicd", "automation"]
   },
   {
@@ -95,7 +95,7 @@ export const insightsData: InsightItem[] = [
     author: "Roacs Team",
     authorRole: "Strategic Technology Advisory",
     image: "/images/blog/blog-hd-6.jpg",
-    heroImage: "/images/insights/article-hero-consultancy.jpg",
+    heroImage: "/images/insights/article-hero-red-rings.jpg",
     tags: ["consultancy", "project-management", "it-strategy"]
   }
 ];
