@@ -16,20 +16,20 @@ export default function InsightsPage() {
   return (
     <div style={{ backgroundColor: "#FFFFFF" }}>
 
-      {/* Hero section with sleek 3D architectural glass banner matching the blog cards */}
+      {/* Hero section with deep crimson circuit banner */}
       <section
         style={{
-          backgroundColor: "#F5F6FA",
-          color: "var(--color-primary-navy, #101D35)",
-          paddingTop: "4.5rem",
-          paddingBottom: "4.5rem",
-          minHeight: "320px",
-          borderBottom: "1px solid rgba(15, 23, 42, 0.05)",
+          backgroundColor: "#4A0507",
+          color: "#FFFFFF",
+          paddingTop: "4.75rem",
+          paddingBottom: "4.75rem",
+          minHeight: "340px",
+          borderBottom: "1px solid rgba(15, 23, 42, 0.08)",
           position: "relative",
           overflow: "hidden",
         }}
       >
-        {/* Background 2560x620 HD 3D architectural glass banner */}
+        {/* Background 2560x938 HD crimson circuit banner */}
         <div
           style={{
             position: "absolute",
@@ -39,8 +39,8 @@ export default function InsightsPage() {
           }}
         >
           <Image
-            src="/images/insights/insights-hero-glass-hd.jpg"
-            alt="Architectural Crystal Glass Insights Banner"
+            src="/images/insights/insights-hero-red-circuit.jpg"
+            alt="Roacs Crimson Circuit Engineering Insights Banner"
             fill
             priority
             quality={100}
@@ -50,25 +50,25 @@ export default function InsightsPage() {
               objectPosition: "center center",
             }}
           />
-          {/* Subtle top/bottom atmospheric blend into the card grid below */}
+          {/* Subtle central dark-crimson vignette so white typography pops cleanly */}
           <div
             style={{
               position: "absolute",
               inset: 0,
               background:
-                "linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0) 45%, rgba(243, 244, 248, 0.85) 100%)",
+                "radial-gradient(ellipse at center, rgba(28, 3, 5, 0.42) 0%, rgba(28, 3, 5, 0.16) 55%, rgba(0, 0, 0, 0.08) 100%)",
             }}
           />
         </div>
 
         <Container style={{ position: "relative", zIndex: 2 }}>
-          <div style={{ maxWidth: "820px", margin: "0 auto", textAlign: "center" }}>
+          <div style={{ maxWidth: "740px", margin: "0 auto", textAlign: "center" }}>
             <div style={{ marginBottom: "1.15rem" }}>
               <span
                 style={{
-                  backgroundColor: "rgba(237, 25, 24, 0.08)",
-                  border: "1px solid rgba(237, 25, 24, 0.22)",
-                  color: "#ED1918",
+                  backgroundColor: "rgba(255, 255, 255, 0.14)",
+                  border: "1px solid rgba(255, 255, 255, 0.28)",
+                  color: "#FFFFFF",
                   padding: "0.35rem 1.15rem",
                   borderRadius: "9999px",
                   fontSize: "0.78rem",
@@ -86,7 +86,7 @@ export default function InsightsPage() {
                     width: "6px",
                     height: "6px",
                     borderRadius: "50%",
-                    backgroundColor: "#ED1918",
+                    backgroundColor: "#FFFFFF",
                   }}
                 />
                 Latest Insights
@@ -94,27 +94,29 @@ export default function InsightsPage() {
             </div>
             <h1
               style={{
-                fontSize: "clamp(2.1rem, 4.6vw, 3.25rem)",
+                fontSize: "clamp(2.1rem, 4.4vw, 3.15rem)",
                 fontWeight: 800,
-                color: "var(--color-primary-navy, #101D35)",
+                color: "#FFFFFF",
                 marginBottom: "1rem",
                 lineHeight: 1.18,
                 letterSpacing: "-0.025em",
+                textShadow: "0 2px 16px rgba(0, 0, 0, 0.35)",
               }}
             >
               Technical viewpoints on building{" "}
-              <span style={{ color: "#ED1918" }}>
+              <span style={{ color: "#FFE4E6" }}>
                 software that scales.
               </span>
             </h1>
             <p
               style={{
-                fontSize: "1.08rem",
-                color: "#475569",
+                fontSize: "1.06rem",
+                color: "rgba(255, 255, 255, 0.9)",
                 lineHeight: 1.65,
-                maxWidth: "660px",
+                maxWidth: "620px",
                 margin: "0 auto",
                 fontWeight: 500,
+                textShadow: "0 1px 10px rgba(0, 0, 0, 0.28)",
               }}
             >
               Insights into distributed architecture, database migrations, developer velocity, and pragmatic enterprise AI.
