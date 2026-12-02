@@ -14,7 +14,7 @@ export const metadata: Metadata = constructMetadata({
 
 export default function InsightsPage() {
   return (
-    <div style={{ backgroundColor: "#FFFFFF" }}>
+    <div style={{ backgroundColor: "#F5EFE6" }}>
 
       {/* Hero section with deep crimson circuit banner */}
       <section
