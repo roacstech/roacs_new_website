@@ -2143,18 +2143,19 @@ p {
 }
 
 /* =========================================================================
-   Material Management Hero - Enterprise Control Tower Console (Linear / Stripe Standard)
+   Material Management Hero - Centered Industrial Control Tower Banner
    ========================================================================= */
 .material-hero-section {
-  background-color: #FAFCFE;
+  background-color: #0B111A;
   position: relative;
   overflow: hidden;
-  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
-  min-height: calc(100vh - 72px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  min-height: clamp(500px, 72vh, 640px);
   display: flex;
   align-items: center;
-  padding-top: 2rem;
-  padding-bottom: 2.5rem;
+  justify-content: center;
+  padding-top: 5.5rem;
+  padding-bottom: 5.5rem;
 }
 
 .material-hero-grid-bg {
@@ -2257,21 +2258,24 @@ p {
 .material-hero-primary-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
+  justify-content: center;
   padding: 0.85rem 1.85rem;
-  border-radius: 9999px;
-  background: linear-gradient(90deg, #4F46E5 0%, #2563EB 55%, #06B6D4 100%);
+  border-radius: 6px;
+  background-color: #D91636;
+  border: 1px solid #D91636;
   color: #FFFFFF !important;
   font-weight: 600;
   font-size: 0.95rem;
-  box-shadow: 0 10px 25px -4px rgba(37, 99, 235, 0.35), 0 0 16px rgba(6, 182, 212, 0.2);
+  box-shadow: 0 6px 20px rgba(217, 22, 54, 0.35);
   text-decoration: none;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .material-hero-primary-btn:hover {
-  transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 14px 30px -4px rgba(37, 99, 235, 0.5), 0 0 22px rgba(6, 182, 212, 0.35);
+  background-color: #ED1918;
+  border-color: #ED1918;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(237, 25, 24, 0.45);
   color: #FFFFFF !important;
 }
 
@@ -2282,25 +2286,25 @@ p {
 .material-hero-secondary-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
-  padding: 0.85rem 1.75rem;
-  border-radius: 9999px;
-  background-color: #FFFFFF;
-  color: #0F172A !important;
-  border: 1.5px solid #CBD5E1;
+  justify-content: center;
+  padding: 0.85rem 1.85rem;
+  border-radius: 6px;
+  background-color: rgba(15, 23, 42, 0.38);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.45);
   font-weight: 600;
   font-size: 0.95rem;
   text-decoration: none;
-  transition: all 0.2s ease;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .material-hero-secondary-btn:hover {
-  background-color: #F8FAFC;
-  border-color: #94A3B8;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-  color: #0F172A !important;
+  background-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.85);
+  transform: translateY(-2px);
+  color: #FFFFFF !important;
 }
 
 .material-feature-badge {
