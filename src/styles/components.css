@@ -2150,12 +2150,24 @@ p {
   position: relative;
   overflow: hidden;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  min-height: clamp(500px, 72vh, 640px);
+  margin-top: 68px;
+  min-height: 460px;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-top: 5.5rem;
-  padding-bottom: 5.5rem;
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
+}
+
+@media (min-width: 768px) {
+  .material-hero-section {
+    margin-top: 73px;
+    min-height: 0;
+    aspect-ratio: 1024 / 571;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
 }
 
 .material-hero-grid-bg {
