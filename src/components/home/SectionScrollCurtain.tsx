@@ -43,7 +43,7 @@ export function SectionScrollCurtain({
 
   const { scrollYProgress } = useScroll({
     target: wrapperRef,
-    offset: ["start end", "start 0.18"],
+    offset: ["start end", "start 0.08"],
   });
 
   const smoothProgress = useSpring(scrollYProgress, SPRING_CONFIG);
@@ -51,37 +51,37 @@ export function SectionScrollCurtain({
   // Staggered column retractions:
   // Left main column leads, left gutter follows, right main column lags ("half-half"),
   // right gutter finishes last so the top edge settles completely clean.
-  const leftGutterScaleY = useTransform(smoothProgress, [0.14, 0.7], [1, 0]);
-  const leftMainScaleY = useTransform(smoothProgress, [0.02, 0.56], [1, 0]);
-  const rightMainScaleY = useTransform(smoothProgress, [0.24, 0.84], [1, 0]);
-  const rightGutterScaleY = useTransform(smoothProgress, [0.36, 0.98], [1, 0]);
+  const leftGutterScaleY = useTransform(smoothProgress, [0.18, 0.82], [1, 0]);
+  const leftMainScaleY = useTransform(smoothProgress, [0.05, 0.72], [1, 0]);
+  const rightMainScaleY = useTransform(smoothProgress, [0.28, 0.92], [1, 0]);
+  const rightGutterScaleY = useTransform(smoothProgress, [0.4, 1], [1, 0]);
 
   const columns = [
     {
       key: "left-gutter",
       left: "0%",
-      width: "6%",
+      width: "calc(6% + 1px)",
       bgPos: "0 0",
       scaleY: leftGutterScaleY,
     },
     {
       key: "left-main",
       left: "6%",
-      width: "44%",
+      width: "calc(44% + 1px)",
       bgPos: "-6vw 0",
       scaleY: leftMainScaleY,
     },
     {
       key: "right-main",
       left: "50%",
-      width: "44%",
+      width: "calc(44% + 1px)",
       bgPos: "-50vw 0",
       scaleY: rightMainScaleY,
     },
     {
       key: "right-gutter",
       left: "94%",
-      width: "6%",
+      width: "calc(6% + 1px)",
       bgPos: "-94vw 0",
       scaleY: rightGutterScaleY,
     },
@@ -103,7 +103,7 @@ export function SectionScrollCurtain({
             top: -1,
             left: 0,
             right: 0,
-            height: "clamp(110px, 16vh, 175px)",
+            height: "clamp(180px, 28vh, 290px)",
             zIndex: 40,
             pointerEvents: "none",
             overflow: "hidden",
@@ -118,14 +118,23 @@ export function SectionScrollCurtain({
                 bottom: 0,
                 left: col.left,
                 width: col.width,
-                background: prevBackground,
-                backgroundSize: "100vw 100%",
-                backgroundPosition: col.bgPos,
+                overflow: "hidden",
                 transformOrigin: "top center",
                 scaleY: col.scaleY,
                 willChange: "transform",
               }}
-            />
+            >
+              <div
+                style={{
+                  position: "absolute",
+                  top: 0,
+                  bottom: 0,
+                  left: col.bgPos.split(" ")[0],
+                  width: "100vw",
+                  background: prevBackground,
+                }}
+              />
+            </motion.div>
           ))}
         </div>
       )}

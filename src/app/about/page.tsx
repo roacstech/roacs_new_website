@@ -6,6 +6,7 @@ import { Button } from "@/components/common/Button";
 import { Counter } from "@/components/common/Counter";
 import { constructMetadata } from "@/lib/metadata";
 import { CoreValuesShowcase } from "@/components/about/CoreValuesShowcase";
+import { LogoCloudSection } from "@/components/home/LogoCloudSection";
 import { 
   Target, 
   Eye, 
@@ -159,6 +160,11 @@ export default function AboutPage() {
           </div>
         </Container>
       </section>
+
+      {/* =========================================================================
+          CLIENT LOGO CLOUD: Trusted by US & Global Brands
+          ========================================================================= */}
+      <LogoCloudSection />
 
       {/* =========================================================================
           SECTION 1: Detailed Narrative & Overlapping Image Showcase

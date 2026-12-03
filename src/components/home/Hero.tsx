@@ -134,9 +134,10 @@ export function Hero() {
               className="hero-heading"
               suppressHydrationWarning
               style={{
+                fontFamily: '"Bebas Neue", var(--font-heading), sans-serif',
                 fontSize: "clamp(1.9rem, 3.85vw, 3.38rem)",
-                fontWeight: 800,
-                letterSpacing: "0.005em",
+                fontWeight: 400,
+                letterSpacing: "0.015em",
                 wordSpacing: "0.03em",
                 lineHeight: 1.2,
                 marginBottom: "1.4rem",
