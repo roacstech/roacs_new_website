@@ -115,7 +115,7 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
       style={{
         display: "flex",
         alignItems: "center",
-        gap: "1.65rem",
+        gap: "2.35rem",
       }}
       aria-label="Main Navigation"
     >
@@ -141,7 +141,7 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
             size={15}
             strokeWidth={2.25}
             style={{
-              color: "#FFFFFF",
+              color: "currentColor",
               transition: "transform 0.24s cubic-bezier(0.22, 1, 0.36, 1)",
               transform: openMenu === "services" ? "rotate(180deg)" : "rotate(0deg)",
             }}
@@ -171,7 +171,7 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
             size={15}
             strokeWidth={2.25}
             style={{
-              color: "#FFFFFF",
+              color: "currentColor",
               transition: "transform 0.24s cubic-bezier(0.22, 1, 0.36, 1)",
               transform: openMenu === "products" ? "rotate(180deg)" : "rotate(0deg)",
             }}

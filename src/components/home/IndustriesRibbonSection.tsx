@@ -9,6 +9,7 @@ import {
   useTransform,
   useReducedMotion,
 } from "framer-motion";
+import { RotatingWords } from "./RotatingWords";
 import {
   Home,
   Truck,
@@ -81,21 +82,28 @@ const RIBBON_INDUSTRIES: RibbonIndustryItem[] = [
 function renderIndustryIcon(kind: RibbonIndustryItem["icon"]) {
   switch (kind) {
     case "home":
-      return <Home size={32} strokeWidth={1.75} />;
+      return <Home size={36} strokeWidth={1.6} />;
     case "truck":
-      return <Truck size={32} strokeWidth={1.75} />;
+      return <Truck size={36} strokeWidth={1.6} />;
     case "safety":
-      return <ShieldAlert size={32} strokeWidth={1.75} />;
+      return <ShieldAlert size={36} strokeWidth={1.6} />;
     case "health":
-      return <Activity size={32} strokeWidth={1.85} />;
+      return <Activity size={36} strokeWidth={1.7} />;
     case "fintech":
-      return <Landmark size={32} strokeWidth={1.75} />;
+      return <Landmark size={36} strokeWidth={1.6} />;
     case "saas":
-      return <Layers size={32} strokeWidth={1.75} />;
+      return <Layers size={36} strokeWidth={1.6} />;
   }
 }
 
-const EASE = [0.22, 1, 0.36, 1] as const;
+const AOS_EASE = [0.25, 0.46, 0.45, 0.94] as const;
+const TRANSFORM_WORDS = [
+  "Transforms",
+  "Grows",
+  "Scales",
+  "Empowers",
+  "Accelerates",
+];
 
 export function IndustriesRibbonSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -126,81 +134,121 @@ export function IndustriesRibbonSection() {
   const outerColumnY = useTransform(smoothProgress, [0, 1], [36, -42]);
   const centerColumnY = useTransform(smoothProgress, [0, 1], [-16, 20]);
 
-  const leftCol = [RIBBON_INDUSTRIES[0], RIBBON_INDUSTRIES[3]];
-  const centerCol = [RIBBON_INDUSTRIES[1], RIBBON_INDUSTRIES[4]];
-  const rightCol = [RIBBON_INDUSTRIES[2], RIBBON_INDUSTRIES[5]];
-
-  const renderCard = (item: RibbonIndustryItem) => {
+  const renderItem = (item: RibbonIndustryItem, idx: number) => {
     const isHighlighted = hoveredId === item.id;
     return (
-      <Link
+      <motion.div
         key={item.id}
-        href="/industries"
-        onMouseEnter={() => setHoveredId(item.id)}
-        onMouseLeave={() => setHoveredId(null)}
-        onFocus={() => setHoveredId(item.id)}
-        onBlur={() => setHoveredId(null)}
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "flex-start",
-          padding: "clamp(1.65rem, 2.8vw, 2.25rem)",
-          backgroundColor: isHighlighted ? "rgba(237, 25, 24, 0.9)" : "rgba(9, 16, 30, 0.42)",
-          backdropFilter: "blur(12px)",
-          WebkitBackdropFilter: "blur(12px)",
-          border: isHighlighted
-            ? "1px solid rgba(255, 255, 255, 0.28)"
-            : "1px solid rgba(255, 255, 255, 0.16)",
-          color: "#FFFFFF",
-          borderTopLeftRadius: "24px",
-          borderBottomLeftRadius: "24px",
-          borderBottomRightRadius: "24px",
-          borderTopRightRadius: isHighlighted ? "88px" : "24px",
-          boxShadow: "0 18px 40px rgba(0, 0, 0, 0.28)",
-          textDecoration: "none",
-          transition:
-            "background-color 0.32s cubic-bezier(0.22, 1, 0.36, 1), color 0.32s ease, border-radius 0.38s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1)",
-          transform: isHighlighted ? "translateY(-4px)" : "translateY(0)",
-        }}
+        initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 48 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "0px 0px -80px 0px" }}
+        transition={{ duration: 1.25, delay: idx * 0.08, ease: AOS_EASE }}
+        style={{ willChange: "transform, opacity", backfaceVisibility: "hidden" }}
       >
-        <div
-          aria-hidden="true"
+        <Link
+          href="/industries"
+          onMouseEnter={() => setHoveredId(item.id)}
+          onMouseLeave={() => setHoveredId(null)}
+          onFocus={() => setHoveredId(item.id)}
+          onBlur={() => setHoveredId(null)}
           style={{
-            marginBottom: "1.5rem",
-            color: "#FFFFFF",
-            transition: "color 0.32s ease",
+            position: "relative",
+            display: "flex",
+            alignItems: "stretch",
+            gap: "1.65rem",
+            padding: "0.75rem 0.5rem",
+            textDecoration: "none",
+            transform: isHighlighted ? "translateY(-2px)" : "translateY(0)",
+            transition: "transform 0.25s cubic-bezier(0.22, 1, 0.36, 1)",
           }}
         >
-          {renderIndustryIcon(item.icon)}
-        </div>
+          {/* Outlined Watermark Index Behind Item */}
+          <span
+            aria-hidden="true"
+            style={{
+              position: "absolute",
+              right: "0.25rem",
+              bottom: "-0.55rem",
+              fontFamily: "var(--font-heading), sans-serif",
+              fontSize: "clamp(4.25rem, 6vw, 5.5rem)",
+              fontWeight: 700,
+              lineHeight: 0.82,
+              letterSpacing: "-0.04em",
+              color: "transparent",
+              WebkitTextStroke: "1.25px rgba(255, 255, 255, 0.14)",
+              pointerEvents: "none",
+              userSelect: "none",
+              zIndex: 0,
+            }}
+          >
+            {String(item.number).padStart(2, "0")}
+          </span>
 
-        <h3
-          style={{
-            fontFamily: "var(--font-heading)",
-            fontSize: "clamp(1.15rem, 1.45vw, 1.35rem)",
-            fontWeight: 700,
-            lineHeight: 1.25,
-            letterSpacing: "-0.015em",
-            margin: "0 0 0.85rem",
-            color: "#FFFFFF",
-            transition: "color 0.32s ease",
-          }}
-        >
-          {item.name}
-        </h3>
+          {/* Left Icon */}
+          <div
+            aria-hidden="true"
+            style={{
+              position: "relative",
+              zIndex: 1,
+              flexShrink: 0,
+              display: "flex",
+              alignItems: "flex-start",
+              paddingTop: "0.15rem",
+              color: isHighlighted ? "#FFFFFF" : "#EE1719",
+              transition: "color 0.25s ease",
+            }}
+          >
+            {renderIndustryIcon(item.icon)}
+          </div>
 
-        <p
-          style={{
-            fontSize: "0.94rem",
-            lineHeight: 1.62,
-            margin: 0,
-            color: isHighlighted ? "rgba(255, 255, 255, 0.94)" : "rgba(255, 255, 255, 0.82)",
-            transition: "color 0.32s ease",
-          }}
-        >
-          {item.description}
-        </p>
-      </Link>
+          {/* Vertical Divider Line */}
+          <div
+            aria-hidden="true"
+            style={{
+              position: "relative",
+              zIndex: 1,
+              width: "1px",
+              flexShrink: 0,
+              backgroundColor: isHighlighted
+                ? "rgba(238, 23, 25, 0.75)"
+                : "rgba(255, 255, 255, 0.22)",
+              transition: "background-color 0.25s ease",
+            }}
+          />
+
+          {/* Right Title + Description */}
+          <div style={{ position: "relative", zIndex: 1, flex: "1 1 auto", minWidth: 0 }}>
+            <h3
+              style={{
+                fontFamily: "var(--font-heading)",
+                fontSize: "clamp(1.08rem, 1.3vw, 1.24rem)",
+                fontWeight: 600,
+                lineHeight: 1.38,
+                letterSpacing: "0.015em",
+                margin: "0 0 0.75rem",
+                color: isHighlighted ? "#EE1719" : "#FFFFFF",
+                textShadow: "0 1px 10px rgba(0, 0, 0, 0.45)",
+                transition: "color 0.25s ease",
+              }}
+            >
+              {item.name}
+            </h3>
+
+            <p
+              style={{
+                fontSize: "0.94rem",
+                lineHeight: 1.75,
+                letterSpacing: "0.012em",
+                margin: 0,
+                color: "rgba(255, 255, 255, 0.8)",
+                textShadow: "0 1px 8px rgba(0, 0, 0, 0.45)",
+              }}
+            >
+              {item.description}
+            </p>
+          </div>
+        </Link>
+      </motion.div>
     );
   };
 
@@ -224,32 +272,28 @@ export function IndustriesRibbonSection() {
           margin: "0 auto",
         }}
       >
-        {/* Centered Pill Badge + Headline */}
+        {/* Centered Eyebrow + Headline */}
         <motion.div
-          initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+          initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 48 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "0px 0px -80px 0px" }}
-          transition={{ duration: 0.75, ease: EASE }}
+          transition={{ duration: 1.25, ease: AOS_EASE }}
           style={{
             textAlign: "center",
-            marginBottom: "clamp(2.5rem, 4.5vw, 3.75rem)",
+            marginBottom: "clamp(3.25rem, 5.5vw, 4.75rem)",
+            willChange: "transform, opacity",
+            backfaceVisibility: "hidden",
           }}
         >
           <span
             style={{
-              display: "inline-block",
-              padding: "0.45rem 1.15rem",
-              borderRadius: "9999px",
-              backgroundColor: "rgba(255, 255, 255, 0.08)",
-              backdropFilter: "blur(10px)",
-              WebkitBackdropFilter: "blur(10px)",
-              border: "1px solid rgba(255, 255, 255, 0.22)",
-              fontSize: "0.72rem",
-              fontWeight: 600,
-              letterSpacing: "0.14em",
-              textTransform: "uppercase",
-              color: "rgba(255, 255, 255, 0.9)",
-              marginBottom: "1.25rem",
+              display: "block",
+              fontFamily: '"Playfair Display", Georgia, serif',
+              fontStyle: "italic",
+              fontWeight: 400,
+              fontSize: "1.15rem",
+              color: "rgba(255, 255, 255, 0.78)",
+              marginBottom: "0.9rem",
             }}
           >
             Industries We Work With
@@ -257,71 +301,55 @@ export function IndustriesRibbonSection() {
 
           <h2
             style={{
-              fontFamily: "var(--font-heading)",
-              fontSize: "clamp(1.85rem, 3.6vw, 2.85rem)",
-              fontWeight: 700,
-              lineHeight: 1.14,
-              letterSpacing: "-0.025em",
+              fontFamily: '"Bebas Neue", var(--font-heading), sans-serif',
+              fontSize: "clamp(1.45rem, 2.7vw, 2.55rem)",
+              fontWeight: 400,
+              lineHeight: 1.08,
+              letterSpacing: "0.025em",
+              textTransform: "uppercase",
+              whiteSpace: isDesktop ? "nowrap" : "normal",
               color: "#FFFFFF",
               textShadow: "0 2px 18px rgba(0, 0, 0, 0.55)",
-              margin: 0,
+              margin: "0 0 1.45rem",
             }}
           >
-            One <span style={{ color: "#ED1918" }}>Technology Partner</span> for
-            <br />
-            Every <span style={{ color: "#ED1918" }}>Industry Need.</span>
+            Technology That{" "}
+            <RotatingWords
+              words={TRANSFORM_WORDS}
+              variant="text-loop"
+              color="#EE1719"
+            />{" "}
+            Businesses
           </h2>
+
+          <p
+            style={{
+              fontSize: isDesktop ? "clamp(0.88rem, 1.05vw, 1rem)" : "0.95rem",
+              lineHeight: 1.65,
+              color: "rgba(255, 255, 255, 0.86)",
+              maxWidth: isDesktop ? "none" : "700px",
+              whiteSpace: isDesktop ? "nowrap" : "normal",
+              margin: "0 auto",
+              textShadow: "0 1px 12px rgba(0, 0, 0, 0.5)",
+            }}
+          >
+            We deliver scalable, AI-powered digital solutions that streamline
+            operations and accelerate growth across diverse industries.
+          </p>
         </motion.div>
 
-        {/* 3-Column Parallax Masonry Grid */}
+        {/* 3-Column Icon + Vertical Divider Grid */}
         <div
           style={{
             display: "grid",
             gridTemplateColumns: isDesktop ? "repeat(3, minmax(0, 1fr))" : "1fr",
-            gap: "1.5rem",
+            columnGap: "clamp(2.75rem, 5vw, 4.75rem)",
+            rowGap: "clamp(3.25rem, 5.5vw, 4.75rem)",
             alignItems: "start",
             padding: "1rem 0",
           }}
         >
-          {/* Left Column (Faster Upward Parallax) */}
-          <motion.div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              gap: "1.5rem",
-              y: isDesktop && !shouldReduceMotion ? outerColumnY : 0,
-              willChange: "transform",
-            }}
-          >
-            {leftCol.map(renderCard)}
-          </motion.div>
-
-          {/* Center Column (Slower Parallax + Staggered Offset) */}
-          <motion.div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              gap: "1.5rem",
-              marginTop: isDesktop ? "2.75rem" : 0,
-              y: isDesktop && !shouldReduceMotion ? centerColumnY : 0,
-              willChange: "transform",
-            }}
-          >
-            {centerCol.map(renderCard)}
-          </motion.div>
-
-          {/* Right Column (Faster Upward Parallax) */}
-          <motion.div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              gap: "1.5rem",
-              y: isDesktop && !shouldReduceMotion ? outerColumnY : 0,
-              willChange: "transform",
-            }}
-          >
-            {rightCol.map(renderCard)}
-          </motion.div>
+          {RIBBON_INDUSTRIES.map((item, idx) => renderItem(item, idx))}
         </div>
 
         {/* Bottom Centered Dark Pill CTA */}
@@ -352,7 +380,7 @@ export function IndustriesRibbonSection() {
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.transform = "translateY(-2px)";
-              e.currentTarget.style.backgroundColor = "#ED1918";
+              e.currentTarget.style.backgroundColor = "#EE1719";
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.transform = "translateY(0)";

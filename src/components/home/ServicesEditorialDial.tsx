@@ -89,7 +89,7 @@ const EDITORIAL_SERVICES: EditorialServiceItem[] = [
   },
 ];
 
-const CURTAIN_REVEAL_IMAGE = "/images/services/cloud-devops.jpg";
+const CURTAIN_REVEAL_IMAGE = "/images/about/integrity.jpg";
 const AOS_EASE = [0.25, 0.46, 0.45, 0.94] as const;
 
 export function ServicesEditorialDial({
@@ -119,13 +119,16 @@ export function ServicesEditorialDial({
         {/* Sticky Full-Screen Image Layer (stays pinned behind last service exit & Industries) */}
         {isDesktop && !shouldReduceMotion && (
           <div className="edial-reveal-sticky" aria-hidden="true">
-            <Image
-              src={CURTAIN_REVEAL_IMAGE}
-              alt=""
-              fill
-              sizes="100vw"
-              style={{ objectFit: "cover", objectPosition: "center" }}
-            />
+            <div className="edial-reveal-motion">
+              <Image
+                src={CURTAIN_REVEAL_IMAGE}
+                alt=""
+                fill
+                sizes="100vw"
+                style={{ objectFit: "cover", objectPosition: "center" }}
+              />
+            </div>
+            <div className="edial-reveal-sweep" />
             <div className="edial-reveal-vignette" />
           </div>
         )}

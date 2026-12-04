@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { Container } from "@/components/common/Container";
 import { Button } from "@/components/common/Button";
+import { GlobalOfficesMap } from "@/components/contact/GlobalOfficesMap";
 import { 
   MapPin, 
   Mail, 
@@ -570,7 +571,8 @@ export default function ContactPage() {
         </Container>
       </section>
 
-      
+      {/* Global Presence Dotted World Map */}
+      <GlobalOfficesMap />
     </div>
   );
 }
