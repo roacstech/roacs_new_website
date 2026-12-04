@@ -1,6 +1,5 @@
 import { Metadata } from "next";
 import { Container } from "@/components/common/Container";
-import { SectionHeading } from "@/components/common/SectionHeading";
 import { Button } from "@/components/common/Button";
 import { constructMetadata } from "@/lib/metadata";
 import { MaterialHero } from "@/components/material-management/MaterialHero";
@@ -59,69 +58,39 @@ export default function MaterialManagementPage() {
       {/* Enterprise SaaS Control Tower Hero */}
       <MaterialHero />
 
-      {/* Core Modules Grid */}
-      <section className="section section-light" id="capabilities">
+      {/* Core Modules Section (2-Column Editorial Split matching reference) */}
+      <section className="material-modules-section" id="capabilities">
         <Container wide>
-          <SectionHeading
-            eyebrow="Enterprise Modules"
-            eyebrowVariant="accent"
-            title="Engineered to solve the most demanding supply chain bottlenecks."
-            description="Built modularly so your operations can implement what is needed immediately and expand into advanced automated logistics as volume grows."
-            align="center"
-          />
+          <div className="material-modules-split">
+            {/* Left Intro Column */}
+            <div className="material-modules-intro">
+              <span className="material-modules-eyebrow">Enterprise Modules</span>
+              <div className="material-modules-eyebrow-line" />
+              <h2 className="material-modules-heading">
+                Engineered to solve the most demanding supply chain bottlenecks.
+              </h2>
+              <p className="material-modules-desc">
+                Built modularly so your operations can implement what is needed immediately and expand into advanced automated logistics as volume grows.
+              </p>
+            </div>
 
-          <div className="grid-3" style={{ marginTop: "3rem" }}>
-            {capabilities.map((cap, idx) => {
-              const Icon = cap.icon;
-              return (
-                <div
-                  key={idx}
-                  className="card"
-                  style={{
-                    padding: "2rem",
-                    borderRadius: "var(--radius-md)",
-                    backgroundColor: "#FFFFFF",
-                    border: "1px solid var(--border-light)",
-                  }}
-                >
-                  <div
-                    style={{
-                      width: "44px",
-                      height: "44px",
-                      borderRadius: "8px",
-                      backgroundColor: "rgba(237, 25, 24, 0.08)",
-                      color: "var(--color-brand-accent)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      marginBottom: "1.25rem",
-                    }}
-                  >
-                    <Icon size={22} />
+            {/* Right 2x3 Cards Grid */}
+            <div className="material-modules-grid">
+              {capabilities.map((cap, idx) => {
+                const Icon = cap.icon;
+                const stepNumber = `${String(idx + 1).padStart(2, "0")}.`;
+                return (
+                  <div key={idx} className="material-module-card">
+                    <div className="material-module-card-head">
+                      <Icon size={26} strokeWidth={1.65} className="material-module-icon" />
+                      <span className="material-module-num">{stepNumber}</span>
+                    </div>
+                    <h3 className="material-module-title">{cap.title}</h3>
+                    <p className="material-module-desc">{cap.description}</p>
                   </div>
-                  <h3
-                    style={{
-                      fontSize: "1.15rem",
-                      fontWeight: 700,
-                      color: "var(--color-primary-navy)",
-                      marginBottom: "0.5rem",
-                    }}
-                  >
-                    {cap.title}
-                  </h3>
-                  <p
-                    style={{
-                      fontSize: "0.925rem",
-                      color: "var(--color-text-secondary)",
-                      lineHeight: 1.6,
-                      margin: 0,
-                    }}
-                  >
-                    {cap.description}
-                  </p>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
 
           {/* CTA Box */}

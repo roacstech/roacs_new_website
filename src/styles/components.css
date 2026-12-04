@@ -2317,6 +2317,141 @@ p {
   color: #FFFFFF !important;
 }
 
+/* =========================================================================
+   Material Management Enterprise Modules - 2-Column Editorial Split Layout
+   ========================================================================= */
+.material-modules-section {
+  background-color: #EFEFF1;
+  padding-top: 5.25rem;
+  padding-bottom: 5.5rem;
+  position: relative;
+}
+
+.material-modules-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.75rem;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .material-modules-split {
+    grid-template-columns: minmax(320px, 0.78fr) 1.22fr;
+    gap: 4rem;
+  }
+
+  .material-modules-intro {
+    position: sticky;
+    top: 104px;
+  }
+}
+
+.material-modules-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #B91C3C;
+  display: inline-block;
+}
+
+.material-modules-eyebrow-line {
+  width: 56px;
+  height: 2px;
+  background: linear-gradient(90deg, #B91C3C 0%, rgba(185, 28, 60, 0.12) 100%);
+  margin-top: 0.45rem;
+  margin-bottom: 1.35rem;
+}
+
+.material-modules-heading {
+  font-size: clamp(2.1rem, 3.5vw, 3.15rem);
+  font-weight: 800;
+  color: #111827;
+  line-height: 1.09;
+  letter-spacing: -0.03em;
+  margin: 0 0 1.35rem 0;
+}
+
+.material-modules-desc {
+  font-size: 0.98rem;
+  color: #374151;
+  line-height: 1.62;
+  max-width: 410px;
+  margin: 0;
+}
+
+.material-modules-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.35rem;
+}
+
+@media (min-width: 640px) {
+  .material-modules-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.material-module-card {
+  position: relative;
+  background-color: #FFFFFF;
+  border-radius: 6px;
+  padding: 1.45rem 1.55rem 1.6rem;
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  border-top: 3.5px solid #B91C3C;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  transition:
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.28s ease,
+    border-top-color 0.28s ease;
+}
+
+.material-module-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px -6px rgba(15, 23, 42, 0.09);
+  border-top-color: #ED1918;
+}
+
+.material-module-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 1.1rem;
+}
+
+.material-module-icon {
+  color: #4B5563;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.material-module-card:hover .material-module-icon {
+  color: #B91C3C;
+  transform: scale(1.06);
+}
+
+.material-module-num {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #6B7280;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.material-module-title {
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.32;
+  margin: 0 0 0.45rem 0;
+}
+
+.material-module-desc {
+  font-size: 0.86rem;
+  color: #4B5563;
+  line-height: 1.55;
+  margin: 0;
+}
+
 .material-feature-badge {
   display: flex;
   align-items: flex-start;
