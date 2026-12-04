@@ -1,9 +1,8 @@
 import { Metadata } from "next";
 import { ContactCTA } from "@/components/home/ContactCTA";
-import { HeroParallax } from "@/components/ui/hero-parallax";
+import { ServicesEditorialHero } from "@/components/services/ServicesEditorialHero";
 import { ServicesStickyScroll } from "@/components/services/ServicesStickyScroll";
 import { ServicesFaq } from "@/components/services/ServicesFaq";
-import { servicesParallaxProducts } from "@/data/services-parallax";
 import { constructMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = constructMetadata({
@@ -15,8 +14,8 @@ export const metadata: Metadata = constructMetadata({
 export default function ServicesPage() {
   return (
     <div style={{ overflowX: "clip" }}>
-      {/* Aceternity UI 3D Parallax Hero */}
-      <HeroParallax products={servicesParallaxProducts} />
+      {/* Editorial 3D Sculpture Hero */}
+      <ServicesEditorialHero />
 
       {/* Aceternity Sticky Scroll Reveal Section */}
       <ServicesStickyScroll />

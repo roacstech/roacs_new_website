@@ -4,6 +4,8 @@ import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Container } from "@/components/common/Container";
+import { Button } from "@/components/common/Button";
+import { GlobalOfficesMap } from "@/components/contact/GlobalOfficesMap";
 import { 
   MapPin, 
   Building2,
@@ -715,6 +717,9 @@ export default function ContactPage() {
           </motion.div>
         </Container>
       </section>
+
+      {/* Global Presence Dotted World Map */}
+      <GlobalOfficesMap />
     </div>
   );
 }

@@ -77,7 +77,7 @@ export function Header() {
             }}
           >
             {/* Left Cluster: Original Roacs Logo + Corporate Links */}
-            <div style={{ display: "flex", alignItems: "center", gap: "2.75rem" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "3.25rem" }}>
               <Link
                 href="/"
                 style={{

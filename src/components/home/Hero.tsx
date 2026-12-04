@@ -1,9 +1,7 @@
 "use client";
 
 import React, { useRef, useEffect } from "react";
-import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
 import { FlipHeadline } from "./FlipHeadline";
 
 const AOS_EASE = [0.25, 0.46, 0.45, 0.94] as const;
@@ -134,12 +132,13 @@ export function Hero() {
               className="hero-heading"
               suppressHydrationWarning
               style={{
-                fontSize: "clamp(1.9rem, 3.85vw, 3.38rem)",
-                fontWeight: 800,
-                letterSpacing: "0.005em",
+                fontFamily: '"Bebas Neue", var(--font-heading), sans-serif',
+                fontSize: "clamp(2.4rem, 4.8vw, 4.35rem)",
+                fontWeight: 400,
+                letterSpacing: "0.015em",
                 wordSpacing: "0.03em",
-                lineHeight: 1.2,
-                marginBottom: "1.4rem",
+                lineHeight: 1.15,
+                marginBottom: "1.6rem",
                 color: "#FFFFFF",
                 wordBreak: "break-word",
               }}
@@ -160,114 +159,17 @@ export function Hero() {
             <p
               className="hero-subtitle"
               style={{
-                fontSize: "clamp(0.98rem, 1.35vw, 1.09rem)",
+                fontSize: "clamp(1.1rem, 1.65vw, 1.32rem)",
                 lineHeight: 1.7,
                 letterSpacing: "0.008em",
                 color: "rgba(226, 232, 240, 0.92)",
-                marginBottom: "2.25rem",
-                maxWidth: "780px",
+                maxWidth: "880px",
                 marginLeft: "auto",
                 marginRight: "auto",
               }}
             >
               At Roacs Corporation, we design and engineer resilient SaaS platforms, intelligent automation systems, and enterprise cloud architectures that help organizations scale with confidence.
             </p>
-          </motion.div>
-
-          <motion.div
-            initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 36 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.28, ease: AOS_EASE }}
-          >
-            <div
-              className="hero-buttons-wrapper"
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: "1.25rem",
-                flexWrap: "wrap",
-              }}
-            >
-              <Link
-                href="/contact"
-                className="hero-btn-primary"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: "0.85rem",
-                  backgroundColor: "#ED1918",
-                  color: "#FFFFFF",
-                  padding: "0.58rem 0.65rem 0.58rem 1.55rem",
-                  borderRadius: "9999px",
-                  fontSize: "0.95rem",
-                  fontWeight: 700,
-                  letterSpacing: "0.01em",
-                  boxShadow: "0 10px 28px rgba(237, 25, 24, 0.35)",
-                  transition: "all 0.2s cubic-bezier(0.16, 1, 0.3, 1)",
-                  textDecoration: "none",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = "translateY(-2px)";
-                  e.currentTarget.style.backgroundColor = "#C81414";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.transform = "translateY(0)";
-                  e.currentTarget.style.backgroundColor = "#ED1918";
-                }}
-              >
-                <span>Start a Conversation</span>
-                <div
-                  style={{
-                    width: "32px",
-                    height: "32px",
-                    borderRadius: "50%",
-                    backgroundColor: "#FFFFFF",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    color: "#ED1918",
-                    boxShadow: "0 2px 6px rgba(0, 0, 0, 0.14)",
-                  }}
-                >
-                  <ArrowRight size={15} />
-                </div>
-              </Link>
-
-              <Link
-                href="/services"
-                className="hero-btn-secondary"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: "0.5rem",
-                  backgroundColor: "rgba(16, 29, 53, 0.72)",
-                  color: "#FFFFFF",
-                  border: "1px solid rgba(255, 255, 255, 0.28)",
-                  padding: "0.82rem 1.65rem",
-                  borderRadius: "9999px",
-                  fontSize: "0.95rem",
-                  fontWeight: 600,
-                  letterSpacing: "0.01em",
-                  transition: "all 0.2s ease",
-                  textDecoration: "none",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = "translateY(-2px)";
-                  e.currentTarget.style.backgroundColor = "rgba(16, 29, 53, 0.85)";
-                  e.currentTarget.style.borderColor = "#2EC4B6";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.transform = "translateY(0)";
-                  e.currentTarget.style.backgroundColor = "rgba(16, 29, 53, 0.55)";
-                  e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.28)";
-                }}
-              >
-                <span>Explore What We Do</span>
-              </Link>
-            </div>
           </motion.div>
         </div>
       </div>
