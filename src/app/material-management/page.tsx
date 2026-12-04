@@ -3,15 +3,8 @@ import { Container } from "@/components/common/Container";
 import { Button } from "@/components/common/Button";
 import { constructMetadata } from "@/lib/metadata";
 import { MaterialHero } from "@/components/material-management/MaterialHero";
-import { 
-  Boxes, 
-  ArrowRight, 
-  BarChart3, 
-  Clock, 
-  ShieldCheck, 
-  Truck, 
-  Workflow 
-} from "lucide-react";
+import { EnterpriseModulesShowcase } from "@/components/material-management/EnterpriseModulesShowcase";
+import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = constructMetadata({
   title: "Material Management Software Platform | Roacs Corporation",
@@ -20,78 +13,15 @@ export const metadata: Metadata = constructMetadata({
 });
 
 export default function MaterialManagementPage() {
-  const capabilities = [
-    {
-      icon: Boxes,
-      title: "Real-Time Multi-Warehouse Stock",
-      description: "Unified visibility across regional distribution centers, production floors, and staging hubs with bin-level precision.",
-    },
-    {
-      icon: Workflow,
-      title: "Automated Approval Hierarchies",
-      description: "Dynamic rule-based purchase order routing with multi-tiered authority approvals and digital sign-offs.",
-    },
-    {
-      icon: BarChart3,
-      title: "Vendor Lead-Time & Scorecards",
-      description: "Automated tracking of supplier delivery fulfillment, pricing volatility, quality rejection rates, and compliance.",
-    },
-    {
-      icon: Truck,
-      title: "Barcode & RFID Gate Logistics",
-      description: "Rapid goods receipt and dispatch verification through mobile handheld scanners, reducing intake errors by 98%.",
-    },
-    {
-      icon: ShieldCheck,
-      title: "Audit & Compliance Readiness",
-      description: "Immutable transactional event logs, lot traceability, and automated discrepancy reporting for financial auditing.",
-    },
-    {
-      icon: Clock,
-      title: "Smart Reorder Thresholds",
-      description: "Predictive minimum stock calculations that trigger automated purchase requisitions before stock-outs occur.",
-    },
-  ];
-
   return (
     <div>
       {/* Enterprise SaaS Control Tower Hero */}
       <MaterialHero />
 
-      {/* Core Modules Section (2-Column Editorial Split matching reference) */}
+      {/* Enterprise Modules Interactive Accordion + Visual Showcase */}
       <section className="material-modules-section" id="capabilities">
         <Container wide>
-          <div className="material-modules-split">
-            {/* Left Intro Column */}
-            <div className="material-modules-intro">
-              <span className="material-modules-eyebrow">Enterprise Modules</span>
-              <div className="material-modules-eyebrow-line" />
-              <h2 className="material-modules-heading">
-                Engineered to solve the most demanding supply chain bottlenecks.
-              </h2>
-              <p className="material-modules-desc">
-                Built modularly so your operations can implement what is needed immediately and expand into advanced automated logistics as volume grows.
-              </p>
-            </div>
-
-            {/* Right 2x3 Cards Grid */}
-            <div className="material-modules-grid">
-              {capabilities.map((cap, idx) => {
-                const Icon = cap.icon;
-                const stepNumber = `${String(idx + 1).padStart(2, "0")}.`;
-                return (
-                  <div key={idx} className="material-module-card">
-                    <div className="material-module-card-head">
-                      <Icon size={26} strokeWidth={1.65} className="material-module-icon" />
-                      <span className="material-module-num">{stepNumber}</span>
-                    </div>
-                    <h3 className="material-module-title">{cap.title}</h3>
-                    <p className="material-module-desc">{cap.description}</p>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
+          <EnterpriseModulesShowcase />
 
           {/* CTA Box */}
           <div
