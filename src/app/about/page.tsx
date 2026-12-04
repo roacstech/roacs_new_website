@@ -1058,7 +1058,7 @@ export default function AboutPage() {
                 Satisfied Partners
               </h4>
               <p style={{ fontSize: "0.85rem", color: "var(--color-muted-blue)", lineHeight: 1.5 }}>
-                Organizations and enterprises powered by our systems
+                Organizations and enterprises powered by our systems,.''.m
               </p>
             </div>
           </div>
