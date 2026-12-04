@@ -21,7 +21,7 @@ export function MaterialHero() {
         aria-hidden="true"
       >
         <Image
-          src="/images/material/factory-hero-bg.jpg"
+          src="/images/material/factory-hero-wide.jpg"
           alt="Industrial Steel Fabrication and Material Management Facility"
           fill
           priority
@@ -29,7 +29,7 @@ export function MaterialHero() {
           sizes="100vw"
           style={{
             objectFit: "cover",
-            objectPosition: "center 40%",
+            objectPosition: "center center",
           }}
         />
         {/* Balanced dark industrial scrim for high typography contrast while keeping crane & sparks vivid */}
