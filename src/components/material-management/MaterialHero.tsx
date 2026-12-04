@@ -29,7 +29,7 @@ export function MaterialHero() {
           sizes="100vw"
           style={{
             objectFit: "cover",
-            objectPosition: "center center",
+            objectPosition: "center 40%",
           }}
         />
         {/* Balanced dark industrial scrim for high typography contrast while keeping crane & sparks vivid */}

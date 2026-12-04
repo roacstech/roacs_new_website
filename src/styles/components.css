@@ -2161,10 +2161,12 @@ p {
 
 @media (min-width: 768px) {
   .material-hero-section {
-    min-height: 0;
-    aspect-ratio: 1024 / 571;
-    padding-top: 2rem;
-    padding-bottom: 2rem;
+    height: calc(100vh - 70px);
+    height: calc(100svh - 70px);
+    min-height: 480px;
+    max-height: 660px;
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
   }
 }
 
