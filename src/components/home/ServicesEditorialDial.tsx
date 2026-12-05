@@ -116,8 +116,8 @@ export function ServicesEditorialDial({
       className="edial-outer"
     >
       <div className={`edial-track ${isDesktop ? "is-desktop" : ""}`}>
-        {/* Sticky Full-Screen Image Layer (stays pinned behind last service exit & Industries) */}
-        {isDesktop && !shouldReduceMotion && (
+        {/* Sticky Full-Screen Image Layer (only when afterReveal is provided) */}
+        {afterReveal && isDesktop && !shouldReduceMotion && (
           <div className="edial-reveal-sticky" aria-hidden="true">
             <div className="edial-reveal-motion">
               <Image

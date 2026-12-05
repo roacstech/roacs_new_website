@@ -1,7 +1,8 @@
 import { Hero } from "@/components/home/Hero";
 import { ModernizeBusinessBanner } from "@/components/home/ModernizeBusinessBanner";
 import { ServicesEditorialDial } from "@/components/home/ServicesEditorialDial";
-import { IndustriesRibbonSection } from "@/components/home/IndustriesRibbonSection";
+import { CaseStudiesSection } from "@/components/home/CaseStudiesSection";
+import { IndustriesShowcaseStrip } from "@/components/home/IndustriesShowcaseStrip";
 import { HomeInsightsSection } from "@/components/home/HomeInsightsSection";
 import { SectionScrollCurtain } from "@/components/home/SectionScrollCurtain";
 import { HomeSmoothScroll } from "@/components/home/HomeSmoothScroll";
@@ -16,17 +17,27 @@ export default function HomePage() {
         <ModernizeBusinessBanner />
       </div>
 
-      {/* 3 & 4. Editorial Capabilities Showcase ("What We Do") + Transparent Industries Overlay */}
+      {/* 3. Editorial Capabilities Showcase ("What We Do") */}
       <SectionScrollCurtain
         prevBackground="linear-gradient(90deg, #E89D34 0%, #F4B34C 55%, #F8C66D 100%)"
         lineTheme="light"
         zIndex={3}
       >
-        <ServicesEditorialDial afterReveal={<IndustriesRibbonSection />} />
+        <ServicesEditorialDial />
       </SectionScrollCurtain>
 
-      {/* 5. Latest Insights (Editorial Asymmetric Layout) */}
+      {/* 4. Case Studies ("Work That Moves Numbers") */}
+      <div style={{ position: "relative", zIndex: 4 }}>
+        <CaseStudiesSection />
+      </div>
+
+      {/* 5. Industries We Work With (4-Panel Expanding Strip + Horizontal Scroll) */}
       <div style={{ position: "relative", zIndex: 5 }}>
+        <IndustriesShowcaseStrip />
+      </div>
+
+      {/* 6. Latest Insights (Editorial Asymmetric Layout) */}
+      <div style={{ position: "relative", zIndex: 6 }}>
         <HomeInsightsSection />
       </div>
     </div>

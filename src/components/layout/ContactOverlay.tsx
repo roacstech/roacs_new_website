@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, CheckCircle2, AlertCircle, X } from "lucide-react";
+import { GlobalOfficesMap } from "@/components/contact/GlobalOfficesMap";
 
 interface ContactOverlayProps {
   isOpen: boolean;
@@ -586,6 +587,11 @@ export function ContactOverlay({ isOpen, onClose }: ContactOverlayProps) {
                   </form>
                 )}
               </div>
+            </div>
+
+            {/* Global Presence Dotted Map inside Curtain */}
+            <div style={{ marginTop: "clamp(3rem, 5vw, 4.5rem)" }}>
+              <GlobalOfficesMap variant="dark" />
             </div>
           </motion.div>
         </motion.div>
