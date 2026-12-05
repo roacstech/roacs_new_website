@@ -132,12 +132,12 @@ export function Hero() {
               className="hero-heading"
               suppressHydrationWarning
               style={{
-                fontFamily: '"Bebas Neue", var(--font-heading), sans-serif',
-                fontSize: "clamp(2.4rem, 4.8vw, 4.35rem)",
-                fontWeight: 400,
-                letterSpacing: "0.015em",
-                wordSpacing: "0.03em",
-                lineHeight: 1.15,
+                fontFamily: '"Plus Jakarta Sans", var(--font-heading), sans-serif',
+                fontSize: "clamp(2.1rem, 4.3vw, 3.85rem)",
+                fontWeight: 800,
+                textTransform: "uppercase",
+                letterSpacing: "-0.025em",
+                lineHeight: 1.1,
                 marginBottom: "1.6rem",
                 color: "#FFFFFF",
                 wordBreak: "break-word",
@@ -159,11 +159,13 @@ export function Hero() {
             <p
               className="hero-subtitle"
               style={{
-                fontSize: "clamp(1.1rem, 1.65vw, 1.32rem)",
+                fontFamily: '"Lora", Georgia, serif',
+                fontWeight: 400,
+                fontSize: "clamp(1.05rem, 1.5vw, 1.26rem)",
                 lineHeight: 1.7,
-                letterSpacing: "0.008em",
+                letterSpacing: "0.005em",
                 color: "rgba(226, 232, 240, 0.92)",
-                maxWidth: "880px",
+                maxWidth: "820px",
                 marginLeft: "auto",
                 marginRight: "auto",
               }}

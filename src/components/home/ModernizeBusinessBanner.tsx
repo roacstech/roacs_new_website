@@ -76,16 +76,81 @@ export function ModernizeBusinessBanner() {
           </p>
 
           <div>
-            <Link href="/contact" className="modernize-cta-btn">
-              <span className="modernize-cta-text-wrap">
-                <span className="modernize-cta-text">Partner With Us</span>
-                <span
-                  className="modernize-cta-text modernize-cta-text-clone"
-                  aria-hidden="true"
+            <style>{`
+              .modernize-arc-btn {
+                display: inline-flex;
+                align-items: center;
+                text-decoration: none;
+                color: #0E1A2E;
+                cursor: pointer;
+                group: true;
+              }
+              .modernize-arc-circle {
+                position: relative;
+                width: 56px;
+                height: 56px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+              }
+              .modernize-arc-svg {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+              }
+              .modernize-arc-arrow {
+                position: relative;
+                z-index: 1;
+                transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+              }
+              .modernize-arc-label {
+                margin-left: -6px;
+                font-size: 0.95rem;
+                font-weight: 600;
+                letter-spacing: 0.14em;
+                text-transform: uppercase;
+                color: #0E1A2E;
+              }
+              .modernize-arc-btn:hover .modernize-arc-arrow {
+                transform: translateX(6px);
+              }
+            `}</style>
+            <Link href="/contact" className="modernize-arc-btn">
+              <span className="modernize-arc-circle" aria-hidden="true">
+                <svg
+                  className="modernize-arc-svg"
+                  viewBox="0 0 56 56"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
                 >
-                  Partner With Us
-                </span>
+                  <path
+                    d="M44.5 13.5A23 23 0 1 0 44.5 42.5"
+                    stroke="#0E1A2E"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                  />
+                </svg>
+                <svg
+                  className="modernize-arc-arrow"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M5 12H19M19 12L13 6M19 12L13 18"
+                    stroke="#0E1A2E"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
               </span>
+              <span className="modernize-arc-label">Partner With Us</span>
             </Link>
           </div>
         </motion.div>

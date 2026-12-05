@@ -1,21 +1,64 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Navigation } from "@/components/layout/Navigation";
 import { MobileMenu } from "@/components/layout/MobileMenu";
-import { ContactOverlay } from "@/components/layout/ContactOverlay";
 import { Menu, ArrowRight } from "lucide-react";
+
+const CURTAIN_EASE = [0.22, 1, 0.36, 1] as const;
+const CURTAIN_COLUMNS = [
+  { key: "col-0", openDelay: 0, closeDelay: 0.18 },
+  { key: "col-1", openDelay: 0.06, closeDelay: 0.12 },
+  { key: "col-2", openDelay: 0.12, closeDelay: 0.06 },
+  { key: "col-3", openDelay: 0.18, closeDelay: 0 },
+];
 
 export function Header() {
   const pathname = usePathname();
+  const router = useRouter();
+  const shouldReduceMotion = useReducedMotion();
   const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [contactOpen, setContactOpen] = useState(false);
+  const [contactCurtainOpen, setContactCurtainOpen] = useState(false);
+  const curtainTimers = useRef<ReturnType<typeof setTimeout>[]>([]);
+
+  useEffect(() => {
+    return () => {
+      curtainTimers.current.forEach(clearTimeout);
+    };
+  }, []);
+
+  const handleContactNavigate = () => {
+    if (pathname === "/contact") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    if (shouldReduceMotion) {
+      router.push("/contact");
+      return;
+    }
+
+    curtainTimers.current.forEach(clearTimeout);
+    curtainTimers.current = [];
+    setContactCurtainOpen(true);
+
+    const pushTimer = setTimeout(() => {
+      router.push("/contact");
+    }, 860);
+
+    const closeTimer = setTimeout(() => {
+      setContactCurtainOpen(false);
+    }, 1280);
+
+    curtainTimers.current = [pushTimer, closeTimer];
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -116,7 +159,7 @@ export function Header() {
               <div className="desktop-cta-wrapper">
                 <button
                   type="button"
-                  onClick={() => setContactOpen(true)}
+                  onClick={handleContactNavigate}
                   className="corporate-header-cta"
                   style={{
                     display: "inline-flex",
@@ -181,11 +224,99 @@ export function Header() {
         onClose={() => setMobileMenuOpen(false)}
       />
 
-      {/* Metajive-style Staggered Top-to-Bottom Contact Overlay */}
-      <ContactOverlay
-        isOpen={contactOpen}
-        onClose={() => setContactOpen(false)}
-      />
+      {/* 4-Column Staggered Editorial Curtain Transition to /contact */}
+      <AnimatePresence>
+        {contactCurtainOpen && (
+          <motion.div
+            aria-hidden="true"
+            initial={{ opacity: 1 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 1 }}
+            style={{
+              position: "fixed",
+              inset: 0,
+              zIndex: 200000,
+              pointerEvents: "none",
+              overflow: "hidden",
+              display: "grid",
+              gridTemplateColumns: "repeat(4, 1fr)",
+            }}
+          >
+            {CURTAIN_COLUMNS.map((col, idx) => (
+              <motion.div
+                key={col.key}
+                initial={{ y: "-100%" }}
+                animate={{
+                  y: "0%",
+                  transition: {
+                    duration: 0.65,
+                    delay: col.openDelay,
+                    ease: CURTAIN_EASE,
+                  },
+                }}
+                exit={{
+                  y: "-100%",
+                  transition: {
+                    duration: 0.6,
+                    delay: col.closeDelay,
+                    ease: CURTAIN_EASE,
+                  },
+                }}
+                style={{
+                  position: "relative",
+                  height: "100%",
+                  background:
+                    idx % 2 === 0
+                      ? "linear-gradient(180deg, #0B111E 0%, #121A2B 100%)"
+                      : "linear-gradient(180deg, #0E1524 0%, #151F33 100%)",
+                  borderRight:
+                    idx < 3 ? "1px solid rgba(255, 255, 255, 0.04)" : "none",
+                  backfaceVisibility: "hidden",
+                  willChange: "transform",
+                }}
+              />
+            ))}
+
+            {/* Clean Branded Logo Centerpiece on Curtain */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{
+                opacity: 1,
+                transition: { duration: 0.32, delay: 0.28, ease: "easeOut" },
+              }}
+              exit={{
+                opacity: 0,
+                transition: { duration: 0.2, ease: "easeIn" },
+              }}
+              style={{
+                position: "absolute",
+                inset: 0,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                zIndex: 2,
+              }}
+            >
+              <div
+                style={{
+                  position: "relative",
+                  width: "220px",
+                  height: "66px",
+                }}
+              >
+                <Image
+                  src="/logos/roacs-logo.png"
+                  alt=""
+                  fill
+                  unoptimized
+                  priority
+                  style={{ objectFit: "contain" }}
+                />
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }

@@ -10,15 +10,6 @@ import {
   useReducedMotion,
 } from "framer-motion";
 import { RotatingWords } from "./RotatingWords";
-import {
-  Home,
-  Truck,
-  ShieldAlert,
-  Activity,
-  Landmark,
-  Layers,
-  ArrowRight,
-} from "lucide-react";
 
 interface RibbonIndustryItem {
   id: string;
@@ -80,19 +71,282 @@ const RIBBON_INDUSTRIES: RibbonIndustryItem[] = [
 ];
 
 function renderIndustryIcon(kind: RibbonIndustryItem["icon"]) {
+  const svgProps = {
+    width: 44,
+    height: 44,
+    viewBox: "0 0 48 48",
+    fill: "none",
+    xmlns: "http://www.w3.org/2000/svg",
+    "aria-hidden": true as const,
+  };
+
   switch (kind) {
     case "home":
-      return <Home size={36} strokeWidth={1.6} />;
+      // Architectural Smart Housing: Modular house + smart signal + blueprint grid
+      return (
+        <svg {...svgProps}>
+          <path
+            d="M6 22L24 8L42 22"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M11 19V39H37V19"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <rect
+            x="19"
+            y="27"
+            width="10"
+            height="12"
+            rx="1"
+            fill="currentColor"
+            fillOpacity="0.14"
+            stroke="currentColor"
+            strokeWidth="1.8"
+          />
+          <rect
+            x="15"
+            y="19"
+            width="6"
+            height="5"
+            rx="0.8"
+            stroke="currentColor"
+            strokeWidth="1.6"
+          />
+          <rect
+            x="27"
+            y="19"
+            width="6"
+            height="5"
+            rx="0.8"
+            stroke="currentColor"
+            strokeWidth="1.6"
+          />
+          <path
+            d="M34 10C36.5 10 38.5 12 38.5 14.5M34 6.5C38.5 6.5 42 10 42 14.5"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          />
+          <path
+            d="M7 42H41"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+        </svg>
+      );
     case "truck":
-      return <Truck size={36} strokeWidth={1.6} />;
+      // Global Trade & Logistics: Freight truck + container + route globe arc
+      return (
+        <svg {...svgProps}>
+          <rect
+            x="5"
+            y="16"
+            width="23"
+            height="17"
+            rx="2"
+            fill="currentColor"
+            fillOpacity="0.12"
+            stroke="currentColor"
+            strokeWidth="2.1"
+          />
+          <path
+            d="M10 21H23M10 25H19"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+          />
+          <path
+            d="M28 21H36.5L42 27V33H28V21Z"
+            stroke="currentColor"
+            strokeWidth="2.1"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M32 24H37.5"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+          />
+          <circle
+            cx="13.5"
+            cy="35.5"
+            r="3.5"
+            fill="#09101E"
+            stroke="currentColor"
+            strokeWidth="2.1"
+          />
+          <circle
+            cx="35.5"
+            cy="35.5"
+            r="3.5"
+            fill="#09101E"
+            stroke="currentColor"
+            strokeWidth="2.1"
+          />
+          <path
+            d="M12 12C17 7.5 27 7.5 33 12"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+            strokeDasharray="2.5 2.5"
+          />
+          <circle cx="34" cy="12" r="2" fill="currentColor" />
+        </svg>
+      );
     case "safety":
-      return <ShieldAlert size={36} strokeWidth={1.6} />;
+      // Industrial Safety & Ops: Shield + gear cog + inspection checkmark
+      return (
+        <svg {...svgProps}>
+          <path
+            d="M24 6L39 11.5V23.5C39 32.8 32.4 39.8 24 42.5C15.6 39.8 9 32.8 9 23.5V11.5L24 6Z"
+            fill="currentColor"
+            fillOpacity="0.12"
+            stroke="currentColor"
+            strokeWidth="2.1"
+            strokeLinejoin="round"
+          />
+          <circle
+            cx="24"
+            cy="23"
+            r="6.5"
+            stroke="currentColor"
+            strokeWidth="1.8"
+          />
+          <path
+            d="M24 14V16.5M24 29.5V32M15 23H17.5M30.5 23H33M17.6 16.6L19.4 18.4M28.6 27.6L30.4 29.4M30.4 16.6L28.6 18.4M19.4 27.6L17.6 29.4"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+          />
+          <path
+            d="M21.2 23.2L23.2 25.2L27 21"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
     case "health":
-      return <Activity size={36} strokeWidth={1.7} />;
+      // Healthcare & Clinical Tech: Clinical monitor + ECG pulse + medical cross
+      return (
+        <svg {...svgProps}>
+          <rect
+            x="6"
+            y="10"
+            width="36"
+            height="25"
+            rx="3"
+            fill="currentColor"
+            fillOpacity="0.12"
+            stroke="currentColor"
+            strokeWidth="2.1"
+          />
+          <path
+            d="M11 24H16.5L19.5 16.5L23.5 30.5L26.5 21.5L29 24H37"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M18 40H30M24 35V40"
+            stroke="currentColor"
+            strokeWidth="2.1"
+            strokeLinecap="round"
+          />
+          <path
+            d="M33 14.5H37M35 12.5V16.5"
+            stroke="currentColor"
+            strokeWidth="1.9"
+            strokeLinecap="round"
+          />
+        </svg>
+      );
     case "fintech":
-      return <Landmark size={36} strokeWidth={1.6} />;
+      // FinTech & Enterprise Finance: Ledger pillars + upward growth chart
+      return (
+        <svg {...svgProps}>
+          <path
+            d="M7 16L24 7L41 16H7Z"
+            fill="currentColor"
+            fillOpacity="0.14"
+            stroke="currentColor"
+            strokeWidth="2.1"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M12 20V33M18 20V33M30 20V33M36 20V33"
+            stroke="currentColor"
+            strokeWidth="2.1"
+            strokeLinecap="round"
+          />
+          <path
+            d="M22 30L25 27L28 29L33 23"
+            stroke="currentColor"
+            strokeWidth="1.9"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <rect
+            x="6"
+            y="36"
+            width="36"
+            height="4"
+            rx="1.2"
+            stroke="currentColor"
+            strokeWidth="2"
+          />
+          <circle cx="24" cy="12" r="1.6" fill="currentColor" />
+        </svg>
+      );
     case "saas":
-      return <Layers size={36} strokeWidth={1.6} />;
+      // Enterprise SaaS & B2B: Cloud platform + dashboard + connected network nodes
+      return (
+        <svg {...svgProps}>
+          <rect
+            x="10"
+            y="8"
+            width="28"
+            height="19"
+            rx="2.5"
+            fill="currentColor"
+            fillOpacity="0.12"
+            stroke="currentColor"
+            strokeWidth="2.1"
+          />
+          <path
+            d="M10 14H38"
+            stroke="currentColor"
+            strokeWidth="1.7"
+          />
+          <circle cx="14" cy="11" r="1" fill="currentColor" />
+          <circle cx="17.5" cy="11" r="1" fill="currentColor" />
+          <path
+            d="M15 20H24M15 23.5H21M29 19V23.5M33 17.5V23.5"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          />
+          <path
+            d="M24 27V33M24 33L13 38M24 33L35 38"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          />
+          <circle cx="11" cy="39" r="3" stroke="currentColor" strokeWidth="1.9" />
+          <circle cx="24" cy="39" r="3" fill="currentColor" fillOpacity="0.2" stroke="currentColor" strokeWidth="1.9" />
+          <circle cx="37" cy="39" r="3" stroke="currentColor" strokeWidth="1.9" />
+        </svg>
+      );
   }
 }
 
@@ -261,7 +515,7 @@ export function IndustriesRibbonSection() {
         position: "relative",
         backgroundColor: isDesktop ? "transparent" : "#09101E",
         color: "#FFFFFF",
-        padding: "clamp(4rem, 7vw, 6.25rem) clamp(1.25rem, 3.5vw, 3rem)",
+        padding: "clamp(4rem, 7vw, 6.25rem) clamp(1.25rem, 3.5vw, 3rem) clamp(2rem, 3.5vw, 3rem)",
         overflowX: "clip",
       }}
     >
@@ -350,59 +604,6 @@ export function IndustriesRibbonSection() {
           }}
         >
           {RIBBON_INDUSTRIES.map((item, idx) => renderItem(item, idx))}
-        </div>
-
-        {/* Bottom Centered Dark Pill CTA */}
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            marginTop: "clamp(2.5rem, 4.5vw, 3.5rem)",
-          }}
-        >
-          <Link
-            href="/industries"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "0.9rem",
-              backgroundColor: "rgba(255, 255, 255, 0.12)",
-              backdropFilter: "blur(10px)",
-              WebkitBackdropFilter: "blur(10px)",
-              border: "1px solid rgba(255, 255, 255, 0.25)",
-              color: "#FFFFFF",
-              padding: "0.45rem 0.45rem 0.45rem 1.45rem",
-              borderRadius: "9999px",
-              fontSize: "0.925rem",
-              fontWeight: 600,
-              textDecoration: "none",
-              transition: "transform 0.25s ease, background-color 0.25s ease",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.transform = "translateY(-2px)";
-              e.currentTarget.style.backgroundColor = "#EE1719";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.transform = "translateY(0)";
-              e.currentTarget.style.backgroundColor = "rgba(255, 255, 255, 0.12)";
-            }}
-          >
-            <span>Explore Industries</span>
-            <span
-              style={{
-                width: "36px",
-                height: "36px",
-                borderRadius: "50%",
-                backgroundColor: "#FFFFFF",
-                color: "#111827",
-                display: "inline-flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              <ArrowRight size={16} strokeWidth={2.2} />
-            </span>
-          </Link>
         </div>
       </div>
     </section>
