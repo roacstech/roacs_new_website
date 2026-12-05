@@ -136,8 +136,23 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
+                  <Link href="/products" className="footer-link" style={{ fontSize: "0.9rem", color: "var(--color-text-on-dark-muted)" }}>
+                    Our Products (Enterprise Suite)
+                  </Link>
+                </li>
+                <li>
                   <Link href="/material-management" className="footer-link" style={{ fontSize: "0.9rem", color: "var(--color-text-on-dark-muted)" }}>
-                    Our Products (Material Management)
+                    Material Management
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/products/lms" className="footer-link" style={{ fontSize: "0.9rem", color: "var(--color-text-on-dark-muted)" }}>
+                    Learning Management (LMS)
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/products/asset-management" className="footer-link" style={{ fontSize: "0.9rem", color: "var(--color-text-on-dark-muted)" }}>
+                    Asset Management (EAM)
                   </Link>
                 </li>
                 <li>
@@ -255,7 +270,7 @@ export function Footer() {
               <Link href="/services" className="footer-link" style={{ color: "var(--color-muted-blue)" }}>
                 Services
               </Link>
-              <Link href="/material-management" className="footer-link" style={{ color: "var(--color-muted-blue)" }}>
+              <Link href="/products" className="footer-link" style={{ color: "var(--color-muted-blue)" }}>
                 Products
               </Link>
               <Link href="/faq" className="footer-link" style={{ color: "var(--color-muted-blue)" }}>

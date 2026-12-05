@@ -4,7 +4,9 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { servicesData } from "@/data/services";
-import { X, ChevronDown, Phone, Mail, ArrowRight, Boxes } from "lucide-react";
+import { productsData } from "@/data/products";
+import { ProductIcon } from "@/components/products/ProductIcon";
+import { X, ChevronDown, Phone, Mail, ArrowRight } from "lucide-react";
 import Image from "next/image";
 
 interface MobileMenuProps {
@@ -192,7 +194,10 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                   justifyContent: "space-between",
                   fontSize: "1.02rem",
                   fontWeight: 600,
-                  color: pathname?.startsWith("/material-management") ? "#FDCB58" : "#FFFFFF",
+                  color:
+                    pathname?.startsWith("/products") || pathname?.startsWith("/material-management")
+                      ? "#FDCB58"
+                      : "#FFFFFF",
                   padding: "0.75rem 0",
                   cursor: "pointer",
                   borderBottom: "1px solid rgba(255, 255, 255, 0.07)",
@@ -219,20 +224,39 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                     gap: "0.5rem",
                   }}
                 >
+                  {productsData.map((product) => (
+                    <Link
+                      key={product.slug}
+                      href={product.href}
+                      onClick={onClose}
+                      style={{
+                        fontSize: "0.9rem",
+                        color: "#FFFFFF",
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "0.55rem",
+                        padding: "0.4rem 0",
+                      }}
+                    >
+                      <ProductIcon name={product.icon} size={16} color="#FDCB58" />
+                      <span>{product.shortName}</span>
+                    </Link>
+                  ))}
                   <Link
-                    href="/material-management"
+                    href="/products"
                     onClick={onClose}
                     style={{
-                      fontSize: "0.9rem",
-                      color: "#FFFFFF",
+                      fontSize: "0.86rem",
+                      color: "#FDCB58",
+                      fontWeight: 600,
                       display: "flex",
                       alignItems: "center",
-                      gap: "0.5rem",
-                      padding: "0.4rem 0",
+                      gap: "0.4rem",
+                      padding: "0.4rem 0 0.2rem",
                     }}
                   >
-                    <Boxes size={16} color="#FDCB58" />
-                    <span>Material Management</span>
+                    <span>Explore All Products</span>
+                    <ArrowRight size={14} />
                   </Link>
                 </div>
               )}

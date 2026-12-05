@@ -4,7 +4,9 @@ import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ChevronDown, Boxes } from "lucide-react";
+import { ChevronDown, ArrowRight } from "lucide-react";
+import { productsData } from "@/data/products";
+import { ProductIcon } from "@/components/products/ProductIcon";
 
 interface NavigationProps {
   onMenuOpenChange?: (isOpen: boolean) => void;
@@ -156,10 +158,14 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
         style={{ position: "relative", height: "70px", display: "flex", alignItems: "center" }}
       >
         <Link
-          href="/material-management"
+          href="/products"
           onClick={closeAll}
           onFocus={() => handleEnter("products")}
-          className={`nav-link ${pathname?.startsWith("/material-management") ? "active" : ""} ${openMenu === "products" ? "open" : ""}`}
+          className={`nav-link ${
+            pathname?.startsWith("/products") || pathname?.startsWith("/material-management")
+              ? "active"
+              : ""
+          } ${openMenu === "products" ? "open" : ""}`}
           aria-expanded={openMenu === "products"}
           aria-haspopup="true"
         >
@@ -337,45 +343,89 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
                     >
                       <div
                         style={{
-                          fontSize: "1.18rem",
-                          fontWeight: 600,
-                          color: "#FFFFFF",
-                          marginBottom: "1rem",
-                          letterSpacing: "-0.015em",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                          gap: "1rem",
+                          marginBottom: "1.1rem",
+                          maxWidth: "900px",
                         }}
                       >
-                        Enterprise Platforms
+                        <div
+                          style={{
+                            fontSize: "1.18rem",
+                            fontWeight: 600,
+                            color: "#FFFFFF",
+                            letterSpacing: "-0.015em",
+                          }}
+                        >
+                          Enterprise Platforms
+                        </div>
+
+                        <Link
+                          href="/products"
+                          onClick={closeAll}
+                          style={{
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: "0.4rem",
+                            fontSize: "0.84rem",
+                            fontWeight: 600,
+                            color: "#ED1918",
+                            textDecoration: "none",
+                          }}
+                        >
+                          <span>View All Products</span>
+                          <ArrowRight size={14} />
+                        </Link>
                       </div>
 
-                      <Link
-                        href="/material-management"
-                        onClick={closeAll}
-                        className="nav-dropdown-item"
+                      <div
                         style={{
-                          display: "inline-flex",
-                          alignItems: "center",
-                          gap: "0.75rem",
-                          padding: "0.55rem 0.9rem 0.55rem 0.5rem",
-                          borderRadius: "8px",
-                          textDecoration: "none",
+                          display: "grid",
+                          gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+                          gap: "0.75rem 1.5rem",
+                          maxWidth: "900px",
                         }}
                       >
-                        <Boxes size={18} style={{ color: "#ED1918", flexShrink: 0 }} />
-                        <div>
-                          <div style={{ fontSize: "0.94rem", fontWeight: 600, color: "#FFFFFF" }}>
-                            Material Management
-                          </div>
-                          <div
+                        {productsData.map((product) => (
+                          <Link
+                            key={product.slug}
+                            href={product.href}
+                            onClick={closeAll}
+                            className="nav-dropdown-item"
                             style={{
-                              fontSize: "0.82rem",
-                              color: "rgba(255, 255, 255, 0.72)",
-                              marginTop: "0.15rem",
+                              display: "flex",
+                              alignItems: "flex-start",
+                              gap: "0.75rem",
+                              padding: "0.6rem 0.75rem",
+                              borderRadius: "8px",
+                              textDecoration: "none",
                             }}
                           >
-                            Cloud ERP &amp; industrial inventory platform
-                          </div>
-                        </div>
-                      </Link>
+                            <ProductIcon
+                              name={product.icon}
+                              size={18}
+                              style={{ color: "#ED1918", flexShrink: 0, marginTop: "2px" }}
+                            />
+                            <div>
+                              <div style={{ fontSize: "0.92rem", fontWeight: 600, color: "#FFFFFF" }}>
+                                {product.shortName}
+                              </div>
+                              <div
+                                style={{
+                                  fontSize: "0.8rem",
+                                  color: "rgba(255, 255, 255, 0.72)",
+                                  marginTop: "0.15rem",
+                                  lineHeight: 1.35,
+                                }}
+                              >
+                                {product.tagline}
+                              </div>
+                            </div>
+                          </Link>
+                        ))}
+                      </div>
                     </motion.div>
                   </motion.div>
                 )}
