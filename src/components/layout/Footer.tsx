@@ -147,7 +147,7 @@ export function Footer() {
                 </li>
                 <li>
                   <Link href="/products/lms" className="footer-link" style={{ fontSize: "0.9rem", color: "var(--color-text-on-dark-muted)" }}>
-                    Learning Management (LMS)
+                    Leave Management (LMS)
                   </Link>
                 </li>
                 <li>

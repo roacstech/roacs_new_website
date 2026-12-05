@@ -9,7 +9,7 @@ import { constructMetadata } from "@/lib/metadata";
 export const metadata: Metadata = constructMetadata({
   title: "Enterprise Software Products & Platforms | Roacs Corporation",
   description:
-    "Explore Roacs enterprise software platforms: Material Management, Learning Management System (LMS), Asset Management (EAM), HRMS & Payroll, Smart CRM, and Cloud ERP & Billing.",
+    "Explore Roacs enterprise software platforms: Material Management, Leave Management System (LMS), and Enterprise Asset Management (EAM).",
   path: "/products",
 });
 
@@ -72,7 +72,7 @@ export default function ProductsOverviewPage() {
                 margin: "0 auto 2rem",
               }}
             >
-              Deploy standalone or integrated SaaS products covering Material Management, Learning Management (LMS), Enterprise Asset Management, HRMS, CRM, and Cloud ERP Billing.
+              Deploy standalone or integrated enterprise platforms covering Material Management, Leave Management (LMS), and Enterprise Asset Management.
             </p>
 
             <div
@@ -98,9 +98,9 @@ export default function ProductsOverviewPage() {
       <section className="material-modules-section" id="product-suite">
         <Container wide>
           <div style={{ textAlign: "center", maxWidth: "700px", margin: "0 auto 2.5rem" }}>
-            <h2 className="material-modules-title">Six Integrated Business Clouds</h2>
+            <h2 className="material-modules-title">Three Purpose-Built Business Platforms</h2>
             <p className="material-modules-subtitle">
-              Start with the operational platform you need today and connect adjacent workflows seamlessly on shared master data and SSO.
+              Start with the operational platform you need today and connect adjacent workflows seamlessly across your organization.
             </p>
           </div>
 

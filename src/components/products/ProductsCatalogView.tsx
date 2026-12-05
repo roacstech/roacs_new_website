@@ -11,11 +11,8 @@ import { ProductIcon } from "./ProductIcon";
 const CATEGORY_FILTERS = [
   "All Platforms",
   "Supply Chain & Logistics",
-  "Workforce & Academic Learning",
+  "Workforce & Leave Operations",
   "Fixed Assets & Maintenance",
-  "People Operations & Payroll",
-  "Sales & Customer Intelligence",
-  "Finance & Operations Core",
 ];
 
 export function ProductsCatalogView() {
