@@ -4,7 +4,6 @@ import React, { useRef } from "react";
 import {
   motion,
   useScroll,
-  useSpring,
   useTransform,
   useReducedMotion,
 } from "framer-motion";
@@ -46,15 +45,11 @@ export function SectionScrollCurtain({
     offset: ["start end", "start 0.08"],
   });
 
-  const smoothProgress = useSpring(scrollYProgress, SPRING_CONFIG);
-
-  // Staggered column retractions:
-  // Left main column leads, left gutter follows, right main column lags ("half-half"),
-  // right gutter finishes last so the top edge settles completely clean.
-  const leftGutterScaleY = useTransform(smoothProgress, [0.18, 0.82], [1, 0]);
-  const leftMainScaleY = useTransform(smoothProgress, [0.05, 0.72], [1, 0]);
-  const rightMainScaleY = useTransform(smoothProgress, [0.28, 0.92], [1, 0]);
-  const rightGutterScaleY = useTransform(smoothProgress, [0.4, 1], [1, 0]);
+  // Staggered column retractions bound 1:1 to scrollYProgress (no spring lag)
+  const leftGutterScaleY = useTransform(scrollYProgress, [0.18, 0.82], [1, 0]);
+  const leftMainScaleY = useTransform(scrollYProgress, [0.05, 0.72], [1, 0]);
+  const rightMainScaleY = useTransform(scrollYProgress, [0.28, 0.92], [1, 0]);
+  const rightGutterScaleY = useTransform(scrollYProgress, [0.4, 1], [1, 0]);
 
   const columns = [
     {

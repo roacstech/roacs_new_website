@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { insightsData } from "@/data/insights";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -28,8 +28,36 @@ export function HomeInsightsSection() {
       aria-labelledby="home-insights-title"
       className="insights-editorial-section"
     >
+      <style>{`
+        .insights-cs-header-grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 1rem;
+          align-items: center;
+          padding-top: 1.5rem;
+          border-top: 1px solid rgba(16, 29, 53, 0.18);
+          margin-bottom: clamp(2.25rem, 4.5vw, 3.5rem);
+        }
+        @media (min-width: 768px) {
+          .insights-cs-header-grid {
+            grid-template-columns: 1fr auto 1fr;
+          }
+        }
+      `}</style>
       <div className="insights-editorial-container">
-        <div className="insights-editorial-header">
+        <div className="insights-cs-header-grid">
+          <span
+            style={{
+              fontFamily: '"Playfair Display", Georgia, serif',
+              fontStyle: "italic",
+              fontWeight: 400,
+              fontSize: "1.15rem",
+              color: "#525252",
+            }}
+          >
+            Insights
+          </span>
+
           <motion.h2
             id="home-insights-title"
             initial={
@@ -39,11 +67,18 @@ export function HomeInsightsSection() {
             }
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "0px 0px -80px 0px" }}
-            transition={{ duration: 0.75, ease: EASE }}
-            className="insights-editorial-heading"
+            transition={{ duration: 0.9, ease: EASE }}
+            style={{
+              fontFamily: '"Cormorant Garamond", Georgia, serif',
+              fontSize: "clamp(2.1rem, 3.8vw, 3.25rem)",
+              fontWeight: 400,
+              lineHeight: 1.1,
+              color: "#101D35",
+              margin: 0,
+              textAlign: "center",
+            }}
           >
-            Latest Insights{" "}
-            <span style={{ color: "#64748B" }}>&amp; Perspectives</span>
+            Latest Insights &amp; Perspectives
           </motion.h2>
 
           <motion.div
@@ -54,11 +89,25 @@ export function HomeInsightsSection() {
             }
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "0px 0px -80px 0px" }}
-            transition={{ duration: 0.65, delay: 0.1, ease: EASE }}
+            transition={{ duration: 0.9, delay: 0.1, ease: EASE }}
+            style={{ display: "flex", justifyContent: "flex-end" }}
           >
-            <Link href="/insights" className="edial-v2-cta">
-              <span>All Insights</span>
-              <ArrowUpRight size={15} className="edial-v2-cta-icon" />
+            <Link
+              href="/insights"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "0.45rem",
+                fontSize: "0.9rem",
+                fontWeight: 500,
+                color: "#101D35",
+                textDecoration: "none",
+                borderBottom: "1px solid #101D35",
+                paddingBottom: "3px",
+              }}
+            >
+              <span>All insights</span>
+              <ArrowRight size={15} />
             </Link>
           </motion.div>
         </div>
@@ -77,7 +126,7 @@ export function HomeInsightsSection() {
                 }
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "0px 0px -80px 0px" }}
-                transition={{ duration: 0.7, delay: idx * 0.08, ease: EASE }}
+                transition={{ duration: 0.9, delay: idx * 0.08, ease: EASE }}
                 className="insights-editorial-card"
               >
                 <Link
@@ -85,7 +134,13 @@ export function HomeInsightsSection() {
                   className="insights-editorial-link"
                 >
                   {/* Rounded Thumbnail */}
-                  <div className="insights-editorial-media">
+                  <motion.div
+                    initial={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: -100 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, margin: "0px 0px -120px 0px" }}
+                    transition={{ duration: 0.9, delay: idx * 0.08, ease: [0.25, 0.46, 0.45, 0.94] }}
+                    className="insights-editorial-media"
+                  >
                     {item.image && (
                       <Image
                         src={item.image}
@@ -99,7 +154,7 @@ export function HomeInsightsSection() {
                     <span className="insights-editorial-badge" aria-hidden="true">
                       <ArrowUpRight size={15} />
                     </span>
-                  </div>
+                  </motion.div>
 
                   {/* Editorial Hairline Divider */}
                   <div className="insights-editorial-divider" aria-hidden="true">
@@ -107,7 +162,13 @@ export function HomeInsightsSection() {
                   </div>
 
                   {/* Date + Title Split */}
-                  <div className="insights-editorial-meta-row">
+                  <motion.div
+                    initial={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: 100 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, margin: "0px 0px -120px 0px" }}
+                    transition={{ duration: 0.9, delay: idx * 0.08, ease: [0.25, 0.46, 0.45, 0.94] }}
+                    className="insights-editorial-meta-row"
+                  >
                     <div className="insights-editorial-date">
                       <span className="insights-editorial-day">{day}</span>
                       <span className="insights-editorial-month">{month}</span>
@@ -119,7 +180,7 @@ export function HomeInsightsSection() {
                         {item.category} &middot; {item.readTime}
                       </span>
                     </div>
-                  </div>
+                  </motion.div>
                 </Link>
               </motion.article>
             );

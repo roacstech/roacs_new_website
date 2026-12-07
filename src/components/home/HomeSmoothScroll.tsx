@@ -11,8 +11,8 @@ export function HomeSmoothScroll() {
     if (prefersReducedMotion) return;
 
     const lenis = new Lenis({
-      lerp: 0.045,
-      wheelMultiplier: 0.55,
+      lerp: 0.12,
+      wheelMultiplier: 1,
       smoothWheel: true,
     });
 

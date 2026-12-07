@@ -122,31 +122,47 @@ export function IndustriesShowcaseStrip() {
     >
       <div className="ind-strip-sticky">
         <div className="ind-strip-container">
-          {/* Compact Editorial Header (Left Eyebrow + Centered Heading) */}
+          {/* Compact Editorial Header */}
           <div
             className="ind-strip-header"
             style={{
               display: "grid",
-              gridTemplateColumns: "1fr auto 1fr",
-              alignItems: "baseline",
+              gridTemplateColumns: isDesktop ? "1fr auto 1fr" : "1fr",
               gap: "1rem",
-              textAlign: "left",
+              alignItems: "center",
+              width: "100%",
+              maxWidth: "none",
+              paddingTop: "1.5rem",
+              borderTop: "1px solid rgba(16, 29, 53, 0.18)",
+              marginBottom: "clamp(2.25rem, 4.5vw, 3.5rem)",
+              textAlign: isDesktop ? undefined : "center",
             }}
           >
             <span
               style={{
-                fontSize: "0.75rem",
-                fontWeight: 600,
-                letterSpacing: "0.14em",
-                textTransform: "uppercase",
-                color: "#64748B",
+                fontFamily: '"Playfair Display", Georgia, serif',
+                fontStyle: "italic",
+                fontWeight: 400,
+                fontSize: "1.15rem",
+                color: "#525252",
+                whiteSpace: isDesktop ? "nowrap" : "normal",
+                textAlign: isDesktop ? "left" : "center",
+                justifySelf: isDesktop ? "start" : "center",
               }}
             >
               Industries We Work With
             </span>
             <h2
-              className="ind-strip-heading"
-              style={{ textAlign: "center", margin: 0 }}
+              style={{
+                fontFamily: '"Cormorant Garamond", Georgia, serif',
+                fontSize: "clamp(1.75rem, 3.1vw, 2.75rem)",
+                fontWeight: 400,
+                lineHeight: 1.1,
+                color: "#101D35",
+                margin: 0,
+                textAlign: "center",
+                whiteSpace: isDesktop ? "nowrap" : "normal",
+              }}
             >
               Technology That{" "}
               <RotatingWords
@@ -156,7 +172,7 @@ export function IndustriesShowcaseStrip() {
               />{" "}
               Businesses
             </h2>
-            <div />
+            {isDesktop && <div />}
           </div>
 
           {/* 4-Visible Equal-Size Cards Viewport (Scroll-Pinned Horizontal Travel) */}

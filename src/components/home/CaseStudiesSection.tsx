@@ -37,7 +37,7 @@ export function CaseStudiesSection() {
           display: grid;
           grid-template-columns: 1fr;
           gap: 1rem;
-          align-items: baseline;
+          align-items: center;
         }
         .cs-featured-grid {
           display: grid;
@@ -87,19 +87,23 @@ export function CaseStudiesSection() {
         >
           <span
             style={{
-              fontSize: "0.75rem",
-              fontWeight: 600,
-              letterSpacing: "0.14em",
-              textTransform: "uppercase",
-              color: "#64748B",
+              fontFamily: '"Playfair Display", Georgia, serif',
+              fontStyle: "italic",
+              fontWeight: 400,
+              fontSize: "1.15rem",
+              color: "#525252",
             }}
           >
-            CASE STUDIES
+            Case studies
           </span>
 
           <h2
-            className="edial-v2-heading"
             style={{
+              fontFamily: '"Cormorant Garamond", Georgia, serif',
+              fontSize: "clamp(2.1rem, 3.8vw, 3.25rem)",
+              fontWeight: 400,
+              lineHeight: 1.1,
+              color: "#101D35",
               margin: 0,
               textAlign: "center",
             }}
@@ -129,11 +133,7 @@ export function CaseStudiesSection() {
         </motion.div>
 
         {/* Featured Case Study Row */}
-        <motion.div
-          initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 36 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "0px 0px -60px 0px" }}
-          transition={{ duration: 0.9, delay: 0.08, ease: AOS_EASE }}
+        <div
           style={{
             paddingBottom: "clamp(2.5rem, 4.5vw, 3.75rem)",
             borderBottom: "1px solid rgba(16, 29, 53, 0.12)",
@@ -147,7 +147,11 @@ export function CaseStudiesSection() {
           >
             <div className="cs-featured-grid">
               {/* Left Image */}
-              <div
+              <motion.div
+                initial={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: -100 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: "0px 0px -120px 0px" }}
+                transition={{ duration: 0.9, ease: [0.25, 0.46, 0.45, 0.94] }}
                 style={{
                   position: "relative",
                   width: "100%",
@@ -165,10 +169,15 @@ export function CaseStudiesSection() {
                   className="cs-card-img"
                   style={{ objectFit: "cover" }}
                 />
-              </div>
+              </motion.div>
 
               {/* Right Editorial Metric & Summary */}
-              <div>
+              <motion.div
+                initial={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: 100 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: "0px 0px -120px 0px" }}
+                transition={{ duration: 0.9, ease: [0.25, 0.46, 0.45, 0.94] }}
+              >
                 <div
                   style={{
                     fontFamily: '"Cormorant Garamond", Georgia, serif',
@@ -236,10 +245,10 @@ export function CaseStudiesSection() {
                 >
                   {featured.description}
                 </p>
-              </div>
+              </motion.div>
             </div>
           </Link>
-        </motion.div>
+        </div>
 
         {/* Bottom 3-Column Case Studies Grid */}
         <div className="cs-secondary-grid">
