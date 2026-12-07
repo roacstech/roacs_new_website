@@ -122,52 +122,160 @@ export function Hero() {
           padding: "0 clamp(1.25rem, 3vw, 2.75rem)",
         }}
       >
-        <div style={{ maxWidth: "1200px", margin: "0 auto", textAlign: "center" }}>
-          <motion.div
-            initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 36 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.08, ease: AOS_EASE }}
+        <div style={{ maxWidth: "1100px", margin: "0 auto", textAlign: "left" }}>
+          <h1
+            className="hero-heading"
+            suppressHydrationWarning
+            style={{
+              position: "relative",
+              fontFamily: '"Plus Jakarta Sans", var(--font-heading), sans-serif',
+              marginBottom: "2rem",
+              color: "#FFFFFF",
+            }}
           >
-            <h1
-              className="hero-heading"
-              suppressHydrationWarning
+            {/* Top-left label interrupting the top border */}
+            <div
               style={{
-                fontFamily: '"Plus Jakarta Sans", var(--font-heading), sans-serif',
-                fontSize: "clamp(2.1rem, 4.3vw, 3.85rem)",
-                fontWeight: 800,
-                textTransform: "uppercase",
-                letterSpacing: "-0.025em",
-                lineHeight: 1.1,
-                marginBottom: "1.6rem",
-                color: "#FFFFFF",
-                wordBreak: "break-word",
+                display: "flex",
+                alignItems: "flex-end",
+                gap: "1rem",
+                marginBottom: 0,
+                position: "relative",
+                zIndex: 2,
               }}
             >
-              We Build Scalable Software
-              <br className="hero-heading-br" />
-              <span className="hero-headline-subwrap" suppressHydrationWarning>
-                That Drives <FlipHeadline />
-              </span>
-            </h1>
-          </motion.div>
+              <motion.span
+                initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.1, ease: AOS_EASE }}
+                style={{
+                  fontSize: "clamp(1.25rem, 2.5vw, 2.2rem)",
+                  fontWeight: 700,
+                  lineHeight: 1,
+                  letterSpacing: "-0.02em",
+                  color: "#FFFFFF",
+                  paddingRight: "0.25rem",
+                  position: "relative",
+                  top: "0.35em",
+                }}
+              >
+                We Build
+              </motion.span>
+              <motion.span
+                aria-hidden="true"
+                initial={shouldReduceMotion ? { scaleX: 1 } : { scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: 0.3, delay: 0.55, ease: AOS_EASE }}
+                style={{
+                  flex: 1,
+                  height: "2px",
+                  backgroundColor: "rgba(255, 255, 255, 0.88)",
+                  transformOrigin: "left",
+                }}
+              />
+            </div>
+
+            {/* Main display text with clean right border */}
+            <div
+              style={{
+                position: "relative",
+                padding: "clamp(1.25rem, 2.6vw, 2.2rem) clamp(1.25rem, 2.5vw, 2.25rem) clamp(1.25rem, 2.6vw, 2.2rem) 0",
+              }}
+            >
+              <motion.span
+                aria-hidden="true"
+                initial={shouldReduceMotion ? { scaleY: 1 } : { scaleY: 0 }}
+                animate={{ scaleY: 1 }}
+                transition={{ duration: 0.28, delay: 0.85, ease: AOS_EASE }}
+                style={{
+                  position: "absolute",
+                  top: 0,
+                  right: 0,
+                  bottom: 0,
+                  width: "2px",
+                  backgroundColor: "rgba(255, 255, 255, 0.88)",
+                  transformOrigin: "top",
+                }}
+              />
+              <motion.span
+                initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 1.45, ease: AOS_EASE }}
+                style={{
+                  display: "block",
+                  fontSize: "clamp(2.4rem, 6.2vw, 5.4rem)",
+                  fontWeight: 800,
+                  textTransform: "uppercase",
+                  letterSpacing: "-0.03em",
+                  lineHeight: 1.02,
+                  color: "#FFFFFF",
+                  wordBreak: "break-word",
+                }}
+              >
+                Scalable Software
+              </motion.span>
+            </div>
+
+            {/* Bottom-left label interrupting the bottom border */}
+            <div
+              style={{
+                display: "flex",
+                alignItems: "flex-start",
+                gap: "1rem",
+                marginTop: 0,
+                position: "relative",
+                zIndex: 2,
+              }}
+            >
+              <motion.span
+                className="hero-headline-subwrap"
+                suppressHydrationWarning
+                initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 1.95, ease: AOS_EASE }}
+                style={{
+                  fontSize: "clamp(1.25rem, 2.6vw, 2.35rem)",
+                  fontWeight: 700,
+                  lineHeight: 1.1,
+                  letterSpacing: "-0.02em",
+                  color: "#FFFFFF",
+                  paddingRight: "0.25rem",
+                  position: "relative",
+                  top: "-0.45em",
+                }}
+              >
+                that drives <FlipHeadline />
+              </motion.span>
+              <motion.span
+                aria-hidden="true"
+                initial={shouldReduceMotion ? { scaleX: 1 } : { scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: 0.3, delay: 1.12, ease: AOS_EASE }}
+                style={{
+                  flex: 1,
+                  height: "2px",
+                  backgroundColor: "rgba(255, 255, 255, 0.88)",
+                  transformOrigin: "right",
+                }}
+              />
+            </div>
+          </h1>
 
           <motion.div
-            initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 36 }}
+            initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.18, ease: AOS_EASE }}
+            transition={{ duration: 0.55, delay: 2.4, ease: AOS_EASE }}
           >
             <p
               className="hero-subtitle"
               style={{
                 fontFamily: '"Lora", Georgia, serif',
                 fontWeight: 400,
-                fontSize: "clamp(1.05rem, 1.5vw, 1.26rem)",
+                fontSize: "clamp(1.02rem, 1.45vw, 1.22rem)",
                 lineHeight: 1.7,
                 letterSpacing: "0.005em",
                 color: "rgba(226, 232, 240, 0.92)",
-                maxWidth: "820px",
-                marginLeft: "auto",
-                marginRight: "auto",
+                maxWidth: "780px",
               }}
             >
               At Roacs Corporation, we design and engineer resilient SaaS platforms, intelligent automation systems, and enterprise cloud architectures that help organizations scale with confidence.

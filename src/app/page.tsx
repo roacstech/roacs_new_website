@@ -4,6 +4,7 @@ import { ServicesEditorialDial } from "@/components/home/ServicesEditorialDial";
 import { CaseStudiesSection } from "@/components/home/CaseStudiesSection";
 import { IndustriesShowcaseStrip } from "@/components/home/IndustriesShowcaseStrip";
 import { HomeInsightsSection } from "@/components/home/HomeInsightsSection";
+import { LocationSection } from "@/components/home/LocationSection";
 import { SectionScrollCurtain } from "@/components/home/SectionScrollCurtain";
 import { HomeSmoothScroll } from "@/components/home/HomeSmoothScroll";
 
@@ -39,6 +40,11 @@ export default function HomePage() {
       {/* 6. Latest Insights (Editorial Asymmetric Layout) */}
       <div style={{ position: "relative", zIndex: 6 }}>
         <HomeInsightsSection />
+      </div>
+
+      {/* 7. Our Location (Coimbatore - India) */}
+      <div style={{ position: "relative", zIndex: 7 }}>
+        <LocationSection />
       </div>
     </div>
   );
