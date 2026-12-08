@@ -358,7 +358,7 @@ export function IndustriesOrbitShowcase() {
               padding: "0 0.75rem",
             }}
           >
-            <h1
+            <h2
               style={{
                 fontFamily: "var(--font-heading), sans-serif",
                 fontSize: "clamp(1.5rem, 3vw, 2.5rem)",
@@ -371,7 +371,7 @@ export function IndustriesOrbitShowcase() {
               }}
             >
               Built for industries that demand precision
-            </h1>
+            </h2>
             <p
               style={{
                 fontSize: "clamp(0.8rem, 1.05vw, 0.94rem)",
