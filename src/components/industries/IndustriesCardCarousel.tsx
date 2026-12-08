@@ -78,8 +78,8 @@ export function IndustriesCardCarousel() {
           shiftRef.current += diff * Math.min(1, dt * 8);
         }
       } else if (hoveredIndexRef.current === null) {
-        // Increasing shift increases offset -> cards flow seamlessly LEFT to RIGHT in an endless loop
-        shiftRef.current = (shiftRef.current + dt * 0.28) % total;
+        // Increasing shift increases offset -> cards flow gently LEFT to RIGHT in an endless loop
+        shiftRef.current = (shiftRef.current + dt * 0.11) % total;
       }
 
       // 2) Smoothly animate each card's hover-to-front weight (0 -> 1)
@@ -308,10 +308,10 @@ export function IndustriesCardCarousel() {
                 padding: "1.15rem",
                 boxShadow:
                   hoverBoost > 0.2
-                    ? "0 34px 75px -12px rgba(10, 4, 24, 0.62), 0 0 0 2px #FFFFFF"
+                    ? "0 16px 36px -10px rgba(15, 6, 32, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.9)"
                     : centerFocus > 0.5
-                    ? "0 28px 65px -12px rgba(15, 6, 32, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.9)"
-                    : "0 16px 35px -10px rgba(15, 6, 32, 0.3)",
+                    ? "0 14px 30px -10px rgba(15, 6, 32, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.85)"
+                    : "0 8px 18px -8px rgba(15, 6, 32, 0.14)",
                 transform: `translate3d(${x.toFixed(1)}px, ${translateY.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`,
                 opacity: Number(opacity.toFixed(3)),
                 zIndex,
