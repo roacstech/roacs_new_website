@@ -161,7 +161,7 @@ export function IndustriesCardCarousel() {
         position: "relative",
         overflow: "hidden",
         background:
-          "linear-gradient(125deg, #3B0F70 0%, #6A1B7A 35%, #A31642 72%, #E11D48 100%)",
+          "linear-gradient(125deg, #111420 0%, #1B152C 38%, #341326 72%, #4A1527 100%)",
         paddingTop: "clamp(4rem, 7vw, 5.5rem)",
         paddingBottom: "clamp(4.25rem, 7vw, 5.5rem)",
         outline: "none",
@@ -178,7 +178,7 @@ export function IndustriesCardCarousel() {
           height: "130%",
           borderRadius: "50%",
           background:
-            "radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 68%)",
+            "radial-gradient(circle, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0) 68%)",
           pointerEvents: "none",
         }}
       />
