@@ -14,17 +14,57 @@ export const metadata: Metadata = constructMetadata({
 export default function IndustriesPage() {
   return (
     <div>
-      {/* Header */}
+      {/* Header with Full-Bleed Background Video */}
       <section
         style={{
+          position: "relative",
+          overflow: "hidden",
           backgroundColor: "var(--color-primary-navy)",
           color: "#FFFFFF",
-          paddingTop: "5rem",
-          paddingBottom: "5rem",
+          paddingTop: "6.5rem",
+          paddingBottom: "5.5rem",
           borderBottom: "1px solid rgba(255, 255, 255, 0.08)",
         }}
       >
-        <Container>
+        {/* Background Video */}
+        <div
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            inset: 0,
+            zIndex: 0,
+            pointerEvents: "none",
+            overflow: "hidden",
+          }}
+        >
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            style={{
+              position: "absolute",
+              inset: 0,
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              objectPosition: "center center",
+            }}
+          >
+            <source src="/videos/industries-hero-bg.mp4" type="video/mp4" />
+          </video>
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              background:
+                "linear-gradient(90deg, rgba(10, 17, 32, 0.86) 0%, rgba(10, 17, 32, 0.7) 55%, rgba(10, 17, 32, 0.48) 100%)",
+            }}
+          />
+        </div>
+
+        <Container style={{ position: "relative", zIndex: 2 }}>
           <div style={{ maxWidth: "780px" }}>
             <span
               style={{
