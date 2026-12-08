@@ -142,8 +142,8 @@ export function IndustriesOrbitShowcase() {
   const [hoveredTile, setHoveredTile] = useState<OrbitTile | null>(null);
   const [dims, setDims] = useState<Dimensions>({
     radiusX: 375,
-    radiusY: 205,
-    cardSize: 112,
+    radiusY: 190,
+    cardSize: 110,
   });
 
   const isPausedRef = useRef(false);
@@ -156,11 +156,11 @@ export function IndustriesOrbitShowcase() {
     const updateDims = () => {
       const w = window.innerWidth;
       if (w >= 1024) {
-        setDims({ radiusX: 375, radiusY: 205, cardSize: 112 });
+        setDims({ radiusX: 375, radiusY: 190, cardSize: 110 });
       } else if (w >= 640) {
-        setDims({ radiusX: 255, radiusY: 160, cardSize: 86 });
+        setDims({ radiusX: 255, radiusY: 152, cardSize: 84 });
       } else {
-        setDims({ radiusX: 152, radiusY: 132, cardSize: 64 });
+        setDims({ radiusX: 152, radiusY: 126, cardSize: 64 });
       }
     };
     updateDims();
@@ -203,8 +203,8 @@ export function IndustriesOrbitShowcase() {
         backgroundColor: "#141519",
         color: "#FFFFFF",
         overflow: "hidden",
-        paddingTop: "calc(76px + clamp(2.5rem, 5vw, 3.75rem))",
-        paddingBottom: "clamp(4rem, 7vw, 5.5rem)",
+        paddingTop: "clamp(1.25rem, 2.5vw, 2rem)",
+        paddingBottom: "clamp(2rem, 3.5vw, 3rem)",
         borderBottom: "1px solid rgba(255, 255, 255, 0.08)",
       }}
     >
@@ -237,7 +237,7 @@ export function IndustriesOrbitShowcase() {
           style={{
             position: "relative",
             width: "100%",
-            height: `${dims.radiusY * 2 + dims.cardSize + 60}px`,
+            height: `${dims.radiusY * 2 + Math.round(dims.cardSize * 0.96)}px`,
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
