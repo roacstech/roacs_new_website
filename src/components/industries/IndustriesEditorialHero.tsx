@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/common/Container";
 import { Mail, Globe, Layers } from "lucide-react";
@@ -21,30 +20,22 @@ export function IndustriesEditorialHero() {
         style={{
           position: "relative",
           width: "100%",
-          height: "clamp(240px, 32vw, 355px)",
-          backgroundColor: "#0B162C",
+          height: "clamp(260px, 32vw, 370px)",
+          backgroundColor: "#162A4A",
           overflow: "hidden",
         }}
       >
-        <Image
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
           src="/images/industries/industries-hero-skyline.jpg"
           alt="Global enterprise skyline and illuminated infrastructure"
-          fill
-          priority
-          quality={95}
-          sizes="100vw"
           style={{
+            display: "block",
+            width: "100%",
+            height: "100%",
             objectFit: "cover",
-            objectPosition: "center 65%",
-          }}
-        />
-        <div
-          aria-hidden="true"
-          style={{
-            position: "absolute",
-            inset: 0,
-            background:
-              "linear-gradient(180deg, rgba(10, 18, 36, 0.25) 0%, rgba(10, 18, 36, 0.12) 60%, rgba(10, 18, 36, 0.35) 100%)",
+            objectPosition: "center 62%",
+            filter: "brightness(1.12) contrast(1.04)",
           }}
         />
       </div>
@@ -53,6 +44,7 @@ export function IndustriesEditorialHero() {
       <div
         style={{
           position: "relative",
+          display: "flow-root",
           backgroundColor: "#FFFFFF",
           paddingBottom: "clamp(3.25rem, 6vw, 4.75rem)",
         }}
@@ -63,17 +55,17 @@ export function IndustriesEditorialHero() {
             style={{
               position: "relative",
               zIndex: 4,
-              marginTop: "clamp(-135px, -16vw, -185px)",
+              marginTop: "clamp(-175px, -14vw, -120px)",
               marginBottom: "clamp(2.25rem, 4vw, 3.25rem)",
               width: "min(100%, 440px)",
               minHeight: "clamp(155px, 19vw, 205px)",
               padding: "clamp(2rem, 3.5vw, 2.75rem) clamp(1.75rem, 3vw, 2.5rem)",
               background:
-                "linear-gradient(135deg, rgba(11, 61, 126, 0.88) 0%, rgba(16, 29, 53, 0.9) 100%)",
+                "linear-gradient(135deg, rgba(14, 72, 145, 0.86) 0%, rgba(16, 29, 53, 0.9) 100%)",
               backdropFilter: "blur(10px)",
               WebkitBackdropFilter: "blur(10px)",
               borderRadius: "3px",
-              border: "1px solid rgba(255, 255, 255, 0.16)",
+              border: "1px solid rgba(255, 255, 255, 0.18)",
               boxShadow: "0 20px 44px -10px rgba(10, 22, 48, 0.28)",
               display: "flex",
               flexDirection: "column",
