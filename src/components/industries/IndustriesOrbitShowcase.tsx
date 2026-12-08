@@ -141,9 +141,9 @@ export function IndustriesOrbitShowcase() {
   const [angleDeg, setAngleDeg] = useState(0);
   const [hoveredTile, setHoveredTile] = useState<OrbitTile | null>(null);
   const [dims, setDims] = useState<Dimensions>({
-    radiusX: 375,
-    radiusY: 190,
-    cardSize: 110,
+    radiusX: 435,
+    radiusY: 225,
+    cardSize: 132,
   });
 
   const isPausedRef = useRef(false);
@@ -156,11 +156,11 @@ export function IndustriesOrbitShowcase() {
     const updateDims = () => {
       const w = window.innerWidth;
       if (w >= 1024) {
-        setDims({ radiusX: 375, radiusY: 190, cardSize: 110 });
+        setDims({ radiusX: 435, radiusY: 225, cardSize: 132 });
       } else if (w >= 640) {
-        setDims({ radiusX: 255, radiusY: 152, cardSize: 84 });
+        setDims({ radiusX: 290, radiusY: 170, cardSize: 98 });
       } else {
-        setDims({ radiusX: 152, radiusY: 126, cardSize: 64 });
+        setDims({ radiusX: 168, radiusY: 142, cardSize: 74 });
       }
     };
     updateDims();
@@ -203,8 +203,12 @@ export function IndustriesOrbitShowcase() {
         backgroundColor: "#141519",
         color: "#FFFFFF",
         overflow: "hidden",
-        paddingTop: "clamp(1.25rem, 2.5vw, 2rem)",
-        paddingBottom: "clamp(2rem, 3.5vw, 3rem)",
+        minHeight: "calc(100svh - 70px)",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        paddingTop: "clamp(1rem, 2vw, 1.75rem)",
+        paddingBottom: "clamp(1.25rem, 2.5vw, 2rem)",
         borderBottom: "1px solid rgba(255, 255, 255, 0.08)",
       }}
     >
@@ -223,7 +227,8 @@ export function IndustriesOrbitShowcase() {
       <div
         style={{
           position: "relative",
-          maxWidth: "1280px",
+          width: "100%",
+          maxWidth: "1360px",
           margin: "0 auto",
           padding: "0 1.25rem",
           display: "flex",
@@ -310,7 +315,11 @@ export function IndustriesOrbitShowcase() {
                   <div
                     style={{
                       transform:
-                        dims.cardSize < 75 ? "scale(0.68)" : dims.cardSize < 95 ? "scale(0.84)" : "scale(1)",
+                        dims.cardSize < 80
+                          ? "scale(0.75)"
+                          : dims.cardSize < 105
+                          ? "scale(0.92)"
+                          : "scale(1.16)",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
@@ -321,12 +330,13 @@ export function IndustriesOrbitShowcase() {
                   {dims.cardSize >= 80 && (
                     <span
                       style={{
-                        fontSize: dims.cardSize > 95 ? "0.68rem" : "0.58rem",
+                        fontSize: dims.cardSize > 110 ? "0.76rem" : "0.62rem",
                         fontWeight: 700,
                         letterSpacing: "0.02em",
                         color: tile.fg,
                         opacity: 0.92,
                         whiteSpace: "nowrap",
+                        marginTop: dims.cardSize > 110 ? "0.15rem" : 0,
                       }}
                     >
                       {tile.label}
@@ -342,7 +352,7 @@ export function IndustriesOrbitShowcase() {
             style={{
               position: "relative",
               zIndex: 25,
-              maxWidth: dims.cardSize < 80 ? "230px" : "420px",
+              maxWidth: dims.cardSize < 85 ? "240px" : "470px",
               textAlign: "center",
               pointerEvents: "none",
               padding: "0 0.75rem",
@@ -351,12 +361,12 @@ export function IndustriesOrbitShowcase() {
             <h1
               style={{
                 fontFamily: "var(--font-heading), sans-serif",
-                fontSize: "clamp(1.35rem, 2.7vw, 2.25rem)",
+                fontSize: "clamp(1.5rem, 3vw, 2.5rem)",
                 fontWeight: 700,
                 color: "#FFFFFF",
                 lineHeight: 1.18,
                 letterSpacing: "-0.02em",
-                margin: "0 0 0.75rem 0",
+                margin: "0 0 0.85rem 0",
                 textShadow: "0 4px 24px rgba(0, 0, 0, 0.75)",
               }}
             >
