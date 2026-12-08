@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { Container } from "@/components/common/Container";
 import { Button } from "@/components/common/Button";
 import { industriesData } from "@/data/industries";
+import { IndustriesOrbitShowcase } from "@/components/industries/IndustriesOrbitShowcase";
 import { constructMetadata } from "@/lib/metadata";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
@@ -103,8 +104,11 @@ export default function IndustriesPage() {
         </Container>
       </section>
 
+      {/* 3D Rotating Industry Ecosystem Ring */}
+      <IndustriesOrbitShowcase />
+
       {/* Industries Grid */}
-      <section className="section section-light">
+      <section className="section section-light" id="industries-grid">
         <Container wide>
           <div className="grid-2">
             {industriesData.map((ind) => (
