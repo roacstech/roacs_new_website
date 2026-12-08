@@ -7,7 +7,7 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 export const metadata: Metadata = constructMetadata({
   title: "Industries & Sector Expertise | Roacs Corporation",
-  description: "Specialized software development and IT consulting for Prefab & Smart Housing, Global Trade, Industrial Safety, Healthcare, Media, and Enterprise SaaS.",
+  description: "Specialized software development and IT consulting for AI & Intelligent Systems, Prefab & Smart Housing, Global Trade, Industrial Safety, Healthcare, Media, and Enterprise SaaS.",
   path: "/industries",
 });
 

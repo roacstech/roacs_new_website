@@ -9,6 +9,14 @@ export interface IndustryItem {
 
 export const industriesData: IndustryItem[] = [
   {
+    id: "ai-intelligent-systems",
+    name: "AI & Intelligent Systems",
+    shortDescription: "Enterprise LLM copilots, RAG knowledge pipelines, predictive analytics, and computer vision automation.",
+    focusAreas: ["Domain LLM & RAG Pipelines", "Predictive Machine Learning", "Computer Vision & Automation"],
+    iconName: "Cpu",
+    illustration: "/images/industries/ai-icon.jpg",
+  },
+  {
     id: "smart-housing",
     name: "Prefab & Smart Housing",
     shortDescription: "Architectural configurators, modular spec customer inquiry systems for modern construction leaders.",

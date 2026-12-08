@@ -16,13 +16,21 @@ interface RibbonIndustryItem {
   number: number;
   name: string;
   description: string;
-  icon: "home" | "truck" | "safety" | "health" | "fintech" | "saas";
+  icon: "ai" | "home" | "truck" | "safety" | "health" | "fintech" | "saas";
 }
 
 const RIBBON_INDUSTRIES: RibbonIndustryItem[] = [
   {
-    id: "smart-housing",
+    id: "ai-systems",
     number: 1,
+    name: "AI & Intelligent Systems",
+    description:
+      "Domain LLM copilots, RAG knowledge pipelines, and real-time computer vision automation.",
+    icon: "ai",
+  },
+  {
+    id: "smart-housing",
+    number: 2,
     name: "Prefab & Smart Housing",
     description:
       "Architectural spec configurators and modular inquiry pipelines for modern construction leaders.",
@@ -30,7 +38,7 @@ const RIBBON_INDUSTRIES: RibbonIndustryItem[] = [
   },
   {
     id: "trade-logistics",
-    number: 2,
+    number: 3,
     name: "Global Trade & Logistics",
     description:
       "Container shipment tracking, warehouse inventory indexing, and real-time supply chain visibility.",
@@ -38,7 +46,7 @@ const RIBBON_INDUSTRIES: RibbonIndustryItem[] = [
   },
   {
     id: "industrial-safety",
-    number: 3,
+    number: 4,
     name: "Industrial Safety & Ops",
     description:
       "Compliance dashboards, OSHA audit workflows, and preventative maintenance tracking portals.",
@@ -46,7 +54,7 @@ const RIBBON_INDUSTRIES: RibbonIndustryItem[] = [
   },
   {
     id: "healthcare-wellness",
-    number: 4,
+    number: 5,
     name: "Healthcare & Clinical Tech",
     description:
       "Secure patient portals, biomechanical posture analytics, and HIPAA-conscious clinical data flows.",
@@ -54,7 +62,7 @@ const RIBBON_INDUSTRIES: RibbonIndustryItem[] = [
   },
   {
     id: "fintech-enterprise",
-    number: 5,
+    number: 6,
     name: "FinTech & Enterprise Finance",
     description:
       "High-integrity billing engines, automated reconciliation ledgers, and audit-ready financial tools.",
@@ -62,7 +70,7 @@ const RIBBON_INDUSTRIES: RibbonIndustryItem[] = [
   },
   {
     id: "enterprise-saas",
-    number: 6,
+    number: 7,
     name: "Enterprise SaaS & B2B",
     description:
       "Multi-tenant cloud platforms, role-governed admin consoles, and bespoke workflow automation.",
@@ -81,6 +89,29 @@ function renderIndustryIcon(kind: RibbonIndustryItem["icon"]) {
   };
 
   switch (kind) {
+    case "ai":
+      return (
+        <svg {...svgProps}>
+          <rect
+            x="14"
+            y="14"
+            width="20"
+            height="20"
+            rx="4"
+            fill="currentColor"
+            fillOpacity="0.14"
+            stroke="currentColor"
+            strokeWidth="2.2"
+          />
+          <rect x="20" y="20" width="8" height="8" rx="1.5" stroke="currentColor" strokeWidth="1.8" />
+          <path
+            d="M19 8V14M29 8V14M19 34V40M29 34V40M8 19H14M8 29H14M34 19H40M34 29H40"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+          />
+        </svg>
+      );
     case "home":
       // Architectural Smart Housing: Modular house + smart signal + blueprint grid
       return (

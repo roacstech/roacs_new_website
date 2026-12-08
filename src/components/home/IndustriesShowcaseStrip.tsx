@@ -22,8 +22,16 @@ interface IndustryPanel {
 
 const PANELS: IndustryPanel[] = [
   {
-    id: "travel",
+    id: "ai",
     number: "01",
+    title: "AI & Intelligent Systems",
+    description:
+      "Domain LLM assistants, RAG pipelines and real-time computer vision systems.",
+    image: "/images/industries/ind-ai.jpg",
+  },
+  {
+    id: "travel",
+    number: "02",
     title: "Travels & Booking",
     description:
       "Booking engines, dynamic itinerary orchestration and seamless guest-facing platforms.",
@@ -31,7 +39,7 @@ const PANELS: IndustryPanel[] = [
   },
   {
     id: "healthcare",
-    number: "02",
+    number: "03",
     title: "Healthcare",
     description:
       "Internal tools, patient-facing applications and clinical workflow automation.",
@@ -39,19 +47,11 @@ const PANELS: IndustryPanel[] = [
   },
   {
     id: "manufacturing",
-    number: "03",
+    number: "04",
     title: "Manufacturing",
     description:
       "Industrial IoT dashboards, predictive maintenance and supply-chain automation.",
     image: "/images/industries/ind-manufacturing.jpg",
-  },
-  {
-    id: "ai",
-    number: "04",
-    title: "AI & Intelligent Systems",
-    description:
-      "Domain LLM assistants, RAG pipelines and real-time computer vision systems.",
-    image: "/images/industries/ind-ai.jpg",
   },
   {
     id: "saas",
