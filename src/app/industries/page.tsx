@@ -52,7 +52,7 @@ export default function IndustriesPage() {
               objectPosition: "center center",
             }}
           >
-            <source src="/videos/industries-hero-bg.mp4" type="video/mp4" />
+            <source src="/videos/industries-hero-bg.webm" type="video/webm" />
           </video>
           <div
             style={{
