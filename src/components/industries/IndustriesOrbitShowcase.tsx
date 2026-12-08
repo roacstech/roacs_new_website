@@ -178,8 +178,8 @@ export function IndustriesOrbitShowcase() {
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
 
-      // Rotate smoothly at ~16 deg/sec (slows gracefully when inspecting a tile)
-      const speed = isPausedRef.current ? 3.5 : 15;
+      // Rotate gently at ~5 deg/sec (slows softly when inspecting a tile)
+      const speed = isPausedRef.current ? 1.5 : 5;
       setAngleDeg((prev) => (prev + speed * dt) % 360);
       rafId = requestAnimationFrame(tick);
     };
@@ -203,8 +203,8 @@ export function IndustriesOrbitShowcase() {
         backgroundColor: "#141519",
         color: "#FFFFFF",
         overflow: "hidden",
-        paddingTop: "clamp(4rem, 7vw, 5.5rem)",
-        paddingBottom: "clamp(4.5rem, 8vw, 6.25rem)",
+        paddingTop: "calc(76px + clamp(2.5rem, 5vw, 3.75rem))",
+        paddingBottom: "clamp(4rem, 7vw, 5.5rem)",
         borderBottom: "1px solid rgba(255, 255, 255, 0.08)",
       }}
     >
@@ -293,9 +293,8 @@ export function IndustriesOrbitShowcase() {
                     boxShadow: isHovered
                       ? "0 22px 45px rgba(0, 0, 0, 0.65), 0 0 0 2px #ED1918"
                       : "0 18px 36px rgba(0, 0, 0, 0.48)",
-                    transform: `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${
-                      isHovered ? (scale * 1.1).toFixed(3) : scale.toFixed(3)
-                    }) rotateY(${rotY.toFixed(1)}deg) rotateX(${rotX.toFixed(1)}deg)`,
+                    transform: `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${isHovered ? (scale * 1.1).toFixed(3) : scale.toFixed(3)
+                      }) rotateY(${rotY.toFixed(1)}deg) rotateX(${rotX.toFixed(1)}deg)`,
                     opacity: isHovered ? 1 : Number(opacity.toFixed(3)),
                     zIndex: isHovered ? 50 : zIndex,
                     display: "flex",
@@ -349,7 +348,7 @@ export function IndustriesOrbitShowcase() {
               padding: "0 0.75rem",
             }}
           >
-            <h2
+            <h1
               style={{
                 fontFamily: "var(--font-heading), sans-serif",
                 fontSize: "clamp(1.35rem, 2.7vw, 2.25rem)",
@@ -362,7 +361,7 @@ export function IndustriesOrbitShowcase() {
               }}
             >
               Built for industries that demand precision
-            </h2>
+            </h1>
             <p
               style={{
                 fontSize: "clamp(0.8rem, 1.05vw, 0.94rem)",
