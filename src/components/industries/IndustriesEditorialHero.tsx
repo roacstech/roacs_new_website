@@ -193,7 +193,7 @@ export function IndustriesEditorialHero() {
                   margin: "0 0 1.25rem 0",
                 }}
               >
-                Every industry is different. Engineering software around the unique operational challenges each sector faces is critical to lasting business growth.
+                Purpose-built enterprise software shaped around real-world industry demands, compliance rules, and operational scale.
               </p>
               <p
                 style={{
@@ -204,7 +204,7 @@ export function IndustriesEditorialHero() {
                   margin: 0,
                 }}
               >
-                You could work with general vendors who build generic software for average workflows — or partner with an engineering team that understands your domain inside and out. Roacs Corporation combines hands-on expertise across AI, cloud SaaS, supply chains, manufacturing, and healthcare to deliver systems tailored to how your enterprise actually scales.
+                At Roacs Corporation, we partner closely with ambitious organizations to architect technology that fits seamlessly into day-to-day operations. From AI-driven automation and cloud SaaS platforms to smart housing, global logistics, industrial manufacturing, and healthcare systems, we turn sector complexity into measurable reliability and speed.
               </p>
             </div>
           </div>
