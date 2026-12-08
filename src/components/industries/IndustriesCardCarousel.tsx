@@ -17,11 +17,14 @@ function getCircularOffset(index: number, activeIndex: number, total: number): n
 export function IndustriesCardCarousel() {
   const shouldReduceMotion = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [isControlsHovered, setIsControlsHovered] = useState(false);
   const [cardStep, setCardStep] = useState(370);
   const [cardWidth, setCardWidth] = useState(390);
   const [isMobile, setIsMobile] = useState(false);
 
   const total = industriesData.length;
+  const isPaused = hoveredIndex !== null || isControlsHovered;
 
   useEffect(() => {
     const updateLayout = () => {
@@ -44,6 +47,17 @@ export function IndustriesCardCarousel() {
     window.addEventListener("resize", updateLayout);
     return () => window.removeEventListener("resize", updateLayout);
   }, []);
+
+  useEffect(() => {
+    if (shouldReduceMotion || isPaused) return;
+
+    // Auto-advance so cards move visibly from left to right
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev - 1 + total) % total);
+    }, 2400);
+
+    return () => window.clearInterval(timer);
+  }, [shouldReduceMotion, isPaused, total]);
 
   const handlePrev = () => {
     setActiveIndex((prev) => (prev - 1 + total) % total);
@@ -174,12 +188,23 @@ export function IndustriesCardCarousel() {
           const offset = getCircularOffset(index, activeIndex, total);
           const absOffset = Math.abs(offset);
           const isCenter = offset === 0;
+          const isHovered = hoveredIndex === index;
+          const isAnyHovered = hoveredIndex !== null;
+          const isFront = isHovered || (!isAnyHovered && isCenter);
           const isVisible = isMobile ? absOffset <= 1 : absOffset <= 2;
 
-          const scale = isCenter ? 1 : absOffset === 1 ? 0.88 : 0.78;
-          const opacity = !isVisible ? 0 : isCenter ? 1 : absOffset === 1 ? 0.94 : 0.78;
+          const baseScale = isCenter ? 1.03 : absOffset === 1 ? 0.87 : 0.77;
+          const scale = isHovered ? 1.08 : baseScale;
+          const y = isHovered ? -14 : isCenter && !isAnyHovered ? -6 : 0;
+          const opacity = !isVisible
+            ? 0
+            : isFront
+            ? 1
+            : absOffset === 1
+            ? 0.92
+            : 0.76;
           const x = offset * cardStep;
-          const zIndex = isCenter ? 30 : 20 - absOffset * 5;
+          const zIndex = isHovered ? 60 : isCenter ? 30 : 20 - absOffset * 5;
 
           return (
             <motion.article
@@ -187,13 +212,18 @@ export function IndustriesCardCarousel() {
               initial={false}
               animate={{
                 x,
+                y,
                 scale,
                 opacity,
               }}
               transition={
                 shouldReduceMotion
                   ? { duration: 0 }
-                  : { type: "spring", stiffness: 250, damping: 28, mass: 0.9 }
+                  : { type: "spring", stiffness: 220, damping: 26, mass: 0.95 }
+              }
+              onMouseEnter={() => setHoveredIndex(index)}
+              onMouseLeave={() =>
+                setHoveredIndex((prev) => (prev === index ? null : prev))
               }
               onClick={() => {
                 if (!isCenter) setActiveIndex(index);
@@ -202,10 +232,10 @@ export function IndustriesCardCarousel() {
                 position: "absolute",
                 width: `${cardWidth}px`,
                 borderRadius: "20px",
-                backgroundColor: isCenter ? "#FFFFFF" : "#F9F6FF",
+                backgroundColor: isFront ? "#FFFFFF" : "#F5F0FF",
                 padding: "1.15rem",
-                boxShadow: isCenter
-                  ? "0 28px 65px -12px rgba(15, 6, 32, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.9)"
+                boxShadow: isFront
+                  ? "0 34px 72px -12px rgba(12, 4, 28, 0.58), 0 0 0 2px rgba(255, 255, 255, 0.96)"
                   : "0 16px 35px -10px rgba(15, 6, 32, 0.3)",
                 zIndex,
                 cursor: isCenter ? "default" : "pointer",
@@ -336,7 +366,7 @@ export function IndustriesCardCarousel() {
                       gap: "0.45rem",
                       padding: "0.58rem 1rem",
                       borderRadius: "8px",
-                      backgroundColor: isCenter ? "#9E1232" : "#101D35",
+                      backgroundColor: isFront ? "#9E1232" : "#101D35",
                       color: "#FFFFFF",
                       fontSize: "0.83rem",
                       fontWeight: 600,
@@ -356,6 +386,8 @@ export function IndustriesCardCarousel() {
 
       {/* Navigation Arrows & Dot Indicators */}
       <div
+        onMouseEnter={() => setIsControlsHovered(true)}
+        onMouseLeave={() => setIsControlsHovered(false)}
         style={{
           position: "relative",
           zIndex: 10,
