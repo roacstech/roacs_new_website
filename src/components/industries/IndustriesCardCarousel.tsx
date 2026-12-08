@@ -1,30 +1,40 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 import { ArrowRight, CheckCircle2, ChevronLeft, ChevronRight } from "lucide-react";
 import { industriesData } from "@/data/industries";
 
-function getCircularOffset(index: number, activeIndex: number, total: number): number {
-  let diff = index - activeIndex;
-  if (diff > total / 2) diff -= total;
+function getWrappedOffset(index: number, shift: number, total: number): number {
+  let diff = ((index + shift) % total + total) % total;
+  if (diff >= total / 2) diff -= total;
   if (diff < -total / 2) diff += total;
   return diff;
 }
 
 export function IndustriesCardCarousel() {
   const shouldReduceMotion = useReducedMotion();
-  const [activeIndex, setActiveIndex] = useState(0);
+  const total = industriesData.length;
+
+  const [shift, setShift] = useState(0);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-  const [isControlsHovered, setIsControlsHovered] = useState(false);
-  const [cardStep, setCardStep] = useState(370);
+  const [hoverWeights, setHoverWeights] = useState<number[]>(() =>
+    industriesData.map(() => 0)
+  );
+  const [cardStep, setCardStep] = useState(375);
   const [cardWidth, setCardWidth] = useState(390);
   const [isMobile, setIsMobile] = useState(false);
 
-  const total = industriesData.length;
-  const isPaused = hoveredIndex !== null || isControlsHovered;
+  const shiftRef = useRef(0);
+  const targetShiftRef = useRef<number | null>(null);
+  const hoveredIndexRef = useRef<number | null>(null);
+  const hoverWeightsRef = useRef<number[]>(industriesData.map(() => 0));
+
+  useEffect(() => {
+    hoveredIndexRef.current = hoveredIndex;
+  }, [hoveredIndex]);
 
   useEffect(() => {
     const updateLayout = () => {
@@ -49,22 +59,86 @@ export function IndustriesCardCarousel() {
   }, []);
 
   useEffect(() => {
-    if (shouldReduceMotion || isPaused) return;
+    if (shouldReduceMotion) return;
 
-    // Auto-advance so cards move visibly from left to right
-    const timer = window.setInterval(() => {
-      setActiveIndex((prev) => (prev - 1 + total) % total);
-    }, 2400);
+    let rafId = 0;
+    let lastTime = performance.now();
 
-    return () => window.clearInterval(timer);
-  }, [shouldReduceMotion, isPaused, total]);
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      // 1) Smoothly glide toward an explicit click/arrow target OR loop continuously left -> right
+      if (targetShiftRef.current !== null) {
+        const diff = targetShiftRef.current - shiftRef.current;
+        if (Math.abs(diff) < 0.005) {
+          shiftRef.current = ((targetShiftRef.current % total) + total) % total;
+          targetShiftRef.current = null;
+        } else {
+          shiftRef.current += diff * Math.min(1, dt * 8);
+        }
+      } else if (hoveredIndexRef.current === null) {
+        // Increasing shift increases offset -> cards flow seamlessly LEFT to RIGHT in an endless loop
+        shiftRef.current = (shiftRef.current + dt * 0.28) % total;
+      }
+
+      // 2) Smoothly animate each card's hover-to-front weight (0 -> 1)
+      let weightsChanged = false;
+      const nextWeights = hoverWeightsRef.current.map((w, idx) => {
+        const goal = hoveredIndexRef.current === idx ? 1 : 0;
+        const delta = goal - w;
+        if (Math.abs(delta) < 0.004) {
+          if (w !== goal) weightsChanged = true;
+          return goal;
+        }
+        weightsChanged = true;
+        return w + delta * Math.min(1, dt * 11);
+      });
+
+      if (weightsChanged) {
+        hoverWeightsRef.current = nextWeights;
+        setHoverWeights(nextWeights);
+      }
+
+      setShift(shiftRef.current);
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [shouldReduceMotion, total]);
+
+  const snapToIndex = (index: number) => {
+    const desired = ((-index % total) + total) % total;
+    const current = ((shiftRef.current % total) + total) % total;
+    let delta = desired - current;
+    if (delta > total / 2) delta -= total;
+    if (delta < -total / 2) delta += total;
+    targetShiftRef.current = shiftRef.current + delta;
+    if (shouldReduceMotion) {
+      shiftRef.current = desired;
+      setShift(desired);
+    }
+  };
+
+  const activeCenteredIndex =
+    Math.round(((-shift % total) + total) % total) % total;
 
   const handlePrev = () => {
-    setActiveIndex((prev) => (prev - 1 + total) % total);
+    // Move cards left -> right by bringing the previous left card to center
+    targetShiftRef.current = shiftRef.current + 1;
+    if (shouldReduceMotion) {
+      shiftRef.current = (shiftRef.current + 1) % total;
+      setShift(shiftRef.current);
+    }
   };
 
   const handleNext = () => {
-    setActiveIndex((prev) => (prev + 1) % total);
+    targetShiftRef.current = shiftRef.current - 1;
+    if (shouldReduceMotion) {
+      shiftRef.current = (shiftRef.current - 1 + total) % total;
+      setShift(shiftRef.current);
+    }
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -93,7 +167,7 @@ export function IndustriesCardCarousel() {
         outline: "none",
       }}
     >
-      {/* Subtle Organic Ambient Arcs Matching Editorial Card Stage */}
+      {/* Subtle Organic Ambient Arcs */}
       <div
         aria-hidden="true"
         style={{
@@ -172,78 +246,83 @@ export function IndustriesCardCarousel() {
         </p>
       </div>
 
-      {/* Elevated Center-Focused Card Stage */}
+      {/* Left-to-Right Looping Center-Elevated Card Stage */}
       <div
         style={{
           position: "relative",
           zIndex: 5,
           width: "100%",
-          height: isMobile ? "540px" : "555px",
+          height: isMobile ? "550px" : "570px",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
         }}
       >
         {industriesData.map((ind, index) => {
-          const offset = getCircularOffset(index, activeIndex, total);
-          const absOffset = Math.abs(offset);
-          const isCenter = offset === 0;
-          const isHovered = hoveredIndex === index;
-          const isAnyHovered = hoveredIndex !== null;
-          const isFront = isHovered || (!isAnyHovered && isCenter);
-          const isVisible = isMobile ? absOffset <= 1 : absOffset <= 2;
+          const offset = getWrappedOffset(index, shift, total);
+          const dist = Math.abs(offset);
+          const hoverBoost = hoverWeights[index] ?? 0;
 
-          const baseScale = isCenter ? 1.03 : absOffset === 1 ? 0.87 : 0.77;
-          const scale = isHovered ? 1.08 : baseScale;
-          const y = isHovered ? -14 : isCenter && !isAnyHovered ? -6 : 0;
-          const opacity = !isVisible
-            ? 0
-            : isFront
-            ? 1
-            : absOffset === 1
-            ? 0.92
-            : 0.76;
+          // Smooth bell curve peaking at center (offset = 0) so each passing card rises out forward
+          const centerFocus = Math.max(0, 1 - dist / 1.35);
+          const baseScale = 0.78 + centerFocus * 0.24;
+          const baseY = -centerFocus * 12;
+
+          // Hovering any card smoothly pops it right to the front above neighbors
+          const scale = baseScale + hoverBoost * (1.07 - baseScale);
+          const translateY = baseY + hoverBoost * (-20 - baseY);
           const x = offset * cardStep;
-          const zIndex = isHovered ? 60 : isCenter ? 30 : 20 - absOffset * 5;
+
+          // Seamless edge fade so cards entering far left and exiting far right loop invisibly
+          const maxVisibleDist = isMobile ? 1.35 : 2.65;
+          let opacity = 1;
+          if (dist > 1.7) {
+            opacity = Math.max(0, 1 - (dist - 1.7) / (maxVisibleDist - 1.7));
+          }
+          if (isMobile && dist > 1.1) {
+            opacity = Math.max(0, 1 - (dist - 1.1) / 0.35);
+          }
+          if (hoverBoost > 0.05) {
+            opacity = Math.min(1, opacity + hoverBoost);
+          }
+
+          const isCenterOrHovered = dist < 0.45 || hoverBoost > 0.3;
+          const zIndex =
+            hoverBoost > 0.15
+              ? 80 + Math.round(hoverBoost * 20)
+              : Math.round(45 - dist * 12);
 
           return (
-            <motion.article
+            <article
               key={ind.id}
-              initial={false}
-              animate={{
-                x,
-                y,
-                scale,
-                opacity,
-              }}
-              transition={
-                shouldReduceMotion
-                  ? { duration: 0 }
-                  : { type: "spring", stiffness: 220, damping: 26, mass: 0.95 }
-              }
               onMouseEnter={() => setHoveredIndex(index)}
               onMouseLeave={() =>
                 setHoveredIndex((prev) => (prev === index ? null : prev))
               }
-              onClick={() => {
-                if (!isCenter) setActiveIndex(index);
-              }}
+              onClick={() => snapToIndex(index)}
               style={{
                 position: "absolute",
                 width: `${cardWidth}px`,
                 borderRadius: "20px",
-                backgroundColor: isFront ? "#FFFFFF" : "#F5F0FF",
+                backgroundColor: isCenterOrHovered ? "#FFFFFF" : "#F8F5FF",
                 padding: "1.15rem",
-                boxShadow: isFront
-                  ? "0 34px 72px -12px rgba(12, 4, 28, 0.58), 0 0 0 2px rgba(255, 255, 255, 0.96)"
-                  : "0 16px 35px -10px rgba(15, 6, 32, 0.3)",
+                boxShadow:
+                  hoverBoost > 0.2
+                    ? "0 34px 75px -12px rgba(10, 4, 24, 0.62), 0 0 0 2px #FFFFFF"
+                    : centerFocus > 0.5
+                    ? "0 28px 65px -12px rgba(15, 6, 32, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.9)"
+                    : "0 16px 35px -10px rgba(15, 6, 32, 0.3)",
+                transform: `translate3d(${x.toFixed(1)}px, ${translateY.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`,
+                opacity: Number(opacity.toFixed(3)),
                 zIndex,
-                cursor: isCenter ? "default" : "pointer",
-                pointerEvents: isVisible ? "auto" : "none",
+                cursor: "pointer",
+                pointerEvents: opacity > 0.12 ? "auto" : "none",
                 userSelect: "none",
                 display: "flex",
                 flexDirection: "column",
                 gap: "1rem",
+                willChange: "transform, opacity",
+                transition: "box-shadow 0.2s ease, background-color 0.2s ease",
               }}
             >
               {/* Top Rounded Visual Frame */}
@@ -366,7 +445,7 @@ export function IndustriesCardCarousel() {
                       gap: "0.45rem",
                       padding: "0.58rem 1rem",
                       borderRadius: "8px",
-                      backgroundColor: isFront ? "#9E1232" : "#101D35",
+                      backgroundColor: isCenterOrHovered ? "#9E1232" : "#101D35",
                       color: "#FFFFFF",
                       fontSize: "0.83rem",
                       fontWeight: 600,
@@ -379,15 +458,13 @@ export function IndustriesCardCarousel() {
                   </Link>
                 </div>
               </div>
-            </motion.article>
+            </article>
           );
         })}
       </div>
 
       {/* Navigation Arrows & Dot Indicators */}
       <div
-        onMouseEnter={() => setIsControlsHovered(true)}
-        onMouseLeave={() => setIsControlsHovered(false)}
         style={{
           position: "relative",
           zIndex: 10,
@@ -395,7 +472,7 @@ export function IndustriesCardCarousel() {
           alignItems: "center",
           justifyContent: "center",
           gap: "1rem",
-          marginTop: "1.75rem",
+          marginTop: "1.5rem",
         }}
       >
         <button
@@ -421,12 +498,12 @@ export function IndustriesCardCarousel() {
 
         <div style={{ display: "flex", alignItems: "center", gap: "0.45rem" }}>
           {industriesData.map((ind, idx) => {
-            const active = idx === activeIndex;
+            const active = idx === activeCenteredIndex;
             return (
               <button
                 key={ind.id}
                 type="button"
-                onClick={() => setActiveIndex(idx)}
+                onClick={() => snapToIndex(idx)}
                 aria-label={`Show ${ind.name}`}
                 style={{
                   width: active ? "24px" : "8px",
