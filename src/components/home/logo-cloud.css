@@ -1,0 +1,58 @@
+@property --mx{syntax:"<length-percentage>";inherits:true;initial-value:50%}
+@property --my{syntax:"<length-percentage>";inherits:true;initial-value:50%}
+
+/* Self-contained: works on the About page and anywhere else */
+.lc-sec{--ink:#0B1020;--ink-2:#4A5468;--line:rgba(11,16,32,.14);
+  background:#fff;color:var(--ink);border-bottom:1px solid var(--line);
+  font-family:var(--font-body),system-ui,sans-serif;
+  padding-top:clamp(3.5rem,7vw,6rem);padding-bottom:clamp(3.5rem,7vw,6rem)}
+.lc-sec *{box-sizing:border-box}
+.lc-sec h2,.lc-sec p{margin:0}
+.lc-pad{padding-left:clamp(1rem,3vw,2rem);padding-right:clamp(1rem,3vw,2rem)}
+.lc-kicker{font-size:.95rem;font-weight:600;color:var(--ink-2);margin-bottom:1.1rem}
+.lc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem 3rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.lc-title{font-family:var(--font-display),system-ui,sans-serif;font-weight:800;letter-spacing:-0.035em;font-size:clamp(1.9rem,3.6vw,3rem);line-height:1.05;max-width:20ch}
+.lc-meta{color:var(--ink-2);line-height:1.65;max-width:38ch}
+
+/* The board */
+.lc-board{--mx:50%;--my:50%;position:relative;border:1px solid var(--ink);border-radius:10px;overflow:hidden;background:var(--line);animation:lc-sweep 18s ease-in-out infinite alternate}
+.lc-board.is-hover{animation:none}
+@keyframes lc-sweep{
+  0%{--mx:8%;--my:20%}
+  25%{--mx:34%;--my:82%}
+  50%{--mx:60%;--my:25%}
+  75%{--mx:84%;--my:78%}
+  100%{--mx:94%;--my:30%}
+}
+.lc-board::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle 230px at var(--mx) var(--my),rgba(237,25,24,.08),transparent 70%)}
+
+.lc-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:1px}
+.lc-cell{position:relative;height:clamp(96px,10vw,132px);background:#fff}
+.lc-mark{position:absolute;inset:1rem 1.5rem;display:grid;place-items:center}
+.lc-fallback{font-family:var(--font-display),system-ui,sans-serif;font-weight:700;font-size:1rem;text-align:center;color:var(--ink)}
+
+/* Base layer is muted */
+.lc-grid:not(.lc-color) .lc-mark{filter:grayscale(1) contrast(.9);opacity:.5}
+
+/* Colour layer sits on top, masked to a circle that follows the cursor */
+.lc-color{position:absolute;inset:0;background:transparent;pointer-events:none;
+  -webkit-mask-image:radial-gradient(circle 200px at var(--mx) var(--my),#000 0%,#000 35%,transparent 100%);
+  mask-image:radial-gradient(circle 200px at var(--mx) var(--my),#000 0%,#000 35%,transparent 100%)}
+.lc-color .lc-cell{background:transparent}
+.lc-color .lc-cell::before{content:"";position:absolute;inset:0;background:#fff}
+.lc-color .lc-mark{z-index:1}
+
+.lc-foot{margin-top:1.5rem;color:var(--ink-2);font-size:.95rem}
+
+@media (max-width:900px){
+  .lc-grid{grid-template-columns:repeat(3,1fr)}
+  .lc-cell{height:92px}
+  .lc-mark{inset:.9rem 1rem}
+}
+/* Touch devices and reduced motion: no cursor, so show every logo in colour */
+@media (hover:none),(prefers-reduced-motion:reduce){
+  .lc-board{animation:none}
+  .lc-board::after{display:none}
+  .lc-color{display:none}
+  .lc-grid:not(.lc-color) .lc-mark{filter:none;opacity:1}
+}
