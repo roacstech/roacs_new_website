@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/common/Container";
 import { Button } from "@/components/common/Button";
 import { ProductsHero } from "@/components/products/ProductsHero";
+import { ProductsWaveBanner } from "@/components/products/ProductsWaveBanner";
 import { ProductsCatalogView } from "@/components/products/ProductsCatalogView";
 import { constructMetadata } from "@/lib/metadata";
 
@@ -18,6 +19,9 @@ export default function ProductsOverviewPage() {
     <div>
       {/* Full-Bleed Architectural Hero matching MaterialHero */}
       <ProductsHero />
+
+      {/* Moving Wave Editorial Showcase Band */}
+      <ProductsWaveBanner />
 
       {/* Catalog Grid */}
       <section className="material-modules-section" id="product-suite">
