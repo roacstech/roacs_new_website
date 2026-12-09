@@ -117,7 +117,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div style={{ backgroundColor: "#FFFFFF", minHeight: "100vh" }}>
+    <div style={{ backgroundColor: "#F7F7F7", minHeight: "100vh" }}>
       <HomeSmoothScroll />
       <style>{`
         .contact-overlapping-section {
@@ -129,7 +129,7 @@ export default function ContactPage() {
         .contact-band-light-bg {
           grid-column: 1 / -1;
           grid-row: 1;
-          background-color: #FFFFFF;
+          background-color: #F7F7F7;
           border-bottom: 1px solid #E2E8F0;
           z-index: 0;
         }
@@ -143,14 +143,14 @@ export default function ContactPage() {
           grid-column: 1;
           grid-row: 1;
           z-index: 1;
-          padding: calc(76px + 2.5rem) 1.25rem 2.25rem;
+          padding: 2.5rem 1.25rem 2.25rem;
         }
         .contact-form-cell {
           grid-column: 1;
           grid-row: 2;
           z-index: 2;
           padding: 1.5rem 1.25rem 2.5rem;
-          background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 32%, #0B1424 32.1%, #0B1424 100%);
+          background: linear-gradient(180deg, #F7F7F7 0%, #F7F7F7 32%, #0B1424 32.1%, #0B1424 100%);
         }
         .contact-info-cell {
           grid-column: 1;
@@ -162,7 +162,7 @@ export default function ContactPage() {
           .contact-overlapping-section {
             grid-template-columns:
               minmax(1.5rem, 1fr)
-              minmax(0, 500px)
+              minmax(0, 520px)
               clamp(2rem, 5vw, 5.5rem)
               minmax(0, 680px)
               minmax(1.5rem, 1fr);
@@ -179,26 +179,26 @@ export default function ContactPage() {
           .contact-hero-cell {
             grid-column: 2;
             grid-row: 1;
-            padding: calc(76px + 4.5rem) 0 4rem;
-            align-self: end;
+            padding: 3.75rem 0 3.75rem;
+            align-self: center;
           }
           .contact-info-cell {
             grid-column: 2;
             grid-row: 2;
-            padding: 4.25rem 0 5rem;
+            padding: 4rem 0 4.75rem;
             align-self: start;
           }
           .contact-form-cell {
             grid-column: 4;
             grid-row: 1 / 3;
-            padding: calc(76px + 3rem) 0 4.75rem;
+            padding: 3rem 0 4.5rem;
             background: transparent;
             align-self: start;
           }
         }
         .contact-form-card {
-          background-color: #F3F5F7;
-          border: 1px solid #E2E8F0;
+          background-color: #EEF2F7;
+          border: 1px solid #DCE3EC;
           border-radius: 14px;
           padding: clamp(1.75rem, 3.2vw, 2.75rem) clamp(1.35rem, 3vw, 2.5rem);
           box-shadow: 0 24px 60px rgba(11, 20, 36, 0.16);
@@ -259,9 +259,49 @@ export default function ContactPage() {
         }
       `}</style>
 
+      {/* Top Architectural "GET IN TOUCH" Hero */}
+      <section
+        style={{
+          borderBottom: "1px solid #E2E8F0",
+          backgroundColor: "#F7F7F7",
+        }}
+      >
+        <div
+          style={{
+            maxWidth: "1440px",
+            margin: "0 auto",
+            paddingTop: "calc(76px + clamp(2.5rem, 5vh, 4rem))",
+            paddingBottom: "clamp(2.5rem, 5vh, 4rem)",
+            paddingLeft: "clamp(1.25rem, 3vw, 2.5rem)",
+            paddingRight: "clamp(1.25rem, 3vw, 2.5rem)",
+            borderLeft: "1px solid #E2E8F0",
+            borderRight: "1px solid #E2E8F0",
+            textAlign: "center",
+          }}
+        >
+          <motion.h1
+            initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 36 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.08, ease: AOS_EASE }}
+            style={{
+              fontFamily: '"Plus Jakarta Sans", var(--font-heading), sans-serif',
+              fontSize: "clamp(3.2rem, 9.5vw, 8.2rem)",
+              fontWeight: 600,
+              lineHeight: 0.98,
+              letterSpacing: "-0.025em",
+              color: "#18181B",
+              textTransform: "uppercase",
+              margin: 0,
+            }}
+          >
+            GET IN TOUCH
+          </motion.h1>
+        </div>
+      </section>
+
       {/* Two-Band Split Layout with Overlapping Floating Contact Form */}
       <section
-        aria-label="Contact Us and Contact Form"
+        aria-label="Conversation Scope, Contact Info, and Contact Form"
         className="contact-overlapping-section"
       >
         {/* Full-bleed Light Upper Band Backdrop */}
@@ -270,75 +310,68 @@ export default function ContactPage() {
         {/* Full-bleed Deep Roacs Navy Lower Band Backdrop */}
         <div className="contact-band-dark-bg" aria-hidden="true" />
 
-        {/* Row 1 Left: Contact Us Hero Copy */}
+        {/* Row 1 Left: Bold Stacked Editorial Headline */}
         <motion.div
-          initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: AOS_EASE }}
+          initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 32 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "0px 0px -60px 0px" }}
+          transition={{ duration: 0.85, delay: 0.06, ease: AOS_EASE }}
           className="contact-hero-cell"
         >
-          <span
-            style={{
-              display: "inline-block",
-              fontSize: "0.78rem",
-              fontWeight: 700,
-              letterSpacing: "0.14em",
-              textTransform: "uppercase",
-              color: "#ED1918",
-              marginBottom: "0.85rem",
-            }}
-          >
-            Get In Touch
-          </span>
-
-          <h1
+          <h2
             style={{
               fontFamily: '"Plus Jakarta Sans", var(--font-heading), sans-serif',
-              fontSize: "clamp(2.65rem, 4.6vw, 4.1rem)",
+              fontSize: "clamp(2.1rem, 3.6vw, 3.25rem)",
               fontWeight: 700,
-              lineHeight: 1.05,
-              letterSpacing: "-0.03em",
+              lineHeight: 1.06,
+              letterSpacing: "-0.02em",
               color: "#101D35",
-              margin: "0 0 1.25rem",
+              textTransform: "uppercase",
+              margin: "0 0 1.35rem",
             }}
           >
-            Contact Us
-          </h1>
-
+            THE BEST WORK
+            <br />
+            STARTS WITH A
+            <br />
+            REAL
+            <br />
+            CONVERSATION
+          </h2>
           <p
             style={{
               fontSize: "1.02rem",
-              lineHeight: 1.7,
+              lineHeight: 1.65,
               color: "#475569",
               maxWidth: "46ch",
               margin: 0,
             }}
           >
-            We&apos;re looking forward to connecting and would love to show you how Roacs engineering, AI vision, and enterprise platforms power modern operations. Share your goals below to reach our team directly.
+            Every engagement starts with a scoping conversation, not a guess. Tell us where you are, and we&apos;ll map the route — usually within 24 hours.
           </p>
         </motion.div>
 
-        {/* Right Column (Spans Row 1 White Band into Row 2 Dark Navy Band): Contact Form Card */}
+        {/* Right Column (Spans Row 1 Light Band down into Row 2 Dark Navy Band): Contact Form Card */}
         <motion.div
           initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 32 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.85, delay: 0.08, ease: AOS_EASE }}
+          transition={{ duration: 0.85, delay: 0.1, ease: AOS_EASE }}
           className="contact-form-cell"
         >
           <div className="contact-form-card">
-            <h2
+            <h3
               style={{
                 fontFamily: '"Plus Jakarta Sans", var(--font-heading), sans-serif',
-                fontSize: "clamp(1.5rem, 2.2vw, 2rem)",
+                fontSize: "clamp(1.45rem, 2.1vw, 1.9rem)",
                 fontWeight: 700,
                 letterSpacing: "-0.02em",
                 color: "#101D35",
                 textAlign: "center",
-                margin: "0 0 1.75rem",
+                margin: "0 0 1.65rem",
               }}
             >
               Contact Form
-            </h2>
+            </h3>
 
             {submitted ? (
               <div
@@ -355,7 +388,7 @@ export default function ContactPage() {
                   color="#10B981"
                   style={{ margin: "0 auto 1rem" }}
                 />
-                <h3
+                <h4
                   style={{
                     fontSize: "1.25rem",
                     fontWeight: 700,
@@ -364,7 +397,7 @@ export default function ContactPage() {
                   }}
                 >
                   Inquiry Prepared Successfully
-                </h3>
+                </h4>
                 <p
                   style={{
                     color: "#475569",
