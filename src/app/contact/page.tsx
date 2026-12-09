@@ -167,11 +167,11 @@ export default function ContactPage() {
         @media (min-width: 1024px) {
           .contact-overlapping-section {
             grid-template-columns:
-              minmax(1.5rem, 1fr)
-              minmax(0, 520px)
-              clamp(2rem, 5vw, 5.5rem)
-              minmax(0, 680px)
-              minmax(1.5rem, 1fr);
+              minmax(clamp(1.5rem, 4vw, 3.5rem), 1fr)
+              minmax(0, 540px)
+              clamp(2.5rem, 4.5vw, 4.5rem)
+              minmax(0, 660px)
+              minmax(clamp(1.5rem, 4vw, 3.5rem), 1fr);
             grid-template-rows: auto auto auto;
           }
           .contact-band-light-bg {
@@ -189,19 +189,19 @@ export default function ContactPage() {
           .contact-hero-cell {
             grid-column: 2;
             grid-row: 2;
-            padding: 3.75rem 0 4rem;
-            align-self: center;
+            padding: 3.25rem 0 3.75rem;
+            align-self: start;
           }
           .contact-info-cell {
             grid-column: 2;
             grid-row: 3;
-            padding: 4rem 0 4.75rem;
+            padding: 3.75rem 0 4.5rem;
             align-self: start;
           }
           .contact-form-cell {
             grid-column: 4;
             grid-row: 2 / 4;
-            padding: 3rem 0 4.5rem;
+            padding: 3.25rem 0 4.5rem;
             background: transparent;
             align-self: start;
           }
@@ -307,14 +307,11 @@ export default function ContactPage() {
         <div className="contact-top-banner-cell">
           <div
             style={{
-              maxWidth: "1440px",
-              margin: "0 auto",
-              paddingTop: "calc(76px + clamp(2.5rem, 5vh, 4rem))",
-              paddingBottom: "clamp(2.5rem, 5vh, 4rem)",
+              width: "100%",
+              paddingTop: "calc(76px + clamp(1.75rem, 3.5vh, 2.75rem))",
+              paddingBottom: "clamp(1.75rem, 3.5vh, 2.75rem)",
               paddingLeft: "clamp(1.25rem, 3vw, 2.5rem)",
               paddingRight: "clamp(1.25rem, 3vw, 2.5rem)",
-              borderLeft: "1px solid rgba(16, 29, 53, 0.12)",
-              borderRight: "1px solid rgba(16, 29, 53, 0.12)",
               textAlign: "center",
             }}
           >
@@ -324,7 +321,7 @@ export default function ContactPage() {
               transition={{ duration: 0.9, delay: 0.08, ease: AOS_EASE }}
               style={{
                 fontFamily: '"Plus Jakarta Sans", var(--font-heading), sans-serif',
-                fontSize: "clamp(3.2rem, 9.5vw, 8.2rem)",
+                fontSize: "clamp(3rem, 8.5vw, 7.25rem)",
                 fontWeight: 600,
                 lineHeight: 0.98,
                 letterSpacing: "-0.025em",
@@ -349,20 +346,18 @@ export default function ContactPage() {
           <h2
             style={{
               fontFamily: '"Plus Jakarta Sans", var(--font-heading), sans-serif',
-              fontSize: "clamp(2.1rem, 3.6vw, 3.25rem)",
+              fontSize: "clamp(2.05rem, 3.3vw, 3.05rem)",
               fontWeight: 700,
-              lineHeight: 1.06,
+              lineHeight: 1.08,
               letterSpacing: "-0.02em",
               color: "#101D35",
               textTransform: "uppercase",
-              margin: "0 0 1.35rem",
+              margin: "0 0 1.25rem",
             }}
           >
             THE BEST WORK
             <br />
-            STARTS WITH A
-            <br />
-            REAL
+            STARTS WITH A REAL
             <br />
             CONVERSATION
           </h2>
@@ -371,7 +366,7 @@ export default function ContactPage() {
               fontSize: "1.02rem",
               lineHeight: 1.65,
               color: "#1E293B",
-              maxWidth: "46ch",
+              maxWidth: "48ch",
               margin: 0,
               fontWeight: 500,
             }}
