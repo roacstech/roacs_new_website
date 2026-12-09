@@ -171,7 +171,7 @@ export function ProductsWaveBanner() {
               flexWrap: "wrap",
             }}
           >
-            <h2
+            <h1
               className="wave-banner-shimmer-text"
               style={{
                 fontFamily: "var(--font-heading), sans-serif",
@@ -187,7 +187,7 @@ export function ProductsWaveBanner() {
               Intelligent platforms built
               <br />
               for modern enterprises
-            </h2>
+            </h1>
 
             {!shouldReduceMotion && (
               <button

@@ -2,7 +2,6 @@ import { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/common/Container";
 import { Button } from "@/components/common/Button";
-import { ProductsHero } from "@/components/products/ProductsHero";
 import { ProductsWaveBanner } from "@/components/products/ProductsWaveBanner";
 import { ProductsCatalogView } from "@/components/products/ProductsCatalogView";
 import { constructMetadata } from "@/lib/metadata";
@@ -17,10 +16,7 @@ export const metadata: Metadata = constructMetadata({
 export default function ProductsOverviewPage() {
   return (
     <div>
-      {/* Full-Bleed Architectural Hero matching MaterialHero */}
-      <ProductsHero />
-
-      {/* Moving Wave Editorial Showcase Band */}
+      {/* Moving Wave Editorial Hero Band */}
       <ProductsWaveBanner />
 
       {/* Catalog Grid */}
