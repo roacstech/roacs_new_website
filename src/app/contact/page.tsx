@@ -69,7 +69,6 @@ export default function ContactPage() {
     region: "",
     organization: "",
     comments: "",
-    subscribe: false,
   });
 
   const [submitted, setSubmitted] = useState(false);
@@ -107,8 +106,7 @@ export default function ContactPage() {
         `Organization: ${formData.organization || "N/A"}\n` +
         `Phone Number: ${formData.phone || "N/A"}\n` +
         `Region: ${formData.region || "N/A"}\n` +
-        `Area of Interest: ${formData.interest}\n` +
-        `Product Updates Opt-in: ${formData.subscribe ? "Yes" : "No"}\n\n` +
+        `Area of Interest: ${formData.interest}\n\n` +
         `Project Details:\n${formData.comments}`
     );
 
@@ -635,28 +633,6 @@ export default function ContactPage() {
                     style={{ resize: "vertical" }}
                   />
                 </div>
-
-                <label
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "0.55rem",
-                    fontSize: "0.82rem",
-                    color: "#475569",
-                    cursor: "pointer",
-                    marginTop: "0.15rem",
-                  }}
-                >
-                  <input
-                    type="checkbox"
-                    checked={formData.subscribe}
-                    onChange={(e) =>
-                      setFormData({ ...formData, subscribe: e.target.checked })
-                    }
-                    style={{ accentColor: "#ED1918", width: "15px", height: "15px" }}
-                  />
-                  <span>Subscribe to Roacs engineering insights and product updates</span>
-                </label>
 
                 <div
                   style={{
