@@ -19,13 +19,39 @@ export default function ProductsOverviewPage() {
       {/* Moving Wave Editorial Hero Band */}
       <ProductsWaveBanner />
 
-      {/* Catalog Grid */}
-      <section className="material-modules-section" id="product-suite">
+      {/* Color-Block Product Mosaic Grid */}
+      <section
+        id="product-suite"
+        style={{
+          backgroundColor: "#F3F4F6",
+          paddingTop: "clamp(3.75rem, 6vw, 5rem)",
+          paddingBottom: "clamp(4.25rem, 7vw, 5.75rem)",
+        }}
+      >
         <Container wide>
-          <div style={{ textAlign: "center", maxWidth: "700px", margin: "0 auto 2.5rem" }}>
-            <h2 className="material-modules-title">Six Specialized Software &amp; AI Platforms</h2>
-            <p className="material-modules-subtitle">
-              From industrial resource operations and workforce workflows to AI-guided wellness and computer vision systems.
+          <div style={{ textAlign: "center", maxWidth: "860px", margin: "0 auto 2.75rem" }}>
+            <h2
+              style={{
+                fontFamily: "var(--font-heading), sans-serif",
+                fontSize: "clamp(1.85rem, 3.3vw, 2.55rem)",
+                fontWeight: 800,
+                color: "#091E42",
+                letterSpacing: "-0.02em",
+                lineHeight: 1.2,
+                margin: "0 0 0.75rem 0",
+              }}
+            >
+              Six Specialized Software &amp; AI Platforms
+            </h2>
+            <p
+              style={{
+                fontSize: "clamp(0.95rem, 1.15vw, 1.04rem)",
+                color: "#475569",
+                lineHeight: 1.6,
+                margin: 0,
+              }}
+            >
+              Creating business value at the intersection of enterprise workflows and modern AI engineering.
             </p>
           </div>
 
