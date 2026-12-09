@@ -158,7 +158,7 @@ export function ProductsWaveBanner() {
       lastTime = now;
 
       if (isPlayingRef.current) {
-        timeRef.current += dt * 1.15;
+        timeRef.current += dt * 0.35;
         drawFrame(timeRef.current);
       }
 
