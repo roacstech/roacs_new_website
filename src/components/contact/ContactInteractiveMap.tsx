@@ -108,21 +108,21 @@ export function ContactInteractiveMap() {
       style={{
         width: "100%",
         backgroundColor: "#FFFFFF",
-        padding: "clamp(2rem, 4vw, 3.5rem) 0",
+        padding: "clamp(1.25rem, 2.5vw, 2rem) 0 clamp(1.5rem, 3vw, 2.25rem)",
         position: "relative",
         overflow: "hidden",
       }}
     >
       <div
         style={{
-          maxWidth: "1360px",
+          maxWidth: "1200px",
           margin: "0 auto",
-          padding: "0 clamp(1rem, 3vw, 2.5rem)",
+          padding: "0 clamp(1rem, 3vw, 2rem)",
           position: "relative",
         }}
       >
         {/* Crisp SVG Vector World Map */}
-        <div style={{ position: "relative", width: "100%" }}>
+        <div style={{ position: "relative", width: "100%", maxWidth: "960px", margin: "0 auto" }}>
           <svg
             viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}
             style={{
@@ -306,7 +306,7 @@ export function ContactInteractiveMap() {
             flexWrap: "wrap",
             justifyContent: "center",
             gap: "10px",
-            marginTop: "1.25rem",
+            marginTop: "0.75rem",
           }}
         >
           {OFFICES.map((office) => {
