@@ -141,13 +141,13 @@ export function ProductsWaveBanner() {
         }
       }
 
-      // Gentle top edge feathering so waves remain visible right up to the top
+      // Subtle edge blending without a harsh black strip
       ctx.globalCompositeOperation = "source-over";
-      const topFade = ctx.createLinearGradient(0, 0, 0, h * 0.1);
-      topFade.addColorStop(0, "rgba(0, 0, 0, 0.55)");
-      topFade.addColorStop(1, "rgba(0, 0, 0, 0)");
+      const topFade = ctx.createLinearGradient(0, 0, 0, h * 0.08);
+      topFade.addColorStop(0, "rgba(11, 7, 36, 0.35)");
+      topFade.addColorStop(1, "rgba(11, 7, 36, 0)");
       ctx.fillStyle = topFade;
-      ctx.fillRect(0, 0, w, h * 0.1);
+      ctx.fillRect(0, 0, w, h * 0.08);
     };
 
     resize();
@@ -178,8 +178,8 @@ export function ProductsWaveBanner() {
     <section
       aria-label="Roacs AI & Platform Engineering Highlight"
       style={{
-        backgroundColor: "#000000",
-        color: "#FFFFFF",
+        backgroundColor: "#FFFFFF",
+        color: "#101D35",
         position: "relative",
         overflow: "hidden",
         minHeight: "calc(100svh - 70px)",
@@ -187,10 +187,10 @@ export function ProductsWaveBanner() {
         flexDirection: "column",
       }}
     >
-      {/* Top Solid Black Band with Periwinkle-Indigo Headline + Play/Pause Toggle */}
+      {/* Top White Editorial Header Band with Animated Gradient Headline + Play/Pause Toggle */}
       <div
         style={{
-          backgroundColor: "#000000",
+          background: "radial-gradient(ellipse at top right, #F1F5FF 0%, #FFFFFF 62%)",
           paddingTop: "clamp(3rem, 5.5vw, 4.75rem)",
           paddingBottom: "clamp(2.25rem, 4vw, 3.25rem)",
           position: "relative",
@@ -234,9 +234,9 @@ export function ProductsWaveBanner() {
                   width: "38px",
                   height: "38px",
                   borderRadius: "9999px",
-                  border: "1px solid rgba(255, 255, 255, 0.22)",
-                  backgroundColor: "rgba(255, 255, 255, 0.06)",
-                  color: "#FFFFFF",
+                  border: "1px solid rgba(16, 29, 53, 0.22)",
+                  backgroundColor: "rgba(16, 29, 53, 0.05)",
+                  color: "#101D35",
                   display: "inline-flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -322,13 +322,13 @@ export function ProductsWaveBanner() {
         .wave-banner-shimmer-text {
           background-image: linear-gradient(
             90deg,
-            #7E88B5 0%,
-            #7E88B5 26%,
-            #A5B4FC 38%,
-            #F0ABFC 48%,
-            #93C5FD 58%,
-            #7E88B5 72%,
-            #7E88B5 100%
+            #101D35 0%,
+            #101D35 26%,
+            #4338CA 38%,
+            #9E1232 48%,
+            #2563EB 58%,
+            #101D35 72%,
+            #101D35 100%
           );
           background-size: 240% 100%;
           background-clip: text;
