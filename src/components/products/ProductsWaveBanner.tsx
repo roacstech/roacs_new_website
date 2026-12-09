@@ -288,19 +288,19 @@ export function ProductsWaveBanner() {
           background-image: linear-gradient(
             90deg,
             #7E88B5 0%,
-            #7E88B5 32%,
-            #C4B5FD 44%,
-            #E5B8F4 50%,
-            #9CC5FD 56%,
-            #7E88B5 68%,
+            #7E88B5 26%,
+            #A5B4FC 38%,
+            #F0ABFC 48%,
+            #93C5FD 58%,
+            #7E88B5 72%,
             #7E88B5 100%
           );
-          background-size: 280% 100%;
+          background-size: 240% 100%;
           background-clip: text;
           -webkit-background-clip: text;
           color: transparent;
           -webkit-text-fill-color: transparent;
-          animation: waveTextColorShift 14s ease-in-out infinite;
+          animation: waveTextColorShift 4.5s ease-in-out infinite;
         }
         @keyframes waveTextColorShift {
           0% {
