@@ -3,8 +3,8 @@ export type ProductIconName =
   | "calendar-check"
   | "wrench"
   | "activity"
-  | "sparkles"
-  | "cpu";
+  | "shield-check"
+  | "scan-eye";
 
 export interface ProductModule {
   id: string;
@@ -43,126 +43,126 @@ export interface ProductItem {
 
 export const productsData: ProductItem[] = [
   {
-    slug: "ai-knowledge-copilot",
-    name: "Roacs AI Knowledge Copilot",
-    shortName: "AI Knowledge Copilot",
-    href: "/products/ai-knowledge-copilot",
-    category: "Enterprise Generative AI",
-    tagline: "Private RAG assistants & enterprise LLM workflows",
+    slug: "ehs",
+    name: "EHS — Environmental, Health & Safety",
+    shortName: "EHS",
+    href: "/products/ehs",
+    category: "Industrial Safety & Compliance AI",
+    tagline: "AI hazard monitoring, permits, audits & safety compliance",
     shortDescription:
-      "Deploy private, source-cited AI assistants over internal SOPs, engineering docs, contracts, and ERP records with strict role-based security.",
+      "Digitize workplace safety inspections, incident investigations, permit-to-work approvals, environmental telemetry, and OSHA/ISO compliance audits.",
     overview:
-      "Turn fragmented PDFs, wikis, tickets, and databases into instant, verifiable answers. Roacs AI Knowledge Copilot delivers enterprise-grade Retrieval-Augmented Generation (RAG) with zero data leakage, granular permissions, and automated workflow agents.",
-    icon: "sparkles",
-    badge: "Private Enterprise LLM",
-    heroHeadline: "PRIVATE ENTERPRISE AI COPILOT & RAG ENGINE",
+      "Roacs EHS unifies environmental, health, and workplace safety governance across plants, construction sites, and warehouses. Automate hazard reporting, digital work permits, corrective and preventive actions (CAPA), and AI-assisted risk scoring inside one real-time compliance hub.",
+    icon: "shield-check",
+    badge: "Enterprise Safety & Compliance AI",
+    heroHeadline: "AI-DRIVEN ENVIRONMENTAL, HEALTH & SAFETY (EHS)",
     heroSubtitle:
-      "Empower teams with instant source-cited answers across SOPs, engineering wikis, and operational databases inside your private cloud boundary.",
-    heroImage: "/images/products/ai-copilot-hero.jpg",
+      "Eliminate workplace blind spots with automated incident reporting, digital permit-to-work workflows, safety audits, and predictive risk governance.",
+    heroImage: "/images/products/ehs-hero.jpg",
     accentColor: "#ED1918",
     metrics: [
-      { label: "Knowledge Lookup", value: "8x Faster", detail: "Instant cited answers vs manual search" },
-      { label: "Citation Precision", value: "97.6%", detail: "Strict grounded retrieval with page links" },
-      { label: "Data Isolation", value: "100%", detail: "Zero external model training on your data" },
+      { label: "Incident Reduction", value: "-62%", detail: "Proactive hazard & near-miss resolution" },
+      { label: "Audit Readiness", value: "100%", detail: "ISO 45001, ISO 14001 & OSHA logs" },
+      { label: "Permit Turnaround", value: "4x Faster", detail: "Mobile digital LOTO & hot-work sign-off" },
     ],
     modules: [
       {
-        id: "grounded-rag-search",
-        title: "Grounded Multi-Document RAG Search",
+        id: "incident-hazard-mgmt",
+        title: "Incident, Near-Miss & CAPA Tracking",
         description:
-          "Indexes PDFs, Confluence pages, spreadsheets, and SOP manuals with hybrid vector + keyword retrieval and exact source citations.",
-        highlights: ["Hybrid semantic search", "Inline document citations", "Multi-format ingestion"],
+          "Capture site incidents and near-misses via mobile photo logs with automated root-cause analysis and corrective action closure workflows.",
+        highlights: ["Mobile hazard capture", "Root-cause templates", "CAPA SLA escalations"],
       },
       {
-        id: "role-governed-access",
-        title: "Permission-Aware AI Guardrails",
+        id: "digital-permit-to-work",
+        title: "Digital Permit-to-Work & LOTO",
         description:
-          "Mirrors your SSO and department ACLs so employees only retrieve insights from documents they are authorized to view.",
-        highlights: ["SSO / RBAC enforcement", "PII redaction filters", "Full prompt audit trails"],
+          "Standardize confined space, hot work, electrical LOTO, and height clearances with multi-level digital checklists and hazard validations.",
+        highlights: ["Conflict zone checks", "Contractor sign-offs", "QR permit verification"],
       },
       {
-        id: "workflow-ai-agents",
-        title: "Automated Triage & Summarization Agents",
+        id: "safety-inspections-audits",
+        title: "AI-Assisted Safety Audits & Inspections",
         description:
-          "Generate meeting briefs, RFP first drafts, support ticket resolutions, and compliance checklists automatically.",
-        highlights: ["RFP & proposal drafting", "Ticket auto-routing", "Executive digest reports"],
+          "Schedule recurring walkthrough checklists across facilities and turn non-conformities directly into tracked remediation tickets.",
+        highlights: ["Custom checklist builder", "Risk score heatmaps", "One-click audit reports"],
       },
       {
-        id: "flexible-model-router",
-        title: "Multi-Model Cloud & On-Prem Router",
+        id: "environmental-compliance",
+        title: "Environmental Telemetry & Sustainability",
         description:
-          "Route tasks intelligently across Gemini, OpenAI, Anthropic, or private VPC-hosted open weights based on latency and cost.",
-        highlights: ["Model fallback routing", "Token & cost budgets", "Private VPC deployment"],
+          "Monitor air emissions, waste disposal manifests, water usage, and energy thresholds against regulatory compliance limits.",
+        highlights: ["Threshold alert rules", "ESG regulatory exports", "Sensor & manual logs"],
       },
     ],
     keyBenefits: [
-      "Cuts employee onboarding and SOP lookup times from hours to seconds",
-      "Prevents hallucinated answers by enforcing verifiable inline source citations",
-      "Connects directly with Slack, Teams, CRM, and internal ticketing queues",
+      "Replaces paper safety checklists and scattered incident spreadsheets across sites",
+      "Prevents recurring workplace injuries through closed-loop CAPA accountability",
+      "Generates regulator-ready OSHA and ISO audit trails in seconds",
     ],
-    integrations: ["Google Workspace & SharePoint", "Slack & MS Teams", "PostgreSQL / pgvector", "SSO / SAML 2.0"],
-    idealFor: ["Enterprise Operations", "Engineering & Support Teams", "Legal & Compliance", "Consulting & Finance"],
+    integrations: ["Roacs PPE Detection", "IoT Environmental Sensors", "HRMS & Access Control", "SSO / Active Directory"],
+    idealFor: ["Manufacturing Plants", "Construction & EPC", "Oil, Gas & Energy", "Warehouses & Logistics"],
   },
   {
-    slug: "vision-predictive-ai",
-    name: "Vision & Predictive Analytics AI",
-    shortName: "Vision & Predictive AI",
-    href: "/products/vision-predictive-ai",
-    category: "Computer Vision & ML",
-    tagline: "Real-time inspection AI, safety alerts & demand forecasting",
+    slug: "ppe-detection",
+    name: "AI PPE Detection System",
+    shortName: "PPE Detection",
+    href: "/products/ppe-detection",
+    category: "Computer Vision Safety AI",
+    tagline: "Real-time AI detection for helmets, vests, gloves & zones",
     shortDescription:
-      "Automate visual quality inspection, workplace PPE safety monitoring, telemetry anomaly detection, and demand forecasting with custom ML.",
+      "Real-time computer-vision monitoring across site cameras to detect missing helmets, safety vests, goggles, gloves, and restricted-zone breaches.",
     overview:
-      "Bring real-time visual intelligence and predictive machine learning directly to your operations floor and cloud streams. Detect manufacturing defects, monitor safety compliance, and forecast equipment failures or inventory surges before disruptions happen.",
-    icon: "cpu",
-    badge: "Industrial Vision & ML",
-    heroHeadline: "REAL-TIME COMPUTER VISION & PREDICTIVE AI",
+      "Roacs AI PPE Detection transforms existing CCTV and edge camera feeds into continuous workplace safety guardians. Automatically verify hard hats, high-visibility vests, eye protection, gloves, safety boots, and restricted danger-zone boundaries in real time.",
+    icon: "scan-eye",
+    badge: "Computer Vision Safety AI",
+    heroHeadline: "REAL-TIME AI PPE DETECTION & ZONE SAFETY",
     heroSubtitle:
-      "Automate quality inspection, safety hazard detection, and operational forecasting across cameras, sensors, and enterprise telemetry streams.",
-    heroImage: "/images/products/vision-analytics-hero.jpg",
+      "Detect missing hard hats, vests, gloves, and restricted-zone entries automatically across live camera streams with instant supervisor alerts.",
+    heroImage: "/images/products/ppe-detection-hero.jpg",
     accentColor: "#9E1232",
     metrics: [
-      { label: "Defect Catch Rate", value: "99.3%", detail: "Sub-second line inspection inference" },
-      { label: "Safety Incidents", value: "-58%", detail: "Automated PPE & zone breach alerts" },
-      { label: "Forecast Lift", value: "+34%", detail: "ML demand & maintenance modeling" },
+      { label: "Detection Accuracy", value: "99.1%", detail: "Multi-class helmet, vest & gear inference" },
+      { label: "PPE Violations", value: "-74%", detail: "Real-time gate & floor compliance nudges" },
+      { label: "Inference Latency", value: "< 45ms", detail: "On-premise RTSP & edge GPU ready" },
     ],
     modules: [
       {
-        id: "visual-defect-inspection",
-        title: "Automated Visual Quality Inspection",
+        id: "multi-ppe-vision",
+        title: "Multi-Gear PPE Computer Vision",
         description:
-          "High-speed camera inference models engineered to spot surface scratches, assembly misalignments, and packaging defects on the line.",
-        highlights: ["Sub-50ms edge inference", "Defect heatmaps", "Automated reject triggers"],
+          "Simultaneously verifies hard hats, high-vis vests, safety goggles, gloves, masks, and harnesses across diverse lighting and angles.",
+        highlights: ["Helmet & vest detection", "Gloves & goggles checks", "Low-light robustness"],
       },
       {
-        id: "ehs-safety-vision",
-        title: "Workplace Safety & PPE Monitoring",
+        id: "danger-zone-fencing",
+        title: "Virtual Danger Zones & Forklift Proximity",
         description:
-          "Privacy-safe CCTV analytics detecting missing helmets/vests, restricted-zone entries, and forklift proximity hazards in real time.",
-        highlights: ["Instant alert dispatch", "Zone intrusion rules", "Shift compliance logs"],
+          "Draw virtual exclusion boundaries around heavy machinery, loading bays, and crane corridors with instant crossing alerts.",
+        highlights: ["Polygon zone rules", "Person-machine distance", "Shift schedule rules"],
       },
       {
-        id: "predictive-maintenance-ml",
-        title: "Predictive Maintenance & Anomaly ML",
+        id: "instant-supervisor-alerts",
+        title: "Real-Time Violation Clips & Dispatch",
         description:
-          "Time-series models analyzing vibration, temperature, and load telemetry to flag component wear days before breakdown.",
-        highlights: ["Early failure warnings", "Remaining useful life", "Auto EAM work orders"],
+          "Trigger instant mobile, dashboard, WhatsApp/Teams, or gate-siren notifications with privacy-blurred snapshots for rapid action.",
+        highlights: ["Zero-delay alerts", "Snapshot evidence logs", "Auto EHS ticket sync"],
       },
       {
-        id: "demand-forecasting",
-        title: "Demand & Inventory Forecasting Engine",
+        id: "compliance-analytics",
+        title: "Site-Wide PPE Compliance Dashboards",
         description:
-          "Multi-horizon ML forecasting blending historical orders, seasonality, and supplier lead times to optimize stock allocation.",
-        highlights: ["SKU-level forecasts", "Safety-stock tuning", "Scenario simulations"],
+          "Track compliance rates by plant, shift, contractor team, and camera zone to guide targeted safety briefings.",
+        highlights: ["Zone compliance trends", "Shift comparison charts", "Edge & cloud sync"],
       },
     ],
     keyBenefits: [
-      "Reduces manual quality inspection fatigue and costly downstream scrap",
-      "Strengthens OSHA/EHS workplace safety with proactive real-time hazard alerts",
-      "Feeds predictions directly into Material Management and Asset Management workflows",
+      "Runs cleanly on existing RTSP IP cameras without costly hardware replacement",
+      "Protects worker privacy with on-premise edge inference and optional face blurring",
+      "Connects violation events straight into Roacs EHS incident workflows",
     ],
-    integrations: ["RTSP / IP Cameras", "NVIDIA Jetson & Edge Nodes", "IoT MQTT Streams", "Roacs Material & EAM"],
-    idealFor: ["Manufacturing & Assembly", "Warehouses & Ports", "Energy & Utilities", "Construction Sites"],
+    integrations: ["RTSP / ONVIF IP Cameras", "NVIDIA Jetson & Edge GPU", "Roacs EHS Platform", "Teams / Slack / Webhooks"],
+    idealFor: ["Factories & Assembly Lines", "Construction Sites", "Ports & Logistics Yards", "Mining & Heavy Industry"],
   },
   {
     slug: "accupose",

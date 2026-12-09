@@ -172,13 +172,13 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/products/ai-knowledge-copilot" className="footer-link" style={FOOTER_LINK_STYLE}>
-                    AI Knowledge Copilot
+                  <Link href="/products/ehs" className="footer-link" style={FOOTER_LINK_STYLE}>
+                    EHS (Safety &amp; Compliance AI)
                   </Link>
                 </li>
                 <li>
-                  <Link href="/products/vision-predictive-ai" className="footer-link" style={FOOTER_LINK_STYLE}>
-                    Vision &amp; Predictive AI
+                  <Link href="/products/ppe-detection" className="footer-link" style={FOOTER_LINK_STYLE}>
+                    PPE Detection
                   </Link>
                 </li>
                 <li>

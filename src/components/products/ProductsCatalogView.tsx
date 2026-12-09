@@ -13,12 +13,12 @@ interface TileTheme {
 }
 
 const TILE_THEMES: Record<string, TileTheme> = {
-  "ai-knowledge-copilot": {
+  ehs: {
     bg: "#5BC0C5",
     frameTilt: "rotate(-7deg)",
     frameBg: "#0F172A",
   },
-  "vision-predictive-ai": {
+  "ppe-detection": {
     bg: "#F3AC00",
     frameTilt: "rotate(5deg)",
     frameBg: "#0B111E",
