@@ -277,14 +277,14 @@ export default function ContactPage() {
         {/* Full-bleed Architectural Studio Photo behind GET IN TOUCH & Conversation Upper Band */}
         <div className="contact-band-light-bg" aria-hidden="true">
           <Image
-            src="/images/contact/contact-courtyard-bg.jpg"
+            src="/images/contact/contact-atrium-bg.jpg"
             alt=""
             fill
             priority
             sizes="100vw"
             style={{
               objectFit: "cover",
-              objectPosition: "center 45%",
+              objectPosition: "center 42%",
               transform: "scale(1.06)",
               transformOrigin: "left top",
             }}
@@ -294,7 +294,7 @@ export default function ContactPage() {
               position: "absolute",
               inset: 0,
               background:
-                "linear-gradient(90deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.56) 38%, rgba(255, 255, 255, 0.24) 68%, rgba(255, 255, 255, 0.1) 100%)",
+                "linear-gradient(90deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.34) 48%, rgba(255, 255, 255, 0.14) 100%)",
             }}
           />
         </div>
