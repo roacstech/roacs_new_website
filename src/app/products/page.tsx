@@ -1,8 +1,8 @@
 import { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight, Layers } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/common/Container";
 import { Button } from "@/components/common/Button";
+import { ProductsHero } from "@/components/products/ProductsHero";
 import { ProductsCatalogView } from "@/components/products/ProductsCatalogView";
 import { constructMetadata } from "@/lib/metadata";
 
@@ -16,83 +16,8 @@ export const metadata: Metadata = constructMetadata({
 export default function ProductsOverviewPage() {
   return (
     <div>
-      {/* Dark Architectural Hero */}
-      <section
-        style={{
-          background:
-            "radial-gradient(ellipse at top right, rgba(158, 18, 50, 0.22) 0%, rgba(16, 29, 53, 1) 55%, #0B111A 100%)",
-          color: "#FFFFFF",
-          paddingTop: "clamp(6.5rem, 11vw, 8.5rem)",
-          paddingBottom: "clamp(3.75rem, 7vw, 5.25rem)",
-          borderBottom: "1px solid rgba(255, 255, 255, 0.08)",
-        }}
-      >
-        <Container wide>
-          <div style={{ maxWidth: "820px", margin: "0 auto", textAlign: "center" }}>
-            <div
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "0.5rem",
-                padding: "0.4rem 1rem",
-                borderRadius: "9999px",
-                backgroundColor: "rgba(255, 255, 255, 0.08)",
-                border: "1px solid rgba(255, 255, 255, 0.16)",
-                fontSize: "0.78rem",
-                fontWeight: 700,
-                letterSpacing: "0.06em",
-                textTransform: "uppercase",
-                marginBottom: "1.35rem",
-              }}
-            >
-              <Layers size={14} style={{ color: "#ED1918" }} />
-              <span>Roacs Enterprise Product Suite</span>
-            </div>
-
-            <h1
-              style={{
-                fontFamily: "var(--font-heading), sans-serif",
-                fontSize: "clamp(2.15rem, 4.5vw, 3.5rem)",
-                fontWeight: 800,
-                color: "#FFFFFF",
-                lineHeight: 1.12,
-                letterSpacing: "-0.02em",
-                margin: "0 0 1.25rem 0",
-              }}
-            >
-              MODULAR ENTERPRISE PLATFORMS BUILT FOR SCALE
-            </h1>
-
-            <p
-              style={{
-                fontSize: "clamp(1rem, 1.35vw, 1.14rem)",
-                color: "rgba(226, 232, 240, 0.9)",
-                lineHeight: 1.65,
-                maxWidth: "680px",
-                margin: "0 auto 2rem",
-              }}
-            >
-              Deploy standalone or integrated enterprise platforms covering Material Management, Leave Management (LMS), and Enterprise Asset Management.
-            </p>
-
-            <div
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                justifyContent: "center",
-                gap: "1rem",
-              }}
-            >
-              <Link href="/contact" className="material-hero-primary-btn">
-                Schedule Suite Demo
-              </Link>
-              <Link href="#product-suite" className="material-hero-secondary-btn">
-                Browse Platforms
-              </Link>
-            </div>
-          </div>
-        </Container>
-      </section>
+      {/* Full-Bleed Architectural Hero matching MaterialHero */}
+      <ProductsHero />
 
       {/* Catalog Grid */}
       <section className="material-modules-section" id="product-suite">
