@@ -70,11 +70,12 @@ export function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const isSeamlessHeroTop = isHome && !scrolled && !dropdownOpen;
+  const isSeamlessHeroTop = isHome && !scrolled;
 
   return (
     <>
       <header
+        className={isSeamlessHeroTop ? "header-transparent" : undefined}
         style={{
           position: "fixed",
           top: 0,
@@ -88,13 +89,13 @@ export function Header() {
           backgroundColor: isSeamlessHeroTop
             ? "transparent"
             : dropdownOpen
-            ? "rgba(59, 62, 68, 0.94)"
-            : "#3B3E44",
-          color: "#FFFFFF",
+            ? "rgba(255, 255, 255, 0.96)"
+            : "#FFFFFF",
+          color: isSeamlessHeroTop ? "#FFFFFF" : "#18181B",
           backdropFilter: dropdownOpen ? "blur(20px)" : "none",
           WebkitBackdropFilter: dropdownOpen ? "blur(20px)" : "none",
-          borderBottom: isSeamlessHeroTop || dropdownOpen ? "1px solid transparent" : "1px solid #2D3036",
-          boxShadow: isSeamlessHeroTop || dropdownOpen ? "none" : "0 8px 24px rgba(0, 0, 0, 0.24)",
+          borderBottom: isSeamlessHeroTop || dropdownOpen ? "1px solid transparent" : "1px solid #E2E8F0",
+          boxShadow: isSeamlessHeroTop || dropdownOpen ? "none" : "0 4px 16px rgba(0, 0, 0, 0.06)",
           transition:
             "background-color 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease",
           transform: "translate3d(0, 0, 0)",
@@ -164,14 +165,13 @@ export function Header() {
                   style={{
                     display: "inline-flex",
                     alignItems: "center",
-                    gap: "0.5rem",
-                    backgroundColor: "#E01918",
-                    color: "#FFFFFF",
-                    padding: "0.54rem 1.2rem",
-                    borderRadius: "9999px",
-                    fontSize: "0.875rem",
-                    fontWeight: 600,
-                    border: "none",
+                    justifyContent: "center",
+                    padding: "0.58rem 1.35rem",
+                    borderRadius: "2px",
+                    fontSize: "0.8125rem",
+                    fontWeight: 500,
+                    letterSpacing: "0.08em",
+                    textTransform: "uppercase",
                     cursor: "pointer",
                     transition: "all 0.2s cubic-bezier(0.16, 1, 0.3, 1)",
                     boxShadow: "none",
@@ -179,7 +179,6 @@ export function Header() {
                   }}
                 >
                   <span>Contact Us</span>
-                  <ArrowRight size={14} />
                 </button>
               </div>
 
@@ -189,14 +188,18 @@ export function Header() {
                 onClick={() => setMobileMenuOpen(true)}
                 aria-label="Open Navigation Menu"
                 style={{
-                  color: "#FFFFFF",
+                  color: isSeamlessHeroTop ? "#FFFFFF" : "#18181B",
                   padding: "0.5rem",
                   borderRadius: "8px",
-                  border: "1px solid rgba(255, 255, 255, 0.18)",
+                  border: isSeamlessHeroTop
+                    ? "1px solid rgba(255, 255, 255, 0.18)"
+                    : "1px solid #E2E8F0",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  backgroundColor: "rgba(255, 255, 255, 0.08)",
+                  backgroundColor: isSeamlessHeroTop
+                    ? "rgba(255, 255, 255, 0.08)"
+                    : "#F8FAFC",
                 }}
               >
                 <Menu size={22} />

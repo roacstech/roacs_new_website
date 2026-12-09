@@ -80,36 +80,46 @@ export function CaseStudiesSection() {
           transition={{ duration: 0.9, ease: AOS_EASE }}
           className="cs-header-grid"
           style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "flex-end",
+            flexWrap: "wrap",
+            gap: "1rem",
             paddingTop: "1.5rem",
             borderTop: "1px solid rgba(16, 29, 53, 0.18)",
             marginBottom: "clamp(2.25rem, 4.5vw, 3.5rem)",
           }}
         >
-          <span
-            style={{
-              fontFamily: '"Playfair Display", Georgia, serif',
-              fontStyle: "italic",
-              fontWeight: 400,
-              fontSize: "1.15rem",
-              color: "#525252",
-            }}
-          >
-            Case studies
-          </span>
+          <div style={{ display: "flex", flexDirection: "column", gap: "0.85rem" }}>
+            <span
+              style={{
+                fontFamily: '"Playfair Display", Georgia, serif',
+                fontStyle: "italic",
+                fontWeight: 400,
+                fontSize: "1.15rem",
+                lineHeight: 1.4,
+                color: "#525252",
+              }}
+            >
+              Case studies
+            </span>
 
-          <h2
-            style={{
-              fontFamily: '"Cormorant Garamond", Georgia, serif',
-              fontSize: "clamp(2.1rem, 3.8vw, 3.25rem)",
-              fontWeight: 400,
-              lineHeight: 1.1,
-              color: "#101D35",
-              margin: 0,
-              textAlign: "center",
-            }}
-          >
-            Design that moves the numbers.
-          </h2>
+            <h2
+              style={{
+                fontFamily: '"Bebas Neue", var(--font-heading), sans-serif',
+                fontSize: "clamp(1.65rem, 2.75vw, 2.45rem)",
+                fontWeight: 400,
+                lineHeight: 1.15,
+                letterSpacing: "0.015em",
+                textTransform: "uppercase",
+                color: "#101D35",
+                margin: 0,
+                textAlign: "left",
+              }}
+            >
+              Design that moves the numbers.
+            </h2>
+          </div>
 
           <div style={{ display: "flex", justifyContent: "flex-end" }}>
             <Link

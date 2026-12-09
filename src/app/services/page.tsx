@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import { ContactCTA } from "@/components/home/ContactCTA";
-import { ServicesEditorialHero } from "@/components/services/ServicesEditorialHero";
-import { ServicesStickyScroll } from "@/components/services/ServicesStickyScroll";
+import { ServicesCurtainShowcase } from "@/components/services/ServicesCurtainShowcase";
+import { CoreTechnologiesSection } from "@/components/home/CoreTechnologiesSection";
 import { ServicesFaq } from "@/components/services/ServicesFaq";
 import { constructMetadata } from "@/lib/metadata";
 
@@ -14,11 +14,11 @@ export const metadata: Metadata = constructMetadata({
 export default function ServicesPage() {
   return (
     <div style={{ overflowX: "clip" }}>
-      {/* Editorial 3D Sculpture Hero */}
-      <ServicesEditorialHero />
+      {/* Dark Navy Curtain Hero + Elevated White Services Section */}
+      <ServicesCurtainShowcase />
 
-      {/* Aceternity Sticky Scroll Reveal Section */}
-      <ServicesStickyScroll />
+      {/* Our Core Technologies (Web, Mobile, AI Logo Carousel) */}
+      <CoreTechnologiesSection />
 
       {/* Services FAQ Section */}
       <ServicesFaq />

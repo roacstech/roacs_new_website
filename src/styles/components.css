@@ -374,11 +374,12 @@ p {
 
 /* Header Navigation Link Styles (EY-Inspired Roacs Dark Navy Corporate Theme) */
 .nav-link {
-  font-size: 0.925rem;
-  font-weight: 600;
-  color: #FFFFFF;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #18181B;
   opacity: 1;
-  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
   word-spacing: 0.04em;
   transition: color 0.2s ease, opacity var(--transition-fast);
   text-decoration: none;
@@ -404,7 +405,36 @@ p {
 }
 
 .nav-flip > span:first-child {
+  color: #18181B;
+}
+
+.header-transparent .nav-link,
+.header-transparent .nav-flip > span:first-child {
   color: #FFFFFF;
+}
+
+.corporate-header-cta {
+  background-color: transparent;
+  color: #18181B;
+  border: 1.5px solid #18181B;
+}
+
+.corporate-header-cta:hover {
+  background-color: #E01918;
+  color: #FFFFFF;
+  border-color: #E01918;
+}
+
+.header-transparent .corporate-header-cta {
+  background-color: transparent;
+  color: #FFFFFF;
+  border: 1.5px solid #FFFFFF;
+}
+
+.header-transparent .corporate-header-cta:hover {
+  background-color: #FFFFFF;
+  color: #18181B;
+  border-color: #FFFFFF;
 }
 
 .nav-flip > span:last-child {
@@ -438,20 +468,20 @@ p {
   font-weight: 600;
 }
 
-/* Mega Menu Link Styles (Seamless Header-Matched Frosted Panel) */
+/* Mega Menu Link Styles (Clean White Dropdown Panel) */
 .mega-menu-link {
   display: inline-block;
   font-size: 0.94rem;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.86);
-  line-height: 1.45;
-  padding: 0.18rem 0;
+  color: #3F3F46;
+  line-height: 1.65;
+  padding: 0.25rem 0;
   text-decoration: none;
   transition: color 0.16s ease, transform 0.16s ease;
 }
 
 .mega-menu-link:hover {
-  color: #FFFFFF;
+  color: #ED1918;
   transform: translateX(3px);
 }
 
@@ -460,7 +490,7 @@ p {
 }
 
 .nav-dropdown-item:hover {
-  background-color: rgba(255, 255, 255, 0.08) !important;
+  background-color: rgba(16, 29, 53, 0.05) !important;
 }
 
 /* Dropdown Menu */
@@ -4132,11 +4162,12 @@ p {
 }
 
 .modernize-heading {
-  font-family: var(--font-heading);
-  font-size: clamp(1.65rem, 2.75vw, 2.38rem);
-  font-weight: 700;
-  line-height: 1.24;
+  font-family: var(--font-heading), sans-serif;
+  font-size: clamp(1.75rem, 2.75vw, 2.55rem);
+  font-weight: 300;
+  line-height: 1.25;
   letter-spacing: -0.02em;
+  text-transform: none;
   color: #111827;
   margin: 0 0 1.25rem;
 }

@@ -3,6 +3,8 @@ import "@/app/globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { TargetCursor } from "@/components/common/TargetCursor";
+import { CookieConsent } from "@/components/common/CookieConsent";
+import { HomeSmoothScroll } from "@/components/home/HomeSmoothScroll";
 import { constructMetadata, generateOrganizationSchema } from "@/lib/metadata";
 
 export const viewport: Viewport = {
@@ -34,10 +36,12 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased">
+        <HomeSmoothScroll />
         <TargetCursor />
         <Header />
         <main>{children}</main>
         <Footer />
+        <CookieConsent />
       </body>
     </html>
   );

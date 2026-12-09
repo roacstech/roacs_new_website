@@ -227,6 +227,8 @@ export function ServicesFaq() {
                   return (
                     <Reveal key={idx} delay={0.1 + idx * 0.05}>
                       <div
+                        className="cursor-target"
+                        onClick={() => toggleFaq(idx)}
                         style={{
                           backgroundColor: "#FFFFFF",
                           border: "1px solid",
@@ -239,10 +241,15 @@ export function ServicesFaq() {
                             : "0 2px 4px rgba(0, 0, 0, 0.02)",
                           overflow: "hidden",
                           transition: "all 0.25s ease",
+                          cursor: "pointer",
                         }}
                       >
                         <button
-                          onClick={() => toggleFaq(idx)}
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            toggleFaq(idx);
+                          }}
                           style={{
                             width: "100%",
                             padding: "1.35rem 1.5rem",
@@ -254,6 +261,7 @@ export function ServicesFaq() {
                             backgroundColor: "transparent",
                             border: "none",
                             cursor: "pointer",
+                            pointerEvents: "none",
                           }}
                           aria-expanded={isOpen}
                         >

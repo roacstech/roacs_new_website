@@ -198,16 +198,16 @@ export function Hero() {
                 }}
               />
               <motion.span
-                initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 1.45, ease: AOS_EASE }}
+                initial={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: -120 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.75, delay: 1.45, ease: AOS_EASE }}
                 style={{
                   display: "block",
                   fontSize: "clamp(2.4rem, 6.2vw, 5.4rem)",
-                  fontWeight: 800,
+                  fontWeight: 300,
                   textTransform: "uppercase",
-                  letterSpacing: "-0.03em",
-                  lineHeight: 1.02,
+                  letterSpacing: "0.06em",
+                  lineHeight: 1.1,
                   color: "#FFFFFF",
                   wordBreak: "break-word",
                 }}

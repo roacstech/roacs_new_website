@@ -47,7 +47,7 @@ export function ModernizeBusinessBanner() {
           initial={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: 100 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "0px 0px -120px 0px" }}
-          transition={{ duration: 0.9, ease: AOS_EASE }}
+          transition={{ duration: 0.9, delay: 0.35, ease: AOS_EASE }}
           style={{ willChange: "transform, opacity", backfaceVisibility: "hidden" }}
         >
           {/* Dashed Eyebrow Badge */}
@@ -59,12 +59,15 @@ export function ModernizeBusinessBanner() {
           <h2 className="modernize-heading">
             <span className="modernize-heading-line-wrap">
               <span className="modernize-heading-line">
-                Future-Proof Your Business With AI-
+                <span style={{ fontWeight: 300 }}>Future-Proof</span>{" "}
+                <strong style={{ fontWeight: 800 }}>Your Business</strong>{" "}
+                <span style={{ fontWeight: 300 }}>With</span>
               </span>
             </span>
             <span className="modernize-heading-line-wrap">
               <span className="modernize-heading-line">
-                Infused Digital Solution
+                <strong style={{ fontWeight: 800 }}>AI-Infused</strong>{" "}
+                <span style={{ fontWeight: 300 }}>Digital Solution</span>
               </span>
             </span>
           </h2>

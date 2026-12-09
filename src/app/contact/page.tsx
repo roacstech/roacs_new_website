@@ -5,7 +5,6 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Container } from "@/components/common/Container";
 import { HomeSmoothScroll } from "@/components/home/HomeSmoothScroll";
 import { ContactInteractiveMap } from "@/components/contact/ContactInteractiveMap";
-import { OurLocationsEditorial } from "@/components/contact/OurLocationsEditorial";
 import {
   CheckCircle2,
   AlertCircle,
@@ -89,65 +88,70 @@ export default function ContactPage() {
         }
       `}</style>
 
-      {/* Top Architectural "GET IN TOUCH" Hero */}
+      {/* Top Half-Screen Curtain Hero */}
       <section
         style={{
-          borderBottom: "1px solid #E2E8F0",
-          backgroundColor: "#F7F7F7",
+          position: "relative",
+          height: "50vh",
+          minHeight: "320px",
+          maxHeight: "460px",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          backgroundColor: "#0B111C",
+          backgroundImage:
+            "linear-gradient(rgba(10, 18, 30, 0.62), rgba(10, 18, 30, 0.72)), url('/images/contact/contact-hero-banner.jpg')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundAttachment: "fixed",
+          color: "#FFFFFF",
         }}
       >
-        <div
+        <motion.h1
+          initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: AOS_EASE }}
           style={{
-            maxWidth: "1440px",
-            margin: "0 auto",
-            paddingTop: "calc(76px + clamp(2.5rem, 5vh, 4rem))",
-            paddingBottom: "clamp(2.5rem, 5vh, 4rem)",
-            paddingLeft: "clamp(1.25rem, 3vw, 2.5rem)",
-            paddingRight: "clamp(1.25rem, 3vw, 2.5rem)",
-            borderLeft: "1px solid #E2E8F0",
-            borderRight: "1px solid #E2E8F0",
+            fontFamily: '"Plus Jakarta Sans", var(--font-heading), sans-serif',
+            fontSize: "clamp(2.5rem, 5.5vw, 4.5rem)",
+            fontWeight: 600,
+            lineHeight: 1.05,
+            letterSpacing: "-0.02em",
+            color: "#FFFFFF",
+            margin: 0,
             textAlign: "center",
           }}
         >
-          <motion.h1
-            initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 36 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.08, ease: AOS_EASE }}
-            style={{
-              fontFamily: '"Plus Jakarta Sans", var(--font-heading), sans-serif',
-              fontSize: "clamp(3.2rem, 9.5vw, 8.2rem)",
-              fontWeight: 600,
-              lineHeight: 0.98,
-              letterSpacing: "-0.025em",
-              color: "#18181B",
-              textTransform: "uppercase",
-              margin: 0,
-            }}
-          >
-            GET IN TOUCH
-          </motion.h1>
-        </div>
+          Contact Us
+        </motion.h1>
       </section>
 
-      {/* Split Editorial Left + Dark Form Right */}
-      <section style={{ borderBottom: "1px solid #E2E8F0", backgroundColor: "#F7F7F7" }}>
+      {/* Split Editorial Left (#EEF2F6) + Overlapping Dark Form Right */}
+      <section
+        style={{
+          position: "relative",
+          backgroundColor: "#FFFFFF",
+          padding: "clamp(3.5rem, 6vw, 5.5rem) clamp(1.25rem, 4vw, 3rem)",
+        }}
+      >
         <div
           className="contact-split-grid"
           style={{
-            maxWidth: "1440px",
+            maxWidth: "1280px",
             margin: "0 auto",
-            borderLeft: "1px solid #E2E8F0",
-            borderRight: "1px solid #E2E8F0",
+            alignItems: "start",
           }}
         >
-          {/* Left Column: Bold Stacked Editorial Headline */}
+          {/* Left Column: Light Slate Info Card */}
           <motion.div
-            initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 36 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "0px 0px -60px 0px" }}
-            transition={{ duration: 0.9, delay: 0.08, ease: AOS_EASE }}
+            initial={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: -60 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "0px 0px -100px 0px" }}
+            transition={{ duration: 0.9, ease: AOS_EASE }}
             style={{
-              padding: "clamp(2.5rem, 5vw, 4.5rem) clamp(1.5rem, 4vw, 3.5rem)",
+              backgroundColor: "#EEF2F6",
+              padding: "clamp(2.25rem, 4.5vw, 3.75rem)",
+              borderRadius: "4px",
               display: "flex",
               flexDirection: "column",
               justifyContent: "center",
@@ -397,9 +401,6 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
-
-      {/* Our Locations Editorial Hover-Reveal Section */}
-      <OurLocationsEditorial />
 
       {/* Full-Width Interactive Map */}
       <ContactInteractiveMap />

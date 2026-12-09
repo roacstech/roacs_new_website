@@ -20,24 +20,14 @@ interface MegaMenuColumn {
 
 const SERVICE_MEGA_COLUMNS: MegaMenuColumn[] = [
   {
-    title: "Strategy & Consultation",
+    title: "Cloud, AI & Emerging Tech",
     items: [
-      { label: "Strategic IT Consultancy", href: "/services/it-consultancy" },
-      { label: "Technology Architecture Review", href: "/services/it-consultancy" },
-      { label: "Digital Transformation Roadmap", href: "/services/it-consultancy" },
-      { label: "Startup & MVP Consulting", href: "/services/custom-software-development" },
-      { label: "Legacy System Modernization", href: "/services/custom-software-development" },
-      { label: "Industry-Specific Solutions", href: "/industries" },
-    ],
-  },
-  {
-    title: "UI/UX & Product Design",
-    items: [
-      { label: "UI/UX Strategy & Audits", href: "/services/ui-ux-design" },
-      { label: "Prototyping & Wireframing", href: "/services/ui-ux-design" },
-      { label: "Design Systems & Token Kits", href: "/services/ui-ux-design" },
-      { label: "Web & Enterprise Portal UX", href: "/services/ui-ux-design" },
-      { label: "Mobile App Design", href: "/services/ui-ux-design" },
+      { label: "AI & Intelligent Automation", href: "/services/ai-solutions" },
+      { label: "Domain LLM & RAG Systems", href: "/services/ai-solutions" },
+      { label: "Computer Vision & OCR", href: "/services/ai-solutions" },
+      { label: "Cloud & DevOps Engineering", href: "/services/cloud-devops" },
+      { label: "Kubernetes & CI/CD Pipelines", href: "/services/cloud-devops" },
+      { label: "Security & Cloud Governance", href: "/services/cloud-devops" },
     ],
   },
   {
@@ -52,14 +42,24 @@ const SERVICE_MEGA_COLUMNS: MegaMenuColumn[] = [
     ],
   },
   {
-    title: "Cloud, AI & Emerging Tech",
+    title: "UI/UX & Product Design",
     items: [
-      { label: "AI & Intelligent Automation", href: "/services/ai-solutions" },
-      { label: "Domain LLM & RAG Systems", href: "/services/ai-solutions" },
-      { label: "Computer Vision & OCR", href: "/services/ai-solutions" },
-      { label: "Cloud & DevOps Engineering", href: "/services/cloud-devops" },
-      { label: "Kubernetes & CI/CD Pipelines", href: "/services/cloud-devops" },
-      { label: "Security & Cloud Governance", href: "/services/cloud-devops" },
+      { label: "UI/UX Strategy & Audits", href: "/services/ui-ux-design" },
+      { label: "Prototyping & Wireframing", href: "/services/ui-ux-design" },
+      { label: "Design Systems & Token Kits", href: "/services/ui-ux-design" },
+      { label: "Web & Enterprise Portal UX", href: "/services/ui-ux-design" },
+      { label: "Mobile App Design", href: "/services/ui-ux-design" },
+    ],
+  },
+  {
+    title: "Strategy & Consultation",
+    items: [
+      { label: "Strategic IT Consultancy", href: "/services/it-consultancy" },
+      { label: "Technology Architecture Review", href: "/services/it-consultancy" },
+      { label: "Digital Transformation Roadmap", href: "/services/it-consultancy" },
+      { label: "Startup & MVP Consulting", href: "/services/custom-software-development" },
+      { label: "Legacy System Modernization", href: "/services/custom-software-development" },
+      { label: "Industry-Specific Solutions", href: "/industries" },
     ],
   },
 ];
@@ -182,21 +182,44 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
       {/* Unified Full-Width Drawer: Top Gradient Line Sweep + 3D Column Fan */}
       <AnimatePresence>
         {openMenu && (
-          <div
-            onMouseEnter={cancelClose}
-            onMouseLeave={handleLeave}
-            style={{
-              position: "fixed",
-              top: "70px",
-              left: 0,
-              right: 0,
-              width: "100%",
-              overflow: "hidden",
-              perspective: "1100px",
-              zIndex: 99999,
-            }}
-          >
+          <React.Fragment key="nav-drawer-fragment">
+            {/* Gray & Blurred Page Backdrop */}
             <motion.div
+              key="nav-page-backdrop"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.22, ease: "easeOut" }}
+              onClick={closeAll}
+              onMouseEnter={handleLeave}
+              aria-hidden="true"
+              style={{
+                position: "fixed",
+                top: "70px",
+                left: 0,
+                right: 0,
+                height: "calc(100vh - 70px)",
+                backgroundColor: "rgba(15, 23, 42, 0.45)",
+                backdropFilter: "blur(6px)",
+                WebkitBackdropFilter: "blur(6px)",
+                zIndex: 99998,
+              }}
+            />
+            <div
+              onMouseEnter={cancelClose}
+              onMouseLeave={handleLeave}
+              style={{
+                position: "fixed",
+                top: "70px",
+                left: 0,
+                right: 0,
+                width: "100%",
+                overflow: "hidden",
+                perspective: "1100px",
+                zIndex: 99999,
+              }}
+            >
+              <motion.div
               key="unified-nav-drawer"
               initial={
                 shouldReduceMotion
@@ -216,12 +239,12 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
               transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
               style={{
                 width: "100%",
-                backgroundColor: "rgba(59, 62, 68, 0.94)",
-                backdropFilter: "blur(20px)",
-                WebkitBackdropFilter: "blur(20px)",
-                borderBottom: "1px solid rgba(255, 255, 255, 0.09)",
-                boxShadow: "0 24px 48px rgba(0, 0, 0, 0.32)",
+                backgroundColor: "#FFFFFF",
+                borderBottom: "1px solid #E2E8F0",
+                boxShadow: "0 20px 48px rgba(0, 0, 0, 0.14)",
                 willChange: "clip-path, opacity",
+                position: "relative",
+                zIndex: 2,
               }}
             >
               <AnimatePresence mode="wait" initial={false}>
@@ -271,8 +294,8 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
                             style={{
                               fontSize: "1.18rem",
                               fontWeight: 600,
-                              color: "#FFFFFF",
-                              marginBottom: "1.15rem",
+                              color: "#101D35",
+                              marginBottom: "1.25rem",
                               letterSpacing: "-0.015em",
                             }}
                           >
@@ -286,7 +309,7 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
                               padding: 0,
                               display: "flex",
                               flexDirection: "column",
-                              gap: "0.75rem",
+                              gap: "1rem",
                             }}
                           >
                             {col.items.map((item) => (
@@ -339,7 +362,7 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
                         style={{
                           fontSize: "1.18rem",
                           fontWeight: 600,
-                          color: "#FFFFFF",
+                          color: "#101D35",
                           marginBottom: "1rem",
                           letterSpacing: "-0.015em",
                         }}
@@ -362,13 +385,13 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
                       >
                         <Boxes size={18} style={{ color: "#ED1918", flexShrink: 0 }} />
                         <div>
-                          <div style={{ fontSize: "0.94rem", fontWeight: 600, color: "#FFFFFF" }}>
+                          <div style={{ fontSize: "0.94rem", fontWeight: 600, color: "#101D35" }}>
                             Material Management
                           </div>
                           <div
                             style={{
                               fontSize: "0.82rem",
-                              color: "rgba(255, 255, 255, 0.72)",
+                              color: "#52525B",
                               marginTop: "0.15rem",
                             }}
                           >
@@ -382,6 +405,7 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
               </AnimatePresence>
             </motion.div>
           </div>
+          </React.Fragment>
         )}
       </AnimatePresence>
 

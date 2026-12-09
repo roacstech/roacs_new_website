@@ -30,56 +30,57 @@ export function HomeInsightsSection() {
     >
       <style>{`
         .insights-cs-header-grid {
-          display: grid;
-          grid-template-columns: 1fr;
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-end;
+          flex-wrap: wrap;
           gap: 1rem;
-          align-items: center;
           padding-top: 1.5rem;
           border-top: 1px solid rgba(16, 29, 53, 0.18);
           margin-bottom: clamp(2.25rem, 4.5vw, 3.5rem);
         }
-        @media (min-width: 768px) {
-          .insights-cs-header-grid {
-            grid-template-columns: 1fr auto 1fr;
-          }
-        }
       `}</style>
       <div className="insights-editorial-container">
         <div className="insights-cs-header-grid">
-          <span
-            style={{
-              fontFamily: '"Playfair Display", Georgia, serif',
-              fontStyle: "italic",
-              fontWeight: 400,
-              fontSize: "1.15rem",
-              color: "#525252",
-            }}
-          >
-            Insights
-          </span>
+          <div style={{ display: "flex", flexDirection: "column", gap: "0.85rem" }}>
+            <span
+              style={{
+                fontFamily: '"Playfair Display", Georgia, serif',
+                fontStyle: "italic",
+                fontWeight: 400,
+                fontSize: "1.15rem",
+                lineHeight: 1.4,
+                color: "#525252",
+              }}
+            >
+              Insights
+            </span>
 
-          <motion.h2
-            id="home-insights-title"
-            initial={
-              shouldReduceMotion
-                ? { opacity: 1, y: 0 }
-                : { opacity: 0, y: 24 }
-            }
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "0px 0px -80px 0px" }}
-            transition={{ duration: 0.9, ease: EASE }}
-            style={{
-              fontFamily: '"Cormorant Garamond", Georgia, serif',
-              fontSize: "clamp(2.1rem, 3.8vw, 3.25rem)",
-              fontWeight: 400,
-              lineHeight: 1.1,
-              color: "#101D35",
-              margin: 0,
-              textAlign: "center",
-            }}
-          >
-            Latest Insights &amp; Perspectives
-          </motion.h2>
+            <motion.h2
+              id="home-insights-title"
+              initial={
+                shouldReduceMotion
+                  ? { opacity: 1, y: 0 }
+                  : { opacity: 0, y: 24 }
+              }
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "0px 0px -80px 0px" }}
+              transition={{ duration: 0.9, ease: EASE }}
+              style={{
+                fontFamily: '"Bebas Neue", var(--font-heading), sans-serif',
+                fontSize: "clamp(1.65rem, 2.75vw, 2.45rem)",
+                fontWeight: 400,
+                lineHeight: 1.15,
+                letterSpacing: "0.015em",
+                textTransform: "uppercase",
+                color: "#101D35",
+                margin: 0,
+                textAlign: "left",
+              }}
+            >
+              Latest Insights &amp; Perspectives
+            </motion.h2>
+          </div>
 
           <motion.div
             initial={

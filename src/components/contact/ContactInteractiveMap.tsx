@@ -298,47 +298,6 @@ export function ContactInteractiveMap() {
             </div>
           )}
         </div>
-
-        {/* Bottom Office Selector Pills */}
-        <div
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            justifyContent: "center",
-            gap: "10px",
-            marginTop: "1.25rem",
-          }}
-        >
-          {OFFICES.map((office) => {
-            const isActive = office.id === activeOfficeId;
-            return (
-              <button
-                key={office.id}
-                type="button"
-                onClick={() =>
-                  setActiveOfficeId(
-                    office.id === activeOfficeId ? null : office.id
-                  )
-                }
-                style={{
-                  padding: "8px 16px",
-                  fontSize: "13px",
-                  fontWeight: isActive ? 700 : 500,
-                  color: isActive ? "#FFFFFF" : "#101D35",
-                  backgroundColor: isActive ? "#ED1918" : "#F3F5F7",
-                  border: isActive
-                    ? "1px solid #ED1918"
-                    : "1px solid #E2E8F0",
-                  borderRadius: "9999px",
-                  cursor: "pointer",
-                  transition: "all 0.2s ease",
-                }}
-              >
-                {office.country} — {office.city.split(",")[0]}
-              </button>
-            );
-          })}
-        </div>
       </div>
     </section>
   );
