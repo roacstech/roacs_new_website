@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { HomeSmoothScroll } from "@/components/home/HomeSmoothScroll";
 import { ContactInteractiveMap } from "@/components/contact/ContactInteractiveMap";
@@ -126,33 +127,40 @@ export default function ContactPage() {
         }
         .contact-band-light-bg {
           grid-column: 1 / -1;
-          grid-row: 1;
-          background-color: #F7F7F7;
-          border-bottom: 1px solid #E2E8F0;
+          grid-row: 1 / 3;
+          position: relative;
+          overflow: hidden;
+          border-bottom: 1px solid rgba(16, 29, 53, 0.14);
           z-index: 0;
         }
         .contact-band-dark-bg {
           grid-column: 1 / -1;
-          grid-row: 3;
+          grid-row: 4;
           background: linear-gradient(135deg, #0B1424 0%, #101D35 62%, #152442 100%);
           z-index: 0;
         }
+        .contact-top-banner-cell {
+          grid-column: 1 / -1;
+          grid-row: 1;
+          z-index: 1;
+          border-bottom: 1px solid rgba(16, 29, 53, 0.14);
+        }
         .contact-hero-cell {
           grid-column: 1;
-          grid-row: 1;
+          grid-row: 2;
           z-index: 1;
           padding: 2.5rem 1.25rem 2.25rem;
         }
         .contact-form-cell {
           grid-column: 1;
-          grid-row: 2;
+          grid-row: 3;
           z-index: 2;
           padding: 1.5rem 1.25rem 2.5rem;
-          background: linear-gradient(180deg, #F7F7F7 0%, #F7F7F7 32%, #0B1424 32.1%, #0B1424 100%);
+          background: linear-gradient(180deg, rgba(244, 241, 236, 0.9) 0%, rgba(244, 241, 236, 0.9) 32%, #0B1424 32.1%, #0B1424 100%);
         }
         .contact-info-cell {
           grid-column: 1;
-          grid-row: 3;
+          grid-row: 4;
           z-index: 1;
           padding: 1.25rem 1.25rem 3.5rem;
         }
@@ -164,42 +172,47 @@ export default function ContactPage() {
               clamp(2rem, 5vw, 5.5rem)
               minmax(0, 680px)
               minmax(1.5rem, 1fr);
-            grid-template-rows: auto auto;
+            grid-template-rows: auto auto auto;
           }
           .contact-band-light-bg {
             grid-column: 1 / -1;
-            grid-row: 1;
+            grid-row: 1 / 3;
           }
           .contact-band-dark-bg {
             grid-column: 1 / -1;
-            grid-row: 2;
+            grid-row: 3;
+          }
+          .contact-top-banner-cell {
+            grid-column: 1 / -1;
+            grid-row: 1;
           }
           .contact-hero-cell {
             grid-column: 2;
-            grid-row: 1;
-            padding: 3.75rem 0 3.75rem;
+            grid-row: 2;
+            padding: 3.75rem 0 4rem;
             align-self: center;
           }
           .contact-info-cell {
             grid-column: 2;
-            grid-row: 2;
+            grid-row: 3;
             padding: 4rem 0 4.75rem;
             align-self: start;
           }
           .contact-form-cell {
             grid-column: 4;
-            grid-row: 1 / 3;
+            grid-row: 2 / 4;
             padding: 3rem 0 4.5rem;
             background: transparent;
             align-self: start;
           }
         }
         .contact-form-card {
-          background-color: #EEF2F7;
-          border: 1px solid #DCE3EC;
+          background-color: rgba(243, 245, 248, 0.96);
+          backdrop-filter: blur(12px);
+          border: 1px solid rgba(203, 213, 225, 0.85);
           border-radius: 14px;
           padding: clamp(1.75rem, 3.2vw, 2.75rem) clamp(1.35rem, 3vw, 2.5rem);
-          box-shadow: 0 24px 60px rgba(11, 20, 36, 0.16);
+          box-shadow: 0 24px 60px rgba(11, 20, 36, 0.18);
         }
         .contact-row-2 {
           display: grid;
@@ -257,58 +270,75 @@ export default function ContactPage() {
         }
       `}</style>
 
-      {/* Top Architectural "GET IN TOUCH" Hero */}
+      {/* Two-Band Split Layout with Architectural Backdrop + Overlapping Contact Form */}
       <section
-        style={{
-          borderBottom: "1px solid #E2E8F0",
-          backgroundColor: "#F7F7F7",
-        }}
-      >
-        <div
-          style={{
-            maxWidth: "1440px",
-            margin: "0 auto",
-            paddingTop: "calc(76px + clamp(2.5rem, 5vh, 4rem))",
-            paddingBottom: "clamp(2.5rem, 5vh, 4rem)",
-            paddingLeft: "clamp(1.25rem, 3vw, 2.5rem)",
-            paddingRight: "clamp(1.25rem, 3vw, 2.5rem)",
-            borderLeft: "1px solid #E2E8F0",
-            borderRight: "1px solid #E2E8F0",
-            textAlign: "center",
-          }}
-        >
-          <motion.h1
-            initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 36 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.08, ease: AOS_EASE }}
-            style={{
-              fontFamily: '"Plus Jakarta Sans", var(--font-heading), sans-serif',
-              fontSize: "clamp(3.2rem, 9.5vw, 8.2rem)",
-              fontWeight: 600,
-              lineHeight: 0.98,
-              letterSpacing: "-0.025em",
-              color: "#18181B",
-              textTransform: "uppercase",
-              margin: 0,
-            }}
-          >
-            GET IN TOUCH
-          </motion.h1>
-        </div>
-      </section>
-
-      {/* Two-Band Split Layout with Overlapping Floating Contact Form */}
-      <section
-        aria-label="Conversation Scope, Contact Info, and Contact Form"
+        aria-label="Get In Touch, Conversation Scope, Contact Info, and Contact Form"
         className="contact-overlapping-section"
       >
-        {/* Full-bleed Light Upper Band Backdrop */}
-        <div className="contact-band-light-bg" aria-hidden="true" />
+        {/* Full-bleed Architectural Studio Photo behind GET IN TOUCH & Conversation Upper Band */}
+        <div className="contact-band-light-bg" aria-hidden="true">
+          <Image
+            src="/images/contact/contact-hero-bg.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            style={{
+              objectFit: "cover",
+              objectPosition: "center 38%",
+              transform: "scale(1.06)",
+              transformOrigin: "left top",
+            }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              background:
+                "linear-gradient(90deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.32) 52%, rgba(255, 255, 255, 0.12) 100%)",
+            }}
+          />
+        </div>
 
         {/* Full-bleed Deep Roacs Navy Lower Band Backdrop */}
         <div className="contact-band-dark-bg" aria-hidden="true" />
 
-        {/* Row 1 Left: Bold Stacked Editorial Headline */}
+        {/* Row 1: Top Architectural "GET IN TOUCH" Hero */}
+        <div className="contact-top-banner-cell">
+          <div
+            style={{
+              maxWidth: "1440px",
+              margin: "0 auto",
+              paddingTop: "calc(76px + clamp(2.5rem, 5vh, 4rem))",
+              paddingBottom: "clamp(2.5rem, 5vh, 4rem)",
+              paddingLeft: "clamp(1.25rem, 3vw, 2.5rem)",
+              paddingRight: "clamp(1.25rem, 3vw, 2.5rem)",
+              borderLeft: "1px solid rgba(16, 29, 53, 0.12)",
+              borderRight: "1px solid rgba(16, 29, 53, 0.12)",
+              textAlign: "center",
+            }}
+          >
+            <motion.h1
+              initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 36 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, delay: 0.08, ease: AOS_EASE }}
+              style={{
+                fontFamily: '"Plus Jakarta Sans", var(--font-heading), sans-serif',
+                fontSize: "clamp(3.2rem, 9.5vw, 8.2rem)",
+                fontWeight: 600,
+                lineHeight: 0.98,
+                letterSpacing: "-0.025em",
+                color: "#18181B",
+                textTransform: "uppercase",
+                margin: 0,
+              }}
+            >
+              GET IN TOUCH
+            </motion.h1>
+          </div>
+        </div>
+
+        {/* Row 2 Left: Bold Stacked Editorial Headline */}
         <motion.div
           initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 32 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -340,16 +370,17 @@ export default function ContactPage() {
             style={{
               fontSize: "1.02rem",
               lineHeight: 1.65,
-              color: "#475569",
+              color: "#1E293B",
               maxWidth: "46ch",
               margin: 0,
+              fontWeight: 500,
             }}
           >
             Every engagement starts with a scoping conversation, not a guess. Tell us where you are, and we&apos;ll map the route — usually within 24 hours.
           </p>
         </motion.div>
 
-        {/* Right Column (Spans Row 1 Light Band down into Row 2 Dark Navy Band): Contact Form Card */}
+        {/* Right Column (Spans Row 2 Photo Band down into Row 3 Dark Navy Band): Contact Form Card */}
         <motion.div
           initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 32 }}
           animate={{ opacity: 1, y: 0 }}
@@ -667,7 +698,7 @@ export default function ContactPage() {
           </div>
         </motion.div>
 
-        {/* Row 2 Left (Dark Navy Next Section): Contact Info */}
+        {/* Row 3 Left (Dark Navy Next Section): Contact Info */}
         <motion.div
           initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
