@@ -5,7 +5,6 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { HomeSmoothScroll } from "@/components/home/HomeSmoothScroll";
 import { ContactInteractiveMap } from "@/components/contact/ContactInteractiveMap";
-import { OurLocationsEditorial } from "@/components/contact/OurLocationsEditorial";
 import {
   CheckCircle2,
   AlertCircle,
@@ -804,9 +803,6 @@ export default function ContactPage() {
           </div>
         </motion.div>
       </section>
-
-      {/* Our Locations Editorial Hover-Reveal Section */}
-      <OurLocationsEditorial />
 
       {/* Full-Width Interactive Map */}
       <ContactInteractiveMap />
