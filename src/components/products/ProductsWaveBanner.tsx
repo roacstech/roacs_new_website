@@ -172,18 +172,21 @@ export function ProductsWaveBanner() {
             }}
           >
             <h2
+              className="wave-banner-shimmer-text"
               style={{
                 fontFamily: "var(--font-heading), sans-serif",
-                fontSize: "clamp(1.95rem, 4.1vw, 3.35rem)",
+                fontSize: "clamp(1.9rem, 3.9vw, 3.2rem)",
                 fontWeight: 500,
-                lineHeight: 1.14,
+                lineHeight: 1.15,
                 letterSpacing: "-0.02em",
-                color: "#9EA6CE",
-                maxWidth: "700px",
+                maxWidth: "860px",
                 margin: 0,
+                animationPlayState: isPlaying && !shouldReduceMotion ? "running" : "paused",
               }}
             >
-              Intelligent platforms engineered for modern enterprise operations
+              Intelligent platforms built
+              <br />
+              for modern enterprises
             </h2>
 
             {!shouldReduceMotion && (
@@ -275,6 +278,37 @@ export function ProductsWaveBanner() {
           </div>
         </Container>
       </div>
+
+      <style>{`
+        .wave-banner-shimmer-text {
+          background-image: linear-gradient(
+            90deg,
+            #8B96C8 0%,
+            #C7D0F8 22%,
+            #A78BFA 44%,
+            #D8A1C4 66%,
+            #7E8BB8 84%,
+            #8B96C8 100%
+          );
+          background-size: 260% 100%;
+          background-clip: text;
+          -webkit-background-clip: text;
+          color: transparent;
+          -webkit-text-fill-color: transparent;
+          animation: waveTextColorShift 14s ease-in-out infinite;
+        }
+        @keyframes waveTextColorShift {
+          0% {
+            background-position: 0% 50%;
+          }
+          50% {
+            background-position: 100% 50%;
+          }
+          100% {
+            background-position: 0% 50%;
+          }
+        }
+      `}</style>
     </section>
   );
 }
