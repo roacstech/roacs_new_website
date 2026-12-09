@@ -5,31 +5,22 @@ import { useReducedMotion } from "framer-motion";
 import { Pause, Play } from "lucide-react";
 import { Container } from "@/components/common/Container";
 
-interface WaveRibbonSpec {
-  amp: number;
-  freq: number;
-  speed: number;
-  phase: number;
-  yOffset: number;
-  width: number;
-  color: string;
-  alpha: number;
+interface WaveColorPalette {
+  rgb: string;
+  freqScale: number;
+  phaseOffset: number;
 }
 
-const WAVE_RIBBONS: WaveRibbonSpec[] = [
-  { amp: 48, freq: 0.0022, speed: 0.72, phase: 0.0, yOffset: 0.56, width: 26, color: "59, 130, 246", alpha: 0.24 },
-  { amp: 40, freq: 0.0028, speed: 0.9, phase: 1.1, yOffset: 0.52, width: 18, color: "129, 140, 248", alpha: 0.34 },
-  { amp: 54, freq: 0.0019, speed: -0.64, phase: 2.2, yOffset: 0.62, width: 32, color: "147, 51, 234", alpha: 0.22 },
-  { amp: 34, freq: 0.0033, speed: 1.05, phase: 0.6, yOffset: 0.48, width: 12, color: "196, 181, 253", alpha: 0.38 },
-  { amp: 44, freq: 0.0025, speed: -0.82, phase: 3.1, yOffset: 0.58, width: 22, color: "225, 29, 72", alpha: 0.24 },
-  { amp: 30, freq: 0.0036, speed: 1.18, phase: 4.4, yOffset: 0.54, width: 9, color: "244, 114, 182", alpha: 0.3 },
-  { amp: 52, freq: 0.0021, speed: 0.58, phase: 5.1, yOffset: 0.64, width: 28, color: "56, 189, 248", alpha: 0.18 },
-  { amp: 38, freq: 0.003, speed: -0.95, phase: 1.8, yOffset: 0.5, width: 14, color: "237, 25, 24", alpha: 0.2 },
-  { amp: 26, freq: 0.004, speed: 1.32, phase: 2.7, yOffset: 0.55, width: 6, color: "224, 231, 255", alpha: 0.36 },
-  { amp: 46, freq: 0.0024, speed: 0.78, phase: 3.9, yOffset: 0.6, width: 20, color: "168, 85, 247", alpha: 0.26 },
-  { amp: 32, freq: 0.0031, speed: -0.7, phase: 0.3, yOffset: 0.46, width: 10, color: "96, 165, 250", alpha: 0.3 },
-  { amp: 42, freq: 0.0027, speed: 0.88, phase: 2.0, yOffset: 0.66, width: 16, color: "251, 113, 133", alpha: 0.22 },
+const WAVE_PALETTES: WaveColorPalette[] = [
+  { rgb: "129, 140, 248", freqScale: 0.92, phaseOffset: 0.0 },
+  { rgb: "103, 232, 249", freqScale: 1.15, phaseOffset: 1.4 },
+  { rgb: "244, 114, 182", freqScale: 0.85, phaseOffset: 2.8 },
+  { rgb: "253, 186, 116", freqScale: 1.08, phaseOffset: 4.1 },
+  { rgb: "167, 139, 250", freqScale: 1.24, phaseOffset: 5.3 },
+  { rgb: "225, 29, 72", freqScale: 0.98, phaseOffset: 0.7 },
 ];
+
+const NUM_WAVE_LAYERS = 18;
 
 export function ProductsWaveBanner() {
   const shouldReduceMotion = useReducedMotion();
@@ -65,43 +56,84 @@ export function ProductsWaveBanner() {
       const h = rect.height;
       if (w <= 0 || h <= 0) return;
 
-      // Deep cosmic navy-purple canvas backdrop
+      // Deep rich indigo-violet obsidian backdrop
       const bg = ctx.createLinearGradient(0, 0, w, h);
-      bg.addColorStop(0, "#050412");
+      bg.addColorStop(0, "#040413");
       bg.addColorStop(0.5, "#0B0724");
-      bg.addColorStop(1, "#140822");
+      bg.addColorStop(1, "#160824");
       ctx.globalCompositeOperation = "source-over";
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, w, h);
 
-      ctx.globalCompositeOperation = "screen";
+      // Sort layers back-to-front by continuous depth d (0 = horizon, 1 = front camera)
+      const layers: { d: number; idx: number }[] = [];
+      for (let i = 0; i < NUM_WAVE_LAYERS; i++) {
+        const d = (i / NUM_WAVE_LAYERS + t * 0.085) % 1;
+        layers.push({ d, idx: i });
+      }
+      layers.sort((a, b) => a.d - b.d);
 
-      for (let i = 0; i < WAVE_RIBBONS.length; i++) {
-        const rib = WAVE_RIBBONS[i];
-        const baseY = h * rib.yOffset;
-        const step = Math.max(10, Math.round(w / 95));
+      const step = Math.max(12, Math.round(w / 90));
 
-        // Soft glow pass + core strand pass
+      for (const { d, idx } of layers) {
+        const palette = WAVE_PALETTES[idx % WAVE_PALETTES.length];
+        // Depth fade: emerge softly in background, peak mid-front, dissolve cleanly before passing camera
+        const depthAlpha =
+          d < 0.18
+            ? d / 0.18
+            : d > 0.84
+            ? Math.max(0, (1 - d) / 0.16)
+            : 1;
+        if (depthAlpha <= 0.01) continue;
+
+        // Perspective scaling as wave comes toward the foreground
+        const persp = 0.55 + d * 1.15;
+        const baseY = h * (0.44 + d * 0.36);
+        const amp = h * (0.2 + d * 0.28);
+        const baseFreq = (0.0048 / persp) * palette.freqScale;
+        const waveDrift = t * 0.95 + palette.phaseOffset + d * 3.4;
+
+        const points: [number, number][] = [];
+        for (let x = -24; x <= w + 24; x += step) {
+          const nx = x - w * 0.5;
+          const s1 = Math.sin(nx * baseFreq + waveDrift);
+          const s2 = Math.sin(nx * baseFreq * 1.72 - t * 0.68 + idx * 0.9);
+          const s3 = Math.cos(nx * baseFreq * 0.52 + d * 5.2 - t * 0.45);
+          const y = baseY + (s1 * 0.54 + s2 * 0.3 + s3 * 0.16) * amp;
+          points.push([x, y]);
+        }
+
+        // Translucent silk curtain fill beneath the approaching wave crest
+        ctx.globalCompositeOperation = "screen";
+        const curtainGrad = ctx.createLinearGradient(0, baseY - amp, 0, h);
+        curtainGrad.addColorStop(0, `rgba(${palette.rgb}, ${(0.14 * depthAlpha).toFixed(3)})`);
+        curtainGrad.addColorStop(0.55, `rgba(${palette.rgb}, ${(0.05 * depthAlpha).toFixed(3)})`);
+        curtainGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+
+        ctx.beginPath();
+        ctx.moveTo(points[0][0], h + 10);
+        for (let p = 0; p < points.length; p++) {
+          ctx.lineTo(points[p][0], points[p][1]);
+        }
+        ctx.lineTo(points[points.length - 1][0], h + 10);
+        ctx.closePath();
+        ctx.fillStyle = curtainGrad;
+        ctx.fill();
+
+        // Outer soft luminous ribbon pass + crisp core filament
         for (let pass = 0; pass < 2; pass++) {
           ctx.beginPath();
-          for (let x = -20; x <= w + 20; x += step) {
-            const waveA = Math.sin(x * rib.freq + t * rib.speed + rib.phase);
-            const waveB = Math.cos(x * rib.freq * 0.62 - t * rib.speed * 0.65 + i);
-            const envelope = 0.55 + 0.45 * Math.sin((x / w) * Math.PI);
-            const y = baseY + (waveA * 0.72 + waveB * 0.28) * (rib.amp * 1.45) * envelope;
-            if (x === -20) {
-              ctx.moveTo(x, y);
-            } else {
-              ctx.lineTo(x, y);
-            }
+          for (let p = 0; p < points.length; p++) {
+            const [px, py] = points[p];
+            if (p === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
           }
-
           if (pass === 0) {
-            ctx.strokeStyle = `rgba(${rib.color}, ${rib.alpha * 0.35})`;
-            ctx.lineWidth = rib.width * 2.1;
+            ctx.strokeStyle = `rgba(${palette.rgb}, ${(0.18 * depthAlpha).toFixed(3)})`;
+            ctx.lineWidth = (10 + d * 18);
           } else {
-            ctx.strokeStyle = `rgba(${rib.color}, ${rib.alpha})`;
-            ctx.lineWidth = rib.width * 0.65;
+            ctx.strokeStyle = `rgba(${palette.rgb}, ${(0.46 * depthAlpha).toFixed(3)})`;
+            ctx.lineWidth = (2.2 + d * 4.5);
           }
           ctx.lineCap = "round";
           ctx.lineJoin = "round";
@@ -109,13 +141,13 @@ export function ProductsWaveBanner() {
         }
       }
 
-      // Subtle vertical blend into black at very top edge and dark base
+      // Subtle vertical blend into black at very top edge
       ctx.globalCompositeOperation = "source-over";
-      const topFade = ctx.createLinearGradient(0, 0, 0, h * 0.28);
-      topFade.addColorStop(0, "rgba(0, 0, 0, 0.75)");
+      const topFade = ctx.createLinearGradient(0, 0, 0, h * 0.22);
+      topFade.addColorStop(0, "rgba(0, 0, 0, 0.8)");
       topFade.addColorStop(1, "rgba(0, 0, 0, 0)");
       ctx.fillStyle = topFade;
-      ctx.fillRect(0, 0, w, h * 0.28);
+      ctx.fillRect(0, 0, w, h * 0.22);
     };
 
     resize();
