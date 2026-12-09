@@ -107,4 +107,32 @@ export const industriesData: IndustryItem[] = [
     illustration: "/images/industries/saas-icon.png",
     coverImage: "/images/industries/ind-saas.jpg",
   },
+  {
+    id: "fintech-banking",
+    name: "FinTech & Banking",
+    shortDescription:
+      "High-integrity billing engines, automated ledger reconciliation, and compliant enterprise payment systems.",
+    focusAreas: [
+      "Real-Time Ledger Pipelines",
+      "PCI-Conscious Security",
+      "Automated Compliance Auditing",
+    ],
+    iconName: "Landmark",
+    illustration: "/images/industries/saas-icon.png",
+    coverImage: "/images/case-studies/cs-enterprise.jpg",
+  },
+  {
+    id: "travel-hospitality",
+    name: "Travel & Hospitality",
+    shortDescription:
+      "Reservation booking engines, dynamic itinerary orchestration, and multi-property guest portals.",
+    focusAreas: [
+      "Real-Time Inventory Sync",
+      "Multi-Currency Booking Flows",
+      "Guest Experience Automation",
+    ],
+    iconName: "Plane",
+    illustration: "/images/industries/logistics-icon.png",
+    coverImage: "/images/industries/ind-travel.jpg",
+  },
 ];
