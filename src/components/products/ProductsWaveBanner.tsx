@@ -88,7 +88,7 @@ export function ProductsWaveBanner() {
             const waveA = Math.sin(x * rib.freq + t * rib.speed + rib.phase);
             const waveB = Math.cos(x * rib.freq * 0.62 - t * rib.speed * 0.65 + i);
             const envelope = 0.55 + 0.45 * Math.sin((x / w) * Math.PI);
-            const y = baseY + (waveA * 0.72 + waveB * 0.28) * rib.amp * envelope;
+            const y = baseY + (waveA * 0.72 + waveB * 0.28) * (rib.amp * 1.45) * envelope;
             if (x === -20) {
               ctx.moveTo(x, y);
             } else {
@@ -150,13 +150,16 @@ export function ProductsWaveBanner() {
         color: "#FFFFFF",
         position: "relative",
         overflow: "hidden",
+        minHeight: "calc(100svh - 70px)",
+        display: "flex",
+        flexDirection: "column",
       }}
     >
       {/* Top Solid Black Band with Periwinkle-Indigo Headline + Play/Pause Toggle */}
       <div
         style={{
           backgroundColor: "#000000",
-          paddingTop: "clamp(3.25rem, 6vw, 5rem)",
+          paddingTop: "clamp(3rem, 5.5vw, 4.75rem)",
           paddingBottom: "clamp(2.25rem, 4vw, 3.25rem)",
           position: "relative",
         }}
@@ -175,11 +178,11 @@ export function ProductsWaveBanner() {
               className="wave-banner-shimmer-text"
               style={{
                 fontFamily: "var(--font-heading), sans-serif",
-                fontSize: "clamp(1.9rem, 3.9vw, 3.2rem)",
+                fontSize: "clamp(2.25rem, 4.8vw, 4.25rem)",
                 fontWeight: 500,
-                lineHeight: 1.15,
-                letterSpacing: "-0.02em",
-                maxWidth: "860px",
+                lineHeight: 1.1,
+                letterSpacing: "-0.025em",
+                maxWidth: "1080px",
                 margin: 0,
                 animationPlayState: isPlaying && !shouldReduceMotion ? "running" : "paused",
               }}
@@ -217,12 +220,13 @@ export function ProductsWaveBanner() {
         </Container>
       </div>
 
-      {/* Lower Moving Wave Video/Canvas Band with Right-Offset Editorial Copy */}
+      {/* Lower Moving Wave Video/Canvas Band extending cleanly to fill first screen */}
       <div
         style={{
           position: "relative",
           width: "100%",
-          minHeight: "clamp(220px, 24vw, 290px)",
+          flex: 1,
+          minHeight: "clamp(300px, 38vh, 460px)",
           display: "flex",
           alignItems: "center",
           borderTop: "1px solid rgba(255, 255, 255, 0.07)",
@@ -283,14 +287,15 @@ export function ProductsWaveBanner() {
         .wave-banner-shimmer-text {
           background-image: linear-gradient(
             90deg,
-            #8B96C8 0%,
-            #C7D0F8 22%,
-            #A78BFA 44%,
-            #D8A1C4 66%,
-            #7E8BB8 84%,
-            #8B96C8 100%
+            #7E88B5 0%,
+            #7E88B5 32%,
+            #C4B5FD 44%,
+            #E5B8F4 50%,
+            #9CC5FD 56%,
+            #7E88B5 68%,
+            #7E88B5 100%
           );
-          background-size: 260% 100%;
+          background-size: 280% 100%;
           background-clip: text;
           -webkit-background-clip: text;
           color: transparent;
