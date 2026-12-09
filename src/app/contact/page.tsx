@@ -277,7 +277,7 @@ export default function ContactPage() {
         {/* Full-bleed Architectural Studio Photo behind GET IN TOUCH & Conversation Upper Band */}
         <div className="contact-band-light-bg" aria-hidden="true">
           <Image
-            src="/images/contact/contact-hero-bg.jpg"
+            src="/images/contact/contact-courtyard-bg.jpg"
             alt=""
             fill
             priority
