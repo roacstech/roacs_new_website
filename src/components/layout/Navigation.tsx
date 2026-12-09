@@ -384,8 +384,8 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
                         style={{
                           display: "grid",
                           gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
-                          gap: "0.75rem 1.5rem",
-                          maxWidth: "900px",
+                          gap: "0.5rem 1.5rem",
+                          maxWidth: "860px",
                         }}
                       >
                         {productsData.map((product) => (
@@ -396,8 +396,8 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
                             className="nav-dropdown-item"
                             style={{
                               display: "flex",
-                              alignItems: "flex-start",
-                              gap: "0.75rem",
+                              alignItems: "center",
+                              gap: "0.7rem",
                               padding: "0.6rem 0.75rem",
                               borderRadius: "8px",
                               textDecoration: "none",
@@ -406,23 +406,11 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
                             <ProductIcon
                               name={product.icon}
                               size={18}
-                              style={{ color: "#ED1918", flexShrink: 0, marginTop: "2px" }}
+                              style={{ color: "#ED1918", flexShrink: 0 }}
                             />
-                            <div>
-                              <div style={{ fontSize: "0.92rem", fontWeight: 600, color: "#FFFFFF" }}>
-                                {product.shortName}
-                              </div>
-                              <div
-                                style={{
-                                  fontSize: "0.8rem",
-                                  color: "rgba(255, 255, 255, 0.72)",
-                                  marginTop: "0.15rem",
-                                  lineHeight: 1.35,
-                                }}
-                              >
-                                {product.tagline}
-                              </div>
-                            </div>
+                            <span style={{ fontSize: "0.93rem", fontWeight: 600, color: "#FFFFFF" }}>
+                              {product.shortName}
+                            </span>
                           </Link>
                         ))}
                       </div>

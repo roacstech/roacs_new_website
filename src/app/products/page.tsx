@@ -9,7 +9,7 @@ import { constructMetadata } from "@/lib/metadata";
 export const metadata: Metadata = constructMetadata({
   title: "Enterprise Software Products & Platforms | Roacs Corporation",
   description:
-    "Explore Roacs enterprise software platforms: Material Management, Leave Management System (LMS), and Enterprise Asset Management (EAM).",
+    "Explore Roacs software products and AI platforms: Material Management, Leave Management System (LMS), Asset Management (EAM), Accupose, AI Knowledge Copilot, and Vision & Predictive AI.",
   path: "/products",
 });
 
@@ -23,9 +23,9 @@ export default function ProductsOverviewPage() {
       <section className="material-modules-section" id="product-suite">
         <Container wide>
           <div style={{ textAlign: "center", maxWidth: "700px", margin: "0 auto 2.5rem" }}>
-            <h2 className="material-modules-title">Three Purpose-Built Business Platforms</h2>
+            <h2 className="material-modules-title">Six Specialized Software &amp; AI Platforms</h2>
             <p className="material-modules-subtitle">
-              Start with the operational platform you need today and connect adjacent workflows seamlessly across your organization.
+              From industrial resource operations and workforce workflows to AI-guided wellness and computer vision systems.
             </p>
           </div>
 

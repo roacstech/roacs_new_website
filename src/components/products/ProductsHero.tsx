@@ -78,13 +78,13 @@ export function ProductsHero() {
               fontSize: "clamp(1rem, 1.3vw, 1.125rem)",
               color: "rgba(241, 245, 249, 0.92)",
               lineHeight: 1.6,
-              maxWidth: "660px",
+              maxWidth: "680px",
               margin: "0 auto 2.15rem",
               fontWeight: 400,
               textShadow: "0 2px 10px rgba(0, 0, 0, 0.35)",
             }}
           >
-            Deploy standalone or integrated enterprise platforms covering Material Management, Leave Management (LMS), and Enterprise Asset Management.
+            Deploy standalone or integrated software products spanning Material Management, Leave Management (LMS), Asset Management, Accupose, and Enterprise AI.
           </p>
 
           <div

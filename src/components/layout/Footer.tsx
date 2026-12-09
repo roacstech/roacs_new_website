@@ -187,6 +187,16 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
+                  <Link href="/products/accupose" className="footer-link" style={FOOTER_LINK_STYLE}>
+                    Accupose (Yoga &amp; Posture AI)
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/products/ai-knowledge-copilot" className="footer-link" style={FOOTER_LINK_STYLE}>
+                    AI Knowledge Copilot
+                  </Link>
+                </li>
+                <li>
                   <Link href="/projects" className="footer-link" style={FOOTER_LINK_STYLE}>
                     Featured Projects &amp; Case Studies
                   </Link>

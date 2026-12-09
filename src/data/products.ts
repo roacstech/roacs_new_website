@@ -1,4 +1,10 @@
-export type ProductIconName = "boxes" | "calendar-check" | "wrench";
+export type ProductIconName =
+  | "boxes"
+  | "calendar-check"
+  | "wrench"
+  | "activity"
+  | "sparkles"
+  | "cpu";
 
 export interface ProductModule {
   id: string;
@@ -218,6 +224,189 @@ export const productsData: ProductItem[] = [
     ],
     integrations: ["QR / RFID Scanners", "IoT MQTT Sensors", "SAP / Zoho Books", "Active Directory"],
     idealFor: ["Factories & Plants", "IT & Data Centers", "Hospitals & Labs", "Real Estate & Facilities"],
+  },
+  {
+    slug: "accupose",
+    name: "Accupose — AI Yoga & Posture Platform",
+    shortName: "Accupose",
+    href: "/products/accupose",
+    category: "Wellness & Biomechanics AI",
+    tagline: "AI-guided yoga alignment & clinical posture analytics",
+    shortDescription:
+      "Real-time computer-vision yoga pose alignment, biomechanical joint angle tracking, guided mobility flows, and longitudinal recovery insights.",
+    overview:
+      "Accupose combines vision-based skeletal pose estimation with intuitive yoga and physical wellness coaching. Practitioners, yoga studios, and physiotherapy clinics receive instant posture alignment cues, symmetry scoring, and multi-week mobility progress analytics.",
+    icon: "activity",
+    badge: "AI Yoga & Posture Suite",
+    heroHeadline: "AI-POWERED YOGA & POSTURE PRECISION",
+    heroSubtitle:
+      "Transform every yoga practice and rehabilitation session with real-time skeletal alignment feedback, joint-angle telemetry, and guided recovery flows.",
+    heroImage: "/images/products/accupose-hero.jpg",
+    accentColor: "#9E1232",
+    metrics: [
+      { label: "Pose Alignment Accuracy", value: "98.2%", detail: "33-point skeletal landmark tracking" },
+      { label: "Assessment Speed", value: "45% Faster", detail: "Automated biomechanical session reports" },
+      { label: "Practice Adherence", value: "2.4x", detail: "Visual progress & posture streaks" },
+    ],
+    modules: [
+      {
+        id: "real-time-pose-ai",
+        title: "Real-Time Yoga Pose Alignment AI",
+        description:
+          "Live camera-based skeletal landmark detection measuring spine, shoulder, hip, and knee angles with gentle corrective cues.",
+        highlights: ["Sub-30ms pose detection", "Voice & visual cues", "Privacy-first edge processing"],
+      },
+      {
+        id: "biomechanical-scoring",
+        title: "Symmetry & Flexibility Analytics",
+        description:
+          "Quantifies hold stability, range-of-motion improvements, and postural imbalance trends across sessions.",
+        highlights: ["Joint angle charts", "Session scorecards", "Side-by-side comparison"],
+      },
+      {
+        id: "guided-yoga-programs",
+        title: "Adaptive Yoga & Recovery Flows",
+        description:
+          "Curated beginner-to-advanced asana sequences and posture correction routines tailored to individual flexibility baselines.",
+        highlights: ["Custom sequence builder", "Restorative & mobility tracks", "Breath pacing cues"],
+      },
+      {
+        id: "studio-clinician-portal",
+        title: "Studio & Wellness Clinician Portal",
+        description:
+          "Manage member profiles, assign home practice plans, and export encrypted longitudinal posture reports.",
+        highlights: ["Role-based privacy", "Client progress timelines", "Multi-instructor access"],
+      },
+    ],
+    keyBenefits: [
+      "Reduces injury risk during solo yoga practice with instant alignment feedback",
+      "Turns complex skeletal posture coordinates into clear, actionable visual metrics",
+      "Empowers studios and physiotherapy clinics to scale remote guided coaching",
+    ],
+    integrations: ["WebRTC / Mobile Camera SDK", "Apple Health & Google Fit", "Encrypted Cloud Profiles"],
+    idealFor: ["Yoga & Wellness Studios", "Physiotherapy Clinics", "Corporate Ergonomics", "Digital Fitness Apps"],
+  },
+  {
+    slug: "ai-knowledge-copilot",
+    name: "Roacs AI Knowledge Copilot",
+    shortName: "AI Knowledge Copilot",
+    href: "/products/ai-knowledge-copilot",
+    category: "Enterprise Generative AI",
+    tagline: "Private RAG assistants & enterprise LLM workflows",
+    shortDescription:
+      "Deploy private, source-cited AI assistants over internal SOPs, engineering docs, contracts, and ERP records with strict role-based security.",
+    overview:
+      "Turn fragmented PDFs, wikis, tickets, and databases into instant, verifiable answers. Roacs AI Knowledge Copilot delivers enterprise-grade Retrieval-Augmented Generation (RAG) with zero data leakage, granular permissions, and automated workflow agents.",
+    icon: "sparkles",
+    badge: "Private Enterprise LLM",
+    heroHeadline: "PRIVATE ENTERPRISE AI COPILOT & RAG ENGINE",
+    heroSubtitle:
+      "Empower teams with instant source-cited answers across SOPs, engineering wikis, and operational databases inside your private cloud boundary.",
+    heroImage: "/images/products/ai-copilot-hero.jpg",
+    accentColor: "#ED1918",
+    metrics: [
+      { label: "Knowledge Lookup", value: "8x Faster", detail: "Instant cited answers vs manual search" },
+      { label: "Citation Precision", value: "97.6%", detail: "Strict grounded retrieval with page links" },
+      { label: "Data Isolation", value: "100%", detail: "Zero external model training on your data" },
+    ],
+    modules: [
+      {
+        id: "grounded-rag-search",
+        title: "Grounded Multi-Document RAG Search",
+        description:
+          "Indexes PDFs, Confluence pages, spreadsheets, and SOP manuals with hybrid vector + keyword retrieval and exact source citations.",
+        highlights: ["Hybrid semantic search", "Inline document citations", "Multi-format ingestion"],
+      },
+      {
+        id: "role-governed-access",
+        title: "Permission-Aware AI Guardrails",
+        description:
+          "Mirrors your SSO and department ACLs so employees only retrieve insights from documents they are authorized to view.",
+        highlights: ["SSO / RBAC enforcement", "PII redaction filters", "Full prompt audit trails"],
+      },
+      {
+        id: "workflow-ai-agents",
+        title: "Automated Triage & Summarization Agents",
+        description:
+          "Generate meeting briefs, RFP first drafts, support ticket resolutions, and compliance checklists automatically.",
+        highlights: ["RFP & proposal drafting", "Ticket auto-routing", "Executive digest reports"],
+      },
+      {
+        id: "flexible-model-router",
+        title: "Multi-Model Cloud & On-Prem Router",
+        description:
+          "Route tasks intelligently across Gemini, OpenAI, Anthropic, or private VPC-hosted open weights based on latency and cost.",
+        highlights: ["Model fallback routing", "Token & cost budgets", "Private VPC deployment"],
+      },
+    ],
+    keyBenefits: [
+      "Cuts employee onboarding and SOP lookup times from hours to seconds",
+      "Prevents hallucinated answers by enforcing verifiable inline source citations",
+      "Connects directly with Slack, Teams, CRM, and internal ticketing queues",
+    ],
+    integrations: ["Google Workspace & SharePoint", "Slack & MS Teams", "PostgreSQL / pgvector", "SSO / SAML 2.0"],
+    idealFor: ["Enterprise Operations", "Engineering & Support Teams", "Legal & Compliance", "Consulting & Finance"],
+  },
+  {
+    slug: "vision-predictive-ai",
+    name: "Vision & Predictive Analytics AI",
+    shortName: "Vision & Predictive AI",
+    href: "/products/vision-predictive-ai",
+    category: "Computer Vision & ML",
+    tagline: "Real-time inspection AI, safety alerts & demand forecasting",
+    shortDescription:
+      "Automate visual quality inspection, workplace PPE safety monitoring, telemetry anomaly detection, and demand forecasting with custom ML.",
+    overview:
+      "Bring real-time visual intelligence and predictive machine learning directly to your operations floor and cloud streams. Detect manufacturing defects, monitor safety compliance, and forecast equipment failures or inventory surges before disruptions happen.",
+    icon: "cpu",
+    badge: "Industrial Vision & ML",
+    heroHeadline: "REAL-TIME COMPUTER VISION & PREDICTIVE AI",
+    heroSubtitle:
+      "Automate quality inspection, safety hazard detection, and operational forecasting across cameras, sensors, and enterprise telemetry streams.",
+    heroImage: "/images/products/vision-analytics-hero.jpg",
+    accentColor: "#9E1232",
+    metrics: [
+      { label: "Defect Catch Rate", value: "99.3%", detail: "Sub-second line inspection inference" },
+      { label: "Safety Incidents", value: "-58%", detail: "Automated PPE & zone breach alerts" },
+      { label: "Forecast Lift", value: "+34%", detail: "ML demand & maintenance modeling" },
+    ],
+    modules: [
+      {
+        id: "visual-defect-inspection",
+        title: "Automated Visual Quality Inspection",
+        description:
+          "High-speed camera inference models engineered to spot surface scratches, assembly misalignments, and packaging defects on the line.",
+        highlights: ["Sub-50ms edge inference", "Defect heatmaps", "Automated reject triggers"],
+      },
+      {
+        id: "ehs-safety-vision",
+        title: "Workplace Safety & PPE Monitoring",
+        description:
+          "Privacy-safe CCTV analytics detecting missing helmets/vests, restricted-zone entries, and forklift proximity hazards in real time.",
+        highlights: ["Instant alert dispatch", "Zone intrusion rules", "Shift compliance logs"],
+      },
+      {
+        id: "predictive-maintenance-ml",
+        title: "Predictive Maintenance & Anomaly ML",
+        description:
+          "Time-series models analyzing vibration, temperature, and load telemetry to flag component wear days before breakdown.",
+        highlights: ["Early failure warnings", "Remaining useful life", "Auto EAM work orders"],
+      },
+      {
+        id: "demand-forecasting",
+        title: "Demand & Inventory Forecasting Engine",
+        description:
+          "Multi-horizon ML forecasting blending historical orders, seasonality, and supplier lead times to optimize stock allocation.",
+        highlights: ["SKU-level forecasts", "Safety-stock tuning", "Scenario simulations"],
+      },
+    ],
+    keyBenefits: [
+      "Reduces manual quality inspection fatigue and costly downstream scrap",
+      "Strengthens OSHA/EHS workplace safety with proactive real-time hazard alerts",
+      "Feeds predictions directly into Material Management and Asset Management workflows",
+    ],
+    integrations: ["RTSP / IP Cameras", "NVIDIA Jetson & Edge Nodes", "IoT MQTT Streams", "Roacs Material & EAM"],
+    idealFor: ["Manufacturing & Assembly", "Warehouses & Ports", "Energy & Utilities", "Construction Sites"],
   },
 ];
 

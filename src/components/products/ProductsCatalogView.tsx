@@ -13,6 +13,9 @@ const CATEGORY_FILTERS = [
   "Supply Chain & Logistics",
   "Workforce & Leave Operations",
   "Fixed Assets & Maintenance",
+  "Wellness & Biomechanics AI",
+  "Enterprise Generative AI",
+  "Computer Vision & ML",
 ];
 
 export function ProductsCatalogView() {

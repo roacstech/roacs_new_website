@@ -1,5 +1,5 @@
 import React from "react";
-import { Boxes, CalendarCheck, Wrench } from "lucide-react";
+import { Boxes, CalendarCheck, Wrench, Activity, Sparkles, Cpu } from "lucide-react";
 import type { ProductIconName } from "@/data/products";
 
 interface ProductIconProps {
@@ -17,6 +17,12 @@ export function ProductIcon({ name, size = 18, style, color }: ProductIconProps)
       return <CalendarCheck size={size} style={style} color={color} />;
     case "wrench":
       return <Wrench size={size} style={style} color={color} />;
+    case "activity":
+      return <Activity size={size} style={style} color={color} />;
+    case "sparkles":
+      return <Sparkles size={size} style={style} color={color} />;
+    case "cpu":
+      return <Cpu size={size} style={style} color={color} />;
     default:
       return <Boxes size={size} style={style} color={color} />;
   }
