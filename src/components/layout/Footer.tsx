@@ -172,6 +172,21 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
+                  <Link href="/products/ai-knowledge-copilot" className="footer-link" style={FOOTER_LINK_STYLE}>
+                    AI Knowledge Copilot
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/products/vision-predictive-ai" className="footer-link" style={FOOTER_LINK_STYLE}>
+                    Vision &amp; Predictive AI
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/products/accupose" className="footer-link" style={FOOTER_LINK_STYLE}>
+                    Accupose (Yoga &amp; Posture AI)
+                  </Link>
+                </li>
+                <li>
                   <Link href="/material-management" className="footer-link" style={FOOTER_LINK_STYLE}>
                     Material Management
                   </Link>
@@ -184,16 +199,6 @@ export function Footer() {
                 <li>
                   <Link href="/products/asset-management" className="footer-link" style={FOOTER_LINK_STYLE}>
                     Asset Management (EAM)
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/products/accupose" className="footer-link" style={FOOTER_LINK_STYLE}>
-                    Accupose (Yoga &amp; Posture AI)
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/products/ai-knowledge-copilot" className="footer-link" style={FOOTER_LINK_STYLE}>
-                    AI Knowledge Copilot
                   </Link>
                 </li>
                 <li>
