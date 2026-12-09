@@ -86,11 +86,11 @@ export function ProductsWaveBanner() {
             : 1;
         if (depthAlpha <= 0.01) continue;
 
-        // Perspective scaling as wave comes toward the foreground
-        const persp = 0.55 + d * 1.15;
-        const baseY = h * (0.44 + d * 0.36);
-        const amp = h * (0.2 + d * 0.28);
-        const baseFreq = (0.0048 / persp) * palette.freqScale;
+        // Perspective scaling as wave sweeps from top-center background down toward foreground
+        const persp = 0.52 + d * 1.15;
+        const baseY = h * (0.34 + d * 0.28);
+        const amp = h * (0.32 + d * 0.30);
+        const baseFreq = (0.0046 / persp) * palette.freqScale;
         const waveDrift = t * 0.95 + palette.phaseOffset + d * 3.4;
 
         const points: [number, number][] = [];
@@ -141,13 +141,13 @@ export function ProductsWaveBanner() {
         }
       }
 
-      // Subtle vertical blend into black at very top edge
+      // Gentle top edge feathering so waves remain visible right up to the top
       ctx.globalCompositeOperation = "source-over";
-      const topFade = ctx.createLinearGradient(0, 0, 0, h * 0.22);
-      topFade.addColorStop(0, "rgba(0, 0, 0, 0.8)");
+      const topFade = ctx.createLinearGradient(0, 0, 0, h * 0.1);
+      topFade.addColorStop(0, "rgba(0, 0, 0, 0.55)");
       topFade.addColorStop(1, "rgba(0, 0, 0, 0)");
       ctx.fillStyle = topFade;
-      ctx.fillRect(0, 0, w, h * 0.22);
+      ctx.fillRect(0, 0, w, h * 0.1);
     };
 
     resize();
@@ -261,6 +261,7 @@ export function ProductsWaveBanner() {
           minHeight: "clamp(300px, 38vh, 460px)",
           display: "flex",
           alignItems: "center",
+          overflow: "hidden",
           borderTop: "1px solid rgba(255, 255, 255, 0.07)",
           borderBottom: "1px solid rgba(255, 255, 255, 0.08)",
         }}
@@ -275,6 +276,8 @@ export function ProductsWaveBanner() {
             height: "100%",
             display: "block",
             pointerEvents: "none",
+            filter: "blur(5.5px)",
+            transform: "scale(1.04)",
           }}
         />
 
