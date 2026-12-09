@@ -284,7 +284,7 @@ export default function ContactPage() {
             sizes="100vw"
             style={{
               objectFit: "cover",
-              objectPosition: "center 38%",
+              objectPosition: "center 45%",
               transform: "scale(1.06)",
               transformOrigin: "left top",
             }}
@@ -294,7 +294,7 @@ export default function ContactPage() {
               position: "absolute",
               inset: 0,
               background:
-                "linear-gradient(90deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.32) 52%, rgba(255, 255, 255, 0.12) 100%)",
+                "linear-gradient(90deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.56) 38%, rgba(255, 255, 255, 0.24) 68%, rgba(255, 255, 255, 0.1) 100%)",
             }}
           />
         </div>
