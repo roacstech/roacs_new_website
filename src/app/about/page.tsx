@@ -12,6 +12,7 @@ import { DeliveryPipeline } from "@/components/about/DeliveryPipeline";
 import { LensWord } from "@/components/about/LensWord";
 import { ArrowRight, ArrowUpRight, Plus } from "lucide-react";
 import "./about.css";
+import { AboutCta } from "@/components/about/AboutCta";
 
 const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display", display: "swap" });
 const body = Instrument_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
@@ -201,8 +202,8 @@ export default function AboutPage() {
             <p className="ab-kicker">How we deliver</p>
             <h2 className="ab-h2" style={{ maxWidth: "18ch" }}>From first conversation to a system that scales.</h2>
             <p className="ab-body" style={{ marginTop: "1.5rem" }}>
-              Every project follows the same five stages, led by senior engineers. Select a stage to see what happens in it.
-            </p>
+  Every project follows the same five stages, led by senior engineers. Scroll to watch a system take shape.
+</p>
             <DeliveryPipeline />
           </div>
         </Container>
@@ -294,21 +295,7 @@ export default function AboutPage() {
       </section>
 
       {/* CTA */}
-      <section className="ab-cta">
-        <Container wide>
-          <div className="ab-pad">
-            <h2>Have a system in mind? Let&apos;s build it.</h2>
-            <Link href="/contact" className="ab-bigcta">
-              <span>Start a conversation</span>
-              <ArrowUpRight size={44} />
-            </Link>
-            <div className="ab-cta-sub">
-              <span>Talk to our senior architects about requirements, scale, or your IT roadmap.</span>
-              <Link href="/services">Explore all services</Link>
-            </div>
-          </div>
-        </Container>
-      </section>
+     <AboutCta />
     </div>
   );
 }
