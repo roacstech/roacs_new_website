@@ -10,6 +10,8 @@ import { CoreValuesShowcase } from "@/components/about/CoreValuesShowcase";
 import { LogoCloudSection } from "@/components/home/LogoCloudSection";
 import { DeliveryPipeline } from "@/components/about/DeliveryPipeline";
 import { LensWord } from "@/components/about/LensWord";
+import { AboutHeroText, AboutHeroDiagram } from "@/components/about/AboutHeroText";
+import { ScrollFillStatement } from "@/components/about/ScrollFillStatement";
 import { ArrowRight, ArrowUpRight, Plus } from "lucide-react";
 import "./about.css";
 import { AboutCta } from "@/components/about/AboutCta";
@@ -121,54 +123,53 @@ export default function AboutPage() {
       <section className="ab-hero">
         <Container wide>
           <div className="ab-hero-grid ab-pad">
-            <div>
-              <nav className="ab-crumb" aria-label="Breadcrumb">
-                <Link href="/">Home</Link>
-                <span aria-hidden>/</span>
-                <span aria-current="page">About</span>
-              </nav>
-              <h1 className="ab-h1">We build the systems your business runs on.</h1>
-              <p className="ab-lead">
-                Roacs Corporation is a software engineering and IT consulting company. We design and run platforms,
-                cloud infrastructure, and automation for organizations in India, the United States, and beyond.
-              </p>
-              <div className="ab-actions">
-                <Button href="/contact" variant="primary" icon={<ArrowRight size={16} />}>
-                  Talk to our team
-                </Button>
-                <Button href="/services" variant="secondary">
-                  Explore services
-                </Button>
-              </div>
-            </div>
+            <AboutHeroText />
 
-            <figure className="ab-diagram" style={{ margin: 0 }}>
+            <AboutHeroDiagram>
               <figcaption className="ab-diagram-bar">
                 <span>Reference architecture</span>
                 <span className="ab-live"><i /> Requests flowing</span>
               </figcaption>
               <Architecture />
-            </figure>
+            </AboutHeroDiagram>
           </div>
         </Container>
       </section>
 
       <LogoCloudSection />
 
-      {/* WHO WE ARE */}
-      <section className="ab-sec">
+      {/* CURTAIN STACK: Sticky Full-Screen Image pinned behind Who We Are (A) & Delivery Pipeline (B) */}
+      <div style={{ position: "relative", overflow: "clip" }}>
+        <div
+          aria-hidden="true"
+          style={{
+            position: "sticky",
+            top: 0,
+            height: "100vh",
+            marginBottom: "-100vh",
+            overflow: "hidden",
+            zIndex: 1,
+            pointerEvents: "none",
+          }}
+        >
+          <Image
+            src="/images/home/engineering-split.png"
+            alt="Roacs engineering studio and collaborative workspace"
+            fill
+            quality={100}
+            sizes="100vw"
+            style={{ objectFit: "cover", objectPosition: "center" }}
+          />
+        </div>
+
+        {/* WHO WE ARE (opens curtain) */}
+        <section className="ab-sec" style={{ position: "relative", zIndex: 3, backgroundColor: "#F6F5F1" }}>
         <Container wide>
           <div className="ab-pad">
             <div className="ab-who">
               <div>
                 <p className="ab-kicker">Who we are</p>
-                <p className="ab-statement">
-                  We are a software company that turns complex business problems into simple, dependable systems.{" "}
-                  <span>
-                    Our team combines creativity, technology, and strategy to build products that are efficient,
-                    scalable, and easy to use, and we stay with them as they grow.
-                  </span>
-                </p>
+                <ScrollFillStatement text="We are a software company that turns complex business problems into simple, dependable systems. Our team combines creativity, technology, and strategy to build products that are efficient, scalable, and easy to use, and we stay with them as they grow." />
               </div>
 
               <div className="ab-ledger" aria-label="Roacs in numbers">
@@ -181,22 +182,15 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div className="ab-pano">
-              <Image
-                src="/images/about/ai-cloud-solutions.jpg"
-                alt="Roacs AI and cloud solution architecture"
-                fill
-                sizes="100vw"
-                style={{ objectFit: "cover" }}
-              />
-              <span className="ab-pano-cap">Intelligent software and cloud architecture</span>
-            </div>
+            <div className="ab-pano" style={{ display: "none" }} />
           </div>
         </Container>
       </section>
 
-      {/* DELIVERY PIPELINE (interactive) */}
-      <section className="ab-sec ab-dark">
+        <div style={{ position: "relative", zIndex: 2, height: "85vh", pointerEvents: "none" }} />
+
+        {/* DELIVERY PIPELINE (interactive, closes curtain) */}
+        <section className="ab-sec ab-dark" style={{ position: "relative", zIndex: 4 }}>
         <Container wide>
           <div className="ab-pad">
             <p className="ab-kicker">How we deliver</p>
@@ -208,6 +202,7 @@ export default function AboutPage() {
           </div>
         </Container>
       </section>
+      </div>
 
       {/* PRINCIPLES */}
       <section className="ab-sec ab-paper">

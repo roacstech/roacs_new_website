@@ -6,7 +6,7 @@
 .ab a:focus-visible,.ab button:focus-visible,.ab summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .ab-pad{padding-left:clamp(1rem,3vw,2rem);padding-right:clamp(1rem,3vw,2rem)}
 .ab-body{color:var(--ink-2);font-size:1.075rem;line-height:1.7;max-width:62ch}
-.ab-sec{padding-top:clamp(4.5rem,9vw,8rem);padding-bottom:clamp(4.5rem,9vw,8rem)}
+.ab-sec{padding-top:clamp(4.5rem,8vw,7rem);padding-bottom:clamp(4.5rem,8vw,7rem)}
 .ab-kicker{font-size:.95rem;font-weight:600;color:var(--ink-2);margin-bottom:1.25rem}
 .ab-h2{font-size:clamp(2.1rem,4.4vw,3.75rem);line-height:1.05}
 
