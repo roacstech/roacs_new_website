@@ -40,24 +40,7 @@ export function Header() {
       return;
     }
 
-    if (shouldReduceMotion) {
-      router.push("/contact");
-      return;
-    }
-
-    curtainTimers.current.forEach(clearTimeout);
-    curtainTimers.current = [];
-    setContactCurtainOpen(true);
-
-    const pushTimer = setTimeout(() => {
-      router.push("/contact");
-    }, 860);
-
-    const closeTimer = setTimeout(() => {
-      setContactCurtainOpen(false);
-    }, 1280);
-
-    curtainTimers.current = [pushTimer, closeTimer];
+    router.push("/contact");
   };
 
   useEffect(() => {

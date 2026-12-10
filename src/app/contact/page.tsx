@@ -74,7 +74,6 @@ export default function ContactPage() {
           >
             <div className="roacs-contact-left-inner">
               <h1 className="roacs-contact-brand">ROACS CORPORATION</h1>
-              <span className="roacs-contact-divider" aria-hidden="true" />
 
               <div className="roacs-contact-details">
                 <p style={{ marginBottom: "1rem", color: "rgba(255, 255, 255, 0.78)" }}>
@@ -145,7 +144,6 @@ export default function ContactPage() {
           >
             <div className="roacs-form-header">
               <h2 className="roacs-form-title">Contact Us</h2>
-              <span className="roacs-form-underline" aria-hidden="true" />
               <p className="roacs-form-subtitle">
                 Tell us about your project, timeline, or technical goals and our
                 engineering team will get back to you within 24 hours.

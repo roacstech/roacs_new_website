@@ -144,7 +144,7 @@ export function ContactInteractiveMap() {
 
                 let fill = "#182235";
                 if (officeMatch) {
-                  fill = isSelected || isHovered ? "#1D4ED8" : "#2563EB";
+                  fill = isSelected || isHovered ? "#C8A27A" : "#DFC5A7";
                 } else if (isHovered) {
                   fill = "#24324B";
                 }
@@ -192,12 +192,12 @@ export function ContactInteractiveMap() {
                       )
                     }
                   >
-                    {/* Plain Country Name Text Above Pin */}
+                    {/* Plain Country Name Text Above Marker */}
                     <text
                       x={0}
-                      y={-30}
+                      y={-18}
                       textAnchor="middle"
-                      fill={isActive ? "#ED1918" : "#101D35"}
+                      fill={isActive ? "#B58E65" : "#101D35"}
                       stroke="#FFFFFF"
                       strokeWidth={3}
                       paintOrder="stroke"
@@ -209,13 +209,28 @@ export function ContactInteractiveMap() {
                       {pin.country}
                     </text>
 
-                    {/* Clean Sleek Location Pin Icon */}
-                    <path
-                      d="M0,-24 C-5.5,-24 -10,-19.5 -10,-14 C-10,-6.5 0,0 0,0 C0,0 10,-6.5 10,-14 C10,-19.5 5.5,-24 0,-24 Z"
-                      fill="#ED1918"
-                      style={{ filter: "drop-shadow(0 2px 4px rgba(16, 29, 53, 0.35))" }}
+                    {/* Modern Radar Beacon Marker */}
+                    <circle
+                      cx={0}
+                      cy={0}
+                      r={12}
+                      fill={isActive ? "rgba(200, 162, 122, 0.35)" : "rgba(16, 29, 53, 0.18)"}
                     />
-                    <circle cx={0} cy={-14} r={3.5} fill="#FFFFFF" />
+                    <circle
+                      cx={0}
+                      cy={0}
+                      r={6.5}
+                      fill="#FFFFFF"
+                      stroke="#101D35"
+                      strokeWidth={2}
+                      style={{ filter: "drop-shadow(0 2px 4px rgba(16, 29, 53, 0.25))" }}
+                    />
+                    <circle
+                      cx={0}
+                      cy={0}
+                      r={3}
+                      fill={isActive ? "#C8A27A" : "#101D35"}
+                    />
                   </g>
                 );
               })}
@@ -288,7 +303,7 @@ export function ContactInteractiveMap() {
                   gap: "6px",
                   fontSize: "12px",
                   fontWeight: 600,
-                  color: "#2563EB",
+                  color: "#C8A27A",
                   textDecoration: "none",
                 }}
               >
