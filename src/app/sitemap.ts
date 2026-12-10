@@ -2,6 +2,7 @@ import { MetadataRoute } from "next";
 import { servicesData } from "@/data/services";
 import { projectsData } from "@/data/projects";
 import { insightsData } from "@/data/insights";
+import { productsData } from "@/data/products";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://roacs.com";
@@ -52,6 +53,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
+      url: `${baseUrl}/products`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/material-management`,
       lastModified,
       changeFrequency: "monthly",
@@ -89,5 +96,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...staticRoutes, ...serviceRoutes, ...projectRoutes, ...insightRoutes];
+  // Dynamic Product pages
+  const productRoutes: MetadataRoute.Sitemap = productsData
+    .filter((p) => p.slug !== "material-management")
+    .map((p) => ({
+      url: `${baseUrl}/products/${p.slug}`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.85,
+    }));
+
+  return [...staticRoutes, ...serviceRoutes, ...productRoutes, ...projectRoutes, ...insightRoutes];
 }

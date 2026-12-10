@@ -1,401 +1,405 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Container } from "@/components/common/Container";
-import { Globe, Mail, Share2, ChevronRight } from "lucide-react";
+import { servicesData } from "@/data/services";
+import { Mail, Phone, MapPin, ArrowUp } from "lucide-react";
 
-const FOOTER_OFFICES = [
-  {
-    code: "US",
-    country: "USA",
-    timeZone: "America/Chicago",
-    addressLine1: "3417 3rd St N",
-    addressLine2: "Saint Cloud MN 56303.",
-  },
-  {
-    code: "CL",
-    country: "Chile",
-    timeZone: "America/Santiago",
-    addressLine1: "860, Santiago,",
-    addressLine2: "Región Metropolitana de Santiago, Chile",
-  },
-  {
-    code: "RE",
-    country: "Réunion",
-    timeZone: "Indian/Reunion",
-    addressLine1: "670, chemin Lagourgue,",
-    addressLine2: "97440 Saint-Andre, Réunion island.",
-  },
-  {
-    code: "IN",
-    country: "India",
-    timeZone: "Asia/Kolkata",
-    addressLine1: "82, KRM Residency, Sarcarsamakulam,",
-    addressLine2: "Kovilpalayam, Coimbatore, Tamil Nadu - 641107",
-  },
-];
+const FOOTER_HEADING_STYLE: React.CSSProperties = {
+  fontSize: "1.05rem",
+  fontWeight: 400,
+  textTransform: "uppercase",
+  letterSpacing: "0.08em",
+  color: "#64748B",
+  marginBottom: "1.4rem",
+};
 
-function OfficeClock({ timeZone, now }: { timeZone: string; now: Date | null }) {
-  let hourDeg = 0;
-  let minDeg = 0;
-  let secDeg = 0;
-
-  if (now) {
-    const parts = new Intl.DateTimeFormat("en-US", {
-      timeZone,
-      hour: "numeric",
-      minute: "numeric",
-      second: "numeric",
-      hour12: false,
-    }).formatToParts(now);
-
-    const get = (type: string) =>
-      Number(parts.find((p) => p.type === type)?.value ?? 0);
-
-    const hours = get("hour") % 12;
-    const minutes = get("minute");
-    const seconds = get("second");
-
-    hourDeg = hours * 30 + minutes * 0.5;
-    minDeg = minutes * 6 + seconds * 0.1;
-    secDeg = seconds * 6;
-  }
-
-  return (
-    <svg
-      width="80"
-      height="80"
-      viewBox="0 0 40 40"
-      aria-hidden="true"
-      style={{ flexShrink: 0 }}
-    >
-      {/* Hour hand */}
-      <line
-        x1="20"
-        y1="20"
-        x2="20"
-        y2="10.5"
-        stroke="#18181B"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        transform={`rotate(${hourDeg} 20 20)`}
-      />
-      {/* Minute hand */}
-      <line
-        x1="20"
-        y1="20"
-        x2="20"
-        y2="6.5"
-        stroke="#ED1918"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        transform={`rotate(${minDeg} 20 20)`}
-      />
-      {/* Second hand */}
-      <line
-        x1="20"
-        y1="20"
-        x2="20"
-        y2="5.5"
-        stroke="rgba(24, 24, 27, 0.45)"
-        strokeWidth="0.9"
-        strokeLinecap="round"
-        transform={`rotate(${secDeg} 20 20)`}
-      />
-      <circle cx="20" cy="20" r="1.8" fill="#ED1918" />
-    </svg>
-  );
-}
+const FOOTER_LINK_STYLE: React.CSSProperties = {
+  fontSize: "0.875rem",
+  fontWeight: 500,
+  color: "#1E293B",
+  textDecoration: "none",
+};
 
 export function Footer() {
-  const currentYear = new Date().getFullYear();
-  const [email, setEmail] = useState("");
-  const [agreed, setAgreed] = useState(false);
-  const [subscribed, setSubscribed] = useState(false);
-  const [now, setNow] = useState<Date | null>(null);
+  const currentYear = 2026;
 
-  useEffect(() => {
-    setNow(new Date());
-    const id = setInterval(() => setNow(new Date()), 1000);
-    return () => clearInterval(id);
-  }, []);
-
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email.trim() || !agreed) return;
-    setSubscribed(true);
-    setEmail("");
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
     <footer
       style={{
+        position: "relative",
         backgroundColor: "#FFFFFF",
-        color: "#18181B",
+        color: "#1E293B",
         borderTop: "1px solid #E2E8F0",
+        overflow: "hidden",
       }}
     >
-      <Container>
+      {/* Faded Architectural Skyline Background Layer */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: 0,
+          zIndex: 0,
+          pointerEvents: "none",
+        }}
+      >
+        <Image
+          src="/images/footer-skyline-bg.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          style={{
+            objectFit: "cover",
+            objectPosition: "center 82%",
+            opacity: 0.92,
+          }}
+        />
+        {/* Crisp white top fade so upper footer columns stay ultra-clean and legible */}
         <div
           style={{
-            paddingTop: "clamp(3.25rem, 6vw, 4.75rem)",
-            paddingBottom: "clamp(2.5rem, 5vw, 3.5rem)",
-            display: "grid",
-            gridTemplateColumns: "minmax(240px, 0.9fr) minmax(380px, 1.5fr) minmax(260px, 1fr)",
-            gap: "clamp(2rem, 4vw, 3.5rem)",
-            alignItems: "start",
+            position: "absolute",
+            inset: 0,
+            background:
+              "linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0.94) 36%, rgba(255, 255, 255, 0.45) 68%, rgba(255, 255, 255, 0.08) 100%)",
           }}
-          className="footer-main-grid"
-        >
-          <style>{`
-            @media (max-width: 1080px) {
-              .footer-main-grid {
-                grid-template-columns: 1fr !important;
-              }
-            }
-          `}</style>
+        />
+      </div>
 
-          {/* Left Column: Roacs Logo + Direct Contact + Socials (Instagram, Indeed, LinkedIn, X) */}
-          <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
-            <Link href="/" style={{ display: "inline-block", width: "136px", height: "38px", position: "relative" }}>
-              <Image
-                src="/logos/roacs-logo.png"
-                alt="Roacs Corporation"
-                fill
-                sizes="136px"
-                style={{ objectFit: "contain", objectPosition: "left center" }}
-              />
-            </Link>
-
-            <div style={{ fontSize: "0.9rem", fontWeight: 600, color: "#18181B", lineHeight: 1.5 }}>
-              You can always contact us directly:
-            </div>
-
-            <div style={{ display: "flex", flexDirection: "column", gap: "0.45rem", fontSize: "0.86rem" }}>
-              <a href="mailto:info@roacs.com" style={{ color: "#ED1918", textDecoration: "none" }}>
-                info@roacs.com
-              </a>
-              <a href="tel:+13202001910" style={{ color: "#18181B", textDecoration: "none", fontWeight: 500 }}>
-                +1 (320) 200-1910
-              </a>
-              <Link href="/privacy-policy" style={{ color: "#52525B", textDecoration: "none" }}>
-                Privacy Policy - Roacs
-              </Link>
-              <Link href="/terms-of-service" style={{ color: "#52525B", textDecoration: "none" }}>
-                Terms of Service - Roacs
-              </Link>
-            </div>
-
-            {/* Social Icons: Instagram, LinkedIn, X */}
-            <div style={{ display: "flex", alignItems: "center", gap: "1rem", paddingTop: "0.25rem" }}>
-              {/* Instagram */}
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                style={{ color: "#A1A1AA", display: "inline-flex" }}
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-                </svg>
-              </a>
-
-              {/* LinkedIn */}
-              <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                style={{ color: "#A1A1AA", display: "inline-flex" }}
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                  <rect x="2" y="9" width="4" height="12" />
-                  <circle cx="4" cy="4" r="2" />
-                </svg>
-              </a>
-
-              {/* X / Twitter */}
-              <a
-                href="https://x.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="X"
-                style={{ color: "#A1A1AA", display: "inline-flex" }}
-              >
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                </svg>
-              </a>
-            </div>
-          </div>
-
-          {/* Center Column: 4 Global Offices Straight in One Clean Row */}
+      {/* Upper Content Section: Brand Overview, Core Services, Quick Links, Contact Us */}
+      <div
+        style={{
+          position: "relative",
+          zIndex: 2,
+          paddingTop: "4.75rem",
+          paddingBottom: "3.75rem",
+        }}
+      >
+        <Container wide>
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(4, minmax(110px, 1fr))",
-              gap: "1.25rem",
+              gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+              gap: "2.75rem 2.25rem",
               alignItems: "start",
             }}
           >
-            {FOOTER_OFFICES.map((office) => (
-              <div key={office.code}>
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    marginBottom: "0.55rem",
-                  }}
-                >
-                  <OfficeClock timeZone={office.timeZone} now={now} />
-                </div>
-                <div
-                  style={{
-                    fontSize: "0.85rem",
-                    fontWeight: 600,
-                    color: "#18181B",
-                    marginBottom: "0.25rem",
-                  }}
-                >
-                  {office.country}
-                </div>
-                <p
-                  style={{
-                    margin: 0,
-                    fontSize: "0.78rem",
-                    lineHeight: 1.55,
-                    color: "#52525B",
-                  }}
-                >
-                  {office.addressLine1}
-                  <br />
-                  {office.addressLine2}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          {/* Right Column: Newsletter / Updates Form */}
-          <div>
-            <h4
-              style={{
-                margin: "0 0 1.15rem",
-                fontSize: "0.94rem",
-                fontWeight: 600,
-                lineHeight: 1.4,
-                color: "#18181B",
-                whiteSpace: "nowrap",
-              }}
-            >
-              Stay with us for useful business and tech tips
-            </h4>
-
-            {subscribed ? (
-              <div
+            {/* Col 1: Brand & Overview */}
+            <div style={{ maxWidth: "320px" }}>
+              <Link
+                href="/"
                 style={{
-                  padding: "1rem",
-                  backgroundColor: "rgba(237, 25, 24, 0.08)",
-                  border: "1px solid rgba(237, 25, 24, 0.35)",
-                  borderRadius: "4px",
-                  fontSize: "0.875rem",
-                  color: "#18181B",
+                  display: "inline-block",
+                  marginBottom: "1.25rem",
                 }}
               >
-                Thank you for subscribing to Roacs updates.
-              </div>
-            ) : (
-              <form onSubmit={handleSubscribe} style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter your email..."
-                  style={{
-                    width: "100%",
-                    padding: "0.85rem 1rem",
-                    backgroundColor: "#F8FAFC",
-                    border: "1px solid #CBD5E1",
-                    borderRadius: "2px",
-                    color: "#18181B",
-                    fontSize: "0.875rem",
-                    outline: "none",
-                  }}
-                />
-
-                <label
-                  style={{
-                    display: "flex",
-                    alignItems: "flex-start",
-                    gap: "0.65rem",
-                    fontSize: "0.78rem",
-                    lineHeight: 1.5,
-                    color: "#52525B",
-                    cursor: "pointer",
-                  }}
-                >
-                  <input
-                    type="checkbox"
-                    required
-                    checked={agreed}
-                    onChange={(e) => setAgreed(e.target.checked)}
-                    style={{ marginTop: "3px", flexShrink: 0 }}
+                <div style={{ position: "relative", width: "145px", height: "42px" }}>
+                  <Image
+                    src="/logos/roacs-logo.png"
+                    alt="Roacs Corporation"
+                    fill
+                    style={{ objectFit: "contain", objectPosition: "left center" }}
                   />
-                  <span>
-                    By sending the email, I agree to the processing of my personal data{" "}
-                    <strong style={{ color: "#18181B", fontWeight: 600 }}>
-                      in accordance with the Privacy Policy of Roacs*
-                    </strong>
-                  </span>
-                </label>
-
-                <div>
-                  <button
-                    type="submit"
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "0.5rem",
-                      backgroundColor: "#ED1918",
-                      color: "#FFFFFF",
-                      border: "none",
-                      borderRadius: "2px",
-                      padding: "0.75rem 1.75rem",
-                      fontSize: "0.82rem",
-                      fontWeight: 700,
-                      letterSpacing: "0.08em",
-                      textTransform: "uppercase",
-                      cursor: "pointer",
-                    }}
-                  >
-                    <span>SEND</span>
-                    <ChevronRight size={15} />
-                  </button>
                 </div>
-              </form>
-            )}
-          </div>
-        </div>
+              </Link>
 
-        {/* Bottom Copyright Bar */}
-        <div
-          style={{
-            borderTop: "1px solid #E2E8F0",
-            padding: "1.35rem 0",
-            textAlign: "center",
-            fontSize: "0.82rem",
-            color: "#64748B",
-          }}
-        >
-          Roacs Corporation {currentYear}. All rights reserved
-        </div>
-      </Container>
+              <p
+                style={{
+                  fontSize: "0.875rem",
+                  lineHeight: 1.7,
+                  color: "#475569",
+                  margin: 0,
+                }}
+              >
+                Roacs Corporation delivers high-performance enterprise software engineering, strategic IT consulting, cloud infrastructure, and intelligent automation for forward-thinking organizations worldwide.
+              </p>
+            </div>
+
+            {/* Col 2: Our Core Services */}
+            <div>
+              <h4 style={FOOTER_HEADING_STYLE}>Our Core Services</h4>
+              <ul
+                style={{
+                  listStyle: "none",
+                  padding: 0,
+                  margin: 0,
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "0.65rem",
+                }}
+              >
+                {servicesData.map((s) => (
+                  <li key={s.id}>
+                    <Link
+                      href={`/services/${s.slug}`}
+                      style={FOOTER_LINK_STYLE}
+                      className="footer-link"
+                    >
+                      {s.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Col 3: Quick Links */}
+            <div>
+              <h4 style={FOOTER_HEADING_STYLE}>Quick Links</h4>
+              <ul
+                style={{
+                  listStyle: "none",
+                  padding: 0,
+                  margin: 0,
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "0.65rem",
+                }}
+              >
+                <li>
+                  <Link href="/about" className="footer-link" style={FOOTER_LINK_STYLE}>
+                    About Roacs
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/products" className="footer-link" style={FOOTER_LINK_STYLE}>
+                    Our Products (Enterprise Suite)
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/products/ehs" className="footer-link" style={FOOTER_LINK_STYLE}>
+                    EHS (Safety &amp; Compliance AI)
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/products/ppe-detection" className="footer-link" style={FOOTER_LINK_STYLE}>
+                    PPE Detection
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/products/accupose" className="footer-link" style={FOOTER_LINK_STYLE}>
+                    Accupose (Yoga &amp; Posture AI)
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/material-management" className="footer-link" style={FOOTER_LINK_STYLE}>
+                    Material Management
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/products/lms" className="footer-link" style={FOOTER_LINK_STYLE}>
+                    Leave Management (LMS)
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/products/asset-management" className="footer-link" style={FOOTER_LINK_STYLE}>
+                    Asset Management (EAM)
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/projects" className="footer-link" style={FOOTER_LINK_STYLE}>
+                    Featured Projects &amp; Case Studies
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/faq" className="footer-link" style={FOOTER_LINK_STYLE}>
+                    Frequently Asked Questions (FAQ)
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/insights" className="footer-link" style={FOOTER_LINK_STYLE}>
+                    Blogs &amp; Tech Insights
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/contact" className="footer-link" style={FOOTER_LINK_STYLE}>
+                    Contact Us
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            {/* Col 4: Contact Details & Back to Top */}
+            <div style={{ position: "relative" }}>
+              <h4 style={FOOTER_HEADING_STYLE}>Contact Us</h4>
+
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "1.1rem",
+                  fontSize: "0.875rem",
+                  color: "#334155",
+                }}
+              >
+                <div style={{ display: "flex", gap: "0.65rem", alignItems: "center" }}>
+                  <Mail size={16} color="#ED1918" style={{ flexShrink: 0 }} />
+                  <a
+                    href="mailto:info@roacs.com"
+                    className="footer-link"
+                    style={{ color: "#0F172A", fontWeight: 600, textDecoration: "none" }}
+                  >
+                    info@roacs.com
+                  </a>
+                </div>
+
+                <div style={{ display: "flex", gap: "0.65rem", alignItems: "flex-start" }}>
+                  <Phone size={16} color="#ED1918" style={{ flexShrink: 0, marginTop: "0.2rem" }} />
+                  <div style={{ display: "flex", flexDirection: "column", gap: "0.3rem" }}>
+                    <div>
+                      <span style={{ fontSize: "0.78rem", color: "#64748B", fontWeight: 600 }}>
+                        INDIA:{" "}
+                      </span>
+                      <a
+                        href="tel:+919876543210"
+                        className="footer-link"
+                        style={{ color: "#0F172A", fontWeight: 500, textDecoration: "none" }}
+                      >
+                        +91 98765 43210
+                      </a>
+                    </div>
+                    <div>
+                      <span style={{ fontSize: "0.78rem", color: "#64748B", fontWeight: 600 }}>
+                        USA:{" "}
+                      </span>
+                      <a
+                        href="tel:+13203162929"
+                        className="footer-link"
+                        style={{ color: "#0F172A", fontWeight: 500, textDecoration: "none" }}
+                      >
+                        +1 320-316-2929
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <div style={{ display: "flex", gap: "0.65rem", alignItems: "flex-start" }}>
+                  <MapPin size={16} color="#ED1918" style={{ flexShrink: 0, marginTop: "0.15rem" }} />
+                  <div>
+                    <div style={{ color: "#334155", fontSize: "0.84rem", lineHeight: 1.5 }}>
+                      USA &middot; Chile &middot; Reunion &middot; India
+                    </div>
+                    <Link
+                      href="/contact"
+                      style={{
+                        display: "inline-block",
+                        marginTop: "0.35rem",
+                        fontSize: "0.82rem",
+                        fontWeight: 600,
+                        color: "#0284C7",
+                        textDecoration: "none",
+                      }}
+                    >
+                      View Global Offices &rarr;
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </div>
+
+      {/* Bottom Tier: Copyright & Footer Nav over Skyline */}
+      <div
+        style={{
+          position: "relative",
+          zIndex: 2,
+          borderTop: "1px solid rgba(15, 23, 42, 0.08)",
+          paddingTop: "1.75rem",
+          paddingBottom: "2.25rem",
+        }}
+      >
+        <Container wide>
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: "1.25rem",
+              fontSize: "0.84rem",
+              color: "#1E293B",
+            }}
+          >
+            <div style={{ fontWeight: 600 }}>
+              &copy; {currentYear} Roacs Corporation. All rights reserved.
+            </div>
+
+            <div
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                alignItems: "center",
+                gap: "1.5rem",
+              }}
+            >
+              <Link
+                href="/about"
+                className="footer-link"
+                style={{ color: "#1E293B", fontWeight: 600, textDecoration: "none" }}
+              >
+                About
+              </Link>
+              <Link
+                href="/services"
+                className="footer-link"
+                style={{ color: "#1E293B", fontWeight: 600, textDecoration: "none" }}
+              >
+                Services
+              </Link>
+              <Link
+                href="/products"
+                className="footer-link"
+                style={{ color: "#1E293B", fontWeight: 600, textDecoration: "none" }}
+              >
+                Products
+              </Link>
+              <Link
+                href="/faq"
+                className="footer-link"
+                style={{ color: "#1E293B", fontWeight: 600, textDecoration: "none" }}
+              >
+                FAQ
+              </Link>
+              <Link
+                href="/contact"
+                className="footer-link"
+                style={{ color: "#1E293B", fontWeight: 600, textDecoration: "none" }}
+              >
+                Contact
+              </Link>
+
+              <button
+                type="button"
+                onClick={scrollToTop}
+                aria-label="Scroll to top"
+                style={{
+                  width: "36px",
+                  height: "36px",
+                  borderRadius: "9999px",
+                  backgroundColor: "#0284C7",
+                  color: "#FFFFFF",
+                  border: "none",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  cursor: "pointer",
+                  boxShadow: "0 6px 16px rgba(2, 132, 199, 0.28)",
+                  transition: "transform 0.2s ease, background-color 0.2s ease",
+                }}
+              >
+                <ArrowUp size={16} strokeWidth={2.5} />
+              </button>
+            </div>
+          </div>
+        </Container>
+      </div>
     </footer>
   );
 }
