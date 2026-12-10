@@ -4,45 +4,40 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { insightsData } from "@/data/insights";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-
-function parsePublishedDate(dateStr: string): { day: string; month: string } {
-  const parts = dateStr.trim().split(/\s+/);
-  const day = parts[0] || "01";
-  const month = (parts[1] || "Jan").replace(",", "");
-  return { day, month };
-}
 
 export function HomeInsightsSection() {
   const shouldReduceMotion = useReducedMotion();
   const items = insightsData.slice(0, 3);
 
-  if (items.length === 0) return null;
+  if (items.length < 3) return null;
+
+  const [featured, second, third] = items;
 
   return (
     <section
       id="latest-insights"
       aria-labelledby="home-insights-title"
       className="insights-editorial-section"
+      style={{ overflowX: "clip" }}
     >
-      <style>{`
-        .insights-cs-header-grid {
-          display: flex;
-          justify-content: space-between;
-          align-items: flex-end;
-          flex-wrap: wrap;
-          gap: 1rem;
-          padding-top: 1.5rem;
-          border-top: 1px solid rgba(16, 29, 53, 0.18);
-          margin-bottom: clamp(2.25rem, 4.5vw, 3.5rem);
-        }
-      `}</style>
       <div className="insights-editorial-container">
-        <div className="insights-cs-header-grid">
-          <div style={{ display: "flex", flexDirection: "column", gap: "0.85rem" }}>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "flex-end",
+            flexWrap: "wrap",
+            gap: "1rem",
+            paddingTop: "1.5rem",
+            borderTop: "1px solid rgba(16, 29, 53, 0.18)",
+            marginBottom: "clamp(1.5rem, 2.5vw, 2rem)",
+          }}
+        >
+          <div style={{ display: "flex", flexDirection: "column", gap: "0.55rem" }}>
             <span
               style={{
                 fontFamily: '"Playfair Display", Georgia, serif',
@@ -61,133 +56,363 @@ export function HomeInsightsSection() {
               initial={
                 shouldReduceMotion
                   ? { opacity: 1, y: 0 }
-                  : { opacity: 0, y: 24 }
+                  : { opacity: 0, y: 20 }
               }
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "0px 0px -80px 0px" }}
               transition={{ duration: 0.9, ease: EASE }}
               style={{
-                fontFamily: '"Bebas Neue", var(--font-heading), sans-serif',
-                fontSize: "clamp(1.65rem, 2.75vw, 2.45rem)",
+                fontFamily: '"Space Grotesk", var(--font-heading), sans-serif',
+                fontSize: "clamp(2rem, 3.6vw, 3rem)",
                 fontWeight: 400,
                 lineHeight: 1.15,
-                letterSpacing: "0.015em",
-                textTransform: "uppercase",
+                letterSpacing: "-0.02em",
                 color: "#101D35",
                 margin: 0,
                 textAlign: "left",
               }}
             >
-              Latest Insights &amp; Perspectives
+              Latest Insights
             </motion.h2>
           </div>
+        </div>
 
-          <motion.div
-            initial={
-              shouldReduceMotion
-                ? { opacity: 1, y: 0 }
-                : { opacity: 0, y: 16 }
-            }
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "0px 0px -80px 0px" }}
-            transition={{ duration: 0.9, delay: 0.1, ease: EASE }}
-            style={{ display: "flex", justifyContent: "flex-end" }}
+        {/* Capgemini-Style Tight Overlapping Cards: Image from Left, Card from Right (900ms) */}
+        <div className="cap-insights-stack">
+          {/* Row 1: Wide Image from Left -> Floating White Card from Right */}
+          <Link
+            href={`/insights/${featured.slug}`}
+            className="cap-hero-row"
+            style={{ textDecoration: "none", color: "inherit" }}
           >
-            <Link
-              href="/insights"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "0.45rem",
-                fontSize: "0.9rem",
-                fontWeight: 500,
-                color: "#101D35",
-                textDecoration: "none",
-                borderBottom: "1px solid #101D35",
-                paddingBottom: "3px",
-              }}
+            <motion.div
+              className="cap-hero-image"
+              initial={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: -70 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "0px 0px -60px 0px" }}
+              transition={{ duration: 0.9, ease: EASE }}
             >
-              <span>All insights</span>
-              <ArrowRight size={15} />
-            </Link>
-          </motion.div>
-        </div>
+              <Image
+                src={featured.image || "/images/highlights/highlight-center.png"}
+                alt={featured.title}
+                fill
+                sizes="(max-width: 960px) 100vw, 76vw"
+                style={{ objectFit: "cover", transition: "transform 0.6s ease" }}
+              />
+            </motion.div>
 
-        <div className="insights-editorial-grid">
-          {items.map((item, idx) => {
-            const { day, month } = parsePublishedDate(item.publishedDate);
+            <motion.div
+              className="cap-floating-card cap-floating-card--right"
+              initial={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: 70 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "0px 0px -60px 0px" }}
+              transition={{ duration: 0.9, delay: 0.75, ease: EASE }}
+            >
+              <div>
+                <span className="cap-card-eyebrow">— {featured.category}</span>
+                <h3 className="cap-card-title">{featured.title}</h3>
+              </div>
+              <span className="cap-card-link">
+                <span>Read article</span>
+                <ArrowRight size={15} strokeWidth={1.75} />
+              </span>
+            </motion.div>
+          </Link>
 
-            return (
-              <motion.article
-                key={item.id}
-                initial={
-                  shouldReduceMotion
-                    ? { opacity: 1, y: 0 }
-                    : { opacity: 0, y: 28 }
-                }
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "0px 0px -80px 0px" }}
-                transition={{ duration: 0.9, delay: idx * 0.08, ease: EASE }}
-                className="insights-editorial-card"
+          {/* Row 2: Blue Card Left + Image from Left / Overlapping Card from Right */}
+          <div className="cap-bottom-grid">
+            <motion.div
+              initial={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: -60 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "0px 0px -60px 0px" }}
+              transition={{ duration: 0.9, ease: EASE }}
+              style={{ display: "flex" }}
+            >
+              <Link
+                href={`/insights/${second.slug}`}
+                className="cap-blue-card"
+                style={{ textDecoration: "none", color: "#ffffff" }}
               >
-                <Link
-                  href={`/insights/${item.slug}`}
-                  className="insights-editorial-link"
-                >
-                  {/* Rounded Thumbnail */}
-                  <motion.div
-                    initial={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: -100 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true, margin: "0px 0px -120px 0px" }}
-                    transition={{ duration: 0.9, delay: idx * 0.08, ease: [0.25, 0.46, 0.45, 0.94] }}
-                    className="insights-editorial-media"
-                  >
-                    {item.image && (
-                      <Image
-                        src={item.image}
-                        alt={item.title}
-                        fill
-                        quality={95}
-                        sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 640px"
-                        className="insights-editorial-img"
-                      />
-                    )}
-                    <span className="insights-editorial-badge" aria-hidden="true">
-                      <ArrowUpRight size={15} />
-                    </span>
-                  </motion.div>
+                <div>
+                  <span className="cap-card-eyebrow cap-card-eyebrow--light">
+                    — {second.category}
+                  </span>
+                  <h3 className="cap-card-title cap-card-title--light">
+                    {second.title}
+                  </h3>
+                </div>
+                <div className="cap-blue-footer">
+                  <span className="cap-blue-brand">Roacs</span>
+                  <span className="cap-card-link cap-card-link--light">
+                    <span>Read perspective</span>
+                    <ArrowRight size={15} strokeWidth={1.75} />
+                  </span>
+                </div>
+              </Link>
+            </motion.div>
 
-                  {/* Editorial Hairline Divider */}
-                  <div className="insights-editorial-divider" aria-hidden="true">
-                    <span className="insights-editorial-divider-accent" />
-                  </div>
+            <Link
+              href={`/insights/${third.slug}`}
+              className="cap-overlap-right"
+              style={{ textDecoration: "none", color: "inherit" }}
+            >
+              <motion.div
+                className="cap-floating-card cap-floating-card--left"
+                initial={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: 70 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: "0px 0px -60px 0px" }}
+                transition={{ duration: 0.9, delay: 0.75, ease: EASE }}
+              >
+                <div>
+                  <span className="cap-card-eyebrow">— {third.category}</span>
+                  <h3 className="cap-card-title">{third.title}</h3>
+                </div>
+                <span className="cap-card-link">
+                  <span>Explore insight</span>
+                  <ArrowRight size={15} strokeWidth={1.75} />
+                </span>
+              </motion.div>
 
-                  {/* Date + Title Split */}
-                  <motion.div
-                    initial={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: 100 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true, margin: "0px 0px -120px 0px" }}
-                    transition={{ duration: 0.9, delay: idx * 0.08, ease: [0.25, 0.46, 0.45, 0.94] }}
-                    className="insights-editorial-meta-row"
-                  >
-                    <div className="insights-editorial-date">
-                      <span className="insights-editorial-day">{day}</span>
-                      <span className="insights-editorial-month">{month}</span>
-                    </div>
-
-                    <div className="insights-editorial-content">
-                      <h3 className="insights-editorial-title">{item.title}</h3>
-                      <span className="insights-editorial-sub">
-                        {item.category} &middot; {item.readTime}
-                      </span>
-                    </div>
-                  </motion.div>
-                </Link>
-              </motion.article>
-            );
-          })}
+              <motion.div
+                className="cap-overlap-image"
+                initial={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: -60 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: "0px 0px -60px 0px" }}
+                transition={{ duration: 0.9, ease: EASE }}
+              >
+                <Image
+                  src={third.image || "/images/highlights/highlight-tech.png"}
+                  alt={third.title}
+                  fill
+                  sizes="(max-width: 960px) 100vw, 48vw"
+                  style={{ objectFit: "cover", transition: "transform 0.6s ease" }}
+                />
+              </motion.div>
+            </Link>
+          </div>
         </div>
+
+        {/* Bottom Pill CTA */}
+        <motion.div
+          initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "0px 0px -40px 0px" }}
+          transition={{ duration: 0.9, delay: 0.15, ease: EASE }}
+          style={{ marginTop: "clamp(1.5rem, 2.5vw, 2.25rem)" }}
+        >
+          <Link
+            href="/insights"
+            className="cap-more-pill"
+            style={{ textDecoration: "none" }}
+          >
+            <span>More insights</span>
+            <ArrowRight size={16} strokeWidth={1.75} />
+          </Link>
+        </motion.div>
       </div>
+
+      <style jsx global>{`
+        .cap-insights-stack {
+          display: flex;
+          flex-direction: column;
+          gap: clamp(1.75rem, 3vw, 2.5rem);
+        }
+
+        .cap-hero-row {
+          position: relative;
+          display: flex;
+          align-items: center;
+          min-height: clamp(320px, 38vw, 420px);
+        }
+
+        .cap-hero-image {
+          position: relative;
+          width: 76%;
+          height: clamp(320px, 38vw, 420px);
+          overflow: hidden;
+          background: #0b1424;
+        }
+
+        .cap-hero-row:hover .cap-hero-image img,
+        .cap-overlap-right:hover .cap-overlap-image img {
+          transform: scale(1.03);
+        }
+
+        .cap-floating-card {
+          position: relative;
+          z-index: 2;
+          background: #ffffff;
+          padding: clamp(1.75rem, 2.5vw, 2.25rem);
+          box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          gap: 1.5rem;
+          transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .cap-floating-card--right {
+          width: 38%;
+          margin-left: -14%;
+        }
+
+        .cap-hero-row:hover .cap-floating-card--right,
+        .cap-overlap-right:hover .cap-floating-card--left {
+          transform: translateY(-4px);
+          box-shadow: 0 24px 56px rgba(15, 23, 42, 0.12);
+        }
+
+        .cap-bottom-grid {
+          display: grid;
+          grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.85fr);
+          gap: clamp(1.5rem, 3vw, 2.5rem);
+          align-items: stretch;
+        }
+
+        .cap-blue-card {
+          width: 100%;
+          background: #005fa8;
+          color: #ffffff;
+          padding: clamp(1.75rem, 2.5vw, 2.25rem);
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          gap: 1.75rem;
+          min-height: clamp(270px, 28vw, 330px);
+          transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .cap-blue-card:hover {
+          background: #005091;
+        }
+
+        .cap-blue-footer {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 1rem;
+        }
+
+        .cap-blue-brand {
+          font-family: var(--font-heading), "Manrope", sans-serif;
+          font-size: 1.3rem;
+          font-weight: 700;
+          letter-spacing: -0.02em;
+          color: #ffffff;
+        }
+
+        .cap-overlap-right {
+          position: relative;
+          display: flex;
+          align-items: center;
+          justify-content: flex-end;
+          width: 100%;
+          min-height: clamp(270px, 28vw, 330px);
+        }
+
+        .cap-floating-card--left {
+          width: 44%;
+          margin-right: -12%;
+        }
+
+        .cap-overlap-image {
+          position: relative;
+          width: 68%;
+          height: 100%;
+          min-height: clamp(270px, 28vw, 330px);
+          overflow: hidden;
+          background: #0b1424;
+        }
+
+        .cap-card-eyebrow {
+          display: block;
+          font-family: var(--font-sans), "Inter", sans-serif;
+          font-size: 0.85rem;
+          font-weight: 400;
+          color: #475569;
+          margin-bottom: 0.85rem;
+        }
+
+        .cap-card-eyebrow--light {
+          color: rgba(255, 255, 255, 0.82);
+        }
+
+        .cap-card-title {
+          font-family: "Space Grotesk", var(--font-heading), sans-serif;
+          font-size: clamp(1.2rem, 1.75vw, 1.48rem);
+          font-weight: 400;
+          line-height: 1.35;
+          letter-spacing: -0.015em;
+          color: #0f172a;
+          margin: 0;
+        }
+
+        .cap-card-title--light {
+          color: #ffffff;
+        }
+
+        .cap-card-link {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.45rem;
+          font-family: var(--font-sans), "Inter", sans-serif;
+          font-size: 0.85rem;
+          font-weight: 500;
+          color: #005fa8;
+        }
+
+        .cap-card-link--light {
+          color: rgba(255, 255, 255, 0.92);
+        }
+
+        .cap-more-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.75rem;
+          padding: 0.85rem 1.75rem;
+          border-radius: 9999px;
+          border: 1px solid #0f172a;
+          font-family: var(--font-sans), "Inter", sans-serif;
+          font-size: 0.95rem;
+          font-weight: 400;
+          color: #0f172a;
+          transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .cap-more-pill:hover {
+          background-color: #0f172a;
+          color: #ffffff;
+        }
+
+        @media (max-width: 960px) {
+          .cap-hero-row,
+          .cap-overlap-right {
+            flex-direction: column;
+            min-height: auto;
+          }
+
+          .cap-hero-image,
+          .cap-overlap-image {
+            width: 100%;
+            height: 240px;
+            min-height: 240px;
+          }
+
+          .cap-floating-card--right,
+          .cap-floating-card--left {
+            width: 92%;
+            margin: -2.5rem auto 0;
+          }
+
+          .cap-overlap-right {
+            flex-direction: column-reverse;
+          }
+
+          .cap-bottom-grid {
+            grid-template-columns: 1fr;
+          }
+        }
+      `}</style>
     </section>
   );
 }

@@ -1,23 +1,51 @@
 "use client";
 
-import React, { useRef, useEffect } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { FlipHeadline } from "./FlipHeadline";
+import React, { useRef, useEffect, useState } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { Pause, Play } from "lucide-react";
 
-const AOS_EASE = [0.25, 0.46, 0.45, 0.94] as const;
+const HERO_STATEMENTS = [
+  "We Build Scalable Software",
+  "Engineering Tomorrow, Today",
+  "Resilient Cloud & AI Systems",
+  "Navigate Your Digital Next",
+];
+
+const TRANSITION_EASE = [0.22, 1, 0.36, 1] as const;
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const shouldReduceMotion = useReducedMotion();
+  const [isPaused, setIsPaused] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
     if (shouldReduceMotion && videoRef.current) {
       videoRef.current.pause();
+      setIsPaused(true);
     }
   }, [shouldReduceMotion]);
 
-  // Sticky Curtain: Hero video and text stay pinned while the 2nd section rises over them
+  useEffect(() => {
+    if (shouldReduceMotion) return;
+    const interval = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % HERO_STATEMENTS.length);
+    }, 3600);
+    return () => clearInterval(interval);
+  }, [shouldReduceMotion]);
+
+  const toggleVideo = () => {
+    if (!videoRef.current) return;
+    if (videoRef.current.paused) {
+      videoRef.current.play();
+      setIsPaused(false);
+    } else {
+      videoRef.current.pause();
+      setIsPaused(true);
+    }
+  };
+
   return (
     <section
       ref={sectionRef}
@@ -26,19 +54,19 @@ export function Hero() {
         position: "sticky",
         top: 0,
         zIndex: 0,
-        backgroundColor: "#0B1424",
+        backgroundColor: "#05070B",
         color: "#FFFFFF",
         height: "100svh",
         minHeight: "560px",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
-        paddingTop: "calc(70px + clamp(2rem, 4vh, 3.5rem))",
-        paddingBottom: "clamp(2.5rem, 5vh, 4rem)",
+        alignItems: "center",
+        paddingTop: "70px",
         overflow: "hidden",
       }}
     >
-      {/* Full-Bleed Background Video (Stationary Behind Text & Incoming Banner) */}
+      {/* Full-Bleed Background Video */}
       <div
         aria-hidden="true"
         style={{
@@ -69,7 +97,7 @@ export function Hero() {
         </video>
       </div>
 
-      {/* Roacs Deep Navy Corporate Scrim for Crisp Centered Headline Legibility */}
+      {/* Subtle Dark Scrim for Clean Centered Headline Legibility */}
       <div
         aria-hidden="true"
         style={{
@@ -78,211 +106,107 @@ export function Hero() {
           zIndex: 1,
           pointerEvents: "none",
           background:
-            "radial-gradient(ellipse at center, rgba(11, 20, 36, 0.64) 0%, rgba(16, 29, 53, 0.8) 100%)",
+            "radial-gradient(ellipse at center, rgba(6, 12, 24, 0.45) 0%, rgba(6, 12, 24, 0.78) 100%)",
         }}
       />
 
-      {/* Subtle Bottom Navy Vignette (Top stays open so transparent navbar shows full video) */}
-      <div
-        aria-hidden="true"
-        style={{
-          position: "absolute",
-          inset: 0,
-          zIndex: 1,
-          pointerEvents: "none",
-          background:
-            "linear-gradient(180deg, rgba(11, 20, 36, 0) 0%, rgba(11, 20, 36, 0) 62%, rgba(11, 20, 36, 0.82) 100%)",
-        }}
-      />
-
-      {/* Subtle Architectural Box Grid Texture */}
-      <div
-        aria-hidden="true"
-        style={{
-          position: "absolute",
-          inset: 0,
-          zIndex: 1,
-          backgroundImage: `
-            linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px)
-          `,
-          backgroundSize: "52px 52px",
-          pointerEvents: "none",
-        }}
-      />
-
-      {/* Main Centered Corporate Editorial Content (Pinned Sticky Behind Incoming Curtain) */}
+      {/* Centered Infosys-Style Rotating Headline */}
       <div
         style={{
           position: "relative",
           zIndex: 2,
           width: "100%",
           maxWidth: "1360px",
-          margin: "0 auto",
-          padding: "0 clamp(1.25rem, 3vw, 2.75rem)",
+          margin: "-8vh auto 0",
+          padding: "0 clamp(1.25rem, 4vw, 3rem)",
+          textAlign: "center",
         }}
       >
-        <div style={{ maxWidth: "1100px", margin: "0 auto", textAlign: "left" }}>
-          <h1
-            className="hero-heading"
-            suppressHydrationWarning
-            style={{
-              position: "relative",
-              fontFamily: '"Plus Jakarta Sans", var(--font-heading), sans-serif',
-              marginBottom: "2rem",
-              color: "#FFFFFF",
-            }}
-          >
-            {/* Top-left label interrupting the top border */}
-            <div
+        <div
+          style={{
+            minHeight: "clamp(4rem, 9vw, 7.5rem)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <AnimatePresence mode="wait">
+            <motion.h1
+              key={HERO_STATEMENTS[activeIndex]}
+              initial={{ opacity: 1 }}
+              animate={{ opacity: 1 }}
+              exit={
+                shouldReduceMotion
+                  ? { opacity: 1 }
+                  : { opacity: 0, filter: "blur(8px)", scale: 0.96 }
+              }
+              transition={{ duration: 0.4, ease: TRANSITION_EASE }}
               style={{
-                display: "flex",
-                alignItems: "flex-end",
-                gap: "1rem",
-                marginBottom: 0,
-                position: "relative",
-                zIndex: 2,
-              }}
-            >
-              <motion.span
-                initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.1, ease: AOS_EASE }}
-                style={{
-                  fontSize: "clamp(1.25rem, 2.5vw, 2.2rem)",
-                  fontWeight: 700,
-                  lineHeight: 1,
-                  letterSpacing: "-0.02em",
-                  color: "#FFFFFF",
-                  paddingRight: "0.25rem",
-                  position: "relative",
-                  top: "0.35em",
-                }}
-              >
-                We Build
-              </motion.span>
-              <motion.span
-                aria-hidden="true"
-                initial={shouldReduceMotion ? { scaleX: 1 } : { scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: 0.3, delay: 0.55, ease: AOS_EASE }}
-                style={{
-                  flex: 1,
-                  height: "2px",
-                  backgroundColor: "rgba(255, 255, 255, 0.88)",
-                  transformOrigin: "left",
-                }}
-              />
-            </div>
-
-            {/* Main display text with clean right border */}
-            <div
-              style={{
-                position: "relative",
-                padding: "clamp(1.25rem, 2.6vw, 2.2rem) clamp(1.25rem, 2.5vw, 2.25rem) clamp(1.25rem, 2.6vw, 2.2rem) 0",
-              }}
-            >
-              <motion.span
-                aria-hidden="true"
-                initial={shouldReduceMotion ? { scaleY: 1 } : { scaleY: 0 }}
-                animate={{ scaleY: 1 }}
-                transition={{ duration: 0.28, delay: 0.85, ease: AOS_EASE }}
-                style={{
-                  position: "absolute",
-                  top: 0,
-                  right: 0,
-                  bottom: 0,
-                  width: "2px",
-                  backgroundColor: "rgba(255, 255, 255, 0.88)",
-                  transformOrigin: "top",
-                }}
-              />
-              <motion.span
-                initial={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: -120 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.75, delay: 1.45, ease: AOS_EASE }}
-                style={{
-                  display: "block",
-                  fontSize: "clamp(2.4rem, 6.2vw, 5.4rem)",
-                  fontWeight: 300,
-                  textTransform: "uppercase",
-                  letterSpacing: "0.06em",
-                  lineHeight: 1.1,
-                  color: "#FFFFFF",
-                  wordBreak: "break-word",
-                }}
-              >
-                Scalable Software
-              </motion.span>
-            </div>
-
-            {/* Bottom-left label interrupting the bottom border */}
-            <div
-              style={{
-                display: "flex",
-                alignItems: "flex-start",
-                gap: "1rem",
-                marginTop: 0,
-                position: "relative",
-                zIndex: 2,
-              }}
-            >
-              <motion.span
-                className="hero-headline-subwrap"
-                suppressHydrationWarning
-                initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 1.95, ease: AOS_EASE }}
-                style={{
-                  fontSize: "clamp(1.25rem, 2.6vw, 2.35rem)",
-                  fontWeight: 700,
-                  lineHeight: 1.1,
-                  letterSpacing: "-0.02em",
-                  color: "#FFFFFF",
-                  paddingRight: "0.25rem",
-                  position: "relative",
-                  top: "-0.45em",
-                }}
-              >
-                that drives <FlipHeadline />
-              </motion.span>
-              <motion.span
-                aria-hidden="true"
-                initial={shouldReduceMotion ? { scaleX: 1 } : { scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: 0.3, delay: 1.12, ease: AOS_EASE }}
-                style={{
-                  flex: 1,
-                  height: "2px",
-                  backgroundColor: "rgba(255, 255, 255, 0.88)",
-                  transformOrigin: "right",
-                }}
-              />
-            </div>
-          </h1>
-
-          <motion.div
-            initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 2.4, ease: AOS_EASE }}
-          >
-            <p
-              className="hero-subtitle"
-              style={{
-                fontFamily: '"Lora", Georgia, serif',
+                fontFamily: 'var(--font-sans), "Inter", sans-serif',
+                fontSize: "clamp(2.4rem, 5.6vw, 5.4rem)",
                 fontWeight: 400,
-                fontSize: "clamp(1.02rem, 1.45vw, 1.22rem)",
-                lineHeight: 1.7,
-                letterSpacing: "0.005em",
-                color: "rgba(226, 232, 240, 0.92)",
-                maxWidth: "780px",
+                lineHeight: 1.15,
+                letterSpacing: "-0.02em",
+                color: "#FFFFFF",
+                textShadow: "0 2px 24px rgba(0, 0, 0, 0.45)",
+                margin: 0,
+                display: "flex",
+                flexWrap: "wrap",
+                justifyContent: "center",
+                gap: "0.28em",
               }}
             >
-              At Roacs Corporation, we design and engineer resilient SaaS platforms, intelligent automation systems, and enterprise cloud architectures that help organizations scale with confidence.
-            </p>
-          </motion.div>
+              {HERO_STATEMENTS[activeIndex].split(" ").map((word, idx) => (
+                <motion.span
+                  key={`${activeIndex}-${idx}-${word}`}
+                  initial={
+                    shouldReduceMotion
+                      ? { opacity: 1, scale: 1, filter: "blur(0px)" }
+                      : { opacity: 0, scale: 1.35, filter: "blur(12px)" }
+                  }
+                  animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+                  transition={{
+                    duration: 0.65,
+                    delay: idx * 0.14,
+                    ease: TRANSITION_EASE,
+                  }}
+                  style={{ display: "inline-block" }}
+                >
+                  {word}
+                </motion.span>
+              ))}
+            </motion.h1>
+          </AnimatePresence>
         </div>
       </div>
+
+      {/* Bottom-Left Video Pause/Play Control */}
+      <button
+        type="button"
+        onClick={toggleVideo}
+        aria-label={isPaused ? "Play background video" : "Pause background video"}
+        style={{
+          position: "absolute",
+          left: "clamp(1.25rem, 4vw, 3.5rem)",
+          bottom: "clamp(1.5rem, 4vh, 2.5rem)",
+          zIndex: 3,
+          display: "inline-flex",
+          alignItems: "center",
+          justifyContent: "center",
+          width: "34px",
+          height: "34px",
+          background: "rgba(255, 255, 255, 0.1)",
+          border: "1px solid rgba(255, 255, 255, 0.2)",
+          color: "#FFFFFF",
+          cursor: "pointer",
+        }}
+      >
+        {isPaused ? (
+          <Play size={14} fill="currentColor" />
+        ) : (
+          <Pause size={14} fill="currentColor" />
+        )}
+      </button>
     </section>
   );
 }

@@ -1,11 +1,14 @@
 import { Hero } from "@/components/home/Hero";
 import { ModernizeBusinessBanner } from "@/components/home/ModernizeBusinessBanner";
-import { ServicesEditorialDial } from "@/components/home/ServicesEditorialDial";
-import { ServicesHoverGrid } from "@/components/home/ServicesHoverGrid";
+import { LatestHighlightsSection } from "@/components/home/LatestHighlightsSection";
+import {
+  SolutionsCurtainSection,
+  SolutionsStickyBg,
+} from "@/components/home/SolutionsCurtainSection";
+import { EngineeringSplitSection } from "@/components/home/EngineeringSplitSection";
 import { GlobalPresenceSection } from "@/components/home/GlobalPresenceSection";
 import { WhyChooseUsSection } from "@/components/home/WhyChooseUsSection";
 import { CaseStudiesSection } from "@/components/home/CaseStudiesSection";
-import { IndustriesShowcaseStrip } from "@/components/home/IndustriesShowcaseStrip";
 import { HomeInsightsSection } from "@/components/home/HomeInsightsSection";
 import { HomeCTACurtain } from "@/components/home/HomeCTACurtain";
 import { SectionScrollCurtain } from "@/components/home/SectionScrollCurtain";
@@ -19,33 +22,25 @@ export default function HomePage() {
         <ModernizeBusinessBanner />
       </div>
 
-      {/* 3. Editorial Capabilities Showcase ("What We Do") */}
-      <SectionScrollCurtain
-        prevBackground="linear-gradient(90deg, #E89D34 0%, #F4B34C 55%, #F8C66D 100%)"
-        lineTheme="light"
-        zIndex={3}
-      >
-        <ServicesEditorialDial />
-      </SectionScrollCurtain>
-
-      {/* 3b. 8-Service Full-Grid Hover Showcase */}
+      {/* 2b, 2c & 5. Curtain Stack: Latest Highlights opens sticky bg, cards scroll, Case Studies closes */}
       <div style={{ position: "relative", zIndex: 3 }}>
-        <ServicesHoverGrid />
-      </div>
+        <SolutionsStickyBg />
 
-      {/* 3c. Global Presence World Map */}
-      <div style={{ position: "relative", zIndex: 3 }}>
-        <GlobalPresenceSection />
-      </div>
+        <div style={{ position: "relative", zIndex: 3 }}>
+          <SectionScrollCurtain
+            prevBackground="linear-gradient(90deg, #E89D34 0%, #F4B34C 55%, #F8C66D 100%)"
+            lineTheme="light"
+            zIndex={3}
+          >
+            <LatestHighlightsSection />
+          </SectionScrollCurtain>
+        </div>
 
-      {/* 4. Industries We Work With */}
-      <div style={{ position: "relative", zIndex: 4 }}>
-        <IndustriesShowcaseStrip />
-      </div>
+        <SolutionsCurtainSection />
 
-      {/* 5. Case Studies ("Work That Moves Numbers") */}
-      <div style={{ position: "relative", zIndex: 5 }}>
-        <CaseStudiesSection />
+        <div style={{ position: "relative", zIndex: 4 }}>
+          <CaseStudiesSection />
+        </div>
       </div>
 
       {/* 5b. Why Choose Us + Testimonial Carousel + 2x2 Cards (Curtain Background) */}
@@ -56,6 +51,14 @@ export default function HomePage() {
       {/* 6. Latest Insights (Editorial Asymmetric Layout) */}
       <div style={{ position: "relative", zIndex: 6 }}>
         <HomeInsightsSection />
+      </div>
+
+      {/* 6b. Engineering Split-Reveal Section */}
+      <EngineeringSplitSection />
+
+      {/* 6c. Global Presence World Map */}
+      <div style={{ position: "relative", zIndex: 6 }}>
+        <GlobalPresenceSection />
       </div>
 
       {/* 7. Bottom CTA Curtain Banner */}

@@ -4163,7 +4163,7 @@ p {
 
 .modernize-heading {
   font-family: var(--font-heading), sans-serif;
-  font-size: clamp(1.75rem, 2.75vw, 2.55rem);
+  font-size: clamp(2rem, 3.2vw, 3rem);
   font-weight: 300;
   line-height: 1.25;
   letter-spacing: -0.02em;
