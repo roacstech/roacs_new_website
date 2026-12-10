@@ -1,367 +1,167 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { Container } from "@/components/common/Container";
+import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { insightsData } from "@/data/insights";
 import { constructMetadata } from "@/lib/metadata";
-import { Folder, ArrowRight } from "lucide-react";
+import { InsightsExplorer, type InsightItem } from "@/components/insights/InsightsExplorer";
+import { InsightsCta } from "@/components/insights/InsightsCta";
+import "./insights.css";
+
+const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display", display: "swap" });
+const body = Instrument_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
 export const metadata: Metadata = constructMetadata({
   title: "Engineering Insights & Articles | Roacs Corporation",
-  description: "Read technical articles and architecture perspectives from Roacs Corporation on modern web frameworks, cloud DevOps, and enterprise AI orchestration.",
+  description:
+    "Read technical articles and architecture perspectives from Roacs Corporation on modern web frameworks, cloud DevOps, and enterprise AI orchestration.",
   path: "/insights",
 });
 
+const FALLBACK_IMG = "/images/blog/blog-1.jpg";
+
+const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+
+/* Normalise the data once, on the server */
+const items: InsightItem[] = insightsData.map((item) => ({
+  id: String(item.id),
+  slug: item.slug,
+  title: item.title,
+  excerpt: item.excerpt,
+  image: item.image || FALLBACK_IMG,
+  category: item.category,
+  date: item.publishedDate,
+  tags: item.tags && item.tags.length > 0 ? item.tags : [item.category],
+}));
+
+const topics = Array.from(new Set(items.map((i) => i.category)));
+
+
 export default function InsightsPage() {
+  const [lead, ...rest] = items;
+  const secondary = rest.slice(0, 2);
+
   return (
-    <div style={{ backgroundColor: "#FFFFFF" }}>
-      {/* Scoped CSS for hover interactions */}
-      <style>{`
-        .insight-card {
-          transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
-        .insight-img-wrapper {
-          position: relative;
-          width: 100%;
-          height: 220px;
-          border-radius: 14px;
-          overflow: hidden;
-          background-color: #F1F5F9;
-          margin-bottom: 1.25rem;
-        }
-        .insight-img {
-          object-fit: cover;
-          transition: transform 0.4s ease;
-        }
-        .insight-card:hover .insight-img {
-          transform: scale(1.04);
-        }
-        /* Glossy shine reflection sweeping from left-bottom to right-top */
-        .insight-img-wrapper::after {
-          content: "";
-          position: absolute;
-          top: -50%;
-          left: -50%;
-          width: 200%;
-          height: 200%;
-          background: linear-gradient(
-            45deg,
-            rgba(255, 255, 255, 0) 30%,
-            rgba(255, 255, 255, 0.15) 42%,
-            rgba(255, 255, 255, 0.7) 50%,
-            rgba(255, 255, 255, 0.15) 58%,
-            rgba(255, 255, 255, 0) 70%
-          );
-          transform: translate(-100%, 100%);
-          pointer-events: none;
-          z-index: 3;
-          opacity: 0;
-        }
-        .insight-card:hover .insight-img-wrapper::after,
-        .insight-img-wrapper:hover::after {
-          animation: shineSweep 0.85s cubic-bezier(0.2, 0.8, 0.25, 1) forwards;
-        }
-        @keyframes shineSweep {
-          0% {
-            transform: translate(-100%, 100%);
-            opacity: 0;
-          }
-          15% {
-            opacity: 1;
-          }
-          85% {
-            opacity: 1;
-          }
-          100% {
-            transform: translate(100%, -100%);
-            opacity: 0;
-          }
-        }
-        .insight-title-link {
-          color: var(--color-primary-navy, #101D35);
-          text-decoration: none;
-          transition: color 0.2s ease;
-        }
-        .insight-title-link:hover {
-          color: var(--color-brand-accent, #EB1E2D);
-        }
-        .insight-tag-pill {
-          font-size: 0.75rem;
-          font-weight: 600;
-          color: #5B2A4A;
-          background-color: rgba(91, 42, 74, 0.08);
-          padding: 0.25rem 0.75rem;
-          border-radius: 9999px;
-          display: inline-block;
-          transition: background-color 0.2s ease;
-        }
-        .insight-tag-pill:hover {
-          background-color: rgba(91, 42, 74, 0.15);
-        }
-        .insight-read-more-btn {
-          display: inline-flex;
-          align-items: center;
-          gap: 0.5rem;
-          font-size: 0.78rem;
-          font-weight: 700;
-          text-transform: uppercase;
-          letter-spacing: 0.06em;
-          color: var(--color-primary-navy, #101D35);
-          background-color: #FFFFFF;
-          border: 1px solid rgba(0, 0, 0, 0.12);
-          padding: 0.5rem 1rem;
-          border-radius: 4px;
-          text-decoration: none;
-          transition: all 0.25s ease;
-        }
-        .insight-read-more-btn .read-more-arrow {
-          transition: transform 0.25s ease;
-        }
-        .insight-read-more-btn:hover {
-          background-color: var(--color-brand-accent, #EB1E2D);
-          border-color: var(--color-brand-accent, #EB1E2D);
-          color: #FFFFFF;
-          box-shadow: 0 4px 12px rgba(235, 30, 45, 0.25);
-        }
-        .insight-read-more-btn:hover span {
-          color: #FFFFFF;
-        }
-        .insight-read-more-btn:hover .read-more-arrow {
-          color: #FFFFFF;
-          transform: translateX(3px);
-        }
-      `}</style>
+    <div className={`in ${display.variable} ${body.variable}`}>
+      {/* MASTHEAD */}
+      <header className="in-mast">
+        <div className="in-wrap">
+          <nav className="in-crumb" aria-label="Breadcrumb">
+            <Link href="/">Home</Link>
+            <span aria-hidden>/</span>
+            <span aria-current="page">Insights</span>
+          </nav>
 
-      {/* Hero section with clean, sharp whiteboard sketches & perfectly balanced visibility */}
-      <section
-        style={{
-          backgroundColor: "#FFFFFF",
-          color: "var(--color-primary-navy, #101D35)",
-          paddingTop: "4.75rem",
-          paddingBottom: "4.75rem",
-          minHeight: "330px",
-          borderBottom: "1px solid rgba(0, 0, 0, 0.08)",
-          position: "relative",
-          overflow: "hidden",
-        }}
-      >
-        {/* Background high-res whiteboard doodles banner */}
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            pointerEvents: "none",
-            zIndex: 1,
-          }}
-        >
-          <Image
-            src="/images/insights/insights-hero-whiteboard.jpg"
-            alt="Engineering Concepts & Ideas Whiteboard"
-            fill
-            priority
-            quality={100}
-            sizes="100vw"
-            style={{
-              objectFit: "cover",
-              objectPosition: "center 45%",
-              opacity: 0.95,
-            }}
-          />
-          {/* Gentle translucent central veil: text is 100% crisp while all surrounding doodles are clearly visible */}
-          <div
-            style={{
-              position: "absolute",
-              inset: 0,
-              background:
-                "radial-gradient(ellipse at center, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.58) 45%, rgba(255, 255, 255, 0.15) 80%, rgba(255, 255, 255, 0.02) 100%)",
-            }}
-          />
-        </div>
-
-        <Container style={{ position: "relative", zIndex: 2 }}>
-          <div style={{ maxWidth: "860px", margin: "0 auto", textAlign: "center" }}>
-            <div style={{ marginBottom: "1.25rem" }}>
-              <span
-                style={{
-                  backgroundColor: "var(--color-primary-navy, #101D35)",
-                  color: "#FFFFFF",
-                  padding: "0.35rem 1.35rem",
-                  borderRadius: "9999px",
-                  fontSize: "0.85rem",
-                  fontWeight: 700,
-                  display: "inline-block",
-                  boxShadow: "0 4px 14px rgba(16, 29, 53, 0.18)",
-                  letterSpacing: "0.02em",
-                }}
-              >
-                Latest
-              </span>
+          <div className="in-mast-grid">
+            <div>
+              <p className="in-kicker">
+                <span aria-hidden />
+                Roacs Insights
+              </p>
+              <h1 className="in-h1">Technical viewpoints on building software that scales.</h1>
+              <p className="in-lead">
+                Perspectives from our engineers on distributed architecture, database migrations, developer velocity,
+                and pragmatic enterprise AI.
+              </p>
             </div>
-            <h1
-              style={{
-                fontSize: "clamp(2.2rem, 5vw, 3.4rem)",
-                fontWeight: 800,
-                color: "var(--color-primary-navy, #101D35)",
-                marginBottom: "1rem",
-                lineHeight: 1.2,
-                letterSpacing: "-0.02em",
-              }}
-            >
-              Technical viewpoints on building software that scales.
-            </h1>
-            <p
-              style={{
-                fontSize: "1.125rem",
-                color: "#475569",
-                lineHeight: 1.6,
-                maxWidth: "700px",
-                margin: "0 auto",
-                fontWeight: 500,
-              }}
-            >
-              Insights into distributed architecture, database migrations, developer velocity, and pragmatic enterprise AI.
-            </p>
+
+            <aside className="in-mast-side" aria-label="Browse by topic">
+              <dl className="in-stats">
+                <div>
+                  <dt>Articles</dt>
+                  <dd>{items.length}</dd>
+                </div>
+                <div>
+                  <dt>Topics</dt>
+                  <dd>{topics.length}</dd>
+                </div>
+              </dl>
+              <p className="in-side-label">Browse by topic</p>
+              <ul className="in-topic-links">
+                {topics.map((t) => (
+                  <li key={t}>
+                    <a href={`#topic-${slugify(t)}`}>
+                      {t}
+                      <ArrowRight size={15} aria-hidden />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </aside>
           </div>
-        </Container>
-      </section>
+        </div>
+      </header>
 
-      {/* Blog Cards Grid Section (Filter bar intentionally excluded per user instruction) */}
-      <section style={{ paddingTop: "4.5rem", paddingBottom: "5.5rem" }}>
-        <Container wide>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(340px, 1fr))",
-              gap: "3rem 2.25rem",
-            }}
-          >
-            {insightsData.map((item) => {
-              const tags = item.tags && item.tags.length > 0
-                ? item.tags
-                : [item.category.toLowerCase().replace(/[^a-z0-9]/g, "")];
+      {/* FEATURED */}
+      {lead && (
+        <section className="in-featured" aria-labelledby="in-featured-title">
+          <div className="in-wrap">
+            <div className="in-sec-head">
+              <h2 id="in-featured-title" className="in-sec-title">
+                Featured
+              </h2>
+            </div>
 
-              return (
-                <article
-                  key={item.id}
-                  className="insight-card"
-                  style={{
-                    backgroundColor: "#FFFFFF",
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "space-between",
-                    height: "100%",
-                  }}
-                >
-                  <div>
-                    {/* Rounded Card Image matching reference (14px radius) */}
-                    <div className="insight-img-wrapper">
-                      <Link href={`/insights/${item.slug}`}>
-                        <Image
-                          src={item.image || "/images/blog/blog-1.jpg"}
-                          alt={item.title}
-                          fill
-                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                          className="insight-img"
-                        />
-                      </Link>
-                    </div>
-
-                    {/* Blog Title */}
-                    <h3
-                      style={{
-                        fontSize: "1.25rem",
-                        fontWeight: 700,
-                        lineHeight: 1.35,
-                        marginBottom: "0.75rem",
-                      }}
-                    >
-                      <Link href={`/insights/${item.slug}`} className="insight-title-link">
-                        {item.title}
-                      </Link>
-                    </h3>
-
-                    {/* Blog Excerpt */}
-                    <p
-                      style={{
-                        fontSize: "0.925rem",
-                        lineHeight: 1.6,
-                        color: "#6B7280",
-                        marginBottom: "1.25rem",
-                        display: "-webkit-box",
-                        WebkitLineClamp: 3,
-                        WebkitBoxOrient: "vertical",
-                        overflow: "hidden",
-                      }}
-                    >
-                      {item.excerpt}
-                    </p>
-
-                    {/* Tag Pills matching reference */}
-                    <div
-                      style={{
-                        display: "flex",
-                        flexWrap: "wrap",
-                        gap: "0.5rem",
-                        marginBottom: "1.25rem",
-                      }}
-                    >
-                      {tags.map((tag) => (
-                        <span key={tag} className="insight-tag-pill">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-
-                    {/* Read More button */}
-                    <div style={{ marginBottom: "1.5rem" }}>
-                      <Link href={`/insights/${item.slug}`} className="insight-read-more-btn">
-                        <span>READ MORE</span>
-                        <span style={{ opacity: 0.35, fontWeight: 400 }}>|</span>
-                        <ArrowRight size={13} className="read-more-arrow" />
-                      </Link>
-                    </div>
-                  </div>
-
-                  {/* Card Footer matching reference: Date on Left, Folder + Category on Right */}
-                  <div
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                      paddingTop: "0.75rem",
-                      borderTop: "1px solid rgba(0, 0, 0, 0.06)",
-                    }}
-                  >
-                    <span
-                      style={{
-                        fontSize: "0.85rem",
-                        fontWeight: 700,
-                        color: "#111827",
-                      }}
-                    >
-                      {item.publishedDate}
-                    </span>
-
-                    <span
-                      style={{
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: "0.4rem",
-                        fontSize: "0.85rem",
-                        fontWeight: 600,
-                        color: "#5B2A4A",
-                      }}
-                    >
-                      <Folder size={15} style={{ strokeWidth: 2 }} />
-                      <span>{item.category}</span>
+            <div className={`in-feat-grid${secondary.length === 0 ? " is-single" : ""}`}>
+              <article className="in-lead-story">
+                <div className="in-media in-media-lead">
+                  <Image
+                    src={lead.image}
+                    alt=""
+                    fill
+                    priority
+                    sizes="(max-width: 960px) 100vw, 60vw"
+                    className="in-img"
+                  />
+                </div>
+                <div className="in-lead-body">
+                  <p className="in-eyebrow">{lead.category}</p>
+                  <h3 className="in-lead-title">
+                    <Link href={`/insights/${lead.slug}`} className="in-stretch">
+                      {lead.title}
+                    </Link>
+                  </h3>
+                  <p className="in-lead-excerpt">{lead.excerpt}</p>
+                  <div className="in-meta">
+                    <span>{lead.date}</span>
+                    <span className="in-readlink">
+                      Read article <ArrowUpRight size={16} aria-hidden />
                     </span>
                   </div>
-                </article>
-              );
-            })}
+                </div>
+              </article>
+
+              {secondary.length > 0 && (
+                <div className="in-secondary">
+                  {secondary.map((s) => (
+                    <article key={s.id} className="in-sec-story">
+                      <div className="in-media in-media-sec">
+                        <Image src={s.image} alt="" fill sizes="(max-width: 960px) 100vw, 30vw" className="in-img" />
+                      </div>
+                      <div>
+                        <p className="in-eyebrow">{s.category}</p>
+                        <h3 className="in-sec-story-title">
+                          <Link href={`/insights/${s.slug}`} className="in-stretch">
+                            {s.title}
+                          </Link>
+                        </h3>
+                        <p className="in-date">{s.date}</p>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
-        </Container>
-      </section>
+        </section>
+      )}
+
+      {/* ALL ARTICLES: search, topic filter, grid/list view */}
+      <InsightsExplorer items={items} topics={topics} />
+
+      {/* CLOSING CTA */}
+      <InsightsCta />
     </div>
   );
 }
