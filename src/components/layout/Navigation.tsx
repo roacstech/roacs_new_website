@@ -22,6 +22,17 @@ interface MegaMenuColumn {
 
 const SERVICE_MEGA_COLUMNS: MegaMenuColumn[] = [
   {
+    title: "Cloud, AI & Emerging Tech",
+    items: [
+      { label: "AI & Intelligent Automation", href: "/services/ai-solutions" },
+      { label: "Domain LLM & RAG Systems", href: "/services/ai-solutions" },
+      { label: "Computer Vision & OCR", href: "/services/ai-solutions" },
+      { label: "Cloud & DevOps Engineering", href: "/services/cloud-devops" },
+      { label: "Kubernetes & CI/CD Pipelines", href: "/services/cloud-devops" },
+      { label: "Security & Cloud Governance", href: "/services/cloud-devops" },
+    ],
+  },
+  {
     title: "Strategy & Consultation",
     items: [
       { label: "Strategic IT Consultancy", href: "/services/it-consultancy" },
@@ -51,17 +62,6 @@ const SERVICE_MEGA_COLUMNS: MegaMenuColumn[] = [
       { label: "Multi-Tenant SaaS Platforms", href: "/services/web-development" },
       { label: "API & System Integration", href: "/services/custom-software-development" },
       { label: "Material Management ERP", href: "/material-management" },
-    ],
-  },
-  {
-    title: "Cloud, AI & Emerging Tech",
-    items: [
-      { label: "AI & Intelligent Automation", href: "/services/ai-solutions" },
-      { label: "Domain LLM & RAG Systems", href: "/services/ai-solutions" },
-      { label: "Computer Vision & OCR", href: "/services/ai-solutions" },
-      { label: "Cloud & DevOps Engineering", href: "/services/cloud-devops" },
-      { label: "Kubernetes & CI/CD Pipelines", href: "/services/cloud-devops" },
-      { label: "Security & Cloud Governance", href: "/services/cloud-devops" },
     ],
   },
 ];
