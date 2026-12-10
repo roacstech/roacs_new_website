@@ -2,24 +2,20 @@
 
 import React, { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Container } from "@/components/common/Container";
 import { HomeSmoothScroll } from "@/components/home/HomeSmoothScroll";
 import { ContactInteractiveMap } from "@/components/contact/ContactInteractiveMap";
-import {
-  CheckCircle2,
-  AlertCircle,
-  ArrowRight,
-} from "lucide-react";
+import { CheckCircle2, AlertCircle } from "lucide-react";
 
 const AOS_EASE = [0.25, 0.46, 0.45, 0.94] as const;
 
 export default function ContactPage() {
   const shouldReduceMotion = useReducedMotion();
   const [formData, setFormData] = useState({
-    name: "",
+    firstName: "",
+    lastName: "",
+    company: "",
     email: "",
     phone: "",
-    subject: "",
     message: "",
   });
 
@@ -30,8 +26,8 @@ export default function ContactPage() {
     e.preventDefault();
     setError("");
 
-    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
-      setError("Please fill in your name, email, and message.");
+    if (!formData.firstName.trim() || !formData.email.trim() || !formData.message.trim()) {
+      setError("Please fill in your first name, email, and message.");
       return;
     }
 
@@ -41,14 +37,17 @@ export default function ContactPage() {
       return;
     }
 
+    const fullName = `${formData.firstName.trim()} ${formData.lastName.trim()}`.trim();
     const mailtoSubject = encodeURIComponent(
-      formData.subject.trim() || `Project Inquiry from ${formData.name}`
+      formData.company.trim()
+        ? `Project Inquiry from ${fullName} (${formData.company.trim()})`
+        : `Project Inquiry from ${fullName}`
     );
     const mailtoBody = encodeURIComponent(
-      `Name: ${formData.name}\n` +
+      `Name: ${fullName}\n` +
+        `Company: ${formData.company}\n` +
         `Email: ${formData.email}\n` +
-        `Phone: ${formData.phone}\n` +
-        `Subject: ${formData.subject}\n\n` +
+        `Phone: ${formData.phone}\n\n` +
         `Message:\n${formData.message}`
     );
 
@@ -57,353 +56,432 @@ export default function ContactPage() {
   };
 
   return (
-    <div style={{ backgroundColor: "#F7F7F7", minHeight: "100vh" }}>
+    <div style={{ backgroundColor: "#FFFFFF", minHeight: "100vh", paddingTop: 0 }}>
       <HomeSmoothScroll />
-      <style>{`
-        .contact-split-grid {
-          display: grid;
-          grid-template-columns: 1fr;
-        }
-        @media (min-width: 1024px) {
-          .contact-split-grid {
-            grid-template-columns: 1fr 1.15fr;
-          }
-        }
-        .contact-dark-input {
-          width: 100%;
-          background-color: #111318;
-          border: 1px solid #27272A;
-          border-radius: 4px;
-          padding: 0.85rem 1rem;
-          color: #FFFFFF;
-          font-size: 0.95rem;
-          outline: none;
-          transition: border-color 0.2s ease;
-        }
-        .contact-dark-input::placeholder {
-          color: #52525B;
-        }
-        .contact-dark-input:focus {
-          border-color: #ED1918;
-        }
-      `}</style>
 
-      {/* Top Half-Screen Curtain Hero */}
+      {/* Full-Screen Split Contact Section */}
       <section
-        style={{
-          position: "relative",
-          height: "50vh",
-          minHeight: "320px",
-          maxHeight: "460px",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          backgroundColor: "#0B111C",
-          backgroundImage:
-            "linear-gradient(rgba(10, 18, 30, 0.62), rgba(10, 18, 30, 0.72)), url('/images/contact/contact-hero-banner.jpg')",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          backgroundAttachment: "fixed",
-          color: "#FFFFFF",
-        }}
+        aria-label="Contact Roacs Corporation"
+        style={{ padding: 0 }}
       >
-        <motion.h1
-          initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: AOS_EASE }}
-          style={{
-            fontFamily: '"Plus Jakarta Sans", var(--font-heading), sans-serif',
-            fontSize: "clamp(2.5rem, 5.5vw, 4.5rem)",
-            fontWeight: 600,
-            lineHeight: 1.05,
-            letterSpacing: "-0.02em",
-            color: "#FFFFFF",
-            margin: 0,
-            textAlign: "center",
-          }}
-        >
-          Contact Us
-        </motion.h1>
-      </section>
-
-      {/* Split Editorial Left (#EEF2F6) + Overlapping Dark Form Right */}
-      <section
-        style={{
-          position: "relative",
-          backgroundColor: "#FFFFFF",
-          padding: "clamp(3.5rem, 6vw, 5.5rem) clamp(1.25rem, 4vw, 3rem)",
-        }}
-      >
-        <div
-          className="contact-split-grid"
-          style={{
-            maxWidth: "1280px",
-            margin: "0 auto",
-            alignItems: "start",
-          }}
-        >
-          {/* Left Column: Light Slate Info Card */}
+        <div className="roacs-contact-card">
+          {/* Left Column: Dark Atmospheric Info Panel */}
           <motion.div
-            initial={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: -60 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "0px 0px -100px 0px" }}
-            transition={{ duration: 0.9, ease: AOS_EASE }}
-            style={{
-              backgroundColor: "#EEF2F6",
-              padding: "clamp(2.25rem, 4.5vw, 3.75rem)",
-              borderRadius: "4px",
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "center",
-              borderRight: "1px solid #E2E8F0",
-            }}
+            className="roacs-contact-left"
+            initial={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7, ease: AOS_EASE }}
           >
-            <h2
-              style={{
-                fontFamily: '"Plus Jakarta Sans", var(--font-heading), sans-serif',
-                fontSize: "clamp(2.1rem, 3.8vw, 3.4rem)",
-                fontWeight: 700,
-                lineHeight: 1.06,
-                letterSpacing: "-0.02em",
-                color: "#111827",
-                textTransform: "uppercase",
-                margin: "0 0 1.5rem",
-              }}
-            >
-              THE BEST WORK
-              <br />
-              STARTS WITH A
-              <br />
-              REAL
-              <br />
-              CONVERSATION
-            </h2>
-            <p
-              style={{
-                fontSize: "1.02rem",
-                lineHeight: 1.65,
-                color: "#52525B",
-                maxWidth: "46ch",
-                margin: 0,
-              }}
-            >
-              Every engagement starts with a scoping conversation, not a guess. Tell us where you are, and we&apos;ll map the route — usually within 24 hours.
-            </p>
+            <div className="roacs-contact-left-inner">
+              <h1 className="roacs-contact-brand">ROACS CORPORATION</h1>
+              <span className="roacs-contact-divider" aria-hidden="true" />
+
+              <div className="roacs-contact-details">
+                <p style={{ marginBottom: "1rem", color: "rgba(255, 255, 255, 0.78)" }}>
+                  Let&apos;s build something resilient together. Reach out to our
+                  global engineering hubs for architecture reviews, custom
+                  software, or AI integration.
+                </p>
+                <p>Enterprise Software &amp; AI Engineering</p>
+                <p>USA &middot; India &middot; Chile &middot; Réunion</p>
+              </div>
+
+              <a href="mailto:info@roacs.com" className="roacs-contact-email">
+                info@roacs.com
+              </a>
+
+              <p className="roacs-contact-phone">
+                <span>P</span> +1 (415) 890-4320 &nbsp;|&nbsp; <span>IN</span> +91 80 4123 8900
+              </p>
+
+              <div className="roacs-contact-socials" aria-label="Social Links">
+                <a
+                  href="https://instagram.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                  className="roacs-social-link"
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                  </svg>
+                </a>
+                <a
+                  href="https://linkedin.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  className="roacs-social-link"
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                    <rect width="4" height="12" x="2" y="9" />
+                    <circle cx="4" cy="4" r="2" />
+                  </svg>
+                </a>
+                <a
+                  href="https://facebook.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Facebook"
+                  className="roacs-social-link"
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                  </svg>
+                </a>
+              </div>
+            </div>
           </motion.div>
 
-          {/* Right Column: Dark Form Panel */}
-          <div
-            style={{
-              backgroundColor: "#09090B",
-              color: "#FFFFFF",
-              padding: "clamp(2.5rem, 5vw, 4.5rem) clamp(1.5rem, 4vw, 3.5rem)",
-            }}
+          {/* Right Column: Warm Off-White Minimalist Form */}
+          <motion.div
+            className="roacs-contact-right"
+            initial={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7, delay: 0.1, ease: AOS_EASE }}
           >
-            <h3
-              style={{
-                fontFamily: '"Plus Jakarta Sans", var(--font-heading), sans-serif',
-                fontSize: "clamp(1.25rem, 1.8vw, 1.55rem)",
-                fontWeight: 600,
-                letterSpacing: "0.02em",
-                textTransform: "uppercase",
-                color: "#FFFFFF",
-                margin: "0 0 2rem",
-              }}
-            >
-              WE&apos;D LOVE TO HEAR FROM YOU
-            </h3>
+            <div className="roacs-form-header">
+              <h2 className="roacs-form-title">Contact Us</h2>
+              <span className="roacs-form-underline" aria-hidden="true" />
+              <p className="roacs-form-subtitle">
+                Tell us about your project, timeline, or technical goals and our
+                engineering team will get back to you within 24 hours.
+              </p>
+            </div>
 
             {submitted ? (
-              <div
-                style={{
-                  padding: "2rem",
-                  borderRadius: "8px",
-                  border: "1px solid #27272A",
-                  backgroundColor: "#111318",
-                  textAlign: "center",
-                }}
-              >
-                <CheckCircle2
-                  size={40}
-                  color="#10B981"
-                  style={{ margin: "0 auto 1rem" }}
-                />
-                <h4 style={{ fontSize: "1.2rem", fontWeight: 700, marginBottom: "0.5rem" }}>
-                  Inquiry Prepared Successfully
-                </h4>
-                <p style={{ color: "#A1A1AA", fontSize: "0.95rem", lineHeight: 1.6, marginBottom: "1.25rem" }}>
-                  Your email client has been opened with your inquiry parameters
-                  addressed to info@roacs.com. If your client did not launch
-                  automatically, feel free to email us directly.
+              <div className="roacs-form-success">
+                <CheckCircle2 size={28} color="#12B886" />
+                <h3>Message Ready</h3>
+                <p>
+                  Your default mail client has been opened with your inquiry for{" "}
+                  <strong>info@roacs.com</strong>.
                 </p>
                 <button
                   type="button"
-                  onClick={() => setSubmitted(false)}
-                  style={{
-                    padding: "0.7rem 1.5rem",
-                    backgroundColor: "#ED1918",
-                    color: "#FFFFFF",
-                    borderRadius: "6px",
-                    fontWeight: 600,
-                    fontSize: "0.9rem",
-                    cursor: "pointer",
+                  onClick={() => {
+                    setSubmitted(false);
+                    setFormData({
+                      firstName: "",
+                      lastName: "",
+                      company: "",
+                      email: "",
+                      phone: "",
+                      message: "",
+                    });
                   }}
+                  className="roacs-submit-btn"
                 >
-                  Send Another Request
+                  Send Another
                 </button>
               </div>
             ) : (
-              <form
-                onSubmit={handleSubmit}
-                style={{ display: "flex", flexDirection: "column", gap: "1.35rem" }}
-              >
+              <form onSubmit={handleSubmit} className="roacs-line-form" noValidate>
                 {error && (
-                  <div
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "0.5rem",
-                      padding: "0.75rem 1rem",
-                      borderRadius: "6px",
-                      backgroundColor: "rgba(237, 25, 24, 0.14)",
-                      border: "1px solid rgba(237, 25, 24, 0.45)",
-                      color: "#FCA5A5",
-                      fontSize: "0.9rem",
-                    }}
-                  >
+                  <div className="roacs-form-error" role="alert">
                     <AlertCircle size={16} />
                     <span>{error}</span>
                   </div>
                 )}
 
-                <div
-                  style={{
-                    display: "grid",
-                    gridTemplateColumns: "1fr 1fr",
-                    gap: "1.15rem",
-                  }}
-                  className="form-row"
-                >
-                  <div>
-                    <label style={{ display: "block", fontSize: "0.85rem", color: "#A1A1AA", marginBottom: "0.45rem" }}>
-                      Full Name (required)
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={formData.name}
-                      onChange={(e) =>
-                        setFormData({ ...formData, name: e.target.value })
-                      }
-                      placeholder="Jane Doe"
-                      className="contact-dark-input"
-                    />
-                  </div>
-
-                  <div>
-                    <label style={{ display: "block", fontSize: "0.85rem", color: "#A1A1AA", marginBottom: "0.45rem" }}>
-                      Email (required)
-                    </label>
-                    <input
-                      type="email"
-                      required
-                      value={formData.email}
-                      onChange={(e) =>
-                        setFormData({ ...formData, email: e.target.value })
-                      }
-                      placeholder="jane@company.com"
-                      className="contact-dark-input"
-                    />
-                  </div>
-                </div>
-
-                <div
-                  style={{
-                    display: "grid",
-                    gridTemplateColumns: "1fr 1fr",
-                    gap: "1.15rem",
-                  }}
-                  className="form-row"
-                >
-                  <div>
-                    <label style={{ display: "block", fontSize: "0.85rem", color: "#A1A1AA", marginBottom: "0.45rem" }}>
-                      Phone Number
-                    </label>
-                    <input
-                      type="tel"
-                      required
-                      value={formData.phone}
-                      onChange={(e) =>
-                        setFormData({ ...formData, phone: e.target.value })
-                      }
-                      placeholder="+1 (555) 000-0000"
-                      className="contact-dark-input"
-                    />
-                  </div>
-
-                  <div>
-                    <label style={{ display: "block", fontSize: "0.85rem", color: "#A1A1AA", marginBottom: "0.45rem" }}>
-                      Subject (required)
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={formData.subject}
-                      onChange={(e) =>
-                        setFormData({ ...formData, subject: e.target.value })
-                      }
-                      placeholder="SaaS platform, AI automation..."
-                      className="contact-dark-input"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label style={{ display: "block", fontSize: "0.85rem", color: "#A1A1AA", marginBottom: "0.45rem" }}>
-                    Your Message (required)
-                  </label>
-                  <textarea
-                    required
-                    rows={5}
-                    value={formData.message}
-                    onChange={(e) =>
-                      setFormData({ ...formData, message: e.target.value })
-                    }
-                    placeholder="Tell us about your project, timeline, and goals..."
-                    className="contact-dark-input"
-                    style={{ resize: "vertical" }}
+                <div className="roacs-form-row-2">
+                  <input
+                    type="text"
+                    placeholder="First Name"
+                    aria-label="First Name"
+                    value={formData.firstName}
+                    onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
+                    className="roacs-line-input"
+                  />
+                  <input
+                    type="text"
+                    placeholder="Last Name"
+                    aria-label="Last Name"
+                    value={formData.lastName}
+                    onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
+                    className="roacs-line-input"
                   />
                 </div>
 
-                <div style={{ paddingTop: "0.4rem" }}>
-                  <button
-                    type="submit"
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "0.6rem",
-                      padding: "0.9rem 1.85rem",
-                      backgroundColor: "#ED1918",
-                      color: "#FFFFFF",
-                      border: "none",
-                      borderRadius: "4px",
-                      fontSize: "0.95rem",
-                      fontWeight: 600,
-                      cursor: "pointer",
-                    }}
-                  >
-                    <span>Send Message</span>
-                    <ArrowRight size={16} />
-                  </button>
+                <input
+                  type="text"
+                  placeholder="Company Name"
+                  aria-label="Company Name"
+                  value={formData.company}
+                  onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                  className="roacs-line-input"
+                />
+
+                <div className="roacs-form-row-2">
+                  <input
+                    type="email"
+                    placeholder="you@company.com"
+                    aria-label="Email Address"
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    className="roacs-line-input"
+                  />
+                  <input
+                    type="tel"
+                    placeholder="Phone"
+                    aria-label="Phone Number"
+                    value={formData.phone}
+                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    className="roacs-line-input"
+                  />
                 </div>
+
+                <textarea
+                  rows={3}
+                  placeholder="What's up? Tell us about your project..."
+                  aria-label="Message"
+                  value={formData.message}
+                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  className="roacs-line-input roacs-line-textarea"
+                />
+
+                <button type="submit" className="roacs-submit-btn">
+                  SEND MESSAGE
+                </button>
               </form>
             )}
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* Full-Width Interactive Map */}
+      {/* Interactive Global Map */}
       <ContactInteractiveMap />
+
+      <style jsx global>{`
+        .roacs-contact-card {
+          width: 100%;
+          min-height: calc(100svh - 70px);
+          margin: 0;
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+          overflow: hidden;
+        }
+
+        .roacs-contact-left {
+          position: relative;
+          background:
+            linear-gradient(180deg, rgba(14, 17, 23, 0.86) 0%, rgba(11, 20, 36, 0.92) 100%),
+            url("/images/contact/office-usa.jpg") center / cover no-repeat;
+          color: #ffffff;
+          padding: clamp(3rem, 6vh, 4.5rem) clamp(2.5rem, 5vw, 5rem);
+          display: flex;
+          flex-direction: column;
+          justify-content: flex-start;
+        }
+
+        .roacs-contact-brand {
+          font-family: "Space Grotesk", var(--font-heading), sans-serif;
+          font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+          font-weight: 600;
+          letter-spacing: 0.08em;
+          color: #ffffff;
+          margin: 0 0 1.25rem 0;
+        }
+
+        .roacs-contact-divider {
+          display: block;
+          width: 84px;
+          height: 2px;
+          background-color: #c8a27a;
+          margin-bottom: 2rem;
+        }
+
+        .roacs-contact-details p {
+          font-family: var(--font-sans), "Inter", sans-serif;
+          font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+          line-height: 1.75;
+          color: rgba(255, 255, 255, 0.88);
+          margin: 0;
+        }
+
+        .roacs-contact-email {
+          display: inline-block;
+          margin-top: 1.75rem;
+          font-family: var(--font-sans), "Inter", sans-serif;
+          font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+          color: #c8a27a;
+          text-decoration: none;
+        }
+
+        .roacs-contact-email:hover {
+          text-decoration: underline;
+        }
+
+        .roacs-contact-phone {
+          margin-top: 1.25rem;
+          font-family: var(--font-sans), "Inter", sans-serif;
+          font-size: clamp(0.95rem, 1.15vw, 1.08rem);
+          color: rgba(255, 255, 255, 0.82);
+        }
+
+        .roacs-contact-phone span {
+          color: #c8a27a;
+          font-weight: 600;
+          margin-right: 0.25rem;
+        }
+
+        .roacs-contact-socials {
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+          margin-top: 2.5rem;
+        }
+
+        .roacs-social-link {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 40px;
+          height: 40px;
+          border: 1px solid rgba(255, 255, 255, 0.24);
+          color: #ffffff;
+          text-decoration: none;
+          transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+        }
+
+        .roacs-social-link:hover {
+          background-color: #c8a27a;
+          border-color: #c8a27a;
+          color: #0e1117;
+        }
+
+        .roacs-contact-right {
+          background-color: #f3f1ed;
+          padding: clamp(3rem, 6vh, 4.5rem) clamp(2.5rem, 5vw, 5rem);
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+        }
+
+        .roacs-form-header {
+          text-align: center;
+          margin-bottom: 2.25rem;
+        }
+
+        .roacs-form-title {
+          font-family: "Space Grotesk", var(--font-heading), sans-serif;
+          font-size: clamp(1.65rem, 2.6vw, 2.15rem);
+          font-weight: 600;
+          color: #1a1a1a;
+          margin: 0 0 0.75rem 0;
+        }
+
+        .roacs-form-underline {
+          display: inline-block;
+          width: 48px;
+          height: 2px;
+          background-color: #c8a27a;
+        }
+
+        .roacs-form-subtitle {
+          font-family: var(--font-sans), "Inter", sans-serif;
+          font-size: 0.94rem;
+          line-height: 1.6;
+          color: #475569;
+          max-width: 460px;
+          margin: 1rem auto 0;
+        }
+
+        .roacs-line-form {
+          display: flex;
+          flex-direction: column;
+          gap: 1.65rem;
+        }
+
+        .roacs-form-row-2 {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 1.5rem;
+        }
+
+        .roacs-line-input {
+          width: 100%;
+          background: transparent;
+          border: none;
+          border-bottom: 1px solid rgba(15, 23, 42, 0.22);
+          padding: 0.65rem 0.2rem;
+          font-family: var(--font-sans), "Inter", sans-serif;
+          font-size: 0.92rem;
+          color: #0f172a;
+          outline: none;
+          transition: border-color 0.2s ease;
+        }
+
+        .roacs-line-input:focus {
+          border-bottom-color: #0f172a;
+        }
+
+        .roacs-line-input::placeholder {
+          color: #94a3b8;
+        }
+
+        .roacs-line-textarea {
+          resize: vertical;
+          min-height: 76px;
+        }
+
+        .roacs-submit-btn {
+          align-self: flex-start;
+          margin-top: 0.5rem;
+          padding: 0.75rem 2.25rem;
+          background-color: #111318;
+          color: #ffffff;
+          border: none;
+          font-family: var(--font-sans), "Inter", sans-serif;
+          font-size: 0.8rem;
+          font-weight: 700;
+          letter-spacing: 0.14em;
+          cursor: pointer;
+          transition: background-color 0.25s ease;
+        }
+
+        .roacs-submit-btn:hover {
+          background-color: #101d35;
+        }
+
+        .roacs-form-error {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          padding: 0.75rem 1rem;
+          background: #fef2f2;
+          border: 1px solid #fecaca;
+          color: #b91c1c;
+          font-size: 0.875rem;
+        }
+
+        .roacs-form-success {
+          text-align: center;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 0.85rem;
+          padding: 2rem 1rem;
+          color: #0f172a;
+        }
+
+        @media (max-width: 960px) {
+          .roacs-contact-card {
+            grid-template-columns: 1fr;
+          }
+
+          .roacs-contact-left {
+            min-height: 320px;
+          }
+
+          .roacs-form-row-2 {
+            grid-template-columns: 1fr;
+          }
+        }
+      `}</style>
     </div>
   );
 }
