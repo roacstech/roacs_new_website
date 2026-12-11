@@ -4,7 +4,9 @@ import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ChevronDown, Boxes } from "lucide-react";
+import { ChevronDown, ArrowRight } from "lucide-react";
+import { productsData } from "@/data/products";
+import { ProductIcon } from "@/components/products/ProductIcon";
 
 interface NavigationProps {
   onMenuOpenChange?: (isOpen: boolean) => void;
@@ -31,14 +33,14 @@ const SERVICE_MEGA_COLUMNS: MegaMenuColumn[] = [
     ],
   },
   {
-    title: "Web & App Engineering",
+    title: "Strategy & Consultation",
     items: [
-      { label: "Custom Software Development", href: "/services/custom-software-development" },
-      { label: "Web Application Development", href: "/services/web-development" },
-      { label: "Mobile App Development", href: "/services/mobile-development" },
-      { label: "Multi-Tenant SaaS Platforms", href: "/services/web-development" },
-      { label: "API & System Integration", href: "/services/custom-software-development" },
-      { label: "Material Management ERP", href: "/material-management" },
+      { label: "Strategic IT Consultancy", href: "/services/it-consultancy" },
+      { label: "Technology Architecture Review", href: "/services/it-consultancy" },
+      { label: "Digital Transformation Roadmap", href: "/services/it-consultancy" },
+      { label: "Startup & MVP Consulting", href: "/services/custom-software-development" },
+      { label: "Legacy System Modernization", href: "/services/custom-software-development" },
+      { label: "Industry-Specific Solutions", href: "/industries" },
     ],
   },
   {
@@ -52,14 +54,14 @@ const SERVICE_MEGA_COLUMNS: MegaMenuColumn[] = [
     ],
   },
   {
-    title: "Strategy & Consultation",
+    title: "Web & App Engineering",
     items: [
-      { label: "Strategic IT Consultancy", href: "/services/it-consultancy" },
-      { label: "Technology Architecture Review", href: "/services/it-consultancy" },
-      { label: "Digital Transformation Roadmap", href: "/services/it-consultancy" },
-      { label: "Startup & MVP Consulting", href: "/services/custom-software-development" },
-      { label: "Legacy System Modernization", href: "/services/custom-software-development" },
-      { label: "Industry-Specific Solutions", href: "/industries" },
+      { label: "Custom Software Development", href: "/services/custom-software-development" },
+      { label: "Web Application Development", href: "/services/web-development" },
+      { label: "Mobile App Development", href: "/services/mobile-development" },
+      { label: "Multi-Tenant SaaS Platforms", href: "/services/web-development" },
+      { label: "API & System Integration", href: "/services/custom-software-development" },
+      { label: "Material Management ERP", href: "/material-management" },
     ],
   },
 ];
@@ -156,10 +158,14 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
         style={{ position: "relative", height: "70px", display: "flex", alignItems: "center" }}
       >
         <Link
-          href="/material-management"
+          href="/products"
           onClick={closeAll}
           onFocus={() => handleEnter("products")}
-          className={`nav-link ${pathname?.startsWith("/material-management") ? "active" : ""} ${openMenu === "products" ? "open" : ""}`}
+          className={`nav-link ${
+            pathname?.startsWith("/products") || pathname?.startsWith("/material-management")
+              ? "active"
+              : ""
+          } ${openMenu === "products" ? "open" : ""}`}
           aria-expanded={openMenu === "products"}
           aria-haspopup="true"
         >
@@ -182,44 +188,21 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
       {/* Unified Full-Width Drawer: Top Gradient Line Sweep + 3D Column Fan */}
       <AnimatePresence>
         {openMenu && (
-          <React.Fragment key="nav-drawer-fragment">
-            {/* Gray & Blurred Page Backdrop */}
+          <div
+            onMouseEnter={cancelClose}
+            onMouseLeave={handleLeave}
+            style={{
+              position: "fixed",
+              top: "70px",
+              left: 0,
+              right: 0,
+              width: "100%",
+              overflow: "hidden",
+              perspective: "1100px",
+              zIndex: 99999,
+            }}
+          >
             <motion.div
-              key="nav-page-backdrop"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.22, ease: "easeOut" }}
-              onClick={closeAll}
-              onMouseEnter={handleLeave}
-              aria-hidden="true"
-              style={{
-                position: "fixed",
-                top: "70px",
-                left: 0,
-                right: 0,
-                height: "calc(100vh - 70px)",
-                backgroundColor: "rgba(15, 23, 42, 0.45)",
-                backdropFilter: "blur(6px)",
-                WebkitBackdropFilter: "blur(6px)",
-                zIndex: 99998,
-              }}
-            />
-            <div
-              onMouseEnter={cancelClose}
-              onMouseLeave={handleLeave}
-              style={{
-                position: "fixed",
-                top: "70px",
-                left: 0,
-                right: 0,
-                width: "100%",
-                overflow: "hidden",
-                perspective: "1100px",
-                zIndex: 99999,
-              }}
-            >
-              <motion.div
               key="unified-nav-drawer"
               initial={
                 shouldReduceMotion
@@ -239,12 +222,12 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
               transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
               style={{
                 width: "100%",
-                backgroundColor: "#FFFFFF",
-                borderBottom: "1px solid #E2E8F0",
-                boxShadow: "0 20px 48px rgba(0, 0, 0, 0.14)",
+                backgroundColor: "rgba(59, 62, 68, 0.94)",
+                backdropFilter: "blur(20px)",
+                WebkitBackdropFilter: "blur(20px)",
+                borderBottom: "1px solid rgba(255, 255, 255, 0.09)",
+                boxShadow: "0 24px 48px rgba(0, 0, 0, 0.32)",
                 willChange: "clip-path, opacity",
-                position: "relative",
-                zIndex: 2,
               }}
             >
               <AnimatePresence mode="wait" initial={false}>
@@ -294,8 +277,8 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
                             style={{
                               fontSize: "1.18rem",
                               fontWeight: 600,
-                              color: "#101D35",
-                              marginBottom: "1.25rem",
+                              color: "#FFFFFF",
+                              marginBottom: "1.15rem",
                               letterSpacing: "-0.015em",
                             }}
                           >
@@ -309,7 +292,7 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
                               padding: 0,
                               display: "flex",
                               flexDirection: "column",
-                              gap: "1rem",
+                              gap: "0.75rem",
                             }}
                           >
                             {col.items.map((item) => (
@@ -360,52 +343,83 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
                     >
                       <div
                         style={{
-                          fontSize: "1.18rem",
-                          fontWeight: 600,
-                          color: "#101D35",
-                          marginBottom: "1rem",
-                          letterSpacing: "-0.015em",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                          gap: "1rem",
+                          marginBottom: "1.1rem",
+                          maxWidth: "900px",
                         }}
                       >
-                        Enterprise Platforms
+                        <div
+                          style={{
+                            fontSize: "1.18rem",
+                            fontWeight: 600,
+                            color: "#FFFFFF",
+                            letterSpacing: "-0.015em",
+                          }}
+                        >
+                          Enterprise Platforms
+                        </div>
+
+                        <Link
+                          href="/products"
+                          onClick={closeAll}
+                          style={{
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: "0.4rem",
+                            fontSize: "0.84rem",
+                            fontWeight: 600,
+                            color: "#ED1918",
+                            textDecoration: "none",
+                          }}
+                        >
+                          <span>View All Products</span>
+                          <ArrowRight size={14} />
+                        </Link>
                       </div>
 
-                      <Link
-                        href="/material-management"
-                        onClick={closeAll}
-                        className="nav-dropdown-item"
+                      <div
                         style={{
-                          display: "inline-flex",
-                          alignItems: "center",
-                          gap: "0.75rem",
-                          padding: "0.55rem 0.9rem 0.55rem 0.5rem",
-                          borderRadius: "8px",
-                          textDecoration: "none",
+                          display: "grid",
+                          gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+                          gap: "0.5rem 1.5rem",
+                          maxWidth: "860px",
                         }}
                       >
-                        <Boxes size={18} style={{ color: "#ED1918", flexShrink: 0 }} />
-                        <div>
-                          <div style={{ fontSize: "0.94rem", fontWeight: 600, color: "#101D35" }}>
-                            Material Management
-                          </div>
-                          <div
+                        {productsData.map((product) => (
+                          <Link
+                            key={product.slug}
+                            href={product.href}
+                            onClick={closeAll}
+                            className="nav-dropdown-item"
                             style={{
-                              fontSize: "0.82rem",
-                              color: "#52525B",
-                              marginTop: "0.15rem",
+                              display: "flex",
+                              alignItems: "center",
+                              gap: "0.7rem",
+                              padding: "0.6rem 0.75rem",
+                              borderRadius: "8px",
+                              textDecoration: "none",
                             }}
                           >
-                            Cloud ERP &amp; industrial inventory platform
-                          </div>
-                        </div>
-                      </Link>
+                            <ProductIcon
+                              name={product.icon}
+                              size={18}
+                              style={{ color: "#ED1918", flexShrink: 0 }}
+                            />
+                            <span style={{ fontSize: "0.93rem", fontWeight: 600, color: "#FFFFFF" }}>
+                              {product.shortName}
+                            </span>
+                          </Link>
+                        ))}
+                      </div>
                     </motion.div>
                   </motion.div>
                 )}
               </AnimatePresence>
             </motion.div>
           </div>
-          </React.Fragment>
         )}
       </AnimatePresence>
 
