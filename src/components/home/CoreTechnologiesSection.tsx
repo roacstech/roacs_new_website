@@ -233,8 +233,10 @@ export function CoreTechnologiesSection() {
                       title={tech.name}
                       style={{
                         display: "inline-flex",
+                        flexDirection: "column",
                         alignItems: "center",
                         justifyContent: "center",
+                        gap: "0.5rem",
                         backgroundColor: "transparent",
                         padding: "0.35rem 0",
                       }}
@@ -245,12 +247,24 @@ export function CoreTechnologiesSection() {
                         alt={tech.name}
                         loading="lazy"
                         style={{
-                          height: "54px",
+                          height: "44px",
                           width: "auto",
                           objectFit: "contain",
                           display: "block",
                         }}
                       />
+                      <span
+                        style={{
+                          fontFamily: "var(--font-sans)",
+                          fontSize: "0.82rem",
+                          fontWeight: 500,
+                          color: "#334155",
+                          letterSpacing: "0.02em",
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        {tech.name}
+                      </span>
                     </div>
                   ))}
                 </div>
