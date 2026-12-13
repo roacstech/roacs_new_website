@@ -4,13 +4,15 @@ import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ChevronDown, ArrowRight } from "lucide-react";
+import { ChevronDown, ArrowRight, FileText, BookOpen, TrendingUp, Download } from "lucide-react";
 import { productsData } from "@/data/products";
 import { ProductIcon } from "@/components/products/ProductIcon";
 
 interface NavigationProps {
   onMenuOpenChange?: (isOpen: boolean) => void;
 }
+
+type MenuKey = "services" | "products" | "industries" | "resources";
 
 interface MegaMenuColumn {
   title: string;
@@ -22,14 +24,37 @@ interface MegaMenuColumn {
 
 const SERVICE_MEGA_COLUMNS: MegaMenuColumn[] = [
   {
-    title: "Cloud, AI & Emerging Tech",
+    title: "AI & Data",
     items: [
+      { label: "AI Consulting", href: "/services/ai-solutions" },
       { label: "AI & Intelligent Automation", href: "/services/ai-solutions" },
-      { label: "Domain LLM & RAG Systems", href: "/services/ai-solutions" },
+      { label: "Generative AI & LLM Systems", href: "/services/ai-solutions" },
+      { label: "Domain RAG & Knowledge AI", href: "/services/ai-solutions" },
+      { label: "Machine Learning & Analytics", href: "/services/ai-solutions" },
       { label: "Computer Vision & OCR", href: "/services/ai-solutions" },
-      { label: "Cloud & DevOps Engineering", href: "/services/cloud-devops" },
-      { label: "Kubernetes & CI/CD Pipelines", href: "/services/cloud-devops" },
-      { label: "Security & Cloud Governance", href: "/services/cloud-devops" },
+    ],
+  },
+  {
+    title: "Development",
+    items: [
+      { label: "Custom Software Development", href: "/services/custom-software-development" },
+      { label: "Web Application Development", href: "/services/web-development" },
+      { label: "Mobile App Development", href: "/services/mobile-development" },
+      { label: "Multi-Tenant SaaS Platforms", href: "/services/web-development" },
+      { label: "UI/UX & Product Design", href: "/services/ui-ux-design" },
+      { label: "API & System Integration", href: "/services/custom-software-development" },
+      { label: "Material Management ERP", href: "/material-management" },
+    ],
+  },
+  {
+    title: "Cloud & DevOps",
+    items: [
+      { label: "Cloud Architecture & Migration", href: "/services/cloud-devops" },
+      { label: "DevOps & CI/CD Pipelines", href: "/services/cloud-devops" },
+      { label: "Kubernetes & Containerization", href: "/services/cloud-devops" },
+      { label: "Infrastructure as Code (IaC)", href: "/services/cloud-devops" },
+      { label: "Cloud Security & Governance", href: "/services/cloud-devops" },
+      { label: "24/7 SRE & Observability", href: "/services/cloud-devops" },
     ],
   },
   {
@@ -43,33 +68,147 @@ const SERVICE_MEGA_COLUMNS: MegaMenuColumn[] = [
       { label: "Industry-Specific Solutions", href: "/industries" },
     ],
   },
+];
+
+const INDUSTRY_MEGA_COLUMNS = [
   {
-    title: "UI/UX & Product Design",
+    title: "Essential Sectors",
     items: [
-      { label: "UI/UX Strategy & Audits", href: "/services/ui-ux-design" },
-      { label: "Prototyping & Wireframing", href: "/services/ui-ux-design" },
-      { label: "Design Systems & Token Kits", href: "/services/ui-ux-design" },
-      { label: "Web & Enterprise Portal UX", href: "/services/ui-ux-design" },
-      { label: "Mobile App Design", href: "/services/ui-ux-design" },
+      { label: "Healthcare & Wellness", desc: "Clinical portals, telemedicine & HIPAA workflows", href: "/industries" },
+      { label: "FinTech & Banking", desc: "Secure payment rails & compliance systems", href: "/industries" },
+      { label: "eCommerce & Retail", desc: "High-volume storefronts & omnichannel ERP", href: "/industries" },
+      { label: "Global Logistics", desc: "Fleet tracking & supply chain automation", href: "/industries" },
     ],
   },
   {
-    title: "Web & App Engineering",
+    title: "Industrial & Core",
     items: [
-      { label: "Custom Software Development", href: "/services/custom-software-development" },
-      { label: "Web Application Development", href: "/services/web-development" },
-      { label: "Mobile App Development", href: "/services/mobile-development" },
-      { label: "Multi-Tenant SaaS Platforms", href: "/services/web-development" },
-      { label: "API & System Integration", href: "/services/custom-software-development" },
-      { label: "Material Management ERP", href: "/material-management" },
+      { label: "Prefab & Smart Housing", desc: "Modular construction & digital configurators", href: "/industries" },
+      { label: "Manufacturing & IoT", desc: "Predictive maintenance & plant dashboards", href: "/industries" },
+      { label: "Industrial Safety & EHS", desc: "AI PPE detection & incident reporting", href: "/industries" },
+      { label: "Global Trade", desc: "Cross-border commerce & customs portals", href: "/industries" },
+    ],
+  },
+  {
+    title: "Innovation & Digital",
+    items: [
+      { label: "AI & Intelligent Systems", desc: "Private RAG assistants & OCR pipelines", href: "/industries" },
+      { label: "Travel & Hospitality", desc: "Real-time booking engines & itinerary apps", href: "/industries" },
+      { label: "Digital Media & Streaming", desc: "Low-latency video & content platforms", href: "/industries" },
+      { label: "Enterprise SaaS", desc: "Multi-tenant cloud platforms built to scale", href: "/industries" },
     ],
   },
 ];
 
+const RESOURCE_COLUMNS = [
+  {
+    title: "BLOGS",
+    icon: BookOpen,
+    items: [
+      {
+        label: "Top 7 Benefits of React & Node.js",
+        desc: "Architectural synergy for high-throughput apps.",
+        href: "/insights/top-7-benefits-of-using-react-and-nodejs-for-scalable-apps",
+      },
+      {
+        label: "Secure Web App Best Practices",
+        desc: "Hardening auth, APIs & enterprise data flows.",
+        href: "/insights/best-practices-for-secure-web-application-development",
+      },
+    ],
+    ctaLabel: "View All Blogs",
+    ctaHref: "/blog",
+  },
+  {
+    title: "CASE STUDIES",
+    icon: TrendingUp,
+    items: [
+      {
+        label: "Cazanoo Prefab Housing Platform",
+        desc: "End-to-end digital commerce & 3D configurator.",
+        href: "/projects/cazanoo-prefab-smart-housing",
+      },
+      {
+        label: "Accupose Clinical Posture AI",
+        desc: "Real-time AI alignment & posture health analytics.",
+        href: "/projects/accupose-clinical-posture-healthtech",
+      },
+    ],
+    ctaLabel: "View All Case Studies",
+    ctaHref: "/projects",
+  },
+  {
+    title: "INSIGHTS",
+    icon: FileText,
+    items: [
+      {
+        label: "Why Custom Web Apps Win in 2026",
+        desc: "Tailored workflows vs. off-the-shelf limits.",
+        href: "/insights/why-your-business-needs-a-custom-web-application-in-2026",
+      },
+      {
+        label: "Cloud Performance & Cost Control",
+        desc: "How resilient cloud ops cut latency by 60%.",
+        href: "/insights/how-cloud-deployment-improves-business-performance",
+      },
+    ],
+    ctaLabel: "View All Insights",
+    ctaHref: "/insights",
+  },
+  {
+    title: "WHITEPAPERS",
+    icon: Download,
+    items: [
+      {
+        label: "DevOps & CI/CD Delivery Blueprint",
+        desc: "Accelerating safe, automated software releases.",
+        href: "/insights/devops-and-cicd-speeding-up-your-software-delivery",
+      },
+      {
+        label: "Avoiding Common IT Project Pitfalls",
+        desc: "Architecture & scope practices that prevent delays.",
+        href: "/insights/common-mistakes-businesses-make-in-it-projects",
+      },
+    ],
+    ctaLabel: "View All Whitepapers",
+    ctaHref: "/insights",
+  },
+];
+
+function ColumnHeading({ title }: { title: string }) {
+  return (
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        gap: "0.5rem",
+        fontSize: "0.98rem",
+        fontWeight: 700,
+        color: "#101D35",
+        marginBottom: "0.75rem",
+        letterSpacing: "-0.01em",
+      }}
+    >
+      <span
+        aria-hidden="true"
+        style={{
+          width: "3px",
+          height: "15px",
+          backgroundColor: "#ED1918",
+          borderRadius: "2px",
+          display: "inline-block",
+          flexShrink: 0,
+        }}
+      />
+      <span>{title}</span>
+    </div>
+  );
+}
+
 export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
   const pathname = usePathname();
   const shouldReduceMotion = useReducedMotion();
-  const [openMenu, setOpenMenu] = useState<"services" | "products" | null>(null);
+  const [openMenu, setOpenMenu] = useState<MenuKey | null>(null);
   const closeTimeout = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
@@ -97,7 +236,7 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
     }
   };
 
-  const handleEnter = (menu: "services" | "products") => {
+  const handleEnter = (menu: MenuKey) => {
     cancelClose();
     setOpenMenu(menu);
   };
@@ -117,11 +256,11 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
       style={{
         display: "flex",
         alignItems: "center",
-        gap: "2.35rem",
+        gap: "2.15rem",
       }}
       aria-label="Main Navigation"
     >
-      {/* Services Trigger */}
+      {/* What We Do */}
       <div
         onMouseEnter={() => handleEnter("services")}
         onMouseLeave={handleLeave}
@@ -143,15 +282,14 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
             size={15}
             strokeWidth={2.25}
             style={{
-              color: "currentColor",
-              transition: "transform 0.24s cubic-bezier(0.22, 1, 0.36, 1)",
+              transition: "transform 0.25s cubic-bezier(0.22, 1, 0.36, 1)",
               transform: openMenu === "services" ? "rotate(180deg)" : "rotate(0deg)",
             }}
           />
         </Link>
       </div>
 
-      {/* Products Trigger */}
+      {/* Products */}
       <div
         onMouseEnter={() => handleEnter("products")}
         onMouseLeave={handleLeave}
@@ -162,9 +300,7 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
           onClick={closeAll}
           onFocus={() => handleEnter("products")}
           className={`nav-link ${
-            pathname?.startsWith("/products") || pathname?.startsWith("/material-management")
-              ? "active"
-              : ""
+            pathname?.startsWith("/products") || pathname === "/material-management" ? "active" : ""
           } ${openMenu === "products" ? "open" : ""}`}
           aria-expanded={openMenu === "products"}
           aria-haspopup="true"
@@ -177,15 +313,94 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
             size={15}
             strokeWidth={2.25}
             style={{
-              color: "currentColor",
-              transition: "transform 0.24s cubic-bezier(0.22, 1, 0.36, 1)",
+              transition: "transform 0.25s cubic-bezier(0.22, 1, 0.36, 1)",
               transform: openMenu === "products" ? "rotate(180deg)" : "rotate(0deg)",
             }}
           />
         </Link>
       </div>
 
-      {/* Unified Full-Width Drawer: Top Gradient Line Sweep + 3D Column Fan */}
+      {/* Industries */}
+      <div
+        onMouseEnter={() => handleEnter("industries")}
+        onMouseLeave={handleLeave}
+        style={{ position: "relative", height: "70px", display: "flex", alignItems: "center" }}
+      >
+        <Link
+          href="/industries"
+          onClick={closeAll}
+          onFocus={() => handleEnter("industries")}
+          className={`nav-link ${pathname?.startsWith("/industries") ? "active" : ""} ${openMenu === "industries" ? "open" : ""}`}
+          aria-expanded={openMenu === "industries"}
+          aria-haspopup="true"
+        >
+          <span className="nav-flip">
+            <span>Industries</span>
+            <span aria-hidden="true">Industries</span>
+          </span>
+          <ChevronDown
+            size={15}
+            strokeWidth={2.25}
+            style={{
+              transition: "transform 0.25s cubic-bezier(0.22, 1, 0.36, 1)",
+              transform: openMenu === "industries" ? "rotate(180deg)" : "rotate(0deg)",
+            }}
+          />
+        </Link>
+      </div>
+
+      {/* Resources (Insights, Blogs, Case Studies, Whitepapers) */}
+      <div
+        onMouseEnter={() => handleEnter("resources")}
+        onMouseLeave={handleLeave}
+        style={{ position: "relative", height: "70px", display: "flex", alignItems: "center" }}
+      >
+        <button
+          type="button"
+          onClick={() => setOpenMenu((prev) => (prev === "resources" ? null : "resources"))}
+          onFocus={() => handleEnter("resources")}
+          className={`nav-link ${
+            pathname?.startsWith("/insights") || pathname?.startsWith("/blog") || pathname?.startsWith("/projects")
+              ? "active"
+              : ""
+          } ${openMenu === "resources" ? "open" : ""}`}
+          aria-expanded={openMenu === "resources"}
+          aria-haspopup="true"
+          style={{
+            background: "none",
+            border: "none",
+            padding: 0,
+            cursor: "pointer",
+            fontFamily: "inherit",
+          }}
+        >
+          <span className="nav-flip">
+            <span>Resources</span>
+            <span aria-hidden="true">Resources</span>
+          </span>
+          <ChevronDown
+            size={15}
+            strokeWidth={2.25}
+            style={{
+              transition: "transform 0.25s cubic-bezier(0.22, 1, 0.36, 1)",
+              transform: openMenu === "resources" ? "rotate(180deg)" : "rotate(0deg)",
+            }}
+          />
+        </button>
+      </div>
+
+      {/* About Us */}
+      <Link
+        href="/about"
+        className={`nav-link ${pathname === "/about" ? "active" : ""}`}
+      >
+        <span className="nav-flip">
+          <span>About Us</span>
+          <span aria-hidden="true">About Us</span>
+        </span>
+      </Link>
+
+      {/* Unified Full-Screen Mega-Menu */}
       <AnimatePresence>
         {openMenu && (
           <div
@@ -196,265 +411,330 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
               top: "70px",
               left: 0,
               right: 0,
-              width: "100%",
-              overflow: "hidden",
-              perspective: "1100px",
-              zIndex: 99999,
+              zIndex: 99998,
+              pointerEvents: "auto",
             }}
           >
             <motion.div
-              key="unified-nav-drawer"
+              key="mega-menu-card"
               initial={
                 shouldReduceMotion
-                  ? { opacity: 0 }
-                  : { opacity: 0, clipPath: "inset(0 0 100% 0)" }
-              }
-              animate={
-                shouldReduceMotion
                   ? { opacity: 1 }
-                  : { opacity: 1, clipPath: "inset(0 0 0% 0)" }
+                  : { opacity: 0, y: -6 }
               }
+              animate={{ opacity: 1, y: 0 }}
               exit={
                 shouldReduceMotion
                   ? { opacity: 0 }
-                  : { opacity: 0, clipPath: "inset(0 0 100% 0)" }
+                  : { opacity: 0, y: -6 }
               }
-              transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
               style={{
                 width: "100%",
-                backgroundColor: "rgba(59, 62, 68, 0.94)",
-                backdropFilter: "blur(20px)",
-                WebkitBackdropFilter: "blur(20px)",
-                borderBottom: "1px solid rgba(255, 255, 255, 0.09)",
-                boxShadow: "0 24px 48px rgba(0, 0, 0, 0.32)",
-                willChange: "clip-path, opacity",
+                backgroundColor: "#F6F5F1",
+                borderTop: "1px solid rgba(16, 29, 53, 0.08)",
+                borderBottom: "1px solid rgba(16, 29, 53, 0.1)",
+                boxShadow: "0 18px 40px rgba(11, 20, 36, 0.1)",
               }}
             >
+              <div
+                style={{
+                  width: "100%",
+                  maxWidth: "1360px",
+                  margin: "0 auto",
+                  padding: "2rem clamp(1.75rem, 4.5vw, 4.5rem) 2.25rem",
+                }}
+              >
               <AnimatePresence mode="wait" initial={false}>
-                {openMenu === "services" ? (
+                {openMenu === "services" && (
                   <motion.div
                     key="services-panel"
                     initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0 }}
-                    transition={{ duration: 0.14, ease: "easeOut" }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.15 }}
                     style={{
-                      width: "100%",
-                      maxWidth: "1360px",
-                      margin: "0 auto",
-                      padding: "2rem clamp(1.75rem, 4.5vw, 4.5rem) 2.5rem",
+                      display: "grid",
+                      gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
+                      gap: "1.75rem",
                     }}
+                  >
+                    {SERVICE_MEGA_COLUMNS.map((col) => (
+                      <div key={col.title}>
+                        <ColumnHeading title={col.title} />
+                        <ul
+                          style={{
+                            listStyle: "none",
+                            margin: 0,
+                            padding: 0,
+                            display: "flex",
+                            flexDirection: "column",
+                            gap: "0.3rem",
+                          }}
+                        >
+                          {col.items.map((item) => (
+                            <li key={item.label}>
+                              <Link
+                                href={item.href}
+                                onClick={closeAll}
+                                className="mega-menu-link"
+                              >
+                                {item.label}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </motion.div>
+                )}
+
+                {openMenu === "products" && (
+                  <motion.div
+                    key="products-panel"
+                    initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.15 }}
+                  >
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        marginBottom: "0.85rem",
+                      }}
+                    >
+                      <ColumnHeading title="Enterprise Platforms & Products" />
+                      <Link
+                        href="/products"
+                        onClick={closeAll}
+                        style={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: "0.4rem",
+                          fontSize: "0.85rem",
+                          fontWeight: 600,
+                          color: "#ED1918",
+                          textDecoration: "none",
+                        }}
+                      >
+                        <span>View All Products</span>
+                        <ArrowRight size={14} />
+                      </Link>
+                    </div>
+
+                    <div
+                      style={{
+                        display: "grid",
+                        gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+                        gap: "0.35rem 1.25rem",
+                      }}
+                    >
+                      {productsData.map((product) => (
+                        <Link
+                          key={product.slug}
+                          href={product.href}
+                          onClick={closeAll}
+                          className="nav-dropdown-item"
+                          style={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: "0.7rem",
+                            padding: "0.5rem 0.7rem",
+                            borderRadius: "8px",
+                            textDecoration: "none",
+                            color: "#101D35",
+                          }}
+                        >
+                          <ProductIcon
+                            name={product.icon}
+                            size={18}
+                            color="#ED1918"
+                            style={{ color: "#ED1918", flexShrink: 0 }}
+                          />
+                          <div>
+                            <div style={{ fontSize: "0.9rem", fontWeight: 600, color: "#101D35", lineHeight: 1.25 }}>
+                              {product.shortName}
+                            </div>
+                            <div style={{ fontSize: "0.76rem", color: "#64748B", marginTop: "0.12rem", lineHeight: 1.35 }}>
+                              {product.tagline}
+                            </div>
+                          </div>
+                        </Link>
+                      ))}
+                    </div>
+                  </motion.div>
+                )}
+
+                {openMenu === "industries" && (
+                  <motion.div
+                    key="industries-panel"
+                    initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.15 }}
                   >
                     <div
                       style={{
                         display: "grid",
                         gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
-                        gap: "2.25rem",
-                        perspective: "1100px",
+                        gap: "2rem",
                       }}
                     >
-                      {SERVICE_MEGA_COLUMNS.map((col, colIdx) => (
-                        <motion.div
-                          key={col.title}
-                          initial={
-                            shouldReduceMotion
-                              ? { opacity: 1 }
-                              : { opacity: 0, x: -24, rotateY: -10 }
-                          }
-                          animate={{ opacity: 1, x: 0, rotateY: 0 }}
-                          transition={{
-                            duration: 0.36,
-                            delay: colIdx * 0.06,
-                            ease: [0.22, 1, 0.36, 1],
-                          }}
-                          style={{
-                            transformOrigin: "left center",
-                            transformStyle: "preserve-3d",
-                            willChange: "transform, opacity",
-                          }}
-                        >
-                          <div
-                            style={{
-                              fontSize: "1.18rem",
-                              fontWeight: 600,
-                              color: "#FFFFFF",
-                              marginBottom: "1.15rem",
-                              letterSpacing: "-0.015em",
-                            }}
-                          >
-                            {col.title}
-                          </div>
-
-                          <ul
-                            style={{
-                              listStyle: "none",
-                              margin: 0,
-                              padding: 0,
-                              display: "flex",
-                              flexDirection: "column",
-                              gap: "0.75rem",
-                            }}
-                          >
+                      {INDUSTRY_MEGA_COLUMNS.map((col) => (
+                        <div key={col.title}>
+                          <ColumnHeading title={col.title} />
+                          <div style={{ display: "flex", flexDirection: "column", gap: "0.85rem" }}>
                             {col.items.map((item) => (
-                              <li key={item.label}>
-                                <Link
-                                  href={item.href}
-                                  onClick={closeAll}
-                                  className="mega-menu-link"
-                                >
+                              <Link
+                                key={item.label}
+                                href={item.href}
+                                onClick={closeAll}
+                                style={{ textDecoration: "none" }}
+                              >
+                                <div style={{ fontSize: "0.92rem", fontWeight: 600, color: "#101D35" }}>
                                   {item.label}
-                                </Link>
-                              </li>
+                                </div>
+                                <div style={{ fontSize: "0.78rem", color: "#64748B", marginTop: "0.15rem" }}>
+                                  {item.desc}
+                                </div>
+                              </Link>
                             ))}
-                          </ul>
-                        </motion.div>
+                          </div>
+                        </div>
                       ))}
-                    </div>
-                  </motion.div>
-                ) : (
-                  <motion.div
-                    key="products-panel"
-                    initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0 }}
-                    transition={{ duration: 0.14, ease: "easeOut" }}
-                    style={{
-                      width: "100%",
-                      maxWidth: "1360px",
-                      margin: "0 auto",
-                      padding: "1.65rem clamp(1.75rem, 4.5vw, 4.5rem) 2rem",
-                      perspective: "1100px",
-                    }}
-                  >
-                    <motion.div
-                      initial={
-                        shouldReduceMotion
-                          ? { opacity: 1 }
-                          : { opacity: 0, x: -22, rotateY: -8 }
-                      }
-                      animate={{ opacity: 1, x: 0, rotateY: 0 }}
-                      transition={{ duration: 0.34, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
-                      style={{
-                        marginLeft: "calc(145px + 2.75rem)",
-                        transformOrigin: "left center",
-                        transformStyle: "preserve-3d",
-                        willChange: "transform, opacity",
-                      }}
-                    >
-                      <div
-                        style={{
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "space-between",
-                          gap: "1rem",
-                          marginBottom: "1.1rem",
-                          maxWidth: "900px",
-                        }}
-                      >
-                        <div
-                          style={{
-                            fontSize: "1.18rem",
-                            fontWeight: 600,
-                            color: "#FFFFFF",
-                            letterSpacing: "-0.015em",
-                          }}
-                        >
-                          Enterprise Platforms
+
+                      {/* 4th Column: Tailored Solutions CTA */}
+                      <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+                        <div>
+                          <ColumnHeading title="Tailored Solutions" />
+                          <p style={{ fontSize: "0.88rem", lineHeight: 1.6, color: "#475569", margin: "0 0 1.25rem" }}>
+                            Do not see your industry? Share your technical goals and our team will guide you to the right architecture.
+                          </p>
+                          <Link
+                            href="/contact"
+                            onClick={closeAll}
+                            style={{
+                              display: "inline-flex",
+                              alignItems: "center",
+                              gap: "0.4rem",
+                              fontSize: "0.9rem",
+                              fontWeight: 600,
+                              color: "#101D35",
+                              textDecoration: "none",
+                            }}
+                          >
+                            <span>Contact Us</span>
+                            <ArrowRight size={15} />
+                          </Link>
                         </div>
 
                         <Link
-                          href="/products"
+                          href="/industries"
                           onClick={closeAll}
                           style={{
                             display: "inline-flex",
                             alignItems: "center",
-                            gap: "0.4rem",
+                            alignSelf: "flex-start",
+                            gap: "0.45rem",
+                            marginTop: "1.5rem",
+                            padding: "0.55rem 1rem",
+                            borderRadius: "8px",
+                            backgroundColor: "rgba(16, 29, 53, 0.06)",
                             fontSize: "0.84rem",
                             fontWeight: 600,
-                            color: "#ED1918",
+                            color: "#101D35",
                             textDecoration: "none",
                           }}
                         >
-                          <span>View All Products</span>
+                          <span>Explore All Industries</span>
                           <ArrowRight size={14} />
                         </Link>
                       </div>
+                    </div>
+                  </motion.div>
+                )}
 
-                      <div
-                        style={{
-                          display: "grid",
-                          gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
-                          gap: "0.5rem 1.5rem",
-                          maxWidth: "860px",
-                        }}
-                      >
-                        {productsData.map((product) => (
+                {openMenu === "resources" && (
+                  <motion.div
+                    key="resources-panel"
+                    initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.15 }}
+                    style={{
+                      display: "grid",
+                      gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
+                      gap: "2rem",
+                    }}
+                  >
+                    {RESOURCE_COLUMNS.map((col) => {
+                      const Icon = col.icon;
+                      return (
+                        <div
+                          key={col.title}
+                          style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "1.25rem" }}
+                        >
+                          <div>
+                            <ColumnHeading title={col.title} />
+                            <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+                              {col.items.map((item) => (
+                                <Link
+                                  key={item.label}
+                                  href={item.href}
+                                  onClick={closeAll}
+                                  style={{
+                                    display: "flex",
+                                    alignItems: "flex-start",
+                                    gap: "0.65rem",
+                                    textDecoration: "none",
+                                  }}
+                                >
+                                  <Icon
+                                    size={16}
+                                    style={{ color: "#ED1918", marginTop: "0.2rem", flexShrink: 0 }}
+                                  />
+                                  <div>
+                                    <div style={{ fontSize: "0.9rem", fontWeight: 600, color: "#101D35", lineHeight: 1.35 }}>
+                                      {item.label}
+                                    </div>
+                                    <div style={{ fontSize: "0.78rem", color: "#64748B", marginTop: "0.2rem", lineHeight: 1.45 }}>
+                                      {item.desc}
+                                    </div>
+                                  </div>
+                                </Link>
+                              ))}
+                            </div>
+                          </div>
+
                           <Link
-                            key={product.slug}
-                            href={product.href}
+                            href={col.ctaHref}
                             onClick={closeAll}
-                            className="nav-dropdown-item"
                             style={{
-                              display: "flex",
+                              display: "inline-flex",
                               alignItems: "center",
-                              gap: "0.7rem",
-                              padding: "0.6rem 0.75rem",
-                              borderRadius: "8px",
+                              gap: "0.35rem",
+                              fontSize: "0.84rem",
+                              fontWeight: 600,
+                              color: "#ED1918",
                               textDecoration: "none",
                             }}
                           >
-                            <ProductIcon
-                              name={product.icon}
-                              size={18}
-                              style={{ color: "#ED1918", flexShrink: 0 }}
-                            />
-                            <span style={{ fontSize: "0.93rem", fontWeight: 600, color: "#FFFFFF" }}>
-                              {product.shortName}
-                            </span>
+                            <span>{col.ctaLabel}</span>
+                            <ArrowRight size={14} />
                           </Link>
-                        ))}
-                      </div>
-                    </motion.div>
+                        </div>
+                      );
+                    })}
                   </motion.div>
                 )}
               </AnimatePresence>
+              </div>
             </motion.div>
           </div>
         )}
       </AnimatePresence>
-
-      {/* Industries */}
-      <Link
-        href="/industries"
-        className={`nav-link ${pathname?.startsWith("/industries") ? "active" : ""}`}
-      >
-        <span className="nav-flip">
-          <span>Industries</span>
-          <span aria-hidden="true">Industries</span>
-        </span>
-      </Link>
-
-      {/* Insights */}
-      <Link
-        href="/insights"
-        className={`nav-link ${pathname?.startsWith("/insights") ? "active" : ""}`}
-      >
-        <span className="nav-flip">
-          <span>Insights</span>
-          <span aria-hidden="true">Insights</span>
-        </span>
-      </Link>
-
-      {/* About Roacs */}
-      <Link
-        href="/about"
-        className={`nav-link ${pathname === "/about" ? "active" : ""}`}
-      >
-        <span className="nav-flip">
-          <span>About Roacs</span>
-          <span aria-hidden="true">About Roacs</span>
-        </span>
-      </Link>
     </nav>
   );
 }

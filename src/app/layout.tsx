@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "@/app/globals.css";
 import { Header } from "@/components/layout/Header";
+import { PreFooterContact } from "@/components/layout/PreFooterContact";
 import { Footer } from "@/components/layout/Footer";
 import { TargetCursor } from "@/components/common/TargetCursor";
 import { CookieConsent } from "@/components/common/CookieConsent";
@@ -40,6 +41,7 @@ export default function RootLayout({
         <TargetCursor />
         <Header />
         <main>{children}</main>
+        <PreFooterContact />
         <Footer />
         <CookieConsent />
       </body>

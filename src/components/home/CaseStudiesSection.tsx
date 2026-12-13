@@ -124,6 +124,7 @@ export function CaseStudiesSection() {
           <div style={{ display: "flex", justifyContent: "flex-end" }}>
             <Link
               href="/projects"
+              className="cs-all-link"
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -132,8 +133,6 @@ export function CaseStudiesSection() {
                 fontWeight: 500,
                 color: "#101D35",
                 textDecoration: "none",
-                borderBottom: "1px solid #101D35",
-                paddingBottom: "3px",
               }}
             >
               <span>All case studies</span>

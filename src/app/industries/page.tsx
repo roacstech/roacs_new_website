@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { IndustriesEditorialHero } from "@/components/industries/IndustriesEditorialHero";
+import { IndustriesShowcaseStrip } from "@/components/home/IndustriesShowcaseStrip";
 import { IndustriesLearnMoreGrid } from "@/components/industries/IndustriesLearnMoreGrid";
 import { IndustriesOrbitShowcase } from "@/components/industries/IndustriesOrbitShowcase";
 import { constructMetadata } from "@/lib/metadata";
@@ -14,8 +14,8 @@ export const metadata: Metadata = constructMetadata({
 export default function IndustriesPage() {
   return (
     <div>
-      {/* 1. Editorial Skyline Banner + Translucent Overlap Box + Intro */}
-      <IndustriesEditorialHero />
+      {/* 1. Hero Section: Industries We Work With */}
+      <IndustriesShowcaseStrip />
 
       {/* 2. Learn More by Industry (3-Column Photo + Overlapping White Title Cards) */}
       <IndustriesLearnMoreGrid />

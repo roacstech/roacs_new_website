@@ -4,7 +4,11 @@ export type ProductIconName =
   | "wrench"
   | "activity"
   | "shield-check"
-  | "scan-eye";
+  | "scan-eye"
+  | "sparkles"
+  | "file-scan"
+  | "bot"
+  | "bar-chart-3";
 
 export interface ProductModule {
   id: string;
@@ -43,65 +47,51 @@ export interface ProductItem {
 
 export const productsData: ProductItem[] = [
   {
-    slug: "ehs",
-    name: "EHS — Environmental, Health & Safety",
-    shortName: "EHS",
-    href: "/products/ehs",
-    category: "Industrial Safety & Compliance AI",
-    tagline: "AI hazard monitoring, permits, audits & safety compliance",
+    slug: "knowledge-ai",
+    name: "Knowledge AI — Enterprise RAG Copilot",
+    shortName: "Knowledge AI",
+    href: "/products/knowledge-ai",
+    category: "Generative AI & Enterprise RAG",
+    tagline: "Private enterprise LLM, semantic search & cited Q&A",
     shortDescription:
-      "Digitize workplace safety inspections, incident investigations, permit-to-work approvals, environmental telemetry, and OSHA/ISO compliance audits.",
+      "Deploy a private, permission-aware AI copilot over your SOPs, engineering docs, contracts, and internal wikis with verifiable source citations.",
     overview:
-      "Roacs EHS unifies environmental, health, and workplace safety governance across plants, construction sites, and warehouses. Automate hazard reporting, digital work permits, corrective and preventive actions (CAPA), and AI-assisted risk scoring inside one real-time compliance hub.",
-    icon: "shield-check",
-    badge: "Enterprise Safety & Compliance AI",
-    heroHeadline: "AI-DRIVEN ENVIRONMENTAL, HEALTH & SAFETY (EHS)",
+      "Roacs Knowledge AI connects securely to your SharePoint, Google Drive, Confluence, Notion, and SQL databases. Teams get instant, citation-backed answers without exposing proprietary data to public foundation models.",
+    icon: "sparkles",
+    badge: "Enterprise RAG & Private LLM",
+    heroHeadline: "PRIVATE ENTERPRISE RAG & KNOWLEDGE AI",
     heroSubtitle:
-      "Eliminate workplace blind spots with automated incident reporting, digital permit-to-work workflows, safety audits, and predictive risk governance.",
-    heroImage: "/images/products/ehs-hero.jpg",
+      "Turn scattered internal documents, SOPs, and databases into an instant, role-aware AI assistant with full source citations.",
+    heroImage: "/images/case-studies/cs-safety.jpg",
     accentColor: "#ED1918",
     metrics: [
-      { label: "Incident Reduction", value: "-62%", detail: "Proactive hazard & near-miss resolution" },
-      { label: "Audit Readiness", value: "100%", detail: "ISO 45001, ISO 14001 & OSHA logs" },
-      { label: "Permit Turnaround", value: "4x Faster", detail: "Mobile digital LOTO & hot-work sign-off" },
+      { label: "Search Time Saved", value: "-74%", detail: "Instant answers across internal docs" },
+      { label: "Data Privacy", value: "100%", detail: "VPC / on-prem deployment with RBAC" },
+      { label: "Answer Grounding", value: "Cited", detail: "Page-level source links on every reply" },
     ],
     modules: [
       {
-        id: "incident-hazard-mgmt",
-        title: "Incident, Near-Miss & CAPA Tracking",
+        id: "hybrid-rag-index",
+        title: "Hybrid Vector & Keyword Indexing",
         description:
-          "Capture site incidents and near-misses via mobile photo logs with automated root-cause analysis and corrective action closure workflows.",
-        highlights: ["Mobile hazard capture", "Root-cause templates", "CAPA SLA escalations"],
+          "Ingests PDFs, DOCX, spreadsheets, and wikis with chunk-level metadata and semantic re-ranking.",
+        highlights: ["Multi-format ingestion", "Incremental sync", "High-precision retrieval"],
       },
       {
-        id: "digital-permit-to-work",
-        title: "Digital Permit-to-Work & LOTO",
+        id: "rbac-governance",
+        title: "Role-Based Access & Guardrails",
         description:
-          "Standardize confined space, hot work, electrical LOTO, and height clearances with multi-level digital checklists and hazard validations.",
-        highlights: ["Conflict zone checks", "Contractor sign-offs", "QR permit verification"],
-      },
-      {
-        id: "safety-inspections-audits",
-        title: "AI-Assisted Safety Audits & Inspections",
-        description:
-          "Schedule recurring walkthrough checklists across facilities and turn non-conformities directly into tracked remediation tickets.",
-        highlights: ["Custom checklist builder", "Risk score heatmaps", "One-click audit reports"],
-      },
-      {
-        id: "environmental-compliance",
-        title: "Environmental Telemetry & Sustainability",
-        description:
-          "Monitor air emissions, waste disposal manifests, water usage, and energy thresholds against regulatory compliance limits.",
-        highlights: ["Threshold alert rules", "ESG regulatory exports", "Sensor & manual logs"],
+          "Enforce document-level permissions so employees only query records they are authorized to view.",
+        highlights: ["SSO / AD sync", "PII redaction", "Audit query logs"],
       },
     ],
     keyBenefits: [
-      "Replaces paper safety checklists and scattered incident spreadsheets across sites",
-      "Prevents recurring workplace injuries through closed-loop CAPA accountability",
-      "Generates regulator-ready OSHA and ISO audit trails in seconds",
+      "Zero training on your proprietary company data",
+      "Cuts employee onboarding and support lookup times dramatically",
+      "Deployable in your private cloud or on-premise GPU cluster",
     ],
-    integrations: ["Roacs PPE Detection", "IoT Environmental Sensors", "HRMS & Access Control", "SSO / Active Directory"],
-    idealFor: ["Manufacturing Plants", "Construction & EPC", "Oil, Gas & Energy", "Warehouses & Logistics"],
+    integrations: ["SharePoint & Google Drive", "Confluence & Notion", "Slack & Microsoft Teams", "PostgreSQL / REST APIs"],
+    idealFor: ["Engineering & Ops Teams", "Legal & Compliance", "Customer Support", "Enterprise IT"],
   },
   {
     slug: "ppe-detection",
@@ -119,7 +109,7 @@ export const productsData: ProductItem[] = [
     heroHeadline: "REAL-TIME AI PPE DETECTION & ZONE SAFETY",
     heroSubtitle:
       "Detect missing hard hats, vests, gloves, and restricted-zone entries automatically across live camera streams with instant supervisor alerts.",
-    heroImage: "/images/products/ppe-detection-hero.jpg",
+    heroImage: "/images/industries/ind-manufacturing-v2.jpg",
     accentColor: "#9E1232",
     metrics: [
       { label: "Detection Accuracy", value: "99.1%", detail: "Multi-class helmet, vest & gear inference" },
@@ -146,7 +136,7 @@ export const productsData: ProductItem[] = [
         title: "Real-Time Violation Clips & Dispatch",
         description:
           "Trigger instant mobile, dashboard, WhatsApp/Teams, or gate-siren notifications with privacy-blurred snapshots for rapid action.",
-        highlights: ["Zero-delay alerts", "Snapshot evidence logs", "Auto EHS ticket sync"],
+        highlights: ["Zero-delay alerts", "Snapshot evidence logs", "Auto incident ticket sync"],
       },
       {
         id: "compliance-analytics",
@@ -159,9 +149,9 @@ export const productsData: ProductItem[] = [
     keyBenefits: [
       "Runs cleanly on existing RTSP IP cameras without costly hardware replacement",
       "Protects worker privacy with on-premise edge inference and optional face blurring",
-      "Connects violation events straight into Roacs EHS incident workflows",
+      "Connects violation events straight into plant safety & incident workflows",
     ],
-    integrations: ["RTSP / ONVIF IP Cameras", "NVIDIA Jetson & Edge GPU", "Roacs EHS Platform", "Teams / Slack / Webhooks"],
+    integrations: ["RTSP / ONVIF IP Cameras", "NVIDIA Jetson & Edge GPU", "ERP & Incident Logs", "Teams / Slack / Webhooks"],
     idealFor: ["Factories & Assembly Lines", "Construction Sites", "Ports & Logistics Yards", "Mining & Heavy Industry"],
   },
   {
@@ -180,7 +170,7 @@ export const productsData: ProductItem[] = [
     heroHeadline: "AI-POWERED YOGA & POSTURE PRECISION",
     heroSubtitle:
       "Transform every yoga practice and rehabilitation session with real-time skeletal alignment feedback, joint-angle telemetry, and guided recovery flows.",
-    heroImage: "/images/products/accupose-hero.jpg",
+    heroImage: "/images/projects/accupose-banner.jpg",
     accentColor: "#9E1232",
     metrics: [
       { label: "Pose Alignment Accuracy", value: "98.2%", detail: "33-point skeletal landmark tracking" },
@@ -241,7 +231,7 @@ export const productsData: ProductItem[] = [
     heroHeadline: "REVOLUTIONIZE ENTERPRISE MATERIAL MANAGEMENT",
     heroSubtitle:
       "Optimize global supply chains, track industrial materials, and scale manufacturing operations with real-time bin-level visibility.",
-    heroImage: "/images/material/module-1.jpg",
+    heroImage: "/images/products/material-management-o2.1.jpg",
     accentColor: "#ED1918",
     metrics: [
       { label: "Inventory Accuracy", value: "99.4%", detail: "Bin-level RFID & barcode parity" },
@@ -302,7 +292,7 @@ export const productsData: ProductItem[] = [
     heroHeadline: "INTELLIGENT ENTERPRISE LEAVE MANAGEMENT",
     heroSubtitle:
       "Automate employee leave requests, multi-tier manager approvals, accrual balances, and regional holiday calendars across your organization.",
-    heroImage: "/images/products/lms-hero.jpg",
+    heroImage: "/images/solutions/platforms-pro.png",
     accentColor: "#9E1232",
     metrics: [
       { label: "Approval Turnaround", value: "< 2 Hrs", detail: "Instant mobile, web & email sign-offs" },
@@ -363,7 +353,7 @@ export const productsData: ProductItem[] = [
     heroHeadline: "END-TO-END ENTERPRISE ASSET LIFECYCLE CONTROL",
     heroSubtitle:
       "Eliminate ghost assets, cut unplanned equipment downtime, and automate maintenance work orders across every branch and facility.",
-    heroImage: "/images/products/asset-management-hero.jpg",
+    heroImage: "/images/solutions/services-real.png",
     accentColor: "#ED1918",
     metrics: [
       { label: "Unplanned Downtime", value: "-42%", detail: "Preventive maintenance calendars" },
@@ -407,6 +397,147 @@ export const productsData: ProductItem[] = [
     ],
     integrations: ["QR / RFID Scanners", "IoT MQTT Sensors", "SAP / Zoho Books", "Active Directory"],
     idealFor: ["Factories & Plants", "IT & Data Centers", "Hospitals & Labs", "Real Estate & Facilities"],
+  },
+  {
+    slug: "doc-ocr-ai",
+    name: "AI Document & OCR Engine",
+    shortName: "AI Document & OCR",
+    href: "/products/doc-ocr-ai",
+    category: "Intelligent Document Processing",
+    tagline: "Automated invoice, contract & KYC data extraction",
+    shortDescription:
+      "Extract structured line items, tables, signatures, and tax fields from scanned PDFs, invoices, purchase orders, and IDs with human-in-the-loop validation.",
+    overview:
+      "Roacs AI Document & OCR eliminates manual data entry across finance, procurement, and onboarding teams. Automatically classify incoming documents, validate totals against POs, and push clean JSON straight into your ERP.",
+    icon: "file-scan",
+    badge: "Intelligent Document AI",
+    heroHeadline: "AI DOCUMENT EXTRACTION & INTELLIGENT OCR",
+    heroSubtitle:
+      "Convert messy PDFs, invoices, bills of lading, and KYC forms into validated, ERP-ready structured data in seconds.",
+    heroImage: "/images/case-studies/cs-safety.jpg",
+    accentColor: "#ED1918",
+    metrics: [
+      { label: "Extraction Accuracy", value: "99.2%", detail: "Layout-aware vision & LLM verification" },
+      { label: "Processing Speed", value: "10x Faster", detail: "Sub-3s per multi-page document" },
+      { label: "Manual Entry Cut", value: "-85%", detail: "Confidence-scored auto-approval" },
+    ],
+    modules: [
+      {
+        id: "layout-ocr",
+        title: "Table & Multi-Page Extraction",
+        description:
+          "Accurately parse complex line-item tables, handwritten notes, stamps, and multi-currency invoices.",
+        highlights: ["Zero-template parsing", "Line-item matching", "Handwriting & stamp OCR"],
+      },
+      {
+        id: "hitl-review",
+        title: "Confidence Routing & ERP Sync",
+        description:
+          "Auto-approve high-confidence documents and route edge cases to a side-by-side bounding-box review queue.",
+        highlights: ["3-way PO matching", "Bounding-box audit", "Webhook & ERP export"],
+      },
+    ],
+    keyBenefits: [
+      "Works on unseen vendor invoice formats without rigid template rules",
+      "Flags duplicate invoices, tax mismatches, and missing PO references automatically",
+      "Integrates with SAP, Tally, Zoho Books, and custom REST endpoints",
+    ],
+    integrations: ["Email & S3 Ingestion", "SAP / Zoho / Tally", "REST & GraphQL Webhooks", "SSO / RBAC"],
+    idealFor: ["Finance & AP Teams", "Logistics & Customs", "Banking & FinTech KYC", "Healthcare Claims"],
+  },
+  {
+    slug: "ai-agents",
+    name: "AI Agent & Workflow Studio",
+    shortName: "AI Agent Studio",
+    href: "/products/ai-agents",
+    category: "Autonomous AI Workflows",
+    tagline: "Autonomous multi-step agents for support & operations",
+    shortDescription:
+      "Orchestrate tool-using AI agents that triage tickets, qualify leads, update CRM records, and trigger multi-step business approvals safely.",
+    overview:
+      "Roacs AI Agent Studio lets enterprises deploy reliable, guardrail-enforced AI agents across customer support, sales ops, and internal IT helpdesks—with full human approval checkpoints and execution traces.",
+    icon: "bot",
+    badge: "Agentic AI Automation",
+    heroHeadline: "AUTONOMOUS AI AGENTS FOR ENTERPRISE OPS",
+    heroSubtitle:
+      "Move beyond basic chatbots with tool-connected AI agents that execute multi-step workflows across your CRM, ERP, and ticketing tools.",
+    heroImage: "/images/case-studies/cs-safety.jpg",
+    accentColor: "#ED1918",
+    metrics: [
+      { label: "Ticket Auto-Resolution", value: "68%", detail: "Tier-1 support & IT requests" },
+      { label: "Response SLA", value: "< 5s", detail: "24/7 omnichannel triage" },
+      { label: "Auditability", value: "100%", detail: "Step-by-step tool call traces" },
+    ],
+    modules: [
+      {
+        id: "tool-orchestration",
+        title: "API & Database Tool Connectors",
+        description:
+          "Connect agents to internal APIs, order lookup systems, and ticketing queues with strict schema validation.",
+        highlights: ["Typed tool schemas", "Retry & fallback logic", "Rate & budget limits"],
+      },
+      {
+        id: "human-in-the-loop",
+        title: "Approval Gates & Escalation",
+        description:
+          "Require human sign-off before high-impact actions like refunds, contract edits, or account changes.",
+        highlights: ["Slack / Teams approvals", "Escalation handoff", "Live trace replay"],
+      },
+    ],
+    keyBenefits: [
+      "Automates repetitive cross-system tasks without brittle RPA scripts",
+      "Built-in guardrails prevent unauthorized actions or off-policy replies",
+      "Full observability into every prompt, tool call, and latency metric",
+    ],
+    integrations: ["Zendesk & Freshdesk", "Salesforce & HubSpot", "Slack & WhatsApp", "Custom Internal APIs"],
+    idealFor: ["Customer Support Centers", "IT Service Desks", "Sales & RevOps", "eCommerce Operations"],
+  },
+  {
+    slug: "predictive-bi",
+    name: "Predictive Analytics & BI",
+    shortName: "Predictive BI",
+    href: "/products/predictive-bi",
+    category: "Decision Intelligence & ML",
+    tagline: "Demand forecasting, anomaly alerts & KPI intelligence",
+    shortDescription:
+      "Unify ERP, CRM, and IoT telemetry into ML-powered demand forecasts, churn prediction, and natural-language executive dashboards.",
+    overview:
+      "Roacs Predictive BI transforms historical operational data into forward-looking decisions. Ask questions in plain English, detect revenue or supply anomalies early, and simulate what-if scenarios in real time.",
+    icon: "bar-chart-3",
+    badge: "ML Forecasting & BI",
+    heroHeadline: "PREDICTIVE ANALYTICS & AI DECISION INTELLIGENCE",
+    heroSubtitle:
+      "Forecast demand, spot operational anomalies before they impact margins, and query live KPIs in plain English.",
+    heroImage: "/images/case-studies/cs-safety.jpg",
+    accentColor: "#ED1918",
+    metrics: [
+      { label: "Forecast Accuracy", value: "94%", detail: "Time-series ML demand models" },
+      { label: "Anomaly Detection", value: "Real-Time", detail: "Automated KPI drift alerts" },
+      { label: "Reporting Speed", value: "Instant", detail: "Natural-language SQL & charts" },
+    ],
+    modules: [
+      {
+        id: "ml-forecasting",
+        title: "Demand & Inventory Forecasting",
+        description:
+          "Predict SKU demand, seasonal spikes, and cashflow trends using ensemble time-series models.",
+        highlights: ["Seasonality modeling", "What-if simulations", "Confidence intervals"],
+      },
+      {
+        id: "nl-bi",
+        title: "Natural-Language KPI Copilot",
+        description:
+          "Let leadership ask ad-hoc business questions and receive instant, verified charts from governed SQL views.",
+        highlights: ["Text-to-SQL guardrails", "Scheduled executive digests", "Slack / Email alerts"],
+      },
+    ],
+    keyBenefits: [
+      "Replaces static weekly spreadsheets with live predictive visibility",
+      "Alerts teams automatically when margins, stock, or SLAs drift",
+      "Governed semantic layer ensures every team sees the same KPI definitions",
+    ],
+    integrations: ["BigQuery & Snowflake", "PostgreSQL & MySQL", "SAP / ERP Feeds", "Slack & Email Digests"],
+    idealFor: ["Supply Chain & Retail", "SaaS & FinTech", "Manufacturing Ops", "Executive Leadership"],
   },
 ];
 

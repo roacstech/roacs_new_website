@@ -58,7 +58,7 @@ export function Header() {
   return (
     <>
       <header
-        className={isSeamlessHeroTop ? "header-transparent" : undefined}
+        className={isSeamlessHeroTop && !dropdownOpen ? "header-transparent" : undefined}
         style={{
           position: "fixed",
           top: 0,
@@ -69,14 +69,14 @@ export function Header() {
           display: "flex",
           alignItems: "center",
           zIndex: 100000,
-          backgroundColor: isSeamlessHeroTop
+          backgroundColor: dropdownOpen
+            ? "#F6F5F1"
+            : isSeamlessHeroTop
             ? "transparent"
-            : dropdownOpen
-            ? "rgba(255, 255, 255, 0.96)"
-            : "#FFFFFF",
-          color: isSeamlessHeroTop ? "#FFFFFF" : "#18181B",
-          backdropFilter: dropdownOpen ? "blur(20px)" : "none",
-          WebkitBackdropFilter: dropdownOpen ? "blur(20px)" : "none",
+            : "#F6F5F1",
+          color: isSeamlessHeroTop && !dropdownOpen ? "#FFFFFF" : "#18181B",
+          backdropFilter: "none",
+          WebkitBackdropFilter: "none",
           borderBottom: isSeamlessHeroTop || dropdownOpen ? "1px solid transparent" : "1px solid #E2E8F0",
           boxShadow: isSeamlessHeroTop || dropdownOpen ? "none" : "0 4px 16px rgba(0, 0, 0, 0.06)",
           transition:
@@ -150,9 +150,9 @@ export function Header() {
                     alignItems: "center",
                     justifyContent: "center",
                     padding: "0.58rem 1.35rem",
-                    borderRadius: "2px",
-                    fontSize: "0.8125rem",
-                    fontWeight: 500,
+                    borderRadius: "0px",
+                    fontSize: "0.875rem",
+                    fontWeight: 400,
                     letterSpacing: "0.08em",
                     textTransform: "uppercase",
                     cursor: "pointer",

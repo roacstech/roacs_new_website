@@ -1,5 +1,16 @@
 import React from "react";
-import { Boxes, CalendarCheck, Wrench, Activity, ShieldCheck, ScanEye } from "lucide-react";
+import {
+  Boxes,
+  CalendarCheck,
+  Wrench,
+  Activity,
+  ShieldCheck,
+  ScanEye,
+  Sparkles,
+  FileScan,
+  Bot,
+  BarChart3,
+} from "lucide-react";
 import type { ProductIconName } from "@/data/products";
 
 interface ProductIconProps {
@@ -23,6 +34,14 @@ export function ProductIcon({ name, size = 18, style, color }: ProductIconProps)
       return <ShieldCheck size={size} style={style} color={color} />;
     case "scan-eye":
       return <ScanEye size={size} style={style} color={color} />;
+    case "sparkles":
+      return <Sparkles size={size} style={style} color={color} />;
+    case "file-scan":
+      return <FileScan size={size} style={style} color={color} />;
+    case "bot":
+      return <Bot size={size} style={style} color={color} />;
+    case "bar-chart-3":
+      return <BarChart3 size={size} style={style} color={color} />;
     default:
       return <Boxes size={size} style={style} color={color} />;
   }

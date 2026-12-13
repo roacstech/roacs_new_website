@@ -87,27 +87,6 @@ export function HomeCTACurtain() {
           Let&apos;s Connect
         </Link>
       </motion.div>
-
-      {/* Curved Bottom Arch */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 1440 80"
-        preserveAspectRatio="none"
-        style={{
-          position: "absolute",
-          bottom: -1,
-          left: 0,
-          width: "100%",
-          height: "clamp(36px, 5vw, 68px)",
-          display: "block",
-          zIndex: 1,
-        }}
-      >
-        <path
-          d="M0,70 Q720,-10 1440,70 L1440,80 L0,80 Z"
-          fill="#FFFFFF"
-        />
-      </svg>
     </section>
   );
 }

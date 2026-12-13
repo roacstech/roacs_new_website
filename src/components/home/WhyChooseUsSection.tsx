@@ -15,7 +15,7 @@ const AOS_EASE = [0.25, 0.46, 0.45, 0.94] as const;
 const CARDS = [
   {
     num: "01",
-    title: "Mobile App Engineering",
+    title: "Mobile Technology",
     description:
       "Native and cross-platform iOS & Android applications built for offline resilience, biometric security, and fluid user experiences.",
     href: "/services/mobile-development",
@@ -24,7 +24,7 @@ const CARDS = [
   },
   {
     num: "02",
-    title: "Web & SaaS Platforms",
+    title: "Next-Gen Web Solutions",
     description:
       "High-performance web applications and multi-tenant SaaS portals engineered with Next.js for speed, SEO, and global scale.",
     href: "/services/web-development",
@@ -33,7 +33,7 @@ const CARDS = [
   },
   {
     num: "03",
-    title: "AI & Cloud Automation",
+    title: "Intelligent AI Solutions",
     description:
       "Domain-specific LLM & RAG systems, intelligent workflows, and zero-downtime cloud infrastructure hardened for enterprise.",
     href: "/services/ai-solutions",
@@ -42,7 +42,7 @@ const CARDS = [
   },
   {
     num: "04",
-    title: "Enterprise Software",
+    title: "Enterprise Software Systems",
     description:
       "Tailored ERP integrations, legacy modernization, and mission-critical backend architectures designed for long-term reliability.",
     href: "/services/custom-software-development",

@@ -374,8 +374,8 @@ p {
 
 /* Header Navigation Link Styles (EY-Inspired Roacs Dark Navy Corporate Theme) */
 .nav-link {
-  font-size: 0.8125rem;
-  font-weight: 500;
+  font-size: 0.875rem;
+  font-weight: 400;
   color: #18181B;
   opacity: 1;
   text-transform: uppercase;
@@ -416,7 +416,7 @@ p {
 .corporate-header-cta {
   background-color: transparent;
   color: #18181B;
-  border: 1.5px solid #18181B;
+  border: 1px solid rgba(24, 24, 27, 0.25);
 }
 
 .corporate-header-cta:hover {
@@ -428,7 +428,7 @@ p {
 .header-transparent .corporate-header-cta {
   background-color: transparent;
   color: #FFFFFF;
-  border: 1.5px solid #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.45);
 }
 
 .header-transparent .corporate-header-cta:hover {
@@ -471,11 +471,11 @@ p {
 /* Mega Menu Link Styles (Clean White Dropdown Panel) */
 .mega-menu-link {
   display: inline-block;
-  font-size: 0.94rem;
+  font-size: 0.9rem;
   font-weight: 500;
-  color: #3F3F46;
-  line-height: 1.65;
-  padding: 0.25rem 0;
+  color: #334155;
+  line-height: 1.5;
+  padding: 0.16rem 0;
   text-decoration: none;
   transition: color 0.16s ease, transform 0.16s ease;
 }
@@ -1630,7 +1630,7 @@ p {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.85);
+  color: #334155;
   line-height: 1.35;
   transition: color 0.35s ease;
 }
@@ -6204,4 +6204,230 @@ p {
   .ind-strip-accent {
     transition: none;
   }
+}
+
+
+/* =========================================================
+   Pre-Footer Contact Section (Global above Footer)
+   ========================================================= */
+.prefooter-contact-section {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f6f5f1 0%, #efece4 55%, #e7e2d6 100%);
+  color: #101d35;
+  padding: clamp(3.5rem, 6vw, 5rem) 0;
+  border-top: 1px solid rgba(16, 29, 53, 0.08);
+}
+
+.prefooter-contact-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 80% 45%, rgba(237, 25, 24, 0.035) 0%, rgba(237, 25, 24, 0.01) 35%, transparent 58%),
+    radial-gradient(circle at 12% 85%, rgba(16, 29, 53, 0.05) 0%, transparent 50%);
+}
+
+.prefooter-contact-grid-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image:
+    linear-gradient(rgba(16, 29, 53, 0.35) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 29, 53, 0.35) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.prefooter-contact-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 clamp(1.75rem, 4.5vw, 4.5rem);
+}
+
+.prefooter-contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.prefooter-contact-title {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(2.85rem, 4.8vw, 4rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+  color: #101d35;
+  margin: 0 0 0.75rem;
+}
+
+.prefooter-contact-subtitle {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.45rem, 2.1vw, 1.85rem);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #ed1918;
+  margin: 0 0 1.15rem;
+}
+
+.prefooter-contact-copy {
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: #475569;
+  margin: 0;
+  max-width: 36ch;
+}
+
+.prefooter-contact-email {
+  display: inline-block;
+  color: #101d35;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(237, 25, 24, 0.75);
+  text-underline-offset: 4px;
+  transition: color 0.18s ease;
+}
+
+.prefooter-contact-email:hover {
+  color: #ed1918;
+}
+
+.prefooter-contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.prefooter-contact-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.prefooter-contact-input,
+.prefooter-contact-textarea {
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(16, 29, 53, 0.14);
+  border-radius: 0px;
+  color: #101d35;
+  font-family: inherit;
+  font-size: 0.92rem;
+  padding: 0.82rem 1rem;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.prefooter-contact-input::placeholder,
+.prefooter-contact-textarea::placeholder {
+  color: #64748b;
+}
+
+.prefooter-contact-input:focus,
+.prefooter-contact-textarea:focus {
+  border-color: #ed1918;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(237, 25, 24, 0.08);
+}
+
+.prefooter-contact-textarea {
+  resize: vertical;
+  min-height: 112px;
+}
+
+.prefooter-contact-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.82rem 1.65rem;
+  background-color: #ed1918;
+  color: #ffffff;
+  border: 1px solid #ed1918;
+  border-radius: 0px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.prefooter-contact-submit:hover {
+  background-color: #c81414;
+  border-color: #c81414;
+  transform: translateY(-1px);
+}
+
+.prefooter-contact-success {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1.75rem;
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(16, 29, 53, 0.12);
+}
+
+.prefooter-contact-success h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #101d35;
+}
+
+.prefooter-contact-success p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #475569;
+}
+
+.prefooter-contact-reset {
+  padding: 0.65rem 1.2rem;
+  background-color: transparent;
+  color: #101d35;
+  border: 1px solid rgba(16, 29, 53, 0.25);
+  border-radius: 6px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.prefooter-contact-reset:hover {
+  border-color: #ed1918;
+  color: #ed1918;
+}
+
+@media (max-width: 900px) {
+  .prefooter-contact-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .prefooter-contact-fields {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cs-all-link {
+  transition: color 0.2s ease;
+}
+
+.cs-all-link svg {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cs-all-link:hover {
+  color: #ed1918 !important;
+}
+
+.cs-all-link:hover svg {
+  transform: translateX(5px);
 }

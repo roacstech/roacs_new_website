@@ -11,6 +11,7 @@ export interface InsightItem {
   image?: string;
   heroImage?: string;
   tags?: string[];
+  kind?: "insight" | "blog";
 }
 
 export const insightsData: InsightItem[] = [

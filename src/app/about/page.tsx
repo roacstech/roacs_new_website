@@ -190,7 +190,15 @@ export default function AboutPage() {
         <div style={{ position: "relative", zIndex: 2, height: "85vh", pointerEvents: "none" }} />
 
         {/* DELIVERY PIPELINE (interactive, closes curtain) */}
-        <section className="ab-sec ab-dark" style={{ position: "relative", zIndex: 4 }}>
+        <section
+          className="ab-sec"
+          style={{
+            position: "relative",
+            zIndex: 4,
+            backgroundColor: "#F6F5F1",
+            color: "#101D35",
+          }}
+        >
         <Container wide>
           <div className="ab-pad">
             <p className="ab-kicker">How we deliver</p>

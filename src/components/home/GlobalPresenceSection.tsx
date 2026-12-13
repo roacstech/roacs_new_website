@@ -7,28 +7,35 @@ import type { Topology, GeometryCollection } from "topojson-specification";
 import worldAtlas from "world-atlas/countries-110m.json";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 
-const OFFICE_COUNTRY_IDS = new Set(["840", "152", "356"]);
+const OFFICE_COUNTRY_IDS = new Set([
+  "840", // USA
+  "356", // India
+  "404", // Kenya
+  "152", // Chile
+  "862", // Venezuela
+  "140", // Central African Republic
+  "036", // Australia
+]);
 
 const OFFICE_ORDER: Record<string, number> = {
   "840": 0, // USA
-  "152": 1, // Chile
-  "356": 3, // India (HQ)
+  "356": 1, // India
+  "404": 2, // Kenya
+  "152": 3, // Chile
+  "862": 4, // Venezuela
+  "140": 5, // Central African Republic
+  "036": 6, // Australia
 };
 
 const OFFICE_LABELS: Record<string, { name: string; city: string }> = {
-  "840": { name: "USA", city: "3417 3rd St N, Saint Cloud MN 56303." },
-  "152": {
-    name: "Chile",
-    city: "860, Santiago, Región Metropolitana de Santiago, Chile",
-  },
-  reunion: {
-    name: "Reunion",
-    city: "670, chemin Lagourgue, 97440 Saint-Andre, Réunion island.",
-  },
-  "356": {
-    name: "India (Headquarters)",
-    city: "82, KRM Residency, Sarcarsamakulam, Kovilpalayam, Coimbatore, Tamil Nadu - 641107",
-  },
+  "840": { name: "USA", city: "Enterprise Software & Cloud Delivery" },
+  "356": { name: "India", city: "Engineering & AI Delivery Hub" },
+  "404": { name: "Kenya", city: "Digital Transformation & Platforms" },
+  "152": { name: "Chile", city: "Enterprise Systems & Automation" },
+  "862": { name: "Venezuela", city: "Custom Software & Solutions" },
+  "140": { name: "Central African Republic", city: "Infrastructure & Digital Solutions" },
+  "036": { name: "Australia", city: "Cloud & SaaS Engineering" },
+  reunion: { name: "Réunion Island", city: "Enterprise Web & Platform Delivery" },
 };
 
 const OFFICE_MARKERS = [
@@ -352,31 +359,7 @@ export function GlobalPresenceSection() {
                 color: "#52525B",
               }}
             >
-              Our Global Offices · USA · Chile · Réunion · India
-            </span>
-          </div>
-
-          <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
-            <span
-              aria-hidden="true"
-              style={{
-                width: "8px",
-                height: "8px",
-                borderRadius: "9999px",
-                backgroundColor: "#101D35",
-                display: "inline-block",
-              }}
-            />
-            <span
-              style={{
-                fontSize: "0.75rem",
-                fontWeight: 500,
-                letterSpacing: "0.1em",
-                textTransform: "uppercase",
-                color: "#52525B",
-              }}
-            >
-              Headquarters · Coimbatore, India
+              Projects Delivered Across · USA · India · Réunion Island · Kenya · Chile · Venezuela · Central African Republic · Australia
             </span>
           </div>
         </div>

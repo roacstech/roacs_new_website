@@ -11,29 +11,26 @@ const FOOTER_OFFICES = [
     code: "US",
     country: "USA",
     timeZone: "America/Chicago",
-    addressLine1: "3417 3rd St N",
-    addressLine2: "Saint Cloud MN 56303.",
+  },
+  {
+    code: "KE",
+    country: "Kenya",
+    timeZone: "Africa/Nairobi",
   },
   {
     code: "CL",
     country: "Chile",
     timeZone: "America/Santiago",
-    addressLine1: "860, Santiago,",
-    addressLine2: "Región Metropolitana de Santiago, Chile",
   },
   {
     code: "RE",
     country: "Réunion",
     timeZone: "Indian/Reunion",
-    addressLine1: "670, chemin Lagourgue,",
-    addressLine2: "97440 Saint-Andre, Réunion island.",
   },
   {
     code: "IN",
     country: "India",
     timeZone: "Asia/Kolkata",
-    addressLine1: "82, KRM Residency, Sarcarsamakulam,",
-    addressLine2: "Kovilpalayam, Coimbatore, Tamil Nadu - 641107",
   },
 ];
 
@@ -65,8 +62,8 @@ function OfficeClock({ timeZone, now }: { timeZone: string; now: Date | null }) 
 
   return (
     <svg
-      width="80"
-      height="80"
+      width="96"
+      height="96"
       viewBox="0 0 40 40"
       aria-hidden="true"
       style={{ flexShrink: 0 }}
@@ -132,18 +129,18 @@ export function Footer() {
   return (
     <footer
       style={{
-        backgroundColor: "#FFFFFF",
+        backgroundColor: "#F6F5F1",
         color: "#18181B",
         borderTop: "1px solid #E2E8F0",
       }}
     >
-      <Container>
+      <Container wide>
         <div
           style={{
             paddingTop: "clamp(3.25rem, 6vw, 4.75rem)",
             paddingBottom: "clamp(2.5rem, 5vw, 3.5rem)",
             display: "grid",
-            gridTemplateColumns: "minmax(240px, 0.9fr) minmax(380px, 1.5fr) minmax(260px, 1fr)",
+            gridTemplateColumns: "minmax(200px, 0.75fr) minmax(460px, 1.85fr) minmax(260px, 0.95fr)",
             gap: "clamp(2rem, 4vw, 3.5rem)",
             alignItems: "start",
           }}
@@ -235,50 +232,84 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Center Column: 4 Global Offices Straight in One Clean Row */}
+          {/* Center Column: Top 3 + Bottom 2 Global Clocks with Bold Country Codes */}
           <div
             style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(4, minmax(110px, 1fr))",
-              gap: "1.25rem",
-              alignItems: "start",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              gap: "1.75rem",
             }}
           >
-            {FOOTER_OFFICES.map((office) => (
-              <div key={office.code}>
+            {/* Top Row: 3 Clocks */}
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(3, auto)",
+                justifyContent: "center",
+                gap: "clamp(1.25rem, 2.2vw, 2.25rem)",
+              }}
+            >
+              {FOOTER_OFFICES.slice(0, 3).map((office) => (
                 <div
+                  key={office.code}
                   style={{
                     display: "flex",
                     alignItems: "center",
-                    marginBottom: "0.55rem",
+                    gap: "0.65rem",
                   }}
                 >
+                  <span
+                    style={{
+                      fontFamily: '"Space Grotesk", var(--font-heading), sans-serif',
+                      fontSize: "clamp(2.25rem, 3.2vw, 3rem)",
+                      fontWeight: 700,
+                      lineHeight: 1,
+                      letterSpacing: "-0.03em",
+                      color: "#18181B",
+                    }}
+                  >
+                    {office.code}
+                  </span>
                   <OfficeClock timeZone={office.timeZone} now={now} />
                 </div>
+              ))}
+            </div>
+
+            {/* Bottom Row: 2 Clocks */}
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(2, auto)",
+                justifyContent: "center",
+                gap: "clamp(1.25rem, 2.2vw, 2.25rem)",
+              }}
+            >
+              {FOOTER_OFFICES.slice(3, 5).map((office) => (
                 <div
+                  key={office.code}
                   style={{
-                    fontSize: "0.85rem",
-                    fontWeight: 600,
-                    color: "#18181B",
-                    marginBottom: "0.25rem",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "0.65rem",
                   }}
                 >
-                  {office.country}
+                  <span
+                    style={{
+                      fontFamily: '"Space Grotesk", var(--font-heading), sans-serif',
+                      fontSize: "clamp(2.25rem, 3.2vw, 3rem)",
+                      fontWeight: 700,
+                      lineHeight: 1,
+                      letterSpacing: "-0.03em",
+                      color: "#18181B",
+                    }}
+                  >
+                    {office.code}
+                  </span>
+                  <OfficeClock timeZone={office.timeZone} now={now} />
                 </div>
-                <p
-                  style={{
-                    margin: 0,
-                    fontSize: "0.78rem",
-                    lineHeight: 1.55,
-                    color: "#52525B",
-                  }}
-                >
-                  {office.addressLine1}
-                  <br />
-                  {office.addressLine2}
-                </p>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
 
           {/* Right Column: Newsletter / Updates Form */}

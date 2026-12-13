@@ -1,5 +1,4 @@
 import { Metadata } from "next";
-import { ContactCTA } from "@/components/home/ContactCTA";
 import { ServicesCurtainShowcase } from "@/components/services/ServicesCurtainShowcase";
 import { ServicesEditorialDial } from "@/components/home/ServicesEditorialDial";
 import { ServicesHoverGrid } from "@/components/home/ServicesHoverGrid";
@@ -30,9 +29,6 @@ export default function ServicesPage() {
 
       {/* Services FAQ Section */}
       <ServicesFaq />
-
-      {/* Contact CTA */}
-      <ContactCTA />
     </div>
   );
 }
