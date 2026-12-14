@@ -152,25 +152,72 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
       </section>
 
       {/* Main Content Band */}
-      <section className="material-modules-section" id="modules">
+      <section
+        id="modules"
+        style={{
+          backgroundColor: "#F8FAFC",
+          padding: "clamp(3rem, 5.5vw, 4.5rem) 0 clamp(3.5rem, 6vw, 5rem)",
+          scrollMarginTop: "76px",
+        }}
+      >
+        <style>{`
+          .product-back-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.55rem 1.15rem;
+            background-color: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 9999px;
+            box-shadow: 0 4px 12px -4px rgba(16, 29, 53, 0.08);
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: #101D35;
+            text-decoration: none;
+            transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+          }
+          .product-back-pill:hover {
+            border-color: #ED1918;
+            color: #ED1918;
+            transform: translateX(-2px);
+            box-shadow: 0 8px 18px -6px rgba(237, 25, 24, 0.16);
+          }
+        `}</style>
         <Container wide>
-          {/* Back Breadcrumb */}
-          <div style={{ marginBottom: "2rem" }}>
-            <Link
-              href="/products"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "0.45rem",
-                fontSize: "0.9rem",
-                fontWeight: 600,
-                color: "#101D35",
-                textDecoration: "none",
-              }}
-            >
-              <ArrowLeft size={16} />
+          {/* Back Navigation Pill & Breadcrumb Bar */}
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: "1rem",
+              marginBottom: "2.5rem",
+              paddingBottom: "1.25rem",
+              borderBottom: "1px solid rgba(16, 29, 53, 0.08)",
+            }}
+          >
+            <Link href="/products" className="product-back-pill">
+              <ArrowLeft size={15} />
               <span>All Enterprise Products</span>
             </Link>
+
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "0.5rem",
+                fontSize: "0.84rem",
+                fontWeight: 500,
+                color: "#64748B",
+              }}
+            >
+              <Link href="/products" style={{ color: "#64748B", textDecoration: "none" }}>
+                Products
+              </Link>
+              <span aria-hidden="true">/</span>
+              <span style={{ color: "#101D35", fontWeight: 600 }}>{product.shortName}</span>
+            </div>
           </div>
 
           {/* Metrics Strip */}
@@ -215,9 +262,29 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
           </div>
 
           {/* Overview + Core Modules Grid */}
-          <div className="material-modules-header" style={{ maxWidth: "780px" }}>
-            <h2 className="material-modules-title">{product.name} Capabilities</h2>
-            <p className="material-modules-subtitle">{product.overview}</p>
+          <div style={{ maxWidth: "780px", marginBottom: "2.25rem" }}>
+            <h2
+              style={{
+                fontFamily: '"Plus Jakarta Sans", var(--font-heading), sans-serif',
+                fontSize: "clamp(1.8rem, 3vw, 2.4rem)",
+                fontWeight: 800,
+                letterSpacing: "-0.02em",
+                color: "#101D35",
+                margin: "0 0 0.75rem",
+              }}
+            >
+              {product.name} Capabilities
+            </h2>
+            <p
+              style={{
+                fontSize: "1.05rem",
+                lineHeight: 1.7,
+                color: "#475569",
+                margin: 0,
+              }}
+            >
+              {product.overview}
+            </p>
           </div>
 
           <div
