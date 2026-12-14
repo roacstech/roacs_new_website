@@ -2,7 +2,14 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, CheckCircle2, Layers, ShieldCheck, Cpu } from "lucide-react";
+import {
+  ArrowRight,
+  ChevronRight,
+  CheckCircle2,
+  Layers,
+  ShieldCheck,
+  Cpu,
+} from "lucide-react";
 import { Container } from "@/components/common/Container";
 import { Button } from "@/components/common/Button";
 import { ProductIcon } from "@/components/products/ProductIcon";
@@ -23,7 +30,9 @@ export async function generateStaticParams() {
     }));
 }
 
-export async function generateMetadata({ params }: ProductDetailPageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: ProductDetailPageProps): Promise<Metadata> {
   const { slug } = await params;
   const product = getProductBySlug(slug);
   if (!product) return {};
@@ -35,7 +44,9 @@ export async function generateMetadata({ params }: ProductDetailPageProps): Prom
   });
 }
 
-export default async function ProductDetailPage({ params }: ProductDetailPageProps) {
+export default async function ProductDetailPage({
+  params,
+}: ProductDetailPageProps) {
   const { slug } = await params;
   const product = getProductBySlug(slug);
 
@@ -43,21 +54,162 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
     notFound();
   }
 
-  const otherProducts = productsData.filter((p) => p.slug !== product.slug).slice(0, 3);
+  const otherProducts = productsData
+    .filter((p) => p.slug !== product.slug)
+    .slice(0, 3);
 
   return (
-    <div>
-      {/* Full-Bleed Editorial Hero matching Material Management */}
-      <section className="material-hero-section">
+    <div style={{ backgroundColor: "#FFFFFF" }}>
+      <style>{`
+        .prod-breadcrumb-link {
+          color: #64748B;
+          text-decoration: none;
+          transition: color 0.2s ease;
+        }
+        .prod-breadcrumb-link:hover {
+          color: #ED1918;
+        }
+        .prod-hero-white-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.55rem;
+          padding: 0.8rem 1.45rem;
+          background-color: #FFFFFF;
+          color: #101D35;
+          border: 1px solid #CBD5E1;
+          border-radius: 6px;
+          font-size: 0.92rem;
+          font-weight: 600;
+          text-decoration: none;
+          box-shadow: 0 6px 18px -6px rgba(16, 29, 53, 0.12);
+          transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .prod-hero-white-btn:hover {
+          border-color: #ED1918;
+          color: #ED1918;
+          transform: translateY(-1px);
+          box-shadow: 0 10px 24px -8px rgba(237, 25, 24, 0.2);
+        }
+        .prod-hero-navy-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.55rem;
+          padding: 0.8rem 1.45rem;
+          background-color: #101D35;
+          color: #FFFFFF;
+          border: 1px solid #101D35;
+          border-radius: 6px;
+          font-size: 0.92rem;
+          font-weight: 600;
+          text-decoration: none;
+          transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+        }
+        .prod-hero-navy-btn:hover {
+          background-color: #ED1918;
+          border-color: #ED1918;
+          transform: translateY(-1px);
+        }
+        .prod-overview-grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 2.5rem;
+          align-items: center;
+        }
+        @media (min-width: 960px) {
+          .prod-overview-grid {
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: clamp(2.5rem, 5vw, 4.5rem);
+          }
+        }
+        .prod-highlight-card {
+          background-color: rgba(255, 255, 255, 0.92);
+          border: 1px solid #E2E8F0;
+          border-radius: 8px;
+          padding: 1.85rem 1.65rem;
+          box-shadow: 0 6px 24px -10px rgba(16, 29, 53, 0.08);
+          transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+        .prod-highlight-card:hover {
+          transform: translateY(-2px);
+          border-color: rgba(237, 25, 24, 0.35);
+          box-shadow: 0 14px 30px -12px rgba(16, 29, 53, 0.14);
+        }
+        .prod-companion-card {
+          background-color: #FFFFFF;
+          border-radius: 12px;
+          padding: 1.25rem 1.35rem;
+          border: 1px solid #E2E8F0;
+          text-decoration: none;
+          display: flex;
+          align-items: flex-start;
+          gap: 0.85rem;
+          transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .prod-companion-card:hover {
+          border-color: #ED1918;
+          transform: translateY(-2px);
+          box-shadow: 0 12px 26px -12px rgba(16, 29, 53, 0.12);
+        }
+      `}</style>
+
+      {/* Top Breadcrumb Bar (Fixed Navbar Clearance) */}
+      <div
+        style={{
+          backgroundColor: "#FFFFFF",
+          borderBottom: "1px solid #E2E8F0",
+          paddingTop: "calc(76px + 0.85rem)",
+          paddingBottom: "0.85rem",
+        }}
+      >
+        <Container wide>
+          <nav
+            aria-label="Breadcrumb"
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "center",
+              gap: "0.4rem",
+              fontSize: "0.84rem",
+              fontWeight: 500,
+              color: "#64748B",
+            }}
+          >
+            <Link href="/" className="prod-breadcrumb-link">
+              Home
+            </Link>
+            <ChevronRight size={14} color="#94A3B8" aria-hidden="true" />
+            <Link href="/products" className="prod-breadcrumb-link">
+              Products
+            </Link>
+            <ChevronRight size={14} color="#94A3B8" aria-hidden="true" />
+            <span style={{ color: "#101D35", fontWeight: 600 }}>
+              {product.shortName}
+            </span>
+          </nav>
+        </Container>
+      </div>
+
+      {/* Editorial Atmospheric Split Banner Hero */}
+      <section
+        style={{
+          position: "relative",
+          backgroundColor: "#F3F5F7",
+          borderBottom: "1px solid #E2E8F0",
+          overflow: "hidden",
+          minHeight: "clamp(310px, 42vh, 420px)",
+          display: "flex",
+          alignItems: "center",
+        }}
+      >
+        {/* Right-Weighted Architectural Photo Layer */}
         <div
+          aria-hidden="true"
           style={{
             position: "absolute",
             inset: 0,
             zIndex: 0,
             pointerEvents: "none",
-            overflow: "hidden",
           }}
-          aria-hidden="true"
         >
           <Image
             src={product.heroImage}
@@ -65,67 +217,71 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             fill
             priority
             sizes="100vw"
-            style={{ objectFit: "cover", objectPosition: "center center" }}
+            style={{
+              objectFit: "cover",
+              objectPosition: "right center",
+            }}
           />
+          {/* Left-to-Right Roacs Slate Pearl Wash for Clean Readability */}
           <div
             style={{
               position: "absolute",
               inset: 0,
               background:
-                "radial-gradient(ellipse at center, rgba(10, 15, 24, 0.78) 0%, rgba(10, 15, 24, 0.62) 60%, rgba(10, 15, 24, 0.5) 100%)",
+                "linear-gradient(90deg, #F3F5F7 0%, #F3F5F7 36%, rgba(243, 245, 247, 0.90) 56%, rgba(243, 245, 247, 0.42) 82%, rgba(243, 245, 247, 0.24) 100%)",
             }}
           />
         </div>
 
         <Container wide style={{ position: "relative", zIndex: 2 }}>
-          <div style={{ maxWidth: "880px", margin: "0 auto", textAlign: "center" }}>
+          <div
+            style={{
+              maxWidth: "660px",
+              padding: "clamp(2.5rem, 5vw, 3.75rem) 0",
+            }}
+          >
             <div
               style={{
                 display: "inline-flex",
                 alignItems: "center",
-                gap: "0.5rem",
-                padding: "0.4rem 1rem",
+                gap: "0.45rem",
+                padding: "0.35rem 0.85rem",
                 borderRadius: "9999px",
-                backgroundColor: "rgba(15, 23, 42, 0.72)",
-                backdropFilter: "blur(8px)",
-                border: "1px solid rgba(255, 255, 255, 0.2)",
-                color: "#FFFFFF",
-                fontSize: "0.78rem",
+                backgroundColor: "rgba(255, 255, 255, 0.92)",
+                border: "1px solid #E2E8F0",
+                color: "#101D35",
+                fontSize: "0.76rem",
                 fontWeight: 700,
                 letterSpacing: "0.06em",
                 textTransform: "uppercase",
-                marginBottom: "1.25rem",
+                marginBottom: "1.1rem",
               }}
             >
-              <ProductIcon name={product.icon} size={15} color="#ED1918" />
+              <ProductIcon name={product.icon} size={14} color="#ED1918" />
               <span>{product.badge}</span>
             </div>
 
             <h1
-              className="material-hero-title"
               style={{
-                fontFamily: "var(--font-heading), sans-serif",
-                fontSize: "clamp(2rem, 4.4vw, 3.45rem)",
-                fontWeight: 800,
-                color: "#FFFFFF",
+                fontFamily: '"Plus Jakarta Sans", var(--font-heading), sans-serif',
+                fontSize: "clamp(2rem, 3.8vw, 3.1rem)",
+                fontWeight: 700,
+                color: "#101D35",
                 lineHeight: 1.12,
-                letterSpacing: "-0.015em",
-                textTransform: "uppercase",
-                margin: "0 auto 1.25rem",
-                textShadow: "0 4px 24px rgba(0, 0, 0, 0.48)",
+                letterSpacing: "-0.025em",
+                margin: "0 0 0.85rem",
               }}
             >
-              {product.heroHeadline}
+              {product.name}
             </h1>
 
             <p
               style={{
-                fontSize: "clamp(1rem, 1.3vw, 1.125rem)",
-                color: "rgba(241, 245, 249, 0.92)",
+                fontSize: "clamp(0.98rem, 1.25vw, 1.08rem)",
+                color: "#334155",
                 lineHeight: 1.6,
-                maxWidth: "680px",
-                margin: "0 auto 2.15rem",
-                textShadow: "0 2px 10px rgba(0, 0, 0, 0.35)",
+                maxWidth: "56ch",
+                margin: "0 0 1.75rem",
               }}
             >
               {product.heroSubtitle}
@@ -136,161 +292,253 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 display: "flex",
                 flexWrap: "wrap",
                 alignItems: "center",
-                justifyContent: "center",
-                gap: "1rem",
+                gap: "0.85rem",
               }}
             >
-              <Link href="/contact" className="material-hero-primary-btn">
-                Schedule Platform Demo
+              <Link href="/contact" className="prod-hero-white-btn">
+                <span>Schedule Platform Demo</span>
+                <ArrowRight size={15} color="#ED1918" />
               </Link>
-              <Link href="#modules" className="material-hero-secondary-btn">
-                Explore Modules
+              <Link href="#modules" className="prod-hero-navy-btn">
+                <span>Explore Modules</span>
               </Link>
             </div>
           </div>
         </Container>
       </section>
 
-      {/* Main Content Band */}
+      {/* Editorial Narrative + Key Highlights Section */}
       <section
-        id="modules"
         style={{
-          backgroundColor: "#F8FAFC",
-          padding: "clamp(3rem, 5.5vw, 4.5rem) 0 clamp(3.5rem, 6vw, 5rem)",
-          scrollMarginTop: "76px",
+          background: "linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%)",
+          padding: "clamp(3.25rem, 6vw, 4.75rem) 0",
+          borderBottom: "1px solid #E2E8F0",
         }}
       >
-        <style>{`
-          .product-back-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.55rem 1.15rem;
-            background-color: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            border-radius: 9999px;
-            box-shadow: 0 4px 12px -4px rgba(16, 29, 53, 0.08);
-            font-size: 0.86rem;
-            font-weight: 600;
-            color: #101D35;
-            text-decoration: none;
-            transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-          }
-          .product-back-pill:hover {
-            border-color: #ED1918;
-            color: #ED1918;
-            transform: translateX(-2px);
-            box-shadow: 0 8px 18px -6px rgba(237, 25, 24, 0.16);
-          }
-        `}</style>
         <Container wide>
-          {/* Back Navigation Pill & Breadcrumb Bar */}
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              alignItems: "center",
-              justifyContent: "space-between",
-              gap: "1rem",
-              marginBottom: "2.5rem",
-              paddingBottom: "1.25rem",
-              borderBottom: "1px solid rgba(16, 29, 53, 0.08)",
-            }}
-          >
-            <Link href="/products" className="product-back-pill">
-              <ArrowLeft size={15} />
-              <span>All Enterprise Products</span>
-            </Link>
+          {/* 2-Column Editorial Intro + Framed Product Visual */}
+          <div className="prod-overview-grid">
+            <div style={{ maxWidth: "580px" }}>
+              <h2
+                style={{
+                  fontFamily: '"Plus Jakarta Sans", var(--font-heading), sans-serif',
+                  fontSize: "clamp(1.65rem, 2.7vw, 2.3rem)",
+                  fontWeight: 700,
+                  color: "#101D35",
+                  lineHeight: 1.2,
+                  letterSpacing: "-0.02em",
+                  margin: "0 0 1.25rem",
+                }}
+              >
+                {product.tagline}
+              </h2>
 
+              <p
+                style={{
+                  fontSize: "1rem",
+                  lineHeight: 1.72,
+                  color: "#334155",
+                  margin: "0 0 1rem",
+                }}
+              >
+                {product.overview}
+              </p>
+
+              <p
+                style={{
+                  fontSize: "0.96rem",
+                  lineHeight: 1.7,
+                  color: "#475569",
+                  margin: "0 0 1.75rem",
+                }}
+              >
+                {product.shortDescription}
+              </p>
+
+              <Link href="/contact" className="prod-hero-white-btn">
+                <span>Request Technical Briefing</span>
+                <ArrowRight size={15} color="#ED1918" />
+              </Link>
+            </div>
+
+            {/* Right Framed Media Preview Card */}
             <div
               style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "0.5rem",
-                fontSize: "0.84rem",
-                fontWeight: 500,
-                color: "#64748B",
+                position: "relative",
+                aspectRatio: "16 / 10",
+                width: "100%",
+                borderRadius: "12px",
+                overflow: "hidden",
+                border: "1px solid rgba(16, 29, 53, 0.1)",
+                boxShadow: "0 20px 50px -15px rgba(16, 29, 53, 0.18)",
+                backgroundColor: "#0B1424",
               }}
             >
-              <Link href="/products" style={{ color: "#64748B", textDecoration: "none" }}>
-                Products
-              </Link>
-              <span aria-hidden="true">/</span>
-              <span style={{ color: "#101D35", fontWeight: 600 }}>{product.shortName}</span>
-            </div>
-          </div>
-
-          {/* Metrics Strip */}
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-              gap: "1.25rem",
-              marginBottom: "3.75rem",
-            }}
-          >
-            {product.metrics.map((m) => (
+              <Image
+                src={product.heroImage}
+                alt={`${product.shortName} preview`}
+                fill
+                sizes="(max-width: 960px) 100vw, 48vw"
+                style={{ objectFit: "cover", objectPosition: "center center" }}
+              />
               <div
-                key={m.label}
                 style={{
-                  backgroundColor: "#FFFFFF",
-                  borderRadius: "14px",
-                  padding: "1.5rem",
-                  border: "1px solid rgba(16, 29, 53, 0.08)",
-                  boxShadow: "0 10px 24px -10px rgba(16, 29, 53, 0.08)",
+                  position: "absolute",
+                  inset: 0,
+                  background:
+                    "linear-gradient(180deg, rgba(11, 20, 36, 0.15) 0%, rgba(11, 20, 36, 0.72) 100%)",
+                }}
+              />
+              <div
+                style={{
+                  position: "absolute",
+                  bottom: "1.35rem",
+                  left: "1.5rem",
+                  right: "1.5rem",
+                  color: "#FFFFFF",
                 }}
               >
                 <div
                   style={{
-                    fontSize: "clamp(1.75rem, 3vw, 2.25rem)",
-                    fontWeight: 800,
-                    color: "#9E1232",
-                    lineHeight: 1.1,
-                    marginBottom: "0.35rem",
+                    fontSize: "0.72rem",
+                    fontWeight: 700,
+                    letterSpacing: "0.08em",
+                    textTransform: "uppercase",
+                    color: "#CBD5E1",
+                    marginBottom: "0.25rem",
                   }}
                 >
-                  {m.value}
+                  {product.category}
                 </div>
-                <div style={{ fontSize: "0.98rem", fontWeight: 700, color: "#101D35" }}>
-                  {m.label}
-                </div>
-                <div style={{ fontSize: "0.84rem", color: "#64748B", marginTop: "0.25rem" }}>
-                  {m.detail}
+                <div
+                  style={{
+                    fontSize: "clamp(1.05rem, 1.5vw, 1.3rem)",
+                    fontWeight: 700,
+                    lineHeight: 1.3,
+                  }}
+                >
+                  Built for enterprise deployment with {product.shortName}
                 </div>
               </div>
-            ))}
+            </div>
           </div>
 
-          {/* Overview + Core Modules Grid */}
-          <div style={{ maxWidth: "780px", marginBottom: "2.25rem" }}>
+          {/* Key Highlights Grid */}
+          <div style={{ marginTop: "clamp(3rem, 5.5vw, 4.25rem)" }}>
             <h2
               style={{
                 fontFamily: '"Plus Jakarta Sans", var(--font-heading), sans-serif',
-                fontSize: "clamp(1.8rem, 3vw, 2.4rem)",
-                fontWeight: 800,
-                letterSpacing: "-0.02em",
+                fontSize: "clamp(1.55rem, 2.4vw, 2.05rem)",
+                fontWeight: 700,
                 color: "#101D35",
-                margin: "0 0 0.75rem",
+                letterSpacing: "-0.02em",
+                margin: "0 0 1.5rem",
               }}
             >
-              {product.name} Capabilities
+              Key Highlights
+            </h2>
+
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+                gap: "1.25rem",
+              }}
+            >
+              {product.metrics.map((m) => (
+                <div key={m.label} className="prod-highlight-card">
+                  <div
+                    style={{
+                      fontFamily: '"Plus Jakarta Sans", var(--font-heading), sans-serif',
+                      fontSize: "clamp(2.35rem, 3.6vw, 3.1rem)",
+                      fontWeight: 800,
+                      color: "#101D35",
+                      lineHeight: 1.05,
+                      letterSpacing: "-0.03em",
+                      marginBottom: "0.65rem",
+                    }}
+                  >
+                    {m.value}
+                  </div>
+                  <div
+                    style={{
+                      fontSize: "0.95rem",
+                      fontWeight: 700,
+                      color: "#ED1918",
+                      marginBottom: "0.3rem",
+                    }}
+                  >
+                    {m.label}
+                  </div>
+                  <div
+                    style={{
+                      fontSize: "0.92rem",
+                      color: "#475569",
+                      lineHeight: 1.55,
+                    }}
+                  >
+                    {m.detail}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* Core Modules & Enterprise Specifications */}
+      <section
+        id="modules"
+        style={{
+          backgroundColor: "#FFFFFF",
+          padding: "clamp(3.25rem, 6vw, 4.75rem) 0",
+          scrollMarginTop: "76px",
+        }}
+      >
+        <Container wide>
+          <div style={{ maxWidth: "760px", marginBottom: "2.25rem" }}>
+            <span
+              style={{
+                display: "inline-block",
+                fontSize: "0.76rem",
+                fontWeight: 700,
+                letterSpacing: "0.1em",
+                textTransform: "uppercase",
+                color: "#ED1918",
+                marginBottom: "0.5rem",
+              }}
+            >
+              Platform Architecture
+            </span>
+            <h2
+              style={{
+                fontFamily: '"Plus Jakarta Sans", var(--font-heading), sans-serif',
+                fontSize: "clamp(1.75rem, 2.8vw, 2.3rem)",
+                fontWeight: 700,
+                letterSpacing: "-0.02em",
+                color: "#101D35",
+                margin: "0 0 0.65rem",
+              }}
+            >
+              {product.shortName} Core Modules
             </h2>
             <p
               style={{
-                fontSize: "1.05rem",
-                lineHeight: 1.7,
+                fontSize: "1rem",
+                lineHeight: 1.65,
                 color: "#475569",
                 margin: 0,
               }}
             >
-              {product.overview}
+              Modular capabilities engineered to integrate directly with your existing security, cloud, and operational stack.
             </p>
           </div>
 
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 440px), 1fr))",
+              gridTemplateColumns:
+                "repeat(auto-fit, minmax(min(100%, 440px), 1fr))",
               gap: "1.75rem",
               marginBottom: "3.75rem",
             }}
@@ -299,12 +547,11 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               <div
                 key={mod.id}
                 style={{
-                  backgroundColor: "#FFFFFF",
-                  borderRadius: "16px",
+                  backgroundColor: "#F8FAFC",
+                  borderRadius: "14px",
                   padding: "2rem",
-                  border: "1px solid rgba(16, 29, 53, 0.08)",
-                  boxShadow: "0 12px 30px -12px rgba(16, 29, 53, 0.08)",
-                  borderTop: "3px solid #9E1232",
+                  border: "1px solid #E2E8F0",
+                  borderTop: "3px solid #ED1918",
                 }}
               >
                 <div
@@ -319,7 +566,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                     style={{
                       fontSize: "0.78rem",
                       fontWeight: 700,
-                      color: "#9E1232",
+                      color: "#ED1918",
                       letterSpacing: "0.06em",
                       textTransform: "uppercase",
                     }}
@@ -331,10 +578,10 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
 
                 <h3
                   style={{
-                    fontSize: "1.25rem",
+                    fontSize: "1.22rem",
                     fontWeight: 700,
                     color: "#101D35",
-                    margin: "0 0 0.65rem 0",
+                    margin: "0 0 0.6rem 0",
                   }}
                 >
                   {mod.title}
@@ -344,7 +591,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                   style={{
                     fontSize: "0.95rem",
                     color: "#475569",
-                    lineHeight: 1.6,
+                    lineHeight: 1.65,
                     margin: "0 0 1.25rem 0",
                   }}
                 >
@@ -361,14 +608,14 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                         gap: "0.35rem",
                         padding: "0.35rem 0.75rem",
                         borderRadius: "9999px",
-                        backgroundColor: "#F8FAFC",
+                        backgroundColor: "#FFFFFF",
                         border: "1px solid #E2E8F0",
                         fontSize: "0.8rem",
                         fontWeight: 600,
-                        color: "#334155",
+                        color: "#101D35",
                       }}
                     >
-                      <CheckCircle2 size={13} style={{ color: "#9E1232" }} />
+                      <CheckCircle2 size={13} style={{ color: "#ED1918" }} />
                       {item}
                     </span>
                   ))}
@@ -377,30 +624,53 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             ))}
           </div>
 
-          {/* Benefits, Integrations & Ideal Industries */}
+          {/* Enterprise Impact & Native Integrations */}
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))",
+              gridTemplateColumns:
+                "repeat(auto-fit, minmax(min(100%, 300px), 1fr))",
               gap: "1.75rem",
               marginBottom: "4rem",
             }}
           >
             <div
               style={{
-                backgroundColor: "#FFFFFF",
-                borderRadius: "16px",
-                padding: "1.75rem",
-                border: "1px solid rgba(16, 29, 53, 0.08)",
+                backgroundColor: "#F8FAFC",
+                borderRadius: "14px",
+                padding: "1.85rem",
+                border: "1px solid #E2E8F0",
               }}
             >
-              <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", marginBottom: "1rem" }}>
-                <ShieldCheck size={20} style={{ color: "#9E1232" }} />
-                <h3 style={{ fontSize: "1.1rem", fontWeight: 700, color: "#101D35", margin: 0 }}>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "0.6rem",
+                  marginBottom: "1rem",
+                }}
+              >
+                <ShieldCheck size={20} style={{ color: "#ED1918" }} />
+                <h3
+                  style={{
+                    fontSize: "1.12rem",
+                    fontWeight: 700,
+                    color: "#101D35",
+                    margin: 0,
+                  }}
+                >
                   Enterprise Impact
                 </h3>
               </div>
-              <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: "0.75rem" }}>
+              <ul
+                style={{
+                  listStyle: "none",
+                  padding: 0,
+                  margin: 0,
+                  display: "grid",
+                  gap: "0.75rem",
+                }}
+              >
                 {product.keyBenefits.map((benefit) => (
                   <li
                     key={benefit}
@@ -408,12 +678,15 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                       display: "flex",
                       alignItems: "flex-start",
                       gap: "0.55rem",
-                      fontSize: "0.92rem",
+                      fontSize: "0.93rem",
                       color: "#334155",
-                      lineHeight: 1.5,
+                      lineHeight: 1.55,
                     }}
                   >
-                    <CheckCircle2 size={16} style={{ color: "#9E1232", flexShrink: 0, marginTop: "3px" }} />
+                    <CheckCircle2
+                      size={16}
+                      style={{ color: "#ED1918", flexShrink: 0, marginTop: "3px" }}
+                    />
                     <span>{benefit}</span>
                   </li>
                 ))}
@@ -422,15 +695,29 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
 
             <div
               style={{
-                backgroundColor: "#FFFFFF",
-                borderRadius: "16px",
-                padding: "1.75rem",
-                border: "1px solid rgba(16, 29, 53, 0.08)",
+                backgroundColor: "#F8FAFC",
+                borderRadius: "14px",
+                padding: "1.85rem",
+                border: "1px solid #E2E8F0",
               }}
             >
-              <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", marginBottom: "1rem" }}>
-                <Cpu size={20} style={{ color: "#9E1232" }} />
-                <h3 style={{ fontSize: "1.1rem", fontWeight: 700, color: "#101D35", margin: 0 }}>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "0.6rem",
+                  marginBottom: "1rem",
+                }}
+              >
+                <Cpu size={20} style={{ color: "#ED1918" }} />
+                <h3
+                  style={{
+                    fontSize: "1.12rem",
+                    fontWeight: 700,
+                    color: "#101D35",
+                    margin: 0,
+                  }}
+                >
                   Native Integrations
                 </h3>
               </div>
@@ -441,8 +728,9 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                     style={{
                       padding: "0.45rem 0.85rem",
                       borderRadius: "8px",
-                      backgroundColor: "#F1F5F9",
-                      color: "#1E293B",
+                      backgroundColor: "#FFFFFF",
+                      border: "1px solid #E2E8F0",
+                      color: "#101D35",
                       fontSize: "0.85rem",
                       fontWeight: 600,
                     }}
@@ -454,11 +742,11 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
 
               <h4
                 style={{
-                  fontSize: "0.9rem",
+                  fontSize: "0.85rem",
                   fontWeight: 700,
                   color: "#64748B",
                   textTransform: "uppercase",
-                  letterSpacing: "0.05em",
+                  letterSpacing: "0.06em",
                   margin: "1.5rem 0 0.75rem",
                 }}
               >
@@ -471,8 +759,9 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                     style={{
                       padding: "0.35rem 0.75rem",
                       borderRadius: "9999px",
-                      border: "1px solid rgba(158, 18, 50, 0.25)",
-                      color: "#9E1232",
+                      border: "1px solid rgba(237, 25, 24, 0.28)",
+                      backgroundColor: "#FFFFFF",
+                      color: "#ED1918",
                       fontSize: "0.82rem",
                       fontWeight: 600,
                     }}
@@ -496,7 +785,14 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 marginBottom: "1.5rem",
               }}
             >
-              <h3 style={{ fontSize: "1.35rem", fontWeight: 700, color: "#101D35", margin: 0 }}>
+              <h3
+                style={{
+                  fontSize: "1.35rem",
+                  fontWeight: 700,
+                  color: "#101D35",
+                  margin: 0,
+                }}
+              >
                 Explore Companion Roacs Platforms
               </h3>
               <Link
@@ -507,7 +803,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                   gap: "0.4rem",
                   fontSize: "0.9rem",
                   fontWeight: 600,
-                  color: "#9E1232",
+                  color: "#ED1918",
                   textDecoration: "none",
                 }}
               >
@@ -527,36 +823,39 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 <Link
                   key={other.slug}
                   href={other.href}
-                  style={{
-                    backgroundColor: "#FFFFFF",
-                    borderRadius: "12px",
-                    padding: "1.25rem 1.35rem",
-                    border: "1px solid rgba(16, 29, 53, 0.08)",
-                    textDecoration: "none",
-                    display: "flex",
-                    alignItems: "flex-start",
-                    gap: "0.85rem",
-                  }}
+                  className="prod-companion-card"
                 >
                   <div
                     style={{
                       width: "36px",
                       height: "36px",
                       borderRadius: "8px",
-                      backgroundColor: "rgba(158, 18, 50, 0.08)",
+                      backgroundColor: "rgba(237, 25, 24, 0.08)",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
                       flexShrink: 0,
                     }}
                   >
-                    <ProductIcon name={other.icon} size={18} color="#9E1232" />
+                    <ProductIcon name={other.icon} size={18} color="#ED1918" />
                   </div>
                   <div>
-                    <div style={{ fontWeight: 700, color: "#101D35", fontSize: "0.98rem" }}>
+                    <div
+                      style={{
+                        fontWeight: 700,
+                        color: "#101D35",
+                        fontSize: "0.98rem",
+                      }}
+                    >
                       {other.shortName}
                     </div>
-                    <div style={{ fontSize: "0.83rem", color: "#64748B", marginTop: "0.2rem" }}>
+                    <div
+                      style={{
+                        fontSize: "0.83rem",
+                        color: "#64748B",
+                        marginTop: "0.2rem",
+                      }}
+                    >
                       {other.tagline}
                     </div>
                   </div>
@@ -565,9 +864,8 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             </div>
           </div>
 
-          {/* CTA Box matching Material Management */}
+          {/* Deep Roacs Navy Consultation CTA Card */}
           <div
-            className="material-cta-card"
             style={{
               backgroundColor: "var(--color-primary-navy)",
               color: "#FFFFFF",
