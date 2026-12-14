@@ -74,28 +74,28 @@ const INDUSTRY_MEGA_COLUMNS = [
   {
     title: "Essential Sectors",
     items: [
-      { label: "Healthcare & Wellness", desc: "Clinical portals, telemedicine & HIPAA workflows", href: "/industries" },
-      { label: "FinTech & Banking", desc: "Secure payment rails & compliance systems", href: "/industries" },
-      { label: "eCommerce & Retail", desc: "High-volume storefronts & omnichannel ERP", href: "/industries" },
-      { label: "Global Logistics", desc: "Fleet tracking & supply chain automation", href: "/industries" },
+      { label: "Healthcare & Wellness", desc: "Clinical portals, telemedicine & HIPAA workflows", href: "/industries/healthcare-wellness" },
+      { label: "FinTech & Banking", desc: "Secure payment rails & compliance systems", href: "/industries/fintech-banking" },
+      { label: "eCommerce & Retail", desc: "High-volume storefronts & omnichannel ERP", href: "/industries/ecommerce-retail" },
+      { label: "Global Logistics", desc: "Fleet tracking & supply chain automation", href: "/industries/global-logistics" },
     ],
   },
   {
     title: "Industrial & Core",
     items: [
-      { label: "Prefab & Smart Housing", desc: "Modular construction & digital configurators", href: "/industries" },
-      { label: "Manufacturing & IoT", desc: "Predictive maintenance & plant dashboards", href: "/industries" },
-      { label: "Industrial Safety & EHS", desc: "AI PPE detection & incident reporting", href: "/industries" },
-      { label: "Global Trade", desc: "Cross-border commerce & customs portals", href: "/industries" },
+      { label: "Prefab & Smart Housing", desc: "Modular construction & digital configurators", href: "/industries/smart-housing" },
+      { label: "Manufacturing & IoT", desc: "Predictive maintenance & plant dashboards", href: "/industries/manufacturing-iot" },
+      { label: "Industrial Safety & EHS", desc: "AI PPE detection & incident reporting", href: "/industries/industrial-safety" },
+      { label: "Global Trade", desc: "Cross-border commerce & customs portals", href: "/industries/global-trade" },
     ],
   },
   {
     title: "Innovation & Digital",
     items: [
-      { label: "AI & Intelligent Systems", desc: "Private RAG assistants & OCR pipelines", href: "/industries" },
-      { label: "Travel & Hospitality", desc: "Real-time booking engines & itinerary apps", href: "/industries" },
-      { label: "Digital Media & Streaming", desc: "Low-latency video & content platforms", href: "/industries" },
-      { label: "Enterprise SaaS", desc: "Multi-tenant cloud platforms built to scale", href: "/industries" },
+      { label: "AI & Intelligent Systems", desc: "Private RAG assistants & OCR pipelines", href: "/industries/ai-intelligent-systems" },
+      { label: "Travel & Hospitality", desc: "Real-time booking engines & itinerary apps", href: "/industries/travel-hospitality" },
+      { label: "Digital Media & Streaming", desc: "Low-latency video & content platforms", href: "/industries/media-streaming" },
+      { label: "Enterprise SaaS", desc: "Multi-tenant cloud platforms built to scale", href: "/industries/enterprise-saas" },
     ],
   },
 ];
