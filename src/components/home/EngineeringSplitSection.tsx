@@ -103,12 +103,11 @@ export function EngineeringSplitSection() {
           >
             <span className="eng-split-eyebrow">OUR ENGINEERING</span>
             <h2 className="eng-split-heading">
-              Build software that scales with the world we&apos;re shaping
+              Software and AI systems engineered to perform
             </h2>
             <p className="eng-split-copy">
-              Partner with a global engineering team that helps you modernize
-              legacy systems, automate complex workflows, and ship resilient
-              cloud platforms.
+              From custom AI integrations to resilient cloud backends, our team
+              builds dependable technology that moves your business forward.
             </p>
             <Link
               href="/projects"

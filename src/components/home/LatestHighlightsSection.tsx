@@ -10,23 +10,23 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 const RIGHT_HIGHLIGHTS = [
   {
-    source: "Roacs Insights | November 2026",
+    source: "Roacs Insights | December 2026",
     title: "Why architectural agility, data and AI now define enterprise scale",
     href: "/insights",
   },
   {
-    source: "Cloud Engineering | November 2026",
-    title: "Roacs Launches Sovereign AI & Multi-Cloud Automation Framework",
+    source: "Cloud Engineering | December 2026",
+    title: "Designing Resilient Cloud Architectures for Modern AI Workloads",
     href: "/services",
   },
   {
-    source: "Enterprise Tech | October 2026",
+    source: "Enterprise Tech | November 2026",
     title: "How resilient SaaS platforms cut operational latency by 60%",
     href: "/projects",
   },
   {
-    source: "Product & AI | October 2026",
-    title: "Roacs Expands Intelligent Material & Supply Chain Automation",
+    source: "Product & AI | November 2026",
+    title: "Bringing Predictive AI to Inventory & Material Management",
     href: "/material-management",
   },
 ];
@@ -93,7 +93,7 @@ export function LatestHighlightsSection() {
                 <div className="highlight-card-body">
                   <span className="highlight-tag">Technology</span>
                   <h3 className="highlight-card-title">
-                    Speed meets sovereignty in the AI-powered enterprise
+                    Private LLMs & Sovereign AI for Regulated Industries
                   </h3>
                   <span className="highlight-card-meta">Spotlight</span>
                 </div>
@@ -149,13 +149,13 @@ export function LatestHighlightsSection() {
               <div className="highlight-center-body">
                 <span className="highlight-tag">Corporate</span>
                 <h3 className="highlight-center-title">
-                  Roacs Core: Purpose-built to accelerate AI-led transformation in
-                  enterprises ready to scale
+                  Roacs AI Studio: Turning enterprise data into autonomous,
+                  production-grade AI systems
                 </h3>
                 <p className="highlight-center-desc">
-                  A dedicated Roacs engineering practice helping high-growth
-                  organizations combine enterprise reliability with the speed and
-                  agility modern digital platforms demand.
+                  Our dedicated AI engineering practice helps organizations
+                  design, deploy, and govern custom LLMs, intelligent agents,
+                  and scalable cloud platforms.
                 </p>
               </div>
             </Link>

@@ -52,7 +52,7 @@ export function HomeCTACurtain() {
             margin: "0 0 1rem",
           }}
         >
-          Innovate, Scale, and Succeed With Our IT Expertise
+          Ready to Bring Applied AI Into Your Business?
         </h2>
 
         <p
@@ -64,8 +64,8 @@ export function HomeCTACurtain() {
             maxWidth: "680px",
           }}
         >
-          From custom software development to digital transformation, we provide
-          solutions tailored to your business needs.
+          Partner with our engineering team to automate workflows, modernize
+          your stack, and ship dependable software.
         </p>
 
         <Link

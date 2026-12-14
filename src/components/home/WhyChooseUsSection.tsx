@@ -15,12 +15,12 @@ const AOS_EASE = [0.25, 0.46, 0.45, 0.94] as const;
 const CARDS = [
   {
     num: "01",
-    title: "Mobile Technology",
+    title: "Intelligent AI Solutions",
     description:
-      "Native and cross-platform iOS & Android applications built for offline resilience, biometric security, and fluid user experiences.",
-    href: "/services/mobile-development",
-    image: "/images/industries/ind-healthcare.jpg",
-    icon: Smartphone,
+      "Domain-specific LLM & RAG systems, intelligent workflows, and zero-downtime cloud infrastructure hardened for enterprise.",
+    href: "/services/ai-solutions",
+    image: "/images/industries/ind-ai.jpg",
+    icon: BrainCircuit,
   },
   {
     num: "02",
@@ -33,12 +33,12 @@ const CARDS = [
   },
   {
     num: "03",
-    title: "Intelligent AI Solutions",
+    title: "Mobile Technology",
     description:
-      "Domain-specific LLM & RAG systems, intelligent workflows, and zero-downtime cloud infrastructure hardened for enterprise.",
-    href: "/services/ai-solutions",
-    image: "/images/industries/ind-ai.jpg",
-    icon: BrainCircuit,
+      "Native and cross-platform iOS & Android applications built for offline resilience, biometric security, and fluid user experiences.",
+    href: "/services/mobile-development",
+    image: "/images/industries/ind-healthcare.jpg",
+    icon: Smartphone,
   },
   {
     num: "04",

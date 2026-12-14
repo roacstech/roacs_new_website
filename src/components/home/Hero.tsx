@@ -5,10 +5,11 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Pause, Play } from "lucide-react";
 
 const HERO_STATEMENTS = [
-  "We Build Scalable Software",
-  "Engineering Tomorrow, Today",
-  "Resilient Cloud & AI Systems",
-  "Navigate Your Digital Next",
+  "AI-Powered Enterprise Systems",
+  "Building Autonomous AI Agents",
+  "Scalable AI & Cloud Platforms",
+  "Next-Gen AI Engineering",
+  "Architecting the AI Enterprise",
 ];
 
 const TRANSITION_EASE = [0.22, 1, 0.36, 1] as const;

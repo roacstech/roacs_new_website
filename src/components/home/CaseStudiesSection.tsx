@@ -117,7 +117,7 @@ export function CaseStudiesSection() {
                 textAlign: "left",
               }}
             >
-              Design that moves the numbers.
+              Software that delivers real outcomes.
             </h2>
           </div>
 
