@@ -136,19 +136,33 @@ export default async function ProductDetailPage({
         }
         .prod-companion-card {
           background-color: #FFFFFF;
-          border-radius: 12px;
-          padding: 1.25rem 1.35rem;
+          border-radius: 14px;
           border: 1px solid #E2E8F0;
+          overflow: hidden;
           text-decoration: none;
           display: flex;
-          align-items: flex-start;
-          gap: 0.85rem;
-          transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+          flex-direction: column;
+          box-shadow: 0 8px 24px -12px rgba(16, 29, 53, 0.08);
+          transition: border-color 0.24s ease, transform 0.24s ease, box-shadow 0.24s ease;
         }
         .prod-companion-card:hover {
           border-color: #ED1918;
-          transform: translateY(-2px);
-          box-shadow: 0 12px 26px -12px rgba(16, 29, 53, 0.12);
+          transform: translateY(-4px);
+          box-shadow: 0 20px 38px -14px rgba(16, 29, 53, 0.16);
+        }
+        .prod-companion-media img {
+          transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .prod-companion-card:hover .prod-companion-media img {
+          transform: scale(1.06);
+        }
+        .prod-companion-cta {
+          color: #101D35;
+          transition: color 0.2s ease, transform 0.2s ease;
+        }
+        .prod-companion-card:hover .prod-companion-cta {
+          color: #ED1918;
+          transform: translateX(3px);
         }
       `}</style>
 
@@ -815,8 +829,8 @@ export default async function ProductDetailPage({
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
-                gap: "1.25rem",
+                gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+                gap: "1.5rem",
               }}
             >
               {otherProducts.map((other) => (
@@ -825,38 +839,98 @@ export default async function ProductDetailPage({
                   href={other.href}
                   className="prod-companion-card"
                 >
+                  {/* Visual Cover Frame */}
                   <div
+                    className="prod-companion-media"
                     style={{
-                      width: "36px",
-                      height: "36px",
-                      borderRadius: "8px",
-                      backgroundColor: "rgba(237, 25, 24, 0.08)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      flexShrink: 0,
+                      position: "relative",
+                      width: "100%",
+                      height: "185px",
+                      overflow: "hidden",
+                      backgroundColor: "#0B1424",
                     }}
                   >
-                    <ProductIcon name={other.icon} size={18} color="#ED1918" />
+                    <Image
+                      src={other.heroImage}
+                      alt={other.shortName}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      style={{ objectFit: "cover", objectPosition: "center center" }}
+                    />
+                    <div
+                      style={{
+                        position: "absolute",
+                        inset: 0,
+                        background:
+                          "linear-gradient(180deg, rgba(11, 20, 36, 0.12) 0%, rgba(11, 20, 36, 0.62) 100%)",
+                      }}
+                    />
+                    <div
+                      style={{
+                        position: "absolute",
+                        top: "0.9rem",
+                        left: "0.9rem",
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: "0.4rem",
+                        padding: "0.3rem 0.7rem",
+                        borderRadius: "9999px",
+                        backgroundColor: "rgba(11, 20, 36, 0.78)",
+                        backdropFilter: "blur(8px)",
+                        border: "1px solid rgba(255, 255, 255, 0.18)",
+                        color: "#FFFFFF",
+                        fontSize: "0.72rem",
+                        fontWeight: 600,
+                        letterSpacing: "0.03em",
+                      }}
+                    >
+                      <ProductIcon name={other.icon} size={13} color="#ED1918" />
+                      <span>{other.badge}</span>
+                    </div>
                   </div>
-                  <div>
+
+                  {/* Card Body */}
+                  <div
+                    style={{
+                      padding: "1.35rem 1.45rem 1.5rem",
+                      display: "flex",
+                      flexDirection: "column",
+                      flexGrow: 1,
+                    }}
+                  >
                     <div
                       style={{
                         fontWeight: 700,
                         color: "#101D35",
-                        fontSize: "0.98rem",
+                        fontSize: "1.08rem",
+                        marginBottom: "0.4rem",
                       }}
                     >
                       {other.shortName}
                     </div>
                     <div
                       style={{
-                        fontSize: "0.83rem",
-                        color: "#64748B",
-                        marginTop: "0.2rem",
+                        fontSize: "0.88rem",
+                        color: "#475569",
+                        lineHeight: 1.55,
+                        marginBottom: "1.2rem",
+                        flexGrow: 1,
                       }}
                     >
                       {other.tagline}
+                    </div>
+                    <div
+                      className="prod-companion-cta"
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: "0.4rem",
+                        fontSize: "0.84rem",
+                        fontWeight: 700,
+                      }}
+                    >
+                      <span>Explore Platform</span>
+                      <ArrowRight size={14} />
                     </div>
                   </div>
                 </Link>
