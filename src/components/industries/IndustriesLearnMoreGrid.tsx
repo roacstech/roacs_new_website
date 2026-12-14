@@ -40,15 +40,12 @@ export function IndustriesLearnMoreGrid() {
         {/* 3-Column Photo + Overlapping White Title Card Grid */}
         <div className="learn-more-industry-grid">
           {industriesData.map((ind) => (
-            <button
+            <Link
               key={ind.id}
-              type="button"
-              onClick={() => setSelectedIndustry(ind)}
+              href={`/industries/${ind.id}`}
               className="industry-overlap-card"
               style={{
-                background: "transparent",
-                border: "none",
-                padding: 0,
+                textDecoration: "none",
                 textAlign: "left",
                 cursor: "pointer",
                 display: "flex",
@@ -109,7 +106,7 @@ export function IndustriesLearnMoreGrid() {
                   {ind.name}
                 </h3>
               </div>
-            </button>
+            </Link>
           ))}
         </div>
       </Container>
