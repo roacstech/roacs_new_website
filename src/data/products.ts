@@ -231,7 +231,7 @@ export const productsData: ProductItem[] = [
     heroHeadline: "REVOLUTIONIZE ENTERPRISE MATERIAL MANAGEMENT",
     heroSubtitle:
       "Optimize global supply chains, track industrial materials, and scale manufacturing operations with real-time bin-level visibility.",
-    heroImage: "/images/products/material-management-o2.1.jpg",
+    heroImage: "/images/material/quarry-conveyor-hero-bg.jpg",
     accentColor: "#ED1918",
     metrics: [
       { label: "Inventory Accuracy", value: "99.4%", detail: "Bin-level RFID & barcode parity" },
