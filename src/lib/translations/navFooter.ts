@@ -57,6 +57,10 @@ export const NAV_FOOTER_TRANSLATIONS: Record<Locale, NavFooterTranslations> = {
         label: "Global Logistics",
         desc: "Fleet tracking & supply chain automation",
       },
+      "E-Governance & Public Sector": {
+        label: "E-Governance & Public Sector",
+        desc: "Citizen portals, digital identity & regulatory workflows",
+      },
       "Prefab & Smart Housing": {
         label: "Prefab & Smart Housing",
         desc: "Modular construction & digital configurators",
@@ -136,6 +140,10 @@ export const NAV_FOOTER_TRANSLATIONS: Record<Locale, NavFooterTranslations> = {
       "Global Logistics": {
         label: "Logistique Mondiale",
         desc: "Suivi de flotte et automatisation supply chain",
+      },
+      "E-Governance & Public Sector": {
+        label: "E-Gouvernance & Secteur Public",
+        desc: "Portails citoyens, identité numérique et conformité",
       },
       "Prefab & Smart Housing": {
         label: "Habitat Préfabriqué & Intelligent",
@@ -223,6 +231,10 @@ export const NAV_FOOTER_TRANSLATIONS: Record<Locale, NavFooterTranslations> = {
         label: "Logística Global",
         desc: "Seguimiento de flotas y automatización logística",
       },
+      "E-Governance & Public Sector": {
+        label: "E-Gobernanza y Sector Público",
+        desc: "Portales ciudadanos, identidad digital y flujos regulatorios",
+      },
       "Prefab & Smart Housing": {
         label: "Vivienda Prefabricada e Inteligente",
         desc: "Construcción modular y configuradores digitales",
@@ -306,6 +318,10 @@ export const NAV_FOOTER_TRANSLATIONS: Record<Locale, NavFooterTranslations> = {
       "Global Logistics": {
         label: "اللوجستيات العالمية",
         desc: "تتبع الأساطيل وأتمتة سلاسل الإمداد",
+      },
+      "E-Governance & Public Sector": {
+        label: "الحوكمة الإلكترونية والقطاع العام",
+        desc: "بوابات المواطنين والهوية الرقمية والامتثال التنظيمي",
       },
       "Prefab & Smart Housing": {
         label: "الإسكان الذكي والمسبق الصنع",

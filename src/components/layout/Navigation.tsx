@@ -79,6 +79,7 @@ const INDUSTRY_MEGA_COLUMNS = [
       { label: "FinTech & Banking", desc: "Secure payment rails & compliance systems", href: "/industries" },
       { label: "eCommerce & Retail", desc: "High-volume storefronts & omnichannel ERP", href: "/industries" },
       { label: "Global Logistics", desc: "Fleet tracking & supply chain automation", href: "/industries" },
+      { label: "E-Governance & Public Sector", desc: "Citizen portals, digital identity & regulatory workflows", href: "/industries" },
     ],
   },
   {
