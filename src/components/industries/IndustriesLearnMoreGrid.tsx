@@ -205,7 +205,7 @@ export function IndustriesLearnMoreGrid() {
                   fontWeight: 700,
                   textTransform: "uppercase",
                   letterSpacing: "0.06em",
-                  color: "#9E1232",
+                  color: "#A81010",
                   marginBottom: "0.65rem",
                 }}
               >
@@ -232,7 +232,7 @@ export function IndustriesLearnMoreGrid() {
                       fontWeight: 500,
                     }}
                   >
-                    <CheckCircle2 size={16} color="#9E1232" />
+                    <CheckCircle2 size={16} color="#A81010" />
                     <span>{area}</span>
                   </li>
                 ))}

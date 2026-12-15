@@ -84,13 +84,13 @@ export function LanguageSwitcher({ isLightText = false }: LanguageSwitcherProps)
           aria-label="Languages"
           style={{
             position: "absolute",
-            top: "calc(100% + 8px)",
+            top: "calc(100% + 6px)",
             insetInlineEnd: 0,
-            minWidth: "165px",
+            minWidth: "100%",
             backgroundColor: "#FFFFFF",
             border: "1px solid rgba(16, 29, 53, 0.14)",
             boxShadow: "0 16px 36px -12px rgba(16, 29, 53, 0.22)",
-            padding: "0.35rem",
+            padding: "0.25rem",
             zIndex: 100010,
           }}
         >
@@ -102,40 +102,25 @@ export function LanguageSwitcher({ isLightText = false }: LanguageSwitcherProps)
                 type="button"
                 role="option"
                 aria-selected={active}
-                dir={option.dir}
                 onClick={() => handleSelect(option.code)}
                 style={{
                   width: "100%",
                   display: "flex",
                   alignItems: "center",
-                  justifyContent: "space-between",
-                  gap: "0.75rem",
-                  padding: "0.55rem 0.7rem",
+                  justifyContent: "center",
+                  padding: "0.5rem 0.7rem",
                   backgroundColor: active ? "#F6F5F1" : "transparent",
-                  color: "#101D35",
+                  color: active ? "#A81010" : "#101D35",
                   border: "none",
                   cursor: "pointer",
-                  fontSize: "0.875rem",
+                  fontSize: "0.8rem",
                   fontWeight: active ? 700 : 500,
-                  textAlign: "start",
-                  transition: "background-color 0.15s ease",
+                  letterSpacing: "0.08em",
+                  textAlign: "center",
+                  transition: "background-color 0.15s ease, color 0.15s ease",
                 }}
               >
-                <span style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
-                  <span
-                    style={{
-                      fontSize: "0.7rem",
-                      fontWeight: 700,
-                      letterSpacing: "0.06em",
-                      color: active ? "#c8a27a" : "#64748B",
-                      minWidth: "20px",
-                    }}
-                  >
-                    {option.shortLabel}
-                  </span>
-                  <span>{option.nativeName}</span>
-                </span>
-                {active && <Check size={14} color="#c8a27a" strokeWidth={2.5} />}
+                <span>{option.shortLabel}</span>
               </button>
             );
           })}

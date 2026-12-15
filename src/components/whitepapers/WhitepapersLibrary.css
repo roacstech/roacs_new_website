@@ -1,0 +1,386 @@
+.wpl-page {
+  background-color: #f6f5f1;
+  color: #0b1528;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+.wpl-wrap {
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 0 clamp(1.5rem, 4vw, 3.5rem);
+}
+
+/* ---------- SPLIT HERO WITH 3D WIREFRAME CANVAS ---------- */
+.wpl-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 2rem clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  padding: clamp(3rem, 6vw, 4.75rem) 0 clamp(2.5rem, 4.5vw, 3.5rem);
+  border-bottom: 1px solid rgba(11, 21, 40, 0.14);
+}
+
+.wpl-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #a81010;
+  margin: 0 0 1rem;
+}
+
+.wpl-title {
+  font-family: var(--font-display), "Space Grotesk", system-ui, sans-serif;
+  font-size: clamp(2.45rem, 4.8vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  color: #0b1528;
+  margin: 0 0 1.25rem;
+}
+
+.wpl-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-right: 0.22em;
+}
+
+.wpl-word {
+  display: inline-block;
+  will-change: transform;
+}
+
+.wpl-sub {
+  font-size: clamp(0.98rem, 1.2vw, 1.1rem);
+  line-height: 1.64;
+  color: #475569;
+  max-width: 50ch;
+  margin: 0 0 1.75rem;
+}
+
+.wpl-hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.75rem 2.5rem;
+}
+
+.wpl-stat-val {
+  font-family: var(--font-display), "Space Grotesk", system-ui, sans-serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #0b1528;
+  margin: 0 0 0.28rem;
+}
+
+.wpl-stat-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin: 0;
+}
+
+.wpl-canvas-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: transparent;
+}
+
+.wpl-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ---------- FILTER TOOLBAR ---------- */
+.wpl-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  padding: 1.75rem 0 2.25rem;
+}
+
+.wpl-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.wpl-tab {
+  position: relative;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0.52rem 1rem;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.wpl-tab.is-active {
+  color: #ffffff;
+}
+
+.wpl-tab-pill {
+  position: absolute;
+  inset: 0;
+  background: #0b1528;
+  z-index: 0;
+}
+
+.wpl-tab-text {
+  position: relative;
+  z-index: 1;
+}
+
+.wpl-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #a81010;
+  margin: 0;
+}
+
+/* ---------- MONOGRAPH BOUND REPORT SHELF ---------- */
+.wpl-shelf {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.75rem, 3vw, 2.5rem);
+  padding-bottom: clamp(4.5rem, 8vw, 7rem);
+}
+
+.wpl-monograph {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(180px, 0.72fr) minmax(0, 1.28fr);
+  background: #ffffff;
+  border: 1px solid rgba(11, 21, 40, 0.12);
+  border-radius: 0;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease;
+}
+
+.wpl-monograph:hover {
+  border-color: #a81010;
+  transform: translateY(-4px);
+  box-shadow: 0 24px 50px -26px rgba(11, 21, 40, 0.28);
+}
+
+/* Left Architectural Bound Cover */
+.wpl-cover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem;
+  min-height: 310px;
+  overflow: hidden;
+}
+
+.wpl-cover.is-navy {
+  background: #0b1528;
+  color: #f6f5f1;
+}
+
+.wpl-cover.is-paper {
+  background: #ebe7de;
+  color: #0b1528;
+  border-right: 1px solid rgba(11, 21, 40, 0.1);
+}
+
+.wpl-cover.is-crimson {
+  background: #a81010;
+  color: #ffffff;
+}
+
+.wpl-cover.is-slate {
+  background: #1e293b;
+  color: #f6f5f1;
+}
+
+.wpl-cover-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.14;
+  background-image:
+    linear-gradient(currentColor 1px, transparent 1px),
+    linear-gradient(90deg, currentColor 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wpl-monograph:hover .wpl-cover-pattern {
+  transform: scale(1.08);
+}
+
+.wpl-cover-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-display), "Space Grotesk", system-ui, sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.wpl-cover-code {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display), "Space Grotesk", system-ui, sans-serif;
+  font-size: clamp(2.1rem, 3vw, 2.85rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  margin-top: auto;
+}
+
+.wpl-cover-ed {
+  position: relative;
+  z-index: 1;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.75;
+  margin-top: 0.5rem;
+}
+
+/* Right Content Details */
+.wpl-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.5rem, 2.5vw, 2rem);
+}
+
+.wpl-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.7rem;
+}
+
+.wpl-cat {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #a81010;
+}
+
+.wpl-pages {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.wpl-card-title {
+  font-family: var(--font-display), "Space Grotesk", system-ui, sans-serif;
+  font-size: clamp(1.22rem, 1.65vw, 1.48rem);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  color: #0b1528;
+  margin: 0 0 0.65rem;
+  transition: color 0.22s ease;
+}
+
+.wpl-monograph:hover .wpl-card-title {
+  color: #a81010;
+}
+
+.wpl-abstract {
+  font-size: 0.88rem;
+  line-height: 1.58;
+  color: #475569;
+  margin: 0 0 1.25rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.wpl-foot {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(11, 21, 40, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.wpl-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0b1528;
+  transition: color 0.2s ease, gap 0.25s ease;
+}
+
+.wpl-monograph:hover .wpl-cta {
+  color: #a81010;
+  gap: 0.72rem;
+}
+
+.wpl-pdf-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+@media (max-width: 1080px) {
+  .wpl-shelf {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .wpl-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .wpl-canvas-box {
+    max-width: 420px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .wpl-monograph {
+    grid-template-columns: 1fr;
+  }
+
+  .wpl-cover {
+    min-height: 170px;
+  }
+}

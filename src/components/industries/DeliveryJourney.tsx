@@ -18,7 +18,7 @@ const CARD_THEMES = [
     icon: Search,
   },
   {
-    bg: "#E8531E",
+    bg: "#A81010",
     fg: "#FFFFFF",
     muted: "rgba(255, 255, 255, 0.9)",
     border: "rgba(255, 255, 255, 0.24)",

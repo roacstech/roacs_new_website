@@ -127,12 +127,12 @@ const RESOURCE_COLUMNS = [
     items: [
       {
         label: "Smart Modular Housing Platform",
-        desc: "Digital commerce, specs & interactive configurator.",
+        desc: "Modular commerce, specs & interactive configurator.",
         href: "/projects/cazanoo-prefab-smart-housing",
       },
       {
-        label: "Clinical Posture Analytics AI",
-        desc: "Real-time alignment & biomechanical health metrics.",
+        label: "Clinical Posture Analytics",
+        desc: "Alignment charts & encrypted clinician reporting.",
         href: "/projects/clinical-posture-analytics-healthtech",
       },
     ],
@@ -144,14 +144,14 @@ const RESOURCE_COLUMNS = [
     icon: FileText,
     items: [
       {
-        label: "Why Custom Web Apps Win in 2026",
-        desc: "Tailored workflows vs. off-the-shelf limits.",
+        label: "Custom Web Apps in 2026",
+        desc: "Tailored workflows, speed & long-term scalability.",
         href: "/insights/why-your-business-needs-a-custom-web-application-in-2026",
       },
       {
-        label: "Cloud Performance & Cost Control",
-        desc: "How resilient cloud ops cut latency by 60%.",
-        href: "/insights/how-cloud-deployment-improves-business-performance",
+        label: "Practical AI & LLM Integration",
+        desc: "Connecting LLMs to existing databases & APIs.",
+        href: "/insights/top-7-benefits-of-using-react-and-nodejs-for-scalable-apps",
       },
     ],
     ctaLabel: "View All Insights",
@@ -162,18 +162,18 @@ const RESOURCE_COLUMNS = [
     icon: Download,
     items: [
       {
-        label: "DevOps & CI/CD Delivery Blueprint",
-        desc: "Accelerating safe, automated software releases.",
-        href: "/insights/devops-and-cicd-speeding-up-your-software-delivery",
+        label: "Enterprise RAG Reference Architecture",
+        desc: "Hybrid retrieval, RBAC & private LLM deployment.",
+        href: "/whitepapers/enterprise-rag-private-llm-architecture",
       },
       {
-        label: "Avoiding Common IT Project Pitfalls",
-        desc: "Architecture & scope practices that prevent delays.",
-        href: "/insights/common-mistakes-businesses-make-in-it-projects",
+        label: "Zero-Downtime Legacy Modernization",
+        desc: "Strangler-fig roadmap, risk controls & cost model.",
+        href: "/whitepapers/legacy-modernization-zero-downtime-blueprint",
       },
     ],
     ctaLabel: "View All Whitepapers",
-    ctaHref: "/insights",
+    ctaHref: "/whitepapers",
   },
 ];
 
@@ -716,8 +716,18 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
                                     size={16}
                                     style={{ color: "#A81010", marginTop: "0.2rem", flexShrink: 0 }}
                                   />
-                                  <div>
-                                    <div style={{ fontSize: "0.9rem", fontWeight: 600, color: "#101D35", lineHeight: 1.35 }}>
+                                  <div style={{ minWidth: 0 }}>
+                                    <div
+                                      style={{
+                                        fontSize: "0.9rem",
+                                        fontWeight: 600,
+                                        color: "#101D35",
+                                        lineHeight: 1.35,
+                                        whiteSpace: "nowrap",
+                                        overflow: "hidden",
+                                        textOverflow: "ellipsis",
+                                      }}
+                                    >
                                       {item.label}
                                     </div>
                                     <div style={{ fontSize: "0.78rem", color: "#64748B", marginTop: "0.2rem", lineHeight: 1.45 }}>

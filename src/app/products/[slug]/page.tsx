@@ -197,7 +197,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                   style={{
                     fontSize: "clamp(1.75rem, 3vw, 2.25rem)",
                     fontWeight: 800,
-                    color: "#9E1232",
+                    color: "#A81010",
                     lineHeight: 1.1,
                     marginBottom: "0.35rem",
                   }}
@@ -237,7 +237,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                   padding: "2rem",
                   border: "1px solid rgba(16, 29, 53, 0.08)",
                   boxShadow: "0 12px 30px -12px rgba(16, 29, 53, 0.08)",
-                  borderTop: "3px solid #9E1232",
+                  borderTop: "3px solid #A81010",
                 }}
               >
                 <div
@@ -252,7 +252,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                     style={{
                       fontSize: "0.78rem",
                       fontWeight: 700,
-                      color: "#9E1232",
+                      color: "#A81010",
                       letterSpacing: "0.06em",
                       textTransform: "uppercase",
                     }}
@@ -301,7 +301,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                         color: "#334155",
                       }}
                     >
-                      <CheckCircle2 size={13} style={{ color: "#9E1232" }} />
+                      <CheckCircle2 size={13} style={{ color: "#A81010" }} />
                       {item}
                     </span>
                   ))}
@@ -328,7 +328,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", marginBottom: "1rem" }}>
-                <ShieldCheck size={20} style={{ color: "#9E1232" }} />
+                <ShieldCheck size={20} style={{ color: "#A81010" }} />
                 <h3 style={{ fontSize: "1.1rem", fontWeight: 700, color: "#101D35", margin: 0 }}>
                   Enterprise Impact
                 </h3>
@@ -346,7 +346,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                       lineHeight: 1.5,
                     }}
                   >
-                    <CheckCircle2 size={16} style={{ color: "#9E1232", flexShrink: 0, marginTop: "3px" }} />
+                    <CheckCircle2 size={16} style={{ color: "#A81010", flexShrink: 0, marginTop: "3px" }} />
                     <span>{benefit}</span>
                   </li>
                 ))}
@@ -362,7 +362,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", marginBottom: "1rem" }}>
-                <Cpu size={20} style={{ color: "#9E1232" }} />
+                <Cpu size={20} style={{ color: "#A81010" }} />
                 <h3 style={{ fontSize: "1.1rem", fontWeight: 700, color: "#101D35", margin: 0 }}>
                   Native Integrations
                 </h3>
@@ -405,7 +405,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                       padding: "0.35rem 0.75rem",
                       borderRadius: "9999px",
                       border: "1px solid rgba(158, 18, 50, 0.25)",
-                      color: "#9E1232",
+                      color: "#A81010",
                       fontSize: "0.82rem",
                       fontWeight: 600,
                     }}
@@ -440,7 +440,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                   gap: "0.4rem",
                   fontSize: "0.9rem",
                   fontWeight: 600,
-                  color: "#9E1232",
+                  color: "#A81010",
                   textDecoration: "none",
                 }}
               >
@@ -483,7 +483,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                       flexShrink: 0,
                     }}
                   >
-                    <ProductIcon name={other.icon} size={18} color="#9E1232" />
+                    <ProductIcon name={other.icon} size={18} color="#A81010" />
                   </div>
                   <div>
                     <div style={{ fontWeight: 700, color: "#101D35", fontSize: "0.98rem" }}>

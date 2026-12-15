@@ -1,4 +1,4 @@
-﻿export type ProductIconName =
+export type ProductIconName =
   | "boxes"
   | "calendar-check"
   | "wrench"
@@ -110,7 +110,7 @@ export const productsData: ProductItem[] = [
     heroSubtitle:
       "Detect missing hard hats, vests, gloves, and restricted-zone entries automatically across live camera streams with instant supervisor alerts.",
     heroImage: "/images/industries/ind-manufacturing-v2.jpg",
-    accentColor: "#9E1232",
+    accentColor: "#A81010",
     metrics: [
       { label: "Detection Accuracy", value: "99.1%", detail: "Multi-class helmet, vest & gear inference" },
       { label: "PPE Violations", value: "-74%", detail: "Real-time gate & floor compliance nudges" },
@@ -171,7 +171,7 @@ export const productsData: ProductItem[] = [
     heroSubtitle:
       "Transform every yoga practice and rehabilitation session with real-time skeletal alignment feedback, joint-angle telemetry, and guided recovery flows.",
     heroImage: "/images/projects/accupose-banner.jpg",
-    accentColor: "#9E1232",
+    accentColor: "#A81010",
     metrics: [
       { label: "Pose Alignment Accuracy", value: "98.2%", detail: "33-point skeletal landmark tracking" },
       { label: "Assessment Speed", value: "45% Faster", detail: "Automated biomechanical session reports" },
@@ -293,7 +293,7 @@ export const productsData: ProductItem[] = [
     heroSubtitle:
       "Automate employee leave requests, multi-tier manager approvals, accrual balances, and regional holiday calendars across your organization.",
     heroImage: "/images/solutions/platforms-pro.png",
-    accentColor: "#9E1232",
+    accentColor: "#A81010",
     metrics: [
       { label: "Approval Turnaround", value: "< 2 Hrs", detail: "Instant mobile, web & email sign-offs" },
       { label: "Policy Compliance", value: "100%", detail: "Automated accruals & carry-forward rules" },
