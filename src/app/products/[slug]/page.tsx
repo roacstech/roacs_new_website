@@ -164,13 +164,28 @@ export default async function ProductDetailPage({
           color: #ED1918;
           transform: translateX(3px);
         }
+        .prod-hero-media {
+          position: absolute;
+          top: 0;
+          right: 0;
+          bottom: 0;
+          left: 0;
+          z-index: 0;
+          pointer-events: none;
+          overflow: hidden;
+        }
+        @media (min-width: 768px) {
+          .prod-hero-media {
+            left: 38%;
+          }
+        }
         .prod-hero-scrim {
           position: absolute;
           inset: 0;
           background: linear-gradient(
             180deg,
-            rgba(243, 245, 247, 0.92) 0%,
-            rgba(243, 245, 247, 0.86) 65%,
+            rgba(243, 245, 247, 0.94) 0%,
+            rgba(243, 245, 247, 0.88) 65%,
             rgba(243, 245, 247, 0.72) 100%
           );
         }
@@ -179,25 +194,121 @@ export default async function ProductDetailPage({
             background: linear-gradient(
               90deg,
               #F3F5F7 0%,
-              #F3F5F7 34%,
-              rgba(243, 245, 247, 0.92) 45%,
-              rgba(243, 245, 247, 0.42) 56%,
-              rgba(243, 245, 247, 0) 68%
+              rgba(243, 245, 247, 0.86) 14%,
+              rgba(243, 245, 247, 0.25) 28%,
+              rgba(243, 245, 247, 0) 40%
             );
           }
         }
       `}</style>
 
-      {/* Top Breadcrumb Bar (Fixed Navbar Clearance) */}
-      <div
+      {/* Full-Section Editorial Hero with Right HD Visual & Concentric Radial Arcs */}
+      <section
         style={{
-          backgroundColor: "#FFFFFF",
+          position: "relative",
+          backgroundColor: "#F3F5F7",
           borderBottom: "1px solid #E2E8F0",
-          paddingTop: "calc(76px + 0.85rem)",
-          paddingBottom: "0.85rem",
+          overflow: "hidden",
+          minHeight: "100vh",
+          display: "flex",
+          flexDirection: "column",
+          paddingTop: "calc(76px + 1.5rem)",
+          paddingBottom: "clamp(3.5rem, 6vh, 5rem)",
         }}
       >
-        <Container wide>
+        {/* Right-Panel HD Photography + Exact Background-Matched Concentric Rings */}
+        <div className="prod-hero-media" aria-hidden="true">
+          <Image
+            src={product.heroImage}
+            alt={product.name}
+            fill
+            priority
+            unoptimized
+            quality={100}
+            sizes="(max-width: 768px) 100vw, 62vw"
+            style={{
+              objectFit: "cover",
+              objectPosition: "center center",
+            }}
+          />
+          {/* Short Left Edge Feather Merging Into #F3F5F7 Without Washing Out Photo */}
+          <div className="prod-hero-scrim" />
+
+          {/* Concentric Architectural Radial Arcs */}
+          <svg
+            viewBox="0 0 920 760"
+            preserveAspectRatio="xMidYMid slice"
+            style={{
+              position: "absolute",
+              inset: 0,
+              width: "100%",
+              height: "100%",
+              pointerEvents: "none",
+            }}
+          >
+            {/* Outer sweeping concentric arc */}
+            <circle
+              cx="560"
+              cy="380"
+              r="490"
+              fill="none"
+              stroke="#F3F5F7"
+              strokeWidth="66"
+              strokeOpacity="0.96"
+              strokeDasharray="620 260 340 200"
+              transform="rotate(148 560 380)"
+            />
+            {/* Mid-outer ring */}
+            <circle
+              cx="560"
+              cy="380"
+              r="360"
+              fill="none"
+              stroke="#F3F5F7"
+              strokeWidth="48"
+              strokeOpacity="0.92"
+              strokeDasharray="490 210 310 175"
+              transform="rotate(205 560 380)"
+            />
+            {/* Mid-inner ring */}
+            <circle
+              cx="560"
+              cy="380"
+              r="245"
+              fill="none"
+              stroke="#F3F5F7"
+              strokeWidth="32"
+              strokeOpacity="0.9"
+              strokeDasharray="340 165 225 140"
+              transform="rotate(32 560 380)"
+            />
+            {/* Inner portal ring */}
+            <circle
+              cx="560"
+              cy="380"
+              r="145"
+              fill="none"
+              stroke="#F3F5F7"
+              strokeWidth="26"
+              strokeOpacity="0.94"
+              strokeDasharray="210 95 140 105"
+              transform="rotate(-42 560 380)"
+            />
+          </svg>
+        </div>
+
+        <Container
+          wide
+          style={{
+            position: "relative",
+            zIndex: 2,
+            flex: 1,
+            display: "flex",
+            flexDirection: "column",
+            width: "100%",
+          }}
+        >
+          {/* Integrated Top Breadcrumb Inside Full Section */}
           <nav
             aria-label="Breadcrumb"
             style={{
@@ -222,113 +333,13 @@ export default async function ProductDetailPage({
               {product.shortName}
             </span>
           </nav>
-        </Container>
-      </div>
 
-      {/* Editorial Atmospheric Split Banner Hero */}
-      <section
-        style={{
-          position: "relative",
-          backgroundColor: "#F3F5F7",
-          borderBottom: "1px solid #E2E8F0",
-          overflow: "hidden",
-          minHeight: "clamp(310px, 42vh, 420px)",
-          display: "flex",
-          alignItems: "center",
-        }}
-      >
-        {/* Right-Weighted Architectural Photo Layer */}
-        <div
-          aria-hidden="true"
-          style={{
-            position: "absolute",
-            inset: 0,
-            zIndex: 0,
-            pointerEvents: "none",
-          }}
-        >
-          <Image
-            src={product.heroImage}
-            alt={product.name}
-            fill
-            priority
-            sizes="100vw"
-            style={{
-              objectFit: "cover",
-              objectPosition: "right center",
-            }}
-          />
-          {/* Crisp Left-to-Right Legibility Fade Leaving Right Visual Sharp */}
-          <div className="prod-hero-scrim" />
-
-          {/* Concentric Architectural Radial Arcs */}
-          <svg
-            viewBox="0 0 1440 440"
-            preserveAspectRatio="xMaxYMid slice"
-            style={{
-              position: "absolute",
-              inset: 0,
-              width: "100%",
-              height: "100%",
-              pointerEvents: "none",
-            }}
-          >
-            {/* Outer sweeping concentric arc */}
-            <circle
-              cx="1090"
-              cy="225"
-              r="390"
-              fill="none"
-              stroke="#F3F5F7"
-              strokeWidth="66"
-              strokeOpacity="0.9"
-              strokeDasharray="490 145 250 155 180 120"
-              transform="rotate(148 1090 225)"
-            />
-            {/* Mid-outer ring */}
-            <circle
-              cx="1090"
-              cy="225"
-              r="282"
-              fill="none"
-              stroke="#F3F5F7"
-              strokeWidth="44"
-              strokeOpacity="0.82"
-              strokeDasharray="365 145 215 125 145 95"
-              transform="rotate(205 1090 225)"
-            />
-            {/* Mid-inner ring */}
-            <circle
-              cx="1090"
-              cy="225"
-              r="186"
-              fill="none"
-              stroke="#F3F5F7"
-              strokeWidth="26"
-              strokeOpacity="0.78"
-              strokeDasharray="245 115 175 135"
-              transform="rotate(32 1090 225)"
-            />
-            {/* Inner portal ring */}
-            <circle
-              cx="1090"
-              cy="225"
-              r="112"
-              fill="none"
-              stroke="#F3F5F7"
-              strokeWidth="22"
-              strokeOpacity="0.84"
-              strokeDasharray="175 75 110 85"
-              transform="rotate(-42 1090 225)"
-            />
-          </svg>
-        </div>
-
-        <Container wide style={{ position: "relative", zIndex: 2 }}>
+          {/* Left Column Content Centered Vertically in Full Section */}
           <div
             style={{
-              maxWidth: "660px",
-              padding: "clamp(2.5rem, 5vw, 3.75rem) 0",
+              maxWidth: "540px",
+              margin: "auto 0",
+              padding: "clamp(2.5rem, 5vh, 4rem) 0",
             }}
           >
             <div
@@ -338,14 +349,14 @@ export default async function ProductDetailPage({
                 gap: "0.45rem",
                 padding: "0.35rem 0.85rem",
                 borderRadius: "9999px",
-                backgroundColor: "rgba(255, 255, 255, 0.92)",
+                backgroundColor: "rgba(255, 255, 255, 0.94)",
                 border: "1px solid #E2E8F0",
                 color: "#101D35",
                 fontSize: "0.76rem",
                 fontWeight: 700,
                 letterSpacing: "0.06em",
                 textTransform: "uppercase",
-                marginBottom: "1.1rem",
+                marginBottom: "1.15rem",
               }}
             >
               <ProductIcon name={product.icon} size={14} color="#ED1918" />
@@ -355,12 +366,12 @@ export default async function ProductDetailPage({
             <h1
               style={{
                 fontFamily: '"Plus Jakarta Sans", var(--font-heading), sans-serif',
-                fontSize: "clamp(2rem, 3.8vw, 3.1rem)",
+                fontSize: "clamp(2.15rem, 3.8vw, 3.25rem)",
                 fontWeight: 700,
                 color: "#101D35",
                 lineHeight: 1.12,
                 letterSpacing: "-0.025em",
-                margin: "0 0 0.85rem",
+                margin: "0 0 1rem",
               }}
             >
               {product.name}
@@ -370,9 +381,9 @@ export default async function ProductDetailPage({
               style={{
                 fontSize: "clamp(0.98rem, 1.25vw, 1.08rem)",
                 color: "#334155",
-                lineHeight: 1.6,
-                maxWidth: "56ch",
-                margin: "0 0 1.75rem",
+                lineHeight: 1.65,
+                maxWidth: "48ch",
+                margin: "0 0 2rem",
               }}
             >
               {product.heroSubtitle}
@@ -469,6 +480,8 @@ export default async function ProductDetailPage({
                 src={product.heroImage}
                 alt={`${product.shortName} preview`}
                 fill
+                unoptimized
+                quality={100}
                 sizes="(max-width: 960px) 100vw, 48vw"
                 style={{ objectFit: "cover", objectPosition: "center center" }}
               />
@@ -931,6 +944,8 @@ export default async function ProductDetailPage({
                       src={other.heroImage}
                       alt={other.shortName}
                       fill
+                      unoptimized
+                      quality={100}
                       sizes="(max-width: 768px) 100vw, 33vw"
                       style={{ objectFit: "cover", objectPosition: "center center" }}
                     />
