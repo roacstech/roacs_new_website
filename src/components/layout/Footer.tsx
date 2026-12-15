@@ -87,7 +87,7 @@ function OfficeClock({ timeZone, now }: { timeZone: string; now: Date | null }) 
         y1="20"
         x2="20"
         y2="6.5"
-        stroke="#ED1918"
+        stroke="#A81010"
         strokeWidth="1.8"
         strokeLinecap="round"
         transform={`rotate(${minDeg} 20 20)`}
@@ -103,7 +103,7 @@ function OfficeClock({ timeZone, now }: { timeZone: string; now: Date | null }) 
         strokeLinecap="round"
         transform={`rotate(${secDeg} 20 20)`}
       />
-      <circle cx="20" cy="20" r="1.8" fill="#ED1918" />
+      <circle cx="20" cy="20" r="1.8" fill="#A81010" />
     </svg>
   );
 }
@@ -175,7 +175,7 @@ export function Footer() {
             </div>
 
             <div style={{ display: "flex", flexDirection: "column", gap: "0.45rem", fontSize: "0.86rem" }}>
-              <a href="mailto:info@roacs.com" style={{ color: "#ED1918", textDecoration: "none" }}>
+              <a href="mailto:info@roacs.com" style={{ color: "#A81010", textDecoration: "none" }}>
                 info@roacs.com
               </a>
               <a href="tel:+13202001910" style={{ color: "#18181B", textDecoration: "none", fontWeight: 500 }}>
@@ -334,8 +334,8 @@ export function Footer() {
               <div
                 style={{
                   padding: "1rem",
-                  backgroundColor: "rgba(237, 25, 24, 0.08)",
-                  border: "1px solid rgba(237, 25, 24, 0.35)",
+                  backgroundColor: "rgba(168, 16, 16, 0.08)",
+                  border: "1px solid rgba(168, 16, 16, 0.35)",
                   borderRadius: "4px",
                   fontSize: "0.875rem",
                   color: "#18181B",
@@ -396,7 +396,7 @@ export function Footer() {
                       display: "inline-flex",
                       alignItems: "center",
                       gap: "0.5rem",
-                      backgroundColor: "#ED1918",
+                      backgroundColor: "#A81010",
                       color: "#FFFFFF",
                       border: "none",
                       borderRadius: "2px",

@@ -71,7 +71,7 @@ export function PreFooterContact() {
           <div className="prefooter-contact-form-wrap">
             {submitted ? (
               <div className="prefooter-contact-success">
-                <CheckCircle2 size={28} color="#ED1918" />
+                <CheckCircle2 size={28} color="#A81010" />
                 <div>
                   <h3>Message ready in your email client</h3>
                   <p>

@@ -152,8 +152,8 @@ function SystemVisual({ stage, motion }: { stage: number; motion: boolean }) {
           <stop offset="1" stopColor="#6EE7A8" stopOpacity=".22" />
         </linearGradient>
         <radialGradient id="dp-sweep" cx="0" cy="1" r="1">
-          <stop offset="0" stopColor="#ED1918" stopOpacity=".28" />
-          <stop offset="1" stopColor="#ED1918" stopOpacity="0" />
+          <stop offset="0" stopColor="#A81010" stopOpacity=".28" />
+          <stop offset="1" stopColor="#A81010" stopOpacity="0" />
         </radialGradient>
       </defs>
 

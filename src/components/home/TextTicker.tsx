@@ -23,13 +23,13 @@ function RedStar() {
       style={{
         flexShrink: 0,
         margin: "0 1.5rem",
-        filter: "drop-shadow(0 0 8px rgba(237, 25, 24, 0.6))",
+        filter: "drop-shadow(0 0 8px rgba(168, 16, 16, 0.6))",
       }}
       aria-hidden="true"
     >
       <path
         d="M30 0L38.1027 21.8973L60 30L38.1027 38.1027L30 60L21.8973 38.1027L0 30L21.8973 21.8973L30 0Z"
-        fill="#ED1918"
+        fill="#A81010"
       />
     </svg>
   );

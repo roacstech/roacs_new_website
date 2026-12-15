@@ -111,7 +111,7 @@ export const CardSpotlight = ({
 
         // 1. Soft radial gradient glow perfectly synced with mouse (no black artifacts)
         const glow = ctx.createRadialGradient(mx, my, 0, mx, my, radius);
-        glow.addColorStop(0, `rgba(237, 25, 24, ${0.16 * masterOpacity})`);
+        glow.addColorStop(0, `rgba(168, 16, 16, ${0.16 * masterOpacity})`);
         glow.addColorStop(0.5, `rgba(37, 99, 235, ${0.08 * masterOpacity})`);
         glow.addColorStop(1, "rgba(0, 0, 0, 0)");
         ctx.fillStyle = glow;

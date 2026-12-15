@@ -250,7 +250,7 @@ export function IndustriesLearnMoreGrid() {
                     gap: "0.45rem",
                     padding: "0.68rem 1.25rem",
                     borderRadius: "6px",
-                    backgroundColor: "#ED1918",
+                    backgroundColor: "#A81010",
                     color: "#FFFFFF",
                     fontSize: "0.9rem",
                     fontWeight: 600,

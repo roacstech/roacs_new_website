@@ -123,7 +123,7 @@ export function ServicesCurtainShowcase() {
                 color: "#FFFFFF",
               }}
             >
-              Our Services<span style={{ color: "#ED1918" }}>.</span>
+              Our Services<span style={{ color: "#A81010" }}>.</span>
             </h1>
 
             <div
@@ -132,7 +132,7 @@ export function ServicesCurtainShowcase() {
                 fontWeight: 700,
                 letterSpacing: "0.1em",
                 textTransform: "uppercase",
-                color: "#ED1918",
+                color: "#A81010",
                 marginBottom: "1.25rem",
               }}
             >
@@ -188,7 +188,7 @@ export function ServicesCurtainShowcase() {
                   width: "44px",
                   height: "44px",
                   borderRadius: "9999px",
-                  backgroundColor: "#ED1918",
+                  backgroundColor: "#A81010",
                   display: "inline-flex",
                   alignItems: "center",
                   justifyContent: "center",

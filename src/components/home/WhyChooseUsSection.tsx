@@ -222,13 +222,13 @@ export function WhyChooseUsSection() {
               style={{
                 position: "relative",
                 zIndex: 1,
-                color: "#ED1918",
+                color: "#A81010",
                 marginBottom: "0.75rem",
                 display: "flex",
                 alignItems: "center",
               }}
             >
-              <Quote size={20} fill="#ED1918" />
+              <Quote size={20} fill="#A81010" />
             </div>
 
             <AnimatePresence mode="wait">
@@ -257,7 +257,7 @@ export function WhyChooseUsSection() {
                       width: "40px",
                       height: "40px",
                       borderRadius: "9999px",
-                      backgroundColor: "#ED1918",
+                      backgroundColor: "#A81010",
                       color: "#FFFFFF",
                       display: "flex",
                       alignItems: "center",
@@ -377,7 +377,7 @@ export function WhyChooseUsSection() {
                         width: "54px",
                         height: "54px",
                         borderRadius: "9999px",
-                        backgroundColor: isHovered ? "#1B3B78" : "#ED1918",
+                        backgroundColor: isHovered ? "#1B3B78" : "#A81010",
                         color: "#FFFFFF",
                         display: "flex",
                         alignItems: "center",

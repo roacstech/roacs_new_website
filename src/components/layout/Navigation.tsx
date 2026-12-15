@@ -108,14 +108,14 @@ const RESOURCE_COLUMNS = [
     icon: BookOpen,
     items: [
       {
-        label: "Top 7 Benefits of React & Node.js",
-        desc: "Architectural synergy for high-throughput apps.",
-        href: "/insights/top-7-benefits-of-using-react-and-nodejs-for-scalable-apps",
+        label: "Private Enterprise RAG Copilot",
+        desc: "Architecture, chunking & RBAC for private LLMs.",
+        href: "/blog/private-enterprise-rag-copilot-architecture",
       },
       {
-        label: "Secure Web App Best Practices",
-        desc: "Hardening auth, APIs & enterprise data flows.",
-        href: "/insights/best-practices-for-secure-web-application-development",
+        label: "Real-Time AI PPE Detection",
+        desc: "Edge latency, RTSP streams & alert pipelines.",
+        href: "/blog/real-time-ai-ppe-detection-at-the-edge",
       },
     ],
     ctaLabel: "View All Blogs",
@@ -126,14 +126,14 @@ const RESOURCE_COLUMNS = [
     icon: TrendingUp,
     items: [
       {
-        label: "Cazanoo Prefab Housing Platform",
-        desc: "End-to-end digital commerce & 3D configurator.",
+        label: "Smart Modular Housing Platform",
+        desc: "Digital commerce, specs & interactive configurator.",
         href: "/projects/cazanoo-prefab-smart-housing",
       },
       {
-        label: "Accupose Clinical Posture AI",
-        desc: "Real-time AI alignment & posture health analytics.",
-        href: "/projects/accupose-clinical-posture-healthtech",
+        label: "Clinical Posture Analytics AI",
+        desc: "Real-time alignment & biomechanical health metrics.",
+        href: "/projects/clinical-posture-analytics-healthtech",
       },
     ],
     ctaLabel: "View All Case Studies",
@@ -177,7 +177,7 @@ const RESOURCE_COLUMNS = [
   },
 ];
 
-function ColumnHeading({ title }: { title: string }) {
+function ColumnHeading({ title, accentColor = "#A81010" }: { title: string; accentColor?: string }) {
   return (
     <div
       style={{
@@ -196,7 +196,7 @@ function ColumnHeading({ title }: { title: string }) {
         style={{
           width: "3px",
           height: "15px",
-          backgroundColor: "#ED1918",
+          backgroundColor: accentColor,
           borderRadius: "2px",
           display: "inline-block",
           flexShrink: 0,
@@ -533,7 +533,7 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
                           gap: "0.4rem",
                           fontSize: "0.85rem",
                           fontWeight: 600,
-                          color: "#ED1918",
+                          color: "#A81010",
                           textDecoration: "none",
                         }}
                       >
@@ -568,8 +568,8 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
                           <ProductIcon
                             name={product.icon}
                             size={18}
-                            color="#ED1918"
-                            style={{ color: "#ED1918", flexShrink: 0 }}
+                            color="#A81010"
+                            style={{ color: "#A81010", flexShrink: 0 }}
                           />
                           <div>
                             <div style={{ fontSize: "0.9rem", fontWeight: 600, color: "#101D35", lineHeight: 1.25 }}>
@@ -695,7 +695,10 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
                           style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "1.25rem" }}
                         >
                           <div>
-                            <ColumnHeading title={categoryTitleMap[col.title] ?? col.title} />
+                            <ColumnHeading
+                              title={categoryTitleMap[col.title] ?? col.title}
+                              accentColor="#A81010"
+                            />
                             <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
                               {col.items.map((item) => (
                                 <Link
@@ -711,7 +714,7 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
                                 >
                                   <Icon
                                     size={16}
-                                    style={{ color: "#ED1918", marginTop: "0.2rem", flexShrink: 0 }}
+                                    style={{ color: "#A81010", marginTop: "0.2rem", flexShrink: 0 }}
                                   />
                                   <div>
                                     <div style={{ fontSize: "0.9rem", fontWeight: 600, color: "#101D35", lineHeight: 1.35 }}>
@@ -735,7 +738,7 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
                               gap: "0.35rem",
                               fontSize: "0.84rem",
                               fontWeight: 600,
-                              color: "#ED1918",
+                              color: "#A81010",
                               textDecoration: "none",
                             }}
                           >

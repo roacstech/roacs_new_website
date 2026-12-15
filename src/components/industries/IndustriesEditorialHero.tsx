@@ -76,7 +76,7 @@ export function IndustriesEditorialHero() {
               style={{
                 width: "36px",
                 height: "3px",
-                backgroundColor: "#ED1918",
+                backgroundColor: "#A81010",
                 marginBottom: "0.95rem",
               }}
             />

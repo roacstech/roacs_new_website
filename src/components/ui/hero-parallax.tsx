@@ -178,7 +178,7 @@ export function HeroParallax({
                     style={{
                       fontSize: "0.68rem",
                       fontWeight: 700,
-                      color: "var(--color-brand-accent, #ED1918)",
+                      color: "var(--color-brand-accent, #A81010)",
                       textTransform: "uppercase",
                       letterSpacing: "0.06em",
                       display: "block",

@@ -1,5 +1,5 @@
 /* ---------- ARTICLE SIDEBAR ---------- */
-.rs{--ink:#0B1020;--ink-2:#4A5468;--ink-3:#6B7489;--line:rgba(11,16,32,.12);--red:#ED1918;--blue:#1E3A8A;
+.rs{--ink:#0B1020;--ink-2:#4A5468;--ink-3:#6B7489;--line:rgba(11,16,32,.12);--red:#A81010;--blue:#1E3A8A;
   position:sticky;top:6rem;align-self:start;display:flex;flex-direction:column;gap:2.25rem;
   font-family:var(--font-body),system-ui,sans-serif;color:var(--ink)}
 .rs *{box-sizing:border-box}

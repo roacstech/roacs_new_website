@@ -260,7 +260,7 @@ export function ContactInteractiveMap() {
                   fontWeight: 700,
                   letterSpacing: "0.1em",
                   textTransform: "uppercase",
-                  color: "#ED1918",
+                  color: "#A81010",
                   marginBottom: "2px",
                 }}
               >
@@ -288,7 +288,7 @@ export function ContactInteractiveMap() {
               >
                 <MapPin
                   size={14}
-                  color="#ED1918"
+                  color="#A81010"
                   style={{ flexShrink: 0, marginTop: "2px" }}
                 />
                 <span>{selectedOffice.address}</span>

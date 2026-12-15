@@ -105,7 +105,7 @@ export function CookieConsent() {
               <Link
                 href="/privacy-policy"
                 style={{
-                  color: "#E01918",
+                  color: "#A81010",
                   textDecoration: "underline",
                   textUnderlineOffset: "3px",
                 }}
@@ -130,7 +130,7 @@ export function CookieConsent() {
                 savePreferences({ essential: true, analytics: true, marketing: true })
               }
               style={{
-                backgroundColor: "#E01918",
+                backgroundColor: "#A81010",
                 color: "#FFFFFF",
                 border: "none",
                 borderRadius: "4px",
@@ -275,7 +275,7 @@ export function CookieConsent() {
                 type="button"
                 onClick={() => savePreferences(prefs)}
                 style={{
-                  backgroundColor: "#E01918",
+                  backgroundColor: "#A81010",
                   color: "#FFFFFF",
                   border: "none",
                   borderRadius: "4px",
