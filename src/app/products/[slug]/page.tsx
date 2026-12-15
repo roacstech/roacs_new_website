@@ -164,6 +164,28 @@ export default async function ProductDetailPage({
           color: #ED1918;
           transform: translateX(3px);
         }
+        .prod-hero-scrim {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(
+            180deg,
+            rgba(243, 245, 247, 0.92) 0%,
+            rgba(243, 245, 247, 0.86) 65%,
+            rgba(243, 245, 247, 0.72) 100%
+          );
+        }
+        @media (min-width: 768px) {
+          .prod-hero-scrim {
+            background: linear-gradient(
+              90deg,
+              #F3F5F7 0%,
+              #F3F5F7 34%,
+              rgba(243, 245, 247, 0.92) 45%,
+              rgba(243, 245, 247, 0.42) 56%,
+              rgba(243, 245, 247, 0) 68%
+            );
+          }
+        }
       `}</style>
 
       {/* Top Breadcrumb Bar (Fixed Navbar Clearance) */}
@@ -236,15 +258,70 @@ export default async function ProductDetailPage({
               objectPosition: "right center",
             }}
           />
-          {/* Left-to-Right Roacs Slate Pearl Wash for Clean Readability */}
-          <div
+          {/* Crisp Left-to-Right Legibility Fade Leaving Right Visual Sharp */}
+          <div className="prod-hero-scrim" />
+
+          {/* Concentric Architectural Radial Arcs */}
+          <svg
+            viewBox="0 0 1440 440"
+            preserveAspectRatio="xMaxYMid slice"
             style={{
               position: "absolute",
               inset: 0,
-              background:
-                "linear-gradient(90deg, #F3F5F7 0%, #F3F5F7 36%, rgba(243, 245, 247, 0.90) 56%, rgba(243, 245, 247, 0.42) 82%, rgba(243, 245, 247, 0.24) 100%)",
+              width: "100%",
+              height: "100%",
+              pointerEvents: "none",
             }}
-          />
+          >
+            {/* Outer sweeping concentric arc */}
+            <circle
+              cx="1090"
+              cy="225"
+              r="390"
+              fill="none"
+              stroke="#F3F5F7"
+              strokeWidth="66"
+              strokeOpacity="0.9"
+              strokeDasharray="490 145 250 155 180 120"
+              transform="rotate(148 1090 225)"
+            />
+            {/* Mid-outer ring */}
+            <circle
+              cx="1090"
+              cy="225"
+              r="282"
+              fill="none"
+              stroke="#F3F5F7"
+              strokeWidth="44"
+              strokeOpacity="0.82"
+              strokeDasharray="365 145 215 125 145 95"
+              transform="rotate(205 1090 225)"
+            />
+            {/* Mid-inner ring */}
+            <circle
+              cx="1090"
+              cy="225"
+              r="186"
+              fill="none"
+              stroke="#F3F5F7"
+              strokeWidth="26"
+              strokeOpacity="0.78"
+              strokeDasharray="245 115 175 135"
+              transform="rotate(32 1090 225)"
+            />
+            {/* Inner portal ring */}
+            <circle
+              cx="1090"
+              cy="225"
+              r="112"
+              fill="none"
+              stroke="#F3F5F7"
+              strokeWidth="22"
+              strokeOpacity="0.84"
+              strokeDasharray="175 75 110 85"
+              transform="rotate(-42 1090 225)"
+            />
+          </svg>
         </div>
 
         <Container wide style={{ position: "relative", zIndex: 2 }}>
