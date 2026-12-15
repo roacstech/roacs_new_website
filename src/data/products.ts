@@ -1,4 +1,4 @@
-﻿export type ProductIconName =
+export type ProductIconName =
   | "boxes"
   | "calendar-check"
   | "wrench"
