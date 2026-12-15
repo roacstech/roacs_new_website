@@ -16,7 +16,7 @@ export function RotatingWords({
   words,
   variant,
   durationMs = 2400,
-  color = "#EE1719",
+  color = "#A81010",
 }: RotatingWordsProps) {
   const [index, setIndex] = useState(0);
   const shouldReduceMotion = useReducedMotion();

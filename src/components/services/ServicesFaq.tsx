@@ -133,8 +133,8 @@ export function ServicesFaq() {
                       width: "48px",
                       height: "48px",
                       borderRadius: "0.75rem",
-                      backgroundColor: "rgba(237, 25, 24, 0.15)",
-                      color: "var(--color-brand-accent, #ED1918)",
+                      backgroundColor: "rgba(168, 16, 16, 0.15)",
+                      color: "var(--color-brand-accent, #A81010)",
                       marginBottom: "1.25rem",
                     }}
                   >
@@ -200,14 +200,14 @@ export function ServicesFaq() {
                       justifyContent: "center",
                       gap: "0.6rem",
                       width: "100%",
-                      backgroundColor: "var(--color-brand-accent, #ED1918)",
+                      backgroundColor: "var(--color-brand-accent, #A81010)",
                       color: "#FFFFFF",
                       fontSize: "0.95rem",
                       fontWeight: 700,
                       padding: "0.85rem 1.5rem",
                       borderRadius: "0.6rem",
                       textDecoration: "none",
-                      boxShadow: "0 6px 20px rgba(237, 25, 24, 0.35)",
+                      boxShadow: "0 6px 20px rgba(168, 16, 16, 0.35)",
                       transition: "all 0.25s ease",
                     }}
                   >
@@ -233,11 +233,11 @@ export function ServicesFaq() {
                           backgroundColor: "#FFFFFF",
                           border: "1px solid",
                           borderColor: isOpen
-                            ? "var(--color-brand-accent, #ED1918)"
+                            ? "var(--color-brand-accent, #A81010)"
                             : "#E2E8F0",
                           borderRadius: "1rem",
                           boxShadow: isOpen
-                            ? "0 10px 25px -5px rgba(237, 25, 24, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.03)"
+                            ? "0 10px 25px -5px rgba(168, 16, 16, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.03)"
                             : "0 2px 4px rgba(0, 0, 0, 0.02)",
                           overflow: "hidden",
                           transition: "all 0.25s ease",
@@ -270,7 +270,7 @@ export function ServicesFaq() {
                               fontSize: "1.05rem",
                               fontWeight: 700,
                               color: isOpen
-                                ? "var(--color-brand-accent, #ED1918)"
+                                ? "var(--color-brand-accent, #A81010)"
                                 : "var(--color-primary-navy, #101D35)",
                               lineHeight: 1.4,
                               letterSpacing: "-0.01em",
@@ -285,7 +285,7 @@ export function ServicesFaq() {
                               height: "32px",
                               borderRadius: "50%",
                               backgroundColor: isOpen
-                                ? "var(--color-brand-accent, #ED1918)"
+                                ? "var(--color-brand-accent, #A81010)"
                                 : "rgba(16, 29, 53, 0.05)",
                               color: isOpen ? "#FFFFFF" : "var(--color-primary-navy, #101D35)",
                               display: "flex",
@@ -365,7 +365,7 @@ const CheckIcon = () => {
       viewBox="0 0 24 24"
       fill="currentColor"
       style={{
-        color: "var(--color-brand-accent, #ED1918)",
+        color: "var(--color-brand-accent, #A81010)",
         flexShrink: 0,
       }}
     >

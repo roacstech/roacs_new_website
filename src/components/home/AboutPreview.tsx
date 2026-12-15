@@ -95,7 +95,7 @@ export function AboutPreview() {
                     width: "140px",
                     height: "140px",
                     borderRadius: "50%",
-                    background: "radial-gradient(circle, rgba(56, 189, 248, 0.25) 0%, rgba(237, 25, 24, 0.15) 50%, transparent 70%)",
+                    background: "radial-gradient(circle, rgba(56, 189, 248, 0.25) 0%, rgba(168, 16, 16, 0.15) 50%, transparent 70%)",
                     filter: "blur(20px)",
                     pointerEvents: "none",
                     opacity: 0.6,

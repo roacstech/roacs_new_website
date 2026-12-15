@@ -325,7 +325,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             onClick={onClose}
             style={{
               marginTop: "0.5rem",
-              backgroundColor: "#ED1918",
+              backgroundColor: "#A81010",
               color: "#FFFFFF",
               textAlign: "center",
               padding: "0.8rem",

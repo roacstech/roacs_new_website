@@ -25,8 +25,8 @@ export const insightsData: InsightItem[] = [
     publishedDate: "15 Mar, 2026",
     author: "Roacs Team",
     authorRole: "Custom Software Practice",
-    image: "/images/blog/insight-1-hd.jpg",
-    heroImage: "/images/insights/article-hero-bg.jpg",
+    image: "/images/services/web-app-development.jpg",
+    heroImage: "/images/services/web-app-development.jpg",
     tags: ["custom-web", "enterprise", "scalability"]
   },
   {
@@ -39,8 +39,8 @@ export const insightsData: InsightItem[] = [
     publishedDate: "10 Mar, 2026",
     author: "Roacs Team",
     authorRole: "Full Stack Architecture",
-    image: "/images/blog/insight-2-hd.jpg",
-    heroImage: "/images/insights/article-hero-react-node.jpg",
+    image: "/images/services/ai-solutions.jpg",
+    heroImage: "/images/services/ai-solutions.jpg",
     tags: ["react", "nodejs", "fullstack"]
   },
   {
@@ -53,8 +53,8 @@ export const insightsData: InsightItem[] = [
     publishedDate: "05 Mar, 2026",
     author: "Roacs Team",
     authorRole: "Cloud Infrastructure Practice",
-    image: "/images/blog/insight-3-hd.jpg",
-    heroImage: "/images/insights/article-hero-cloud.jpg",
+    image: "/images/services/cloud-devops.jpg",
+    heroImage: "/images/services/cloud-devops.jpg",
     tags: ["cloud", "devops", "performance"]
   },
   {
@@ -67,8 +67,8 @@ export const insightsData: InsightItem[] = [
     publishedDate: "01 Mar, 2026",
     author: "Roacs Team",
     authorRole: "Application Security Engineering",
-    image: "/images/blog/blog-4.jpg",
-    heroImage: "/images/insights/article-hero-security.jpg",
+    image: "/images/services/cybersecurity.jpg",
+    heroImage: "/images/services/cybersecurity.jpg",
     tags: ["security", "owasp", "web-dev"]
   },
   {
@@ -81,8 +81,8 @@ export const insightsData: InsightItem[] = [
     publishedDate: "25 Feb, 2026",
     author: "Roacs Team",
     authorRole: "DevOps & Automation Team",
-    image: "/images/blog/blog-5.jpg",
-    heroImage: "/images/insights/article-hero-devops.jpg",
+    image: "/images/about/cloud-infrastructure.jpg",
+    heroImage: "/images/about/cloud-infrastructure.jpg",
     tags: ["devops", "cicd", "automation"]
   },
   {
@@ -95,8 +95,8 @@ export const insightsData: InsightItem[] = [
     publishedDate: "20 Feb, 2026",
     author: "Roacs Team",
     authorRole: "Strategic Technology Advisory",
-    image: "/images/blog/blog-6.jpg",
-    heroImage: "/images/insights/article-hero-consultancy.jpg",
+    image: "/images/services/it-strategy-consultancy.jpg",
+    heroImage: "/images/services/it-strategy-consultancy.jpg",
     tags: ["consultancy", "project-management", "it-strategy"]
   }
 ];

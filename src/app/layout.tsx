@@ -48,7 +48,7 @@ export default function RootLayout({
           <HomeSmoothScroll />
           <TargetCursor />
           <Header />
-          <main>{children}</main>
+          <main style={{ minHeight: "calc(100vh - 70px)" }}>{children}</main>
           <PreFooterContact />
           <Footer />
           <CookieConsent />

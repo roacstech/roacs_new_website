@@ -43,7 +43,7 @@ html:has([data-home-page="true"]) body::-webkit-scrollbar {
 
 /* Selection Color */
 ::selection {
-  background: rgba(237, 25, 24, 0.15);
+  background: rgba(168, 16, 16, 0.15);
   color: #101D35;
 }
 

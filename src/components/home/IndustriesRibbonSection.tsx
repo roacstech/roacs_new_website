@@ -448,7 +448,7 @@ export function IndustriesRibbonSection() {
               display: "flex",
               alignItems: "flex-start",
               paddingTop: "0.15rem",
-              color: isHighlighted ? "#FFFFFF" : "#EE1719",
+              color: isHighlighted ? "#FFFFFF" : "#A81010",
               transition: "color 0.25s ease",
             }}
           >
@@ -464,7 +464,7 @@ export function IndustriesRibbonSection() {
               width: "1px",
               flexShrink: 0,
               backgroundColor: isHighlighted
-                ? "rgba(238, 23, 25, 0.75)"
+                ? "rgba(168, 16, 16, 0.75)"
                 : "rgba(255, 255, 255, 0.22)",
               transition: "background-color 0.25s ease",
             }}
@@ -480,7 +480,7 @@ export function IndustriesRibbonSection() {
                 lineHeight: 1.38,
                 letterSpacing: "0.015em",
                 margin: "0 0 0.75rem",
-                color: isHighlighted ? "#EE1719" : "#FFFFFF",
+                color: isHighlighted ? "#A81010" : "#FFFFFF",
                 textShadow: "0 1px 10px rgba(0, 0, 0, 0.45)",
                 transition: "color 0.25s ease",
               }}
@@ -571,7 +571,7 @@ export function IndustriesRibbonSection() {
             <RotatingWords
               words={TRANSFORM_WORDS}
               variant="text-loop"
-              color="#EE1719"
+              color="#A81010"
             />{" "}
             Businesses
           </h2>

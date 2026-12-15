@@ -41,7 +41,7 @@ const ORBIT_TILES: OrbitTile[] = [
     id: "material-mgmt",
     label: "Material Mgmt",
     sector: "Supply Chain Control",
-    bg: "#ED1918",
+    bg: "#A81010",
     fg: "#FFFFFF",
     renderMark: (color) => <Boxes size={34} strokeWidth={1.9} color={color} />,
   },
@@ -65,7 +65,7 @@ const ORBIT_TILES: OrbitTile[] = [
     id: "saas-cloud",
     label: "Cloud SaaS",
     sector: "Multi-Tenant Platforms",
-    bg: "linear-gradient(135deg, #F97316 0%, #ED1918 52%, #9E1232 100%)",
+    bg: "linear-gradient(135deg, #F97316 0%, #A81010 52%, #9E1232 100%)",
     fg: "#FFFFFF",
     renderMark: (color) => <Layers size={34} strokeWidth={1.9} color={color} />,
   },
@@ -219,7 +219,7 @@ export function IndustriesOrbitShowcase() {
           position: "absolute",
           inset: 0,
           background:
-            "radial-gradient(circle at 50% 50%, rgba(237, 25, 24, 0.08) 0%, rgba(20, 21, 25, 0) 58%)",
+            "radial-gradient(circle at 50% 50%, rgba(168, 16, 16, 0.08) 0%, rgba(20, 21, 25, 0) 58%)",
           pointerEvents: "none",
         }}
       />
@@ -296,7 +296,7 @@ export function IndustriesOrbitShowcase() {
                     color: tile.fg,
                     border: tile.border ?? "1px solid rgba(255, 255, 255, 0.08)",
                     boxShadow: isHovered
-                      ? "0 22px 45px rgba(0, 0, 0, 0.65), 0 0 0 2px #ED1918"
+                      ? "0 22px 45px rgba(0, 0, 0, 0.65), 0 0 0 2px #A81010"
                       : "0 18px 36px rgba(0, 0, 0, 0.48)",
                     transform: `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${isHovered ? (scale * 1.1).toFixed(3) : scale.toFixed(3)
                       }) rotateY(${rotY.toFixed(1)}deg) rotateX(${rotX.toFixed(1)}deg)`,

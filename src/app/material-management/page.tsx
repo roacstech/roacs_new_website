@@ -89,7 +89,7 @@ export default function MaterialManagementPage() {
                       width: "44px",
                       height: "44px",
                       borderRadius: "8px",
-                      backgroundColor: "rgba(237, 25, 24, 0.08)",
+                      backgroundColor: "rgba(168, 16, 16, 0.08)",
                       color: "var(--color-brand-accent)",
                       display: "flex",
                       alignItems: "center",

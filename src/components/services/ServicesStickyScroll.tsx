@@ -301,7 +301,7 @@ export function ServicesStickyScroll() {
             style={{
               fontSize: "clamp(1.35rem, 2.1vw, 1.75rem)",
               fontWeight: 700,
-              color: "var(--color-brand-accent, #ED1918)",
+              color: "var(--color-brand-accent, #A81010)",
               letterSpacing: "-0.02em",
               lineHeight: 1.3,
             }}

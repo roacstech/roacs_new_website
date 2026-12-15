@@ -320,7 +320,7 @@ export function GlobalPresenceSection() {
                 boxShadow: "0 10px 25px rgba(16, 29, 53, 0.18)",
               }}
             >
-              <span style={{ color: "#ED1918", fontWeight: 700 }}>
+              <span style={{ color: "#A81010", fontWeight: 700 }}>
                 {OFFICE_LABELS[hoveredCountry].name}
               </span>{" "}
               Â· {OFFICE_LABELS[hoveredCountry].city}

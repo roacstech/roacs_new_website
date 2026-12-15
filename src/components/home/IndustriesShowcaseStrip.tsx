@@ -205,7 +205,7 @@ export function IndustriesShowcaseStrip() {
             style={{
               display: "inline-block",
               position: "relative",
-              color: "#ED1918",
+              color: "#A81010",
             }}
           >
             <AnimatePresence mode="wait">

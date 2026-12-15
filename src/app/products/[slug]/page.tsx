@@ -97,7 +97,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 marginBottom: "1.25rem",
               }}
             >
-              <ProductIcon name={product.icon} size={15} color="#ED1918" />
+              <ProductIcon name={product.icon} size={15} color="#A81010" />
               <span>{product.badge}</span>
             </div>
 

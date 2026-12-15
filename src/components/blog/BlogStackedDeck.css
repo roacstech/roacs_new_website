@@ -1,0 +1,256 @@
+.bsd-section {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(125deg, #ffffff 0%, #faf8f5 48%, #f1e8de 100%);
+  color: #0b1528;
+  padding: clamp(4.5rem, 8vw, 7rem) 0 clamp(6rem, 10vw, 9rem);
+  z-index: 2;
+  border-top: 1px solid rgba(11, 21, 40, 0.08);
+}
+
+.bsd-wrap {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+}
+
+/* Header matching AI Consulting theme */
+.bsd-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1.5rem 3rem;
+  margin-bottom: clamp(3rem, 5vw, 4.5rem);
+}
+
+.bsd-heading {
+  font-family: var(--font-body), "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: clamp(2.2rem, 4.4vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: #0b1528;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.bsd-sand-mark {
+  position: relative;
+  display: inline-block;
+  padding: 0.06em 0.28em;
+  z-index: 1;
+}
+
+.bsd-sand-mark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(200, 162, 122, 0.28);
+  border-radius: 6px;
+  z-index: -1;
+}
+
+.bsd-accent-bars {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+}
+
+.bsd-bar-sand {
+  width: 48px;
+  height: 5px;
+  background: #c8a27a;
+  transform: skewX(-24deg);
+}
+
+.bsd-bar-navy {
+  width: 28px;
+  height: 5px;
+  background: #0b1528;
+  transform: skewX(-24deg);
+}
+
+.bsd-subcopy {
+  max-width: 40ch;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: #475569;
+  margin: 0;
+}
+
+/* Sticky Stacked Card Deck */
+.bsd-deck {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 4vw, 3rem);
+}
+
+.bsd-card-slot {
+  position: sticky;
+  top: calc(96px + var(--idx, 0) * 18px);
+  will-change: transform;
+}
+
+.bsd-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  min-height: 440px;
+  background: #ffffff;
+  border: 1px solid rgba(11, 21, 40, 0.1);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow:
+    0 30px 60px -28px rgba(11, 21, 40, 0.22),
+    0 8px 20px -12px rgba(11, 21, 40, 0.1);
+  transform-origin: center top;
+  will-change: transform, filter;
+}
+
+.bsd-media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  overflow: hidden;
+  background: #0b1528;
+}
+
+.bsd-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bsd-card:hover .bsd-media img {
+  transform: scale(1.05);
+}
+
+.bsd-num-badge {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.94);
+  color: #0b1528;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  border: 1.5px dashed rgba(11, 21, 40, 0.3);
+  backdrop-filter: blur(6px);
+}
+
+.bsd-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(2rem, 3.8vw, 3.25rem);
+}
+
+.bsd-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.15rem;
+}
+
+.bsd-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #A81010;
+  background: rgba(200, 162, 122, 0.16);
+  padding: 0.32rem 0.75rem;
+  border-radius: 999px;
+}
+
+.bsd-date {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.bsd-title {
+  font-family: var(--font-body), "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: #0b1528;
+  margin: 0 0 1rem;
+}
+
+.bsd-excerpt {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: #475569;
+  margin: 0 0 1.5rem;
+}
+
+.bsd-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.75rem;
+}
+
+.bsd-tag {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #334155;
+  border: 1px dashed rgba(11, 21, 40, 0.22);
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+}
+
+.bsd-cta {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.55rem;
+  padding: 0.82rem 1.4rem;
+  background: #0b1528;
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.bsd-cta:hover {
+  background: #A81010;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 900px) {
+  .bsd-card-slot {
+    position: relative;
+    top: auto;
+  }
+
+  .bsd-card {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .bsd-media {
+    aspect-ratio: 16 / 10;
+    min-height: 0;
+  }
+}

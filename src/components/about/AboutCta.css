@@ -28,7 +28,7 @@
   font-family:var(--font-display),system-ui,sans-serif;font-weight:700;font-size:1.02rem;letter-spacing:-.01em;transition:background .25s,border-color .25s,color .25s}
 .ac .ac-btn svg{transition:transform .25s}
 .ac .ac-btn-primary{background:var(--red);color:#fff}
-.ac .ac-btn-primary:hover{background:#c81414}
+.ac .ac-btn-primary:hover{background:#8C0D0D}
 .ac .ac-btn-primary:hover svg{transform:translateX(4px)}
 .ac .ac-btn-ghost{border:1px solid rgba(255,255,255,.3);color:#fff}
 .ac .ac-btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.06)}

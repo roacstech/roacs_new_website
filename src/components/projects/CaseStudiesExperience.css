@@ -1,0 +1,408 @@
+.cse-page {
+  background-color: #f6f5f1;
+  color: #0b1528;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+.cse-wrap {
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 0 clamp(1.5rem, 4vw, 3.5rem);
+}
+
+/* ---------- CLEAN HERO ---------- */
+.cse-hero {
+  padding: clamp(4rem, 7vw, 6.25rem) 0 clamp(2.25rem, 4vw, 3.25rem);
+}
+
+.cse-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #A81010;
+  margin: 0 0 1.15rem;
+}
+
+.cse-eyebrow-line {
+  width: 28px;
+  height: 1.5px;
+  background-color: #A81010;
+  display: inline-block;
+  transform-origin: left;
+}
+
+.cse-hero-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1.5rem 3rem;
+}
+
+.cse-hero-title {
+  font-family: var(--font-display), "Space Grotesk", system-ui, sans-serif;
+  font-size: clamp(2.5rem, 5.4vw, 4.75rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  color: #0b1528;
+  margin: 0;
+  max-width: 16ch;
+}
+
+.cse-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-right: 0.22em;
+}
+
+.cse-word {
+  display: inline-block;
+  will-change: transform;
+}
+
+.cse-word.is-accent {
+  color: #A81010;
+}
+
+.cse-hero-lead {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: #475569;
+  margin: 0;
+  max-width: 38ch;
+}
+
+/* ---------- GSAP EXPANDING ACCORDION GALLERY ---------- */
+.cse-accordion-wrap {
+  padding-bottom: clamp(4rem, 7vw, 6rem);
+}
+
+.cse-accordion {
+  display: flex;
+  width: 100%;
+  height: clamp(420px, 60vh, 560px);
+  gap: 8px;
+}
+
+.cse-panel {
+  position: relative;
+  flex: 1;
+  min-width: 68px;
+  overflow: hidden;
+  border-radius: 0;
+  background: #0b1528;
+  cursor: pointer;
+  text-decoration: none;
+  color: #ffffff;
+  transition: flex 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: flex;
+}
+
+.cse-panel.is-active {
+  flex: 4.8;
+}
+
+.cse-panel-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.08);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
+  filter: brightness(0.62) saturate(0.85);
+}
+
+.cse-panel.is-active .cse-panel-img {
+  transform: scale(1);
+  filter: brightness(0.75) saturate(1);
+}
+
+.cse-panel-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 21, 40, 0.2) 0%,
+    rgba(11, 21, 40, 0.15) 35%,
+    rgba(11, 21, 40, 0.88) 100%
+  );
+  pointer-events: none;
+}
+
+.cse-panel-num {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  z-index: 3;
+  font-family: var(--font-display), "Space Grotesk", system-ui, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.cse-panel-vertical {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%) rotate(-90deg);
+  transform-origin: left bottom;
+  white-space: nowrap;
+  font-family: var(--font-display), "Space Grotesk", system-ui, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+  z-index: 3;
+  opacity: 1;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.cse-panel.is-active .cse-panel-vertical {
+  opacity: 0;
+}
+
+.cse-panel-content {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  z-index: 3;
+  opacity: 0;
+  transform: translateY(18px);
+  pointer-events: none;
+  transition: opacity 0.35s ease 0.12s, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+}
+
+.cse-panel.is-active .cse-panel-content {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.cse-panel-cat {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #e4c19a;
+  margin: 0 0 0.55rem;
+}
+
+.cse-panel-title {
+  font-family: var(--font-display), "Space Grotesk", system-ui, sans-serif;
+  font-size: clamp(1.45rem, 2.6vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  margin: 0 0 0.65rem;
+  max-width: 24ch;
+}
+
+.cse-panel-desc {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.82);
+  margin: 0 0 1.15rem;
+  max-width: 48ch;
+}
+
+.cse-panel-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffffff;
+  padding-bottom: 0.25rem;
+  border-bottom: 1.5px solid #A81010;
+  transition: color 0.2s ease, gap 0.25s ease;
+}
+
+.cse-panel.is-active .cse-panel-cta:hover {
+  color: #e4c19a;
+  gap: 0.75rem;
+}
+
+/* ---------- DOSSIER INDEX TABLE ---------- */
+.cse-dossier {
+  padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(5rem, 9vw, 8rem);
+}
+
+.cse-dossier-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  position: relative;
+}
+
+.cse-dossier-title {
+  font-family: var(--font-display), "Space Grotesk", system-ui, sans-serif;
+  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #0b1528;
+  margin: 0;
+}
+
+.cse-dossier-count {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #A81010;
+  margin: 0;
+}
+
+.cse-rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: rgba(11, 21, 40, 0.16);
+  transform-origin: left;
+}
+
+.cse-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1.1fr) minmax(0, 0.9fr) auto;
+  align-items: center;
+  gap: 1.5rem 2.5rem;
+  padding: clamp(1.75rem, 3vw, 2.5rem) 0;
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 0.25s ease;
+}
+
+.cse-row-num {
+  font-family: var(--font-display), "Space Grotesk", system-ui, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #A81010;
+}
+
+.cse-row-cat {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #A81010;
+  margin: 0 0 0.35rem;
+}
+
+.cse-row-title {
+  font-family: var(--font-display), "Space Grotesk", system-ui, sans-serif;
+  font-size: clamp(1.22rem, 1.8vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: #0b1528;
+  margin: 0;
+  transition: color 0.22s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cse-row-outcome {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #475569;
+  margin: 0;
+}
+
+.cse-row-arrow {
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(11, 21, 40, 0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #0b1528;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.3s ease;
+}
+
+.cse-row:hover .cse-row-title {
+  color: #A81010;
+  transform: translateX(6px);
+}
+
+.cse-row:hover .cse-row-arrow {
+  background: #A81010;
+  border-color: #A81010;
+  color: #ffffff;
+  transform: rotate(45deg);
+}
+
+.cse-row-active-rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: #A81010;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cse-row:hover .cse-row-active-rule {
+  transform: scaleX(1);
+}
+
+@media (max-width: 960px) {
+  .cse-accordion {
+    flex-direction: column;
+    height: auto;
+    gap: 10px;
+  }
+
+  .cse-panel,
+  .cse-panel.is-active {
+    flex: none;
+    height: 280px;
+    min-width: 0;
+  }
+
+  .cse-panel-vertical {
+    display: none;
+  }
+
+  .cse-panel-content {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .cse-row {
+    grid-template-columns: 1fr auto;
+    gap: 0.75rem 1.25rem;
+  }
+
+  .cse-row-num {
+    display: none;
+  }
+
+  .cse-row-outcome {
+    grid-column: 1 / -1;
+  }
+}

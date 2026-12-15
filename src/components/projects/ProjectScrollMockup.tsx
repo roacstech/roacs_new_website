@@ -89,7 +89,7 @@ export function ProjectScrollMockup({ project }: ProjectScrollMockupProps) {
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.color = "var(--color-brand-accent)";
-                e.currentTarget.style.backgroundColor = "rgba(237, 25, 24, 0.06)";
+                e.currentTarget.style.backgroundColor = "rgba(168, 16, 16, 0.06)";
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.color = "#64748B";

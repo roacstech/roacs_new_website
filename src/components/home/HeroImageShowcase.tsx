@@ -142,7 +142,7 @@ export function HeroImageShowcase() {
           position: "absolute",
           inset: "8px -10px -10px 10px",
           borderRadius: "24px",
-          background: "linear-gradient(135deg, rgba(237, 25, 24, 0.22) 0%, rgba(37, 99, 235, 0.15) 100%)",
+          background: "linear-gradient(135deg, rgba(168, 16, 16, 0.22) 0%, rgba(37, 99, 235, 0.15) 100%)",
           border: "1px solid rgba(255, 255, 255, 0.08)",
           transform: "rotate(-2deg)",
           zIndex: 1,
@@ -202,7 +202,7 @@ export function HeroImageShowcase() {
             style={{
               height: "100%",
               background: "linear-gradient(90deg, var(--color-brand-accent) 0%, #38BDF8 100%)",
-              boxShadow: "0 0 8px rgba(237, 25, 24, 0.8)",
+              boxShadow: "0 0 8px rgba(168, 16, 16, 0.8)",
             }}
           />
         </div>
@@ -425,10 +425,10 @@ export function HeroImageShowcase() {
                     textTransform: "uppercase",
                     letterSpacing: "0.06em",
                     color: "#FFFFFF",
-                    backgroundColor: "rgba(237, 25, 24, 0.85)",
+                    backgroundColor: "rgba(168, 16, 16, 0.85)",
                     padding: "0.2rem 0.65rem",
                     borderRadius: "var(--radius-full)",
-                    boxShadow: "0 2px 8px rgba(237, 25, 24, 0.4)",
+                    boxShadow: "0 2px 8px rgba(168, 16, 16, 0.4)",
                   }}
                 >
                   {currentSlide.category}
@@ -546,7 +546,7 @@ export function HeroImageShowcase() {
                   width: isActive ? "36px" : "10px",
                   transition: "all 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
                   cursor: "pointer",
-                  boxShadow: isActive ? "0 0 10px rgba(237, 25, 24, 0.7)" : "none",
+                  boxShadow: isActive ? "0 0 10px rgba(168, 16, 16, 0.7)" : "none",
                 }}
               />
             );
@@ -599,13 +599,13 @@ export function HeroImageShowcase() {
           backgroundColor: "rgba(10, 18, 33, 0.9)",
           backdropFilter: "blur(14px)",
           WebkitBackdropFilter: "blur(14px)",
-          border: "1px solid rgba(237, 25, 24, 0.35)",
+          border: "1px solid rgba(168, 16, 16, 0.35)",
           borderRadius: "16px",
           padding: "0.65rem 1.1rem",
           display: "flex",
           alignItems: "center",
           gap: "0.75rem",
-          boxShadow: "0 16px 36px rgba(0, 0, 0, 0.5), 0 0 20px rgba(237, 25, 24, 0.15)",
+          boxShadow: "0 16px 36px rgba(0, 0, 0, 0.5), 0 0 20px rgba(168, 16, 16, 0.15)",
         }}
       >
         <div
@@ -613,8 +613,8 @@ export function HeroImageShowcase() {
             width: "36px",
             height: "36px",
             borderRadius: "10px",
-            backgroundColor: "rgba(237, 25, 24, 0.15)",
-            border: "1px solid rgba(237, 25, 24, 0.3)",
+            backgroundColor: "rgba(168, 16, 16, 0.15)",
+            border: "1px solid rgba(168, 16, 16, 0.3)",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",

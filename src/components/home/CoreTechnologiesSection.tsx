@@ -206,7 +206,7 @@ export function CoreTechnologiesSection() {
                   fontWeight: 700,
                   letterSpacing: "0.12em",
                   textTransform: "uppercase",
-                  color: "#ED1918",
+                  color: "#A81010",
                 }}
               >
                 {row.category}

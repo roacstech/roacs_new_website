@@ -158,10 +158,10 @@ export const projectsData: ProjectItem[] = [
     filterCategories: ["Web Development", "UI/UX Design"]
   },
   {
-    id: "accupose",
-    slug: "accupose-clinical-posture-healthtech",
-    title: "Accupose — Clinical Posture HealthTech",
-    client: "Accupose",
+    id: "clinical-posture-analytics",
+    slug: "clinical-posture-analytics-healthtech",
+    title: "Clinical Posture & Biomechanical Analytics",
+    client: "Enterprise Healthcare Partner",
     category: "HealthTech & Computer Vision",
     industry: "Healthcare Technology",
     description: "Advanced biomechanical posture assessment interface designed for physiotherapists, ergonomic specialists, and rehabilitation clinics.",
@@ -172,12 +172,10 @@ export const projectsData: ProjectItem[] = [
       "Clear visual posture improvement feedback for patients",
       "HIPAA-conscious data isolation and role-based clinician access"
     ],
-    image: "/images/projects/accupose.png",
-    bannerImage: "/images/projects/accupose-banner.jpg",
-    scrollImage: "/images/projects/accupose-long-scroll.jpg",
+    image: "/images/industries/ind-ai-v2.jpg",
+    bannerImage: "/images/industries/ind-healthcare-v2.jpg",
     tags: ["HealthTech", "Biomechanical Analytics", "Data Visualization"],
     featured: true,
-    liveUrl: "https://www.accupose.com/",
     filterCategories: ["Enterprise Solutions", "UI/UX Design", "Web Development"]
   }
 ];

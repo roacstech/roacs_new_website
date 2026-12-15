@@ -14,7 +14,7 @@ interface Particle {
 }
 
 const PALETTE = [
-  "#ED1918",
+  "#A81010",
   "#DC2626",
   "#EF4444",
   "#F87171",

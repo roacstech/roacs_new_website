@@ -91,13 +91,13 @@ export const StickyScroll = ({
                 gap: "0.45rem",
                 padding: "0.3rem 0.8rem",
                 borderRadius: "9999px",
-                backgroundColor: "var(--color-brand-accent, #ED1918)",
+                backgroundColor: "var(--color-brand-accent, #A81010)",
                 color: "#FFFFFF",
                 fontSize: "0.8125rem",
                 fontWeight: 800,
                 letterSpacing: "0.06em",
                 marginBottom: "0.75rem",
-                boxShadow: "0 2px 8px rgba(237, 25, 24, 0.25)",
+                boxShadow: "0 2px 8px rgba(168, 16, 16, 0.25)",
               }}
             >
               <span>{num}</span>
@@ -130,7 +130,7 @@ export const StickyScroll = ({
                 left: "-0.5rem",
                 fontSize: "clamp(5rem, 8vw, 7rem)",
                 fontWeight: 900,
-                color: "rgba(237, 25, 24, 0.08)",
+                color: "rgba(168, 16, 16, 0.08)",
                 lineHeight: 1,
                 userSelect: "none",
                 pointerEvents: "none",
@@ -146,7 +146,7 @@ export const StickyScroll = ({
                 zIndex: 1,
                 fontSize: "clamp(1.75rem, 2.8vw, 2.25rem)",
                 fontWeight: 800,
-                color: "var(--color-brand-accent, #ED1918)",
+                color: "var(--color-brand-accent, #A81010)",
                 letterSpacing: "-0.025em",
                 lineHeight: 1.25,
                 margin: 0,
@@ -162,7 +162,7 @@ export const StickyScroll = ({
         return (
           <div
             style={{
-              borderLeft: "4px solid var(--color-brand-accent, #ED1918)",
+              borderLeft: "4px solid var(--color-brand-accent, #A81010)",
               paddingLeft: "1.1rem",
               marginBottom: "1rem",
             }}
@@ -171,7 +171,7 @@ export const StickyScroll = ({
               style={{
                 fontSize: "0.75rem",
                 fontWeight: 800,
-                color: "var(--color-brand-accent, #ED1918)",
+                color: "var(--color-brand-accent, #A81010)",
                 letterSpacing: "0.12em",
                 textTransform: "uppercase",
                 marginBottom: "0.35rem",
@@ -210,7 +210,7 @@ export const StickyScroll = ({
               <span
                 className="page-sticky-heading-num"
                 style={{
-                  color: "var(--color-brand-accent, #ED1918)",
+                  color: "var(--color-brand-accent, #A81010)",
                   fontSize: "1.05em",
                   flexShrink: 0,
                   fontFamily: headingStyle?.fontFamily || "'Plus Jakarta Sans', var(--font-heading), sans-serif",
@@ -250,12 +250,12 @@ export const StickyScroll = ({
                 gap: "0.4rem",
                 padding: "0.25rem 0.65rem",
                 borderRadius: "4px",
-                backgroundColor: "rgba(237, 25, 24, 0.08)",
-                border: "1px solid rgba(237, 25, 24, 0.2)",
+                backgroundColor: "rgba(168, 16, 16, 0.08)",
+                border: "1px solid rgba(168, 16, 16, 0.2)",
                 fontFamily: "'Space Mono', Consolas, 'Courier New', monospace",
                 fontSize: "0.8125rem",
                 fontWeight: 700,
-                color: "var(--color-brand-accent, #ED1918)",
+                color: "var(--color-brand-accent, #A81010)",
                 letterSpacing: "0.04em",
                 marginBottom: "0.5rem",
               }}
@@ -286,7 +286,7 @@ export const StickyScroll = ({
               fontSize: "clamp(1.85rem, 3vw, 2.35rem)",
               fontWeight: 900,
               backgroundImage:
-                "linear-gradient(135deg, #ED1918 0%, #FF5A5F 50%, #990000 100%)",
+                "linear-gradient(135deg, #A81010 0%, #FF5A5F 50%, #990000 100%)",
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
               letterSpacing: "-0.03em",
@@ -306,7 +306,7 @@ export const StickyScroll = ({
             style={{
               fontSize: "clamp(1.75rem, 3vw, 2.25rem)",
               fontWeight: 800,
-              color: dark ? "#FFFFFF" : "var(--color-brand-accent, #ED1918)",
+              color: dark ? "#FFFFFF" : "var(--color-brand-accent, #A81010)",
               letterSpacing: "-0.025em",
               marginBottom: "1rem",
               lineHeight: 1.25,
@@ -394,7 +394,7 @@ export const StickyScroll = ({
                   >
                     <CheckCircle2
                       size={16}
-                      color="var(--color-brand-accent, #ED1918)"
+                      color="var(--color-brand-accent, #A81010)"
                       style={{ flexShrink: 0, marginTop: "0.2rem" }}
                     />
                     <span
@@ -423,7 +423,7 @@ export const StickyScroll = ({
                     gap: "0.45rem",
                     fontSize: "0.875rem",
                     fontWeight: 700,
-                    color: "var(--color-brand-accent, #ED1918)",
+                    color: "var(--color-brand-accent, #A81010)",
                     textDecoration: "none",
                   }}
                 >
@@ -499,7 +499,7 @@ export const StickyScroll = ({
                     >
                       <CheckCircle2
                         size={18}
-                        color="var(--color-brand-accent, #ED1918)"
+                        color="var(--color-brand-accent, #A81010)"
                         style={{ flexShrink: 0, marginTop: "0.2rem" }}
                       />
                       <span
@@ -528,7 +528,7 @@ export const StickyScroll = ({
                       gap: "0.45rem",
                       fontSize: "0.875rem",
                       fontWeight: 700,
-                      color: "var(--color-brand-accent, #ED1918)",
+                      color: "var(--color-brand-accent, #A81010)",
                       transition: "gap 0.2s ease",
                     }}
                   >

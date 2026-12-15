@@ -63,7 +63,7 @@ export const productsData: ProductItem[] = [
     heroSubtitle:
       "Turn scattered internal documents, SOPs, and databases into an instant, role-aware AI assistant with full source citations.",
     heroImage: "/images/case-studies/cs-safety.jpg",
-    accentColor: "#ED1918",
+    accentColor: "#A81010",
     metrics: [
       { label: "Search Time Saved", value: "-74%", detail: "Instant answers across internal docs" },
       { label: "Data Privacy", value: "100%", detail: "VPC / on-prem deployment with RBAC" },
@@ -232,7 +232,7 @@ export const productsData: ProductItem[] = [
     heroSubtitle:
       "Optimize global supply chains, track industrial materials, and scale manufacturing operations with real-time bin-level visibility.",
     heroImage: "/images/products/material-management-o2.1.jpg",
-    accentColor: "#ED1918",
+    accentColor: "#A81010",
     metrics: [
       { label: "Inventory Accuracy", value: "99.4%", detail: "Bin-level RFID & barcode parity" },
       { label: "Stock-Out Reduction", value: "64%", detail: "Predictive minimum threshold alerts" },
@@ -354,7 +354,7 @@ export const productsData: ProductItem[] = [
     heroSubtitle:
       "Eliminate ghost assets, cut unplanned equipment downtime, and automate maintenance work orders across every branch and facility.",
     heroImage: "/images/solutions/services-real.png",
-    accentColor: "#ED1918",
+    accentColor: "#A81010",
     metrics: [
       { label: "Unplanned Downtime", value: "-42%", detail: "Preventive maintenance calendars" },
       { label: "Audit Cycle Time", value: "5x Faster", detail: "Mobile QR & RFID physical verification" },
@@ -415,7 +415,7 @@ export const productsData: ProductItem[] = [
     heroSubtitle:
       "Convert messy PDFs, invoices, bills of lading, and KYC forms into validated, ERP-ready structured data in seconds.",
     heroImage: "/images/case-studies/cs-safety.jpg",
-    accentColor: "#ED1918",
+    accentColor: "#A81010",
     metrics: [
       { label: "Extraction Accuracy", value: "99.2%", detail: "Layout-aware vision & LLM verification" },
       { label: "Processing Speed", value: "10x Faster", detail: "Sub-3s per multi-page document" },
@@ -462,7 +462,7 @@ export const productsData: ProductItem[] = [
     heroSubtitle:
       "Move beyond basic chatbots with tool-connected AI agents that execute multi-step workflows across your CRM, ERP, and ticketing tools.",
     heroImage: "/images/case-studies/cs-safety.jpg",
-    accentColor: "#ED1918",
+    accentColor: "#A81010",
     metrics: [
       { label: "Ticket Auto-Resolution", value: "68%", detail: "Tier-1 support & IT requests" },
       { label: "Response SLA", value: "< 5s", detail: "24/7 omnichannel triage" },
@@ -509,7 +509,7 @@ export const productsData: ProductItem[] = [
     heroSubtitle:
       "Forecast demand, spot operational anomalies before they impact margins, and query live KPIs in plain English.",
     heroImage: "/images/case-studies/cs-safety.jpg",
-    accentColor: "#ED1918",
+    accentColor: "#A81010",
     metrics: [
       { label: "Forecast Accuracy", value: "94%", detail: "Time-series ML demand models" },
       { label: "Anomaly Detection", value: "Real-Time", detail: "Automated KPI drift alerts" },

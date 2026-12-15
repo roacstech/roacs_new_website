@@ -108,7 +108,7 @@ function Architecture() {
       ))}
 
       {flows.map((d, i) => (
-        <circle key={`p-${d}`} className="ab-packet" r="4.5" fill="#ED1918">
+        <circle key={`p-${d}`} className="ab-packet" r="4.5" fill="#A81010">
           <animateMotion path={d} dur="2.1s" begin={`${-(i % 3) * 0.7}s`} repeatCount="indefinite" />
         </circle>
       ))}

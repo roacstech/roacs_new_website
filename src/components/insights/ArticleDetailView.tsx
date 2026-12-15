@@ -76,10 +76,7 @@ export function ArticleDetailView({ item, recentPosts, categories }: ArticleDeta
 
           <div className="ad-head-grid">
             <div>
-              <p className="ad-kicker">
-                <span aria-hidden />
-                {item.category}
-              </p>
+              <p className="ad-kicker">{item.category}</p>
               <h1 className="ad-title">{item.title}</h1>
               <p className="ad-dek">{item.excerpt}</p>
             </div>

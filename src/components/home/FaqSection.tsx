@@ -183,7 +183,7 @@ export function FaqSection() {
                   padding: "0.75rem 1.5rem",
                   borderRadius: "var(--radius-sm)",
                   textDecoration: "none",
-                  boxShadow: "0 4px 14px rgba(237, 25, 24, 0.3)",
+                  boxShadow: "0 4px 14px rgba(168, 16, 16, 0.3)",
                   whiteSpace: "nowrap",
                 }}
                 className="btn-primary"

@@ -570,7 +570,7 @@ export function ContactOverlay({ isOpen, onClose }: ContactOverlayProps) {
                         alignItems: "center",
                         justifyContent: "center",
                         gap: "0.6rem",
-                        backgroundColor: "#E01918",
+                        backgroundColor: "#A81010",
                         color: "#FFFFFF",
                         border: "none",
                         padding: "0.85rem 1.6rem",

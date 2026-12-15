@@ -1,0 +1,332 @@
+.ib-page {
+  background-color: #f6f5f1;
+  color: #0b1528;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+/* ---------- INTERACTIVE LIGHT 3D PARTICLE HERO ---------- */
+.ib-hero {
+  position: relative;
+  width: 100%;
+  min-height: clamp(360px, 48vh, 460px);
+  background: #f6f5f1;
+  color: #0b1528;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(11, 21, 40, 0.12);
+}
+
+.ib-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  opacity: 0.95;
+}
+
+.ib-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(246, 245, 241, 0.86) 0%, rgba(246, 245, 241, 0.45) 55%, rgba(246, 245, 241, 0.15) 100%);
+  pointer-events: none;
+}
+
+.ib-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.ib-hero-inner {
+  padding: clamp(3rem, 5.5vw, 4.5rem) 0;
+  max-width: 920px;
+}
+
+.ib-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #a81010;
+  margin: 0 0 1.1rem;
+}
+
+.ib-hero-title {
+  font-family: var(--font-display), "Space Grotesk", system-ui, sans-serif;
+  font-size: clamp(2.4rem, 4.6vw, 4.1rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  color: #0b1528;
+  margin: 0 0 1.2rem;
+}
+
+.ib-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-right: 0.22em;
+}
+
+.ib-word {
+  display: inline-block;
+  will-change: transform;
+}
+
+.ib-hero-sub {
+  font-size: clamp(0.98rem, 1.2vw, 1.12rem);
+  line-height: 1.62;
+  color: #475569;
+  max-width: 52ch;
+  margin: 0 0 1.75rem;
+}
+
+.ib-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ib-hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.5rem;
+  background: #a81010;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 0;
+  transition: background-color 0.25s ease, gap 0.25s ease;
+}
+
+.ib-hero-cta:hover {
+  background: #8c0d0d;
+  gap: 0.8rem;
+}
+
+.ib-hero-meta {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+/* ---------- STAGGERED 3D TILT INSIGHTS SHOWCASE ---------- */
+.ib-body {
+  padding: clamp(2.5rem, 4.5vw, 3.5rem) 0 clamp(3.5rem, 6vw, 5rem);
+}
+
+.ib-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  padding-bottom: 1.1rem;
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+  border-bottom: 1px solid rgba(11, 21, 40, 0.16);
+}
+
+.ib-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.ib-tab {
+  position: relative;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0.52rem 1rem;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.ib-tab.is-active {
+  color: #ffffff;
+}
+
+.ib-tab-pill {
+  position: absolute;
+  inset: 0;
+  background: #0b1528;
+  z-index: 0;
+}
+
+.ib-tab-text {
+  position: relative;
+  z-index: 1;
+}
+
+.ib-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #a81010;
+  margin: 0;
+}
+
+/* Alternating Feature Rows — Equal 50/50 Image & Content Width, Tight Spacing */
+.ib-rows {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 3.5vw, 2.75rem);
+}
+
+.ib-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.75rem, 3.5vw, 3.25rem);
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+  padding-bottom: clamp(2rem, 3.5vw, 2.75rem);
+  border-bottom: 1px solid rgba(11, 21, 40, 0.12);
+}
+
+.ib-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.ib-row.is-flipped .ib-row-media {
+  order: 2;
+}
+
+.ib-row.is-flipped .ib-row-copy {
+  order: 1;
+}
+
+.ib-row-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #0b1528;
+  will-change: clip-path;
+}
+
+.ib-row-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.16);
+  will-change: transform;
+  transition: filter 0.4s ease;
+}
+
+.ib-row:hover .ib-row-media img {
+  filter: contrast(1.06);
+}
+
+.ib-row-num {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0.48rem 0.85rem;
+  background: #a81010;
+  color: #ffffff;
+  font-family: var(--font-display), "Space Grotesk", system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.ib-row-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #64748b;
+  margin-bottom: 0.85rem;
+}
+
+.ib-cat {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #a81010;
+}
+
+.ib-row-title {
+  font-family: var(--font-display), "Space Grotesk", system-ui, sans-serif;
+  font-size: clamp(1.65rem, 2.7vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: #0b1528;
+  margin: 0 0 0.95rem;
+  transition: color 0.22s ease;
+}
+
+.ib-row:hover .ib-row-title {
+  color: #a81010;
+}
+
+.ib-row-excerpt {
+  font-size: 0.98rem;
+  line-height: 1.66;
+  color: #475569;
+  margin: 0 0 1.5rem;
+  max-width: 52ch;
+}
+
+.ib-row-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #0b1528;
+  padding-bottom: 0.28rem;
+  border-bottom: 2px solid #a81010;
+  transition: color 0.2s ease, gap 0.25s ease;
+}
+
+.ib-row:hover .ib-row-cta {
+  color: #a81010;
+  gap: 0.78rem;
+}
+
+@media (max-width: 900px) {
+  .ib-row {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .ib-row.is-flipped .ib-row-media {
+    order: 0;
+  }
+
+  .ib-row.is-flipped .ib-row-copy {
+    order: 1;
+  }
+}

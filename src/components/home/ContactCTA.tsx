@@ -131,7 +131,7 @@ export function ContactCTA() {
                     width: "min(600px, 90vw)",
                     height: "min(600px, 90vw)",
                     borderRadius: "50%",
-                    background: "radial-gradient(circle, rgba(237, 25, 24, 0.2) 0%, rgba(237, 25, 24, 0.06) 45%, transparent 70%)",
+                    background: "radial-gradient(circle, rgba(168, 16, 16, 0.2) 0%, rgba(168, 16, 16, 0.06) 45%, transparent 70%)",
                     filter: "blur(60px)",
                     pointerEvents: "none",
                     zIndex: 0,
@@ -226,8 +226,8 @@ export function ContactCTA() {
                         border: "none",
                         cursor: "pointer",
                         boxShadow: isPrimaryHovered
-                          ? "0 0 45px rgba(237, 25, 24, 0.8), 0 6px 20px rgba(237, 25, 24, 0.5)"
-                          : "0 0 30px rgba(237, 25, 24, 0.5), 0 4px 14px rgba(237, 25, 24, 0.35)",
+                          ? "0 0 45px rgba(168, 16, 16, 0.8), 0 6px 20px rgba(168, 16, 16, 0.5)"
+                          : "0 0 30px rgba(168, 16, 16, 0.5), 0 4px 14px rgba(168, 16, 16, 0.35)",
                         transform: isPrimaryHovered ? "translateY(-2px)" : "translateY(0)",
                         transition: "all 0.25s cubic-bezier(0.16, 1, 0.3, 1)",
                       }}
@@ -386,7 +386,7 @@ export function ContactCTA() {
                     width: "min(650px, 95vw)",
                     height: "min(650px, 95vw)",
                     borderRadius: "50%",
-                    background: "radial-gradient(circle, rgba(237, 25, 24, 0.16) 0%, rgba(30, 64, 175, 0.18) 50%, transparent 72%)",
+                    background: "radial-gradient(circle, rgba(168, 16, 16, 0.16) 0%, rgba(30, 64, 175, 0.18) 50%, transparent 72%)",
                     filter: "blur(65px)",
                     pointerEvents: "none",
                     zIndex: 0,
@@ -456,7 +456,7 @@ export function ContactCTA() {
                         marginLeft: "1rem",
                       }}
                       onMouseEnter={(e) => {
-                        e.currentTarget.style.backgroundColor = "rgba(237, 25, 24, 0.2)";
+                        e.currentTarget.style.backgroundColor = "rgba(168, 16, 16, 0.2)";
                         e.currentTarget.style.borderColor = "var(--color-brand-accent)";
                       }}
                       onMouseLeave={(e) => {
@@ -574,7 +574,7 @@ export function ContactCTA() {
                             }}
                             onFocus={(e) => {
                               e.currentTarget.style.borderColor = "var(--color-brand-accent)";
-                              e.currentTarget.style.boxShadow = "0 0 12px rgba(237, 25, 24, 0.3)";
+                              e.currentTarget.style.boxShadow = "0 0 12px rgba(168, 16, 16, 0.3)";
                             }}
                             onBlur={(e) => {
                               e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.18)";
@@ -618,7 +618,7 @@ export function ContactCTA() {
                             }}
                             onFocus={(e) => {
                               e.currentTarget.style.borderColor = "var(--color-brand-accent)";
-                              e.currentTarget.style.boxShadow = "0 0 12px rgba(237, 25, 24, 0.3)";
+                              e.currentTarget.style.boxShadow = "0 0 12px rgba(168, 16, 16, 0.3)";
                             }}
                             onBlur={(e) => {
                               e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.18)";
@@ -661,7 +661,7 @@ export function ContactCTA() {
                             }}
                             onFocus={(e) => {
                               e.currentTarget.style.borderColor = "var(--color-brand-accent)";
-                              e.currentTarget.style.boxShadow = "0 0 12px rgba(237, 25, 24, 0.3)";
+                              e.currentTarget.style.boxShadow = "0 0 12px rgba(168, 16, 16, 0.3)";
                             }}
                             onBlur={(e) => {
                               e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.18)";
@@ -709,7 +709,7 @@ export function ContactCTA() {
                           }}
                           onFocus={(e) => {
                             e.currentTarget.style.borderColor = "var(--color-brand-accent)";
-                            e.currentTarget.style.boxShadow = "0 0 12px rgba(237, 25, 24, 0.3)";
+                            e.currentTarget.style.boxShadow = "0 0 12px rgba(168, 16, 16, 0.3)";
                           }}
                           onBlur={(e) => {
                             e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.18)";
@@ -765,7 +765,7 @@ export function ContactCTA() {
                               fontWeight: 700,
                               border: "none",
                               cursor: "pointer",
-                              boxShadow: "0 0 30px rgba(237, 25, 24, 0.5), 0 4px 14px rgba(237, 25, 24, 0.35)",
+                              boxShadow: "0 0 30px rgba(168, 16, 16, 0.5), 0 4px 14px rgba(168, 16, 16, 0.35)",
                               transition: "all 0.2s ease",
                             }}
                           >
