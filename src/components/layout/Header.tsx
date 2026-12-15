@@ -7,6 +7,9 @@ import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Navigation } from "@/components/layout/Navigation";
 import { MobileMenu } from "@/components/layout/MobileMenu";
+import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
+import { useLanguage } from "@/lib/i18n";
+import { UI_TRANSLATIONS } from "@/lib/translations/ui";
 import { Menu, ArrowRight } from "lucide-react";
 
 const CURTAIN_EASE = [0.22, 1, 0.36, 1] as const;
@@ -22,6 +25,8 @@ export function Header() {
   const router = useRouter();
   const shouldReduceMotion = useReducedMotion();
   const isHome = pathname === "/";
+  const { locale } = useLanguage();
+  const t = UI_TRANSLATIONS[locale];
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -139,7 +144,8 @@ export function Header() {
             </div>
 
             {/* Right Enterprise CTA & Mobile Trigger */}
-            <div style={{ display: "flex", alignItems: "center", gap: "0.9rem", flexShrink: 0 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", flexShrink: 0 }}>
+              <LanguageSwitcher isLightText={isSeamlessHeroTop && !dropdownOpen} />
               <div className="desktop-cta-wrapper">
                 <button
                   type="button"
@@ -161,7 +167,7 @@ export function Header() {
                     whiteSpace: "nowrap",
                   }}
                 >
-                  <span>Contact Us</span>
+                  <span>{t.header.contactUs}</span>
                 </button>
               </div>
 

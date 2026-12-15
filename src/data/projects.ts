@@ -45,11 +45,11 @@ export const projectsData: ProjectItem[] = [
   {
     id: "bec-global",
     slug: "bec-global-corporate-platform",
-    title: "BEC Global — Corporate Enterprise Platform",
-    client: "BEC Global",
+    title: "Veridan Global — Corporate Enterprise Platform",
+    client: "Veridan Global",
     category: "Enterprise Web Solution",
     industry: "Global Consulting & Commerce",
-    description: "Enterprise digital headquarters presenting BEC Global's international trade networks, corporate advisory, and partner ecosystems.",
+    description: "Enterprise digital headquarters presenting Veridan Global's international trade networks, corporate advisory, and partner ecosystems.",
     challenge: "The client needed a trustworthy corporate web presence capable of projecting institutional stability to global enterprise partners and investors.",
     solution: "Engineered an editorial, multilingual-ready corporate portal built with clean typography, structured schema data, and rock-solid cloud hosting.",
     results: [
@@ -72,7 +72,7 @@ export const projectsData: ProjectItem[] = [
     client: "A&B Impex",
     category: "Trade & Commerce System",
     industry: "Export & International Logistics",
-    description: "International export management hub facilitating containerized merchandise tracking, product catalog indexing, and customs documentation requests.",
+    description: "AI-assisted export portal with smart product search, automated RFQ routing, and shipment tracking.",
     challenge: "Global buyers needed transparent visibility into product assortments, specifications, and shipment dispatch parameters across fluctuating time zones.",
     solution: "Implemented an end-to-end export showcase with fast search indexing, structured item catalogs, and automated quotation routing.",
     results: [

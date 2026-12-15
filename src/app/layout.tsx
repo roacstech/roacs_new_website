@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { TargetCursor } from "@/components/common/TargetCursor";
 import { CookieConsent } from "@/components/common/CookieConsent";
 import { HomeSmoothScroll } from "@/components/home/HomeSmoothScroll";
+import { LanguageProvider } from "@/lib/i18n";
 import { constructMetadata, generateOrganizationSchema } from "@/lib/metadata";
 
 export const viewport: Viewport = {
@@ -31,19 +32,27 @@ export default function RootLayout({
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
         <link rel="apple-touch-icon" href="/roacs-icon.png" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
       <body className="antialiased">
-        <HomeSmoothScroll />
-        <TargetCursor />
-        <Header />
-        <main>{children}</main>
-        <PreFooterContact />
-        <Footer />
-        <CookieConsent />
+        <LanguageProvider>
+          <HomeSmoothScroll />
+          <TargetCursor />
+          <Header />
+          <main>{children}</main>
+          <PreFooterContact />
+          <Footer />
+          <CookieConsent />
+        </LanguageProvider>
       </body>
     </html>
   );
