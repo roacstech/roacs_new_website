@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -17,6 +17,10 @@ import {
   Magnetic,
   ProcessExplorer,
   Faq,
+  SlideInText,
+  ServiceHeroScrollCurtain,
+  AlternatingLetterHeading,
+  WhyChooseCurtainShowcase,
   type Stage,
 } from "./ServiceMotion";
 import {
@@ -103,7 +107,7 @@ const tabs = [
 ];
 
 const css = `
-.sd{--bg:#F6F5F1;--surface:#FFFFFF;--ink:#0F1B2D;--ink-2:#46536A;--ink-3:#7A8599;--line:#E3E0D6;--brand:#ED1918;--brand-soft:rgba(237,25,24,.08);--ease:cubic-bezier(.2,.7,.2,1);
+.sd{background:#FFFFFF;--bg:#F6F5F1;--surface:#FFFFFF;--ink:#0F1B2D;--ink-2:#46536A;--ink-3:#7A8599;--line:#E3E0D6;--brand:#ED1918;--brand-soft:rgba(237,25,24,.08);--ease:cubic-bezier(.2,.7,.2,1);
   position:relative;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
 .sd *{box-sizing:border-box}
 .sd a{color:inherit;text-decoration:none}
@@ -119,28 +123,52 @@ const css = `
 .sd-reveal.in{opacity:1;transform:none}
 
 /* Hero */
-.sd-hero{position:relative;padding:clamp(2.5rem,6vw,4.5rem) 0 clamp(3.5rem,6vw,5rem);overflow:hidden}
-.sd-hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(15,27,45,.09) 1px,transparent 1px);background-size:26px 26px;-webkit-mask-image:linear-gradient(180deg,#000 10%,transparent 85%);mask-image:linear-gradient(180deg,#000 10%,transparent 85%);pointer-events:none}
-.sd-blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none}
-.sd-blob.a{width:420px;height:420px;background:rgba(237,25,24,.22);top:-140px;right:8%;animation:sd-float 14s ease-in-out infinite}
-.sd-blob.b{width:360px;height:360px;background:rgba(255,196,120,.38);bottom:-140px;left:-60px;animation:sd-float 17s ease-in-out infinite reverse}
-.sd-blob.c{width:300px;height:300px;background:rgba(120,160,255,.22);top:30%;left:42%;animation:sd-float 20s ease-in-out infinite}
-@keyframes sd-float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-30px) scale(1.12)}}
+html{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar{display:none}
+.sd-hero{position:relative;padding:clamp(3rem,6vw,5rem) 0 clamp(3rem,5vw,4.5rem);overflow:hidden;background:radial-gradient(circle at 88% 42%,rgba(200,162,122,.22) 0%,rgba(200,162,122,.06) 36%,#FFFFFF 68%)}
 .sd-hero .sd-wrap{position:relative;z-index:2}
-.sd-crumb{display:flex;align-items:center;gap:.6rem;font-size:.875rem;color:var(--ink-3);margin-bottom:2rem;animation:sd-fade .8s var(--ease) both}
-.sd-crumb a{display:inline-flex;align-items:center;gap:.4rem;transition:color .2s,gap .2s}
-.sd-crumb a:hover{color:var(--brand);gap:.65rem}
-.sd-crumb b{color:var(--ink);font-weight:600}
 .sd-hero-grid{display:grid;grid-template-columns:1fr;gap:clamp(2.5rem,5vw,4rem);align-items:center}
-@media(min-width:960px){.sd-hero-grid{grid-template-columns:1.05fr .95fr}}
-.sd-pill{display:inline-flex;align-items:center;gap:.55rem;padding:.4rem .9rem;border-radius:999px;background:rgba(255,255,255,.75);border:1px solid var(--line);backdrop-filter:blur(8px);font-size:.82rem;font-weight:600;color:var(--ink-2);margin-bottom:1.5rem;animation:sd-fade .8s .1s var(--ease) both}
-.sd-dot{position:relative;width:8px;height:8px;border-radius:50%;background:var(--brand)}
-.sd-dot:after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--brand);animation:sd-ping 2s ease-out infinite}
-@keyframes sd-ping{to{transform:scale(3.2);opacity:0}}
-.sd-hero h1{font-size:clamp(2.2rem,5.4vw,4rem);font-weight:800;line-height:1.06;letter-spacing:-.04em;margin:0 0 1.25rem;max-width:15ch}
+@media(min-width:960px){.sd-hero-grid{grid-template-columns:1fr 1.05fr}}
+.sd-hero h1{font-size:clamp(2.6rem,5.5vw,4.35rem);font-weight:800;line-height:1.02;letter-spacing:-.045em;margin:0;max-width:14ch;color:#101D35}
+.sd-hero-title-wrap{position:relative;padding-left:1.5rem;margin-bottom:1.5rem}
+.sd-hero-bar{position:absolute;left:0;top:-.35rem;bottom:-.35rem;width:54px;border-radius:10px;background:rgba(200,162,122,.28);z-index:0}
+.sd-hero-title-wrap h1{position:relative;z-index:1;margin:0}
+.sd-hero-tagline{position:relative;display:inline-block;margin:0;padding:.75rem 0}
+.sd-hero-tagline-text{font-size:clamp(1.1rem,1.65vw,1.35rem);font-weight:700;color:#101D35;line-height:1.35;margin:0}
+.sd-slash-top{width:76px;height:8px;background:#c8a27a;transform:skewX(-28deg);margin-bottom:.5rem;border-radius:2px}
+.sd-slash-bot{width:84px;height:8px;background:#101D35;transform:skewX(-28deg);margin-top:.5rem;margin-left:2.5rem;border-radius:2px}
+.sd-lifecycle-card{position:relative;padding:0;background:transparent;border:none;box-shadow:none;transform-style:preserve-3d;perspective:1000px}
+@keyframes sd-node-bob{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-4px,0)}}
+@keyframes sd-dash-flow{to{stroke-dashoffset:-24}}
+.sd-node{animation:sd-node-bob 5.5s cubic-bezier(.45,0,.55,1) infinite;transform-box:fill-box;transform-origin:center;will-change:transform;filter:drop-shadow(0 10px 16px rgba(16,29,53,.14))}
+.sd-node.d1{animation-delay:0s}.sd-node.d2{animation-delay:.5s}.sd-node.d3{animation-delay:1s}.sd-node.d4{animation-delay:1.5s}
+.sd-flow-anim{stroke-dasharray:5 4;animation:sd-dash-flow 1.8s linear infinite}
+.sd-mosaic-grid{display:grid;grid-template-columns:1fr;gap:1rem;width:100%}
+@media(min-width:640px){.sd-mosaic-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.sd-mosaic-grid{grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(195px,27vh,250px)}}
+.sd-mosaic-card{position:relative;border-radius:0;overflow:hidden;min-height:130px;display:flex;flex-direction:column;justify-content:flex-end;padding:1.25rem;border:1px solid rgba(16,29,53,.1);box-shadow:0 16px 32px -20px rgba(16,29,53,.28)}
+.sd-mosaic-card img{transition:transform 1.1s cubic-bezier(.22,1,.36,1)}
+.sd-mosaic-card:hover img{transform:scale(1.14)}
+.sd-panel-thumb{position:relative}
+.sd-panel-thumb-bg{position:absolute;inset:0;border:2px solid #c8a27a;background-image:radial-gradient(rgba(200,162,122,.45) 1px,transparent 1px);background-size:16px 16px;z-index:0;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s cubic-bezier(.22,1,.36,1)}
+.sd-panel-thumb.odd .sd-panel-thumb-bg{transform:translate(14px,14px)}
+.sd-panel-thumb.even .sd-panel-thumb-bg{transform:translate(-14px,14px)}
+.sd-panel-thumb:hover .sd-panel-thumb-bg{transform:translate(0,0);box-shadow:0 0 0 2px #c8a27a,0 0 0 6px #F6F5F1,0 0 0 8px #101D35}
+.sd-mosaic-card p{max-height:0;opacity:0;overflow:hidden;margin:0;transition:max-height .35s var(--ease),opacity .3s var(--ease),margin-top .35s var(--ease)}
+.sd-mosaic-card:hover p{max-height:120px;opacity:1;margin-top:.4rem}
+@media(min-width:960px){
+  .sd-mosaic-card.c1{grid-column:1;grid-row:1 / 3}
+  .sd-mosaic-card.c2{grid-column:2;grid-row:1}
+  .sd-mosaic-card.c3{grid-column:3;grid-row:1}
+  .sd-mosaic-card.c4{grid-column:4;grid-row:1 / 3}
+  .sd-mosaic-card.c5{grid-column:2;grid-row:2}
+  .sd-mosaic-card.c6{grid-column:3;grid-row:2}
+  .sd-mosaic-card.span2{grid-column:span 2}
+  .sd-mosaic-card.span4{grid-column:span 4}
+}
 .sd-w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-right:.25em}
-.sd-w>span{display:inline-block;transform:translateY(110%);animation:sd-word .9s var(--ease) forwards}
-@keyframes sd-word{to{transform:none}}
+.sd-w>span{display:inline-block;opacity:0;transform:translateX(-100%);animation:sd-word-left .75s var(--ease) forwards}
+@keyframes sd-word-left{to{opacity:1;transform:translateX(0)}}
 @keyframes sd-fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .sd-lead{font-size:clamp(1rem,1.6vw,1.2rem);color:var(--ink-2);max-width:54ch;margin:0 0 2rem;animation:sd-fade .9s .45s var(--ease) both}
 .sd-actions{display:flex;flex-wrap:wrap;gap:.75rem;animation:sd-fade .9s .6s var(--ease) both}
@@ -368,310 +396,357 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
   const words = service.title.split(" ");
   const loop = [...service.capabilities, ...service.capabilities];
 
+  const mosaicImages = [
+    "/images/services/ai-solutions.jpg",
+    "/images/industries/ind-saas.jpg",
+    "/images/industries/ind-ai.jpg",
+    "/images/industries/ind-manufacturing.jpg",
+    "/images/highlights/highlight-tech-v2.png",
+    "/images/services/cloud-devops.jpg",
+  ];
+
+  const mosaicCards = (
+    service.mosaicCards && service.mosaicCards.length > 0
+      ? service.mosaicCards
+      : (service.features.length >= 6
+          ? service.features.slice(0, 6)
+          : [
+              ...service.features,
+              `${service.title} Strategy`,
+              "Architecture & Design",
+              "Custom Implementation",
+              "Workflow Automation",
+              "Security & Governance",
+              "Ongoing Optimization",
+            ].slice(0, 6)
+        ).map((title, idx) => ({
+          num: `0${idx + 1}`,
+          title,
+          desc:
+            service.capabilities[idx] ||
+            `Practical ${title.toLowerCase()} tailored to your business goals and technical environment.`,
+          img: mosaicImages[idx % mosaicImages.length],
+        }))
+  ).map((card, idx) => {
+    const colSpan = "colSpan" in card ? card.colSpan : undefined;
+    return {
+      ...card,
+      cls: idx < 6 ? `c${idx + 1}` : colSpan === 2 ? "span2" : colSpan === 4 ? "span4" : "",
+    };
+  });
+
+  const whyChooseSlides =
+    service.whyChooseSlides && service.whyChooseSlides.length > 0
+      ? service.whyChooseSlides
+      : (service.capabilities.length >= 4
+          ? service.capabilities.slice(0, 6)
+          : [
+              "Business-Driven Strategy",
+              "Tailored Engineering",
+              "Seamless System Integration",
+              "Enterprise-Ready Scalability",
+              "Security & Reliability",
+              "Continuous Improvement",
+            ]
+        ).map((title, idx) => ({
+          num: `0${idx + 1}`,
+          title,
+          desc: service.deliverables[idx]
+            ? `${service.deliverables[idx]}. We work closely with your team to ensure reliable delivery, clear documentation, and measurable business impact.`
+            : `We design and deliver ${title.toLowerCase()} built around your operational needs, existing stack, and long-term growth.`,
+          img: mosaicImages[idx % mosaicImages.length],
+        }));
+
   return (
     <div className={`sd ${font.className}`}>
       <style>{css}</style>
-      <ScrollProgress />
 
-      {/* Hero */}
-      <section className="sd-hero">
-        <span className="sd-blob a" />
-        <span className="sd-blob b" />
-        <span className="sd-blob c" />
+      <ServiceHeroScrollCurtain
+        hero={
+          <section className="sd-hero">
         <div className="sd-wrap">
           <Container>
-            <nav className="sd-crumb" aria-label="Breadcrumb">
-              <Link href="/services">
-                <ArrowLeft size={15} />
-                Services
-              </Link>
-              <span aria-hidden="true">/</span>
-              <b>{service.title}</b>
-            </nav>
-
             <div className="sd-hero-grid">
               <div>
-                <div className="sd-pill">
-                  <span className="sd-dot" />
-                  Roacs engineering practice
+                <div className="sd-hero-title-wrap">
+                  <span className="sd-hero-bar" aria-hidden="true" />
+                  <h1 aria-label={service.title}>
+                    {words.map((w, i) => (
+                      <span className="sd-w" key={i} aria-hidden="true">
+                        <span style={{ animationDelay: `${0.15 + i * 0.09}s` }}>{w}</span>
+                      </span>
+                    ))}
+                  </h1>
                 </div>
-                <h1 aria-label={service.title}>
-                  {words.map((w, i) => (
-                    <span className="sd-w" key={i} aria-hidden="true">
-                      <span style={{ animationDelay: `${0.15 + i * 0.09}s` }}>{w}</span>
-                    </span>
-                  ))}
-                </h1>
-                <p className="sd-lead">{service.shortDescription}</p>
-                <div className="sd-actions">
-                  <Magnetic>
-                    <Link href="/contact" className="sd-btn sd-btn-primary">
-                      Talk to our team <ArrowRight size={17} />
-                    </Link>
-                  </Magnetic>
-                  <a href="#deliverables" className="sd-btn sd-btn-ghost">
-                    See what you get
-                  </a>
+                <div className="sd-hero-tagline">
+                  <div className="sd-slash-top" aria-hidden="true" />
+                  <SlideInText text={service.shortDescription} />
+                  <div className="sd-slash-bot" aria-hidden="true" />
                 </div>
               </div>
 
               <div className="sd-media">
-                <Tilt>
-                <div className="sd-media-frame">
-                  <Parallax>
-                    <Image
-                      src={service.image}
-                      alt={service.title}
-                      fill
-                      sizes="(max-width: 960px) 100vw, 560px"
-                      style={{ objectFit: "cover" }}
-                      priority
-                    />
-                  </Parallax>
-                </div>
-                </Tilt>
-                <div className="sd-glance">
-                  <div>
-                    <CountUp to={service.features.length} />
-                    <span>Core features</span>
-                  </div>
-                  <div>
-                    <CountUp to={service.capabilities.length} />
-                    <span>Capabilities</span>
-                  </div>
-                  <div>
-                    <CountUp to={service.deliverables.length} />
-                    <span>Deliverables</span>
-                  </div>
+                <div className="sd-lifecycle-card">
+                  <svg
+                    viewBox="0 0 560 390"
+                    width="100%"
+                    height="auto"
+                    role="img"
+                    aria-label={`${service.title} delivery lifecycle: Plan, Code, Build, Operate, Release, Monitor, Test, Deploy`}
+                    style={{ display: "block" }}
+                  >
+                    {/* Subtle dashed guide lines */}
+                    <line x1="40" y1="130" x2="135" y2="130" stroke="#101D35" strokeOpacity="0.22" strokeWidth="1.5" strokeDasharray="4 4" />
+                    <line x1="165" y1="185" x2="225" y2="185" stroke="#101D35" strokeOpacity="0.3" strokeWidth="1.5" />
+                    <line x1="345" y1="185" x2="395" y2="185" stroke="#101D35" strokeOpacity="0.3" strokeWidth="1.5" />
+                    <line x1="170" y1="268" x2="240" y2="268" stroke="#101D35" strokeOpacity="0.22" strokeWidth="1.5" strokeDasharray="4 4" />
+                    <line x1="455" y1="220" x2="455" y2="285" stroke="#101D35" strokeOpacity="0.22" strokeWidth="1.5" strokeDasharray="4 4" />
+
+                    {/* Curved animated flow arrows */}
+                    <path d="M 145 112 Q 160 165 232 162" fill="none" stroke="#101D35" strokeWidth="1.6" strokeOpacity="0.7" className="sd-flow-anim" />
+                    <path d="M 226 158 L 234 162 L 228 168" fill="none" stroke="#101D35" strokeWidth="1.6" strokeOpacity="0.7" />
+
+                    <path d="M 332 88 Q 355 128 395 102" fill="none" stroke="#c8a27a" strokeWidth="1.8" className="sd-flow-anim" />
+                    <path d="M 388 99 L 396 101 L 392 109" fill="none" stroke="#c8a27a" strokeWidth="1.8" />
+
+                    <path d="M 435 66 Q 485 78 475 125" fill="none" stroke="#101D35" strokeWidth="1.6" strokeOpacity="0.75" className="sd-flow-anim" />
+                    <path d="M 470 119 L 475 127 L 481 120" fill="none" stroke="#101D35" strokeWidth="1.6" strokeOpacity="0.75" />
+
+                    <path d="M 495 190 Q 505 225 462 232" fill="none" stroke="#c8a27a" strokeWidth="1.8" className="sd-flow-anim" />
+                    <path d="M 468 227 L 460 232 L 468 237" fill="none" stroke="#c8a27a" strokeWidth="1.8" />
+
+                    <path d="M 410 325 Q 375 352 342 325" fill="none" stroke="#c8a27a" strokeWidth="1.6" className="sd-flow-anim" />
+                    <path d="M 318 292 Q 285 268 248 295" fill="none" stroke="#c8a27a" strokeWidth="1.8" className="sd-flow-anim" />
+                    <path d="M 255 296 L 246 296 L 250 288" fill="none" stroke="#c8a27a" strokeWidth="1.8" />
+
+                    <path d="M 135 322 Q 168 352 200 324" fill="none" stroke="#c8a27a" strokeWidth="1.8" className="sd-flow-anim" />
+                    <path d="M 193 324 L 201 323 L 198 331" fill="none" stroke="#c8a27a" strokeWidth="1.8" />
+
+                    <path d="M 92 222 Q 62 248 86 286" fill="none" stroke="#101D35" strokeWidth="1.6" strokeOpacity="0.7" className="sd-flow-anim" />
+                    <path d="M 80 283 L 87 288 L 89 279" fill="none" stroke="#101D35" strokeWidth="1.6" strokeOpacity="0.7" />
+
+                    {/* Decorative accent dots */}
+                    <circle cx="202" cy="70" r="6" fill="#c8a27a" opacity="0.65" />
+                    <circle cx="308" cy="134" r="5" fill="#101D35" opacity="0.35" />
+                    <circle cx="154" cy="312" r="9" fill="#c8a27a" opacity="0.5" />
+                    <circle cx="378" cy="316" r="6" fill="#101D35" opacity="0.28" />
+
+                    {/* Bold Center Typography */}
+                    <text x="280" y="216" textAnchor="middle" fontFamily="inherit" letterSpacing="-0.04em">
+                      <tspan fill="#c8a27a" fontSize="22" fontWeight="800" dy="-14">AI-</tspan>
+                      <tspan fill="#101D35" fontSize="42" fontWeight="900" dy="14">Powered</tspan>
+                      <tspan fill="#101D35" fontSize="18" fontWeight="700" dx="4">Systems</tspan>
+                    </text>
+
+                    {/* PLAN */}
+                    <g className="sd-node d1">
+                      <text x="82" y="82" textAnchor="end" fontSize="14" fontWeight="700" fill="#101D35">PLAN</text>
+                      <circle cx="122" cy="76" r="24" fill="#FFFFFF" stroke="#101D35" strokeWidth="1.6" strokeDasharray="4 3" />
+                      <path d="M114 82l3-8 7-7 3 3-7 7-6 5z M122 69l3 3" stroke="#101D35" strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                    </g>
+
+                    {/* CODE */}
+                    <g className="sd-node d2">
+                      <text x="208" y="130" textAnchor="end" fontSize="14" fontWeight="700" fill="#101D35">CODE</text>
+                      <circle cx="248" cy="122" r="24" fill="#FFFFFF" stroke="#101D35" strokeWidth="1.7" />
+                      <path d="M242 117l-5 5 5 5 M254 117l5 5-5 5 M250 115l-4 14" stroke="#101D35" strokeWidth="1.7" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                    </g>
+
+                    {/* BUILD */}
+                    <g className="sd-node d3">
+                      <text x="345" y="76" textAnchor="end" fontSize="14" fontWeight="700" fill="#101D35">BUILD</text>
+                      <circle cx="408" cy="60" r="24" fill="#FFFFFF" stroke="#101D35" strokeWidth="1.6" strokeDasharray="4 3" />
+                      <path d="M400 68h16 M403 68v-7l6-5 5 4 M412 60v4" stroke="#101D35" strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                    </g>
+
+                    {/* OPERATE */}
+                    <g className="sd-node d4">
+                      <text x="455" y="168" textAnchor="end" fontSize="14" fontWeight="700" fill="#101D35">OPERATE</text>
+                      <circle cx="496" cy="160" r="24" fill="#FFFFFF" stroke="#101D35" strokeWidth="1.7" />
+                      <path d="M492 165a6 6 0 1 1 8 0c-1 1-1.5 2-1.5 3h-5c0-1-.5-2-1.5-3z M493.5 170h5" stroke="#101D35" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+                    </g>
+
+                    {/* RELEASE */}
+                    <g className="sd-node d1">
+                      <text x="466" y="316" textAnchor="start" fontSize="14" fontWeight="700" fill="#101D35">RELEASE</text>
+                      <circle cx="432" cy="310" r="24" fill="#FFFFFF" stroke="#101D35" strokeWidth="1.7" />
+                      <path d="M432 299c3 3 4 7 4 11l-4 3-4-3c0-4 1-8 4-11z M428 310l-3 3 M436 310l3 3" stroke="#101D35" strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                    </g>
+
+                    {/* MONITOR */}
+                    <g className="sd-node d2">
+                      <text x="275" y="366" textAnchor="middle" fontSize="14" fontWeight="700" fill="#101D35">MONITOR</text>
+                      <circle cx="332" cy="316" r="24" fill="#FFFFFF" stroke="#101D35" strokeWidth="1.6" strokeDasharray="4 3" />
+                      <rect x="322" y="308" width="20" height="13" rx="2" stroke="#101D35" strokeWidth="1.6" fill="none" />
+                      <path d="M328 325h8 M332 321v4 M325 315l4-3 3 3 5-4" stroke="#101D35" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+                    </g>
+
+                    {/* TEST */}
+                    <g className="sd-node d3">
+                      <text x="172" y="348" textAnchor="middle" fontSize="14" fontWeight="700" fill="#101D35">TEST</text>
+                      <circle cx="222" cy="312" r="24" fill="#FFFFFF" stroke="#101D35" strokeWidth="1.7" />
+                      <path d="M219 304h6 M220 304v5l-5 8a1.5 1.5 0 0 0 1.3 2.2h11.4a1.5 1.5 0 0 0 1.3-2.2l-5-8v-5" stroke="#101D35" strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                    </g>
+
+                    {/* DEPLOY */}
+                    <g className="sd-node d4">
+                      <text x="92" y="362" textAnchor="middle" fontSize="14" fontWeight="700" fill="#101D35">DEPLOY</text>
+                      <circle cx="96" cy="308" r="24" fill="#FFFFFF" stroke="#101D35" strokeWidth="1.7" />
+                      <circle cx="96" cy="302" r="2.5" stroke="#101D35" strokeWidth="1.5" fill="none" />
+                      <circle cx="90" cy="313" r="2.5" stroke="#101D35" strokeWidth="1.5" fill="none" />
+                      <circle cx="102" cy="313" r="2.5" stroke="#101D35" strokeWidth="1.5" fill="none" />
+                      <path d="M94.5 304l-3 7 M97.5 304l3 7 M92.5 313h7" stroke="#101D35" strokeWidth="1.4" fill="none" />
+                    </g>
+                  </svg>
                 </div>
               </div>
             </div>
           </Container>
         </div>
       </section>
-
-      {/* Capability marquee */}
-      <div className="sd-marquee" aria-hidden="true">
-        <div className="sd-track">
-          {loop.map((c, i) => (
-            <span className="sd-mq" key={i}>
-              {c}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      {/* Sticky tabs with scroll-spy */}
-      <div className="sd-tabs">
-        <Container>
-          <SectionTabs items={tabs} />
-        </Container>
-      </div>
-
-      {/* Body */}
-      <section className="sd-body">
-        <Container>
-          <div className="sd-layout">
-            <div style={{ minWidth: 0 }}>
-              <div id="overview" className="sd-section">
-                <Reveal>
-                  <p className="sd-kicker in">Overview</p>
-                  <h2 className="sd-h2">What this practice delivers</h2>
-                  <p className="sd-overview">{service.fullDescription}</p>
-                </Reveal>
-              </div>
-
-              <div id="features" className="sd-section">
-                <Reveal>
-                  <p className="sd-kicker in">Features</p>
-                  <h2 className="sd-h2">Built into every engagement</h2>
-                </Reveal>
-                <div className="sd-features">
-                  {service.features.map((feat, idx) => (
-                    <Reveal key={idx} delay={(idx % 2) * 80 + Math.floor(idx / 2) * 70}>
-                      <div className="sd-feature">
-                        <span className="sd-tick">
-                          <Check size={15} strokeWidth={3} />
-                        </span>
-                        <span>{feat}</span>
-                      </div>
-                    </Reveal>
-                  ))}
+        }
+        nextTitle={`What is ${service.title}?`}
+        nextDescription={service.fullDescription}
+        thirdTitle={service.mosaicHeading || `Our ${service.title} Services`}
+        thirdGrid={
+          <div className="sd-mosaic-grid">
+            {mosaicCards.slice(0, 6).map((card) => (
+              <div key={card.num} className={`sd-mosaic-card ${card.cls}`}>
+                <Image
+                  src={card.img}
+                  alt={card.title}
+                  fill
+                  sizes="(max-width: 960px) 50vw, 25vw"
+                  style={{ objectFit: "cover" }}
+                />
+                <div
+                  aria-hidden="true"
+                  style={{
+                    position: "absolute",
+                    inset: 0,
+                    background:
+                      "linear-gradient(180deg, rgba(16,29,53,0.18) 0%, rgba(16,29,53,0.88) 100%)",
+                  }}
+                />
+                <div style={{ position: "relative", zIndex: 1 }}>
+                  <span
+                    style={{
+                      display: "inline-block",
+                      fontSize: "0.72rem",
+                      fontWeight: 800,
+                      letterSpacing: "0.06em",
+                      color: "#c8a27a",
+                      marginBottom: "0.35rem",
+                    }}
+                  >
+                    {card.num}
+                  </span>
+                  <h3
+                    style={{
+                      fontSize: "1.02rem",
+                      fontWeight: 800,
+                      color: "#FFFFFF",
+                      margin: "0 0 0.35rem",
+                      lineHeight: 1.25,
+                    }}
+                  >
+                    {card.title}
+                  </h3>
+                  <p
+                    style={{
+                      fontSize: "0.8rem",
+                      lineHeight: 1.45,
+                      color: "rgba(255,255,255,0.84)",
+                      margin: 0,
+                    }}
+                  >
+                    {card.desc}
+                  </p>
                 </div>
               </div>
+            ))}
+          </div>
+        }
+      />
 
-              <div id="capabilities" className="sd-section">
-                <Reveal>
-                  <p className="sd-kicker in">Capabilities</p>
-                  <h2 className="sd-h2">Where our engineers go deep</h2>
-                </Reveal>
-                <div className="sd-chips">
-                  {service.capabilities.map((cap, idx) => (
-                    <Reveal key={idx} delay={idx * 55} variant="fade">
-                      <span className="sd-chip" style={{ display: "inline-block" }}>
-                        {cap}
-                      </span>
-                    </Reveal>
-                  ))}
+      {mosaicCards.length > 6 && (
+        <section
+          style={{
+            backgroundColor: "transparent",
+            padding: "1rem clamp(1rem, 2.5vw, 2rem) clamp(2.5rem, 4vw, 3.5rem)",
+            maxWidth: "1440px",
+            margin: "0 auto",
+          }}
+        >
+          <div className="sd-mosaic-grid sd-mosaic-extra">
+            {mosaicCards.slice(6).map((card) => (
+              <div key={card.num} className={`sd-mosaic-card ${card.cls}`}>
+                <Image
+                  src={card.img}
+                  alt={card.title}
+                  fill
+                  sizes="(max-width: 960px) 50vw, 25vw"
+                  style={{ objectFit: "cover" }}
+                />
+                <div
+                  aria-hidden="true"
+                  style={{
+                    position: "absolute",
+                    inset: 0,
+                    background:
+                      "linear-gradient(180deg, rgba(16,29,53,0.18) 0%, rgba(16,29,53,0.88) 100%)",
+                  }}
+                />
+                <div style={{ position: "relative", zIndex: 1 }}>
+                  <span
+                    style={{
+                      display: "inline-block",
+                      fontSize: "0.72rem",
+                      fontWeight: 800,
+                      letterSpacing: "0.06em",
+                      color: "#c8a27a",
+                      marginBottom: "0.35rem",
+                    }}
+                  >
+                    {card.num}
+                  </span>
+                  <h3
+                    style={{
+                      fontSize: "1.02rem",
+                      fontWeight: 800,
+                      color: "#FFFFFF",
+                      margin: "0 0 0.35rem",
+                      lineHeight: 1.25,
+                    }}
+                  >
+                    {card.title}
+                  </h3>
+                  <p
+                    style={{
+                      fontSize: "0.8rem",
+                      lineHeight: 1.45,
+                      color: "rgba(255,255,255,0.84)",
+                      margin: 0,
+                    }}
+                  >
+                    {card.desc}
+                  </p>
                 </div>
               </div>
-
-              <div id="deliverables" className="sd-section">
-                <Reveal>
-                  <p className="sd-kicker in">Deliverables</p>
-                  <h2 className="sd-h2">What you receive</h2>
-                </Reveal>
-                <div className="sd-deliv">
-                  {service.deliverables.map((deliv, idx) => (
-                    <Reveal key={idx} delay={idx * 90} variant="left">
-                      <div className="sd-deliv-row">
-                        <span className="sd-deliv-ic">
-                          <FileCheck2 size={19} />
-                        </span>
-                        <span>{deliv}</span>
-                      </div>
-                    </Reveal>
-                  ))}
-                </div>
-                <p className="sd-deliv-note">
-                  Everything is documented, tested and handed over with version control and audit logs.
-                </p>
-              </div>
-
-              <div id="process" className="sd-section">
-                <Reveal>
-                  <p className="sd-kicker in">How we deliver</p>
-                  <h2 className="sd-h2">Four stages from brief to production</h2>
-                </Reveal>
-                <Reveal variant="fade">
-                  <ProcessExplorer stages={stages} />
-                </Reveal>
-              </div>
-
-              <div id="faq" className="sd-section">
-                <Reveal>
-                  <p className="sd-kicker in">FAQ</p>
-                  <h2 className="sd-h2">Questions we hear most</h2>
-                </Reveal>
-                <Reveal>
-                  <Faq items={faqs} />
-                </Reveal>
-              </div>
-            </div>
-
-            {/* Sidebar */}
-            <aside className="sd-side">
-              <Reveal variant="fade">
-                <Spotlight className="sd-card">
-                  <h3>Our services</h3>
-                  <nav className="sd-nav" aria-label="All services">
-                    {servicesData.map((s) => {
-                      const isActive = s.slug === service.slug;
-                      return (
-                        <Link
-                          key={s.id}
-                          href={`/services/${s.slug}`}
-                          className={`sd-nav-item ${isActive ? "active" : ""}`}
-                          aria-current={isActive ? "page" : undefined}
-                        >
-                          <span>{s.title}</span>
-                          <ArrowUpRight size={17} style={{ flexShrink: 0 }} />
-                        </Link>
-                      );
-                    })}
-                  </nav>
-                </Spotlight>
-              </Reveal>
-
-              <Reveal variant="fade" delay={150}>
-                <Spotlight className="sd-card sd-help">
-                  <h3>Have a project in mind?</h3>
-                  <p>Share your scope and timeline. A senior engineer will reply within one business day.</p>
-                  <Link href="/contact" className="sd-btn sd-btn-primary">
-                    <Mail size={17} /> Contact us
-                  </Link>
-                </Spotlight>
-              </Reveal>
-            </aside>
+            ))}
           </div>
-        </Container>
-      </section>
+        </section>
+      )}
 
-      {/* Why Roacs */}
-      <section className="sd-why">
-        <Container>
-          <Reveal>
-            <p className="sd-kicker in">Why Roacs</p>
-            <h2 className="sd-h2">Engineering you can put your name to</h2>
-          </Reveal>
-          <div className="sd-why-grid">
-            {pillars.map((p, idx) => {
-              const Icon = p.icon;
-              return (
-                <Reveal key={p.title} delay={idx * 120}>
-                  <Spotlight className="sd-why-card">
-                    <span className="sd-why-ic">
-                      <Icon size={24} strokeWidth={1.8} />
-                    </span>
-                    <h3>{p.title}</h3>
-                    <p>{p.text}</p>
-                  </Spotlight>
-                </Reveal>
-              );
-            })}
-          </div>
-        </Container>
-      </section>
-
-      {/* Related services */}
-      <section className="sd-rel">
-        <Container>
-          <Reveal>
-            <p className="sd-kicker in">Keep exploring</p>
-            <h2 className="sd-h2">More from our practice</h2>
-          </Reveal>
-          <div className="sd-rel-grid">
-            {servicesData
-              .filter((s) => s.slug !== service.slug)
-              .slice(0, 3)
-              .map((s, idx) => (
-                <Reveal key={s.id} delay={idx * 120}>
-                  <Link href={`/services/${s.slug}`} className="sd-rel-card">
-                    <div className="sd-rel-img">
-                      <Image src={s.image} alt={s.title} fill sizes="(max-width: 760px) 100vw, 360px" style={{ objectFit: "cover" }} />
-                    </div>
-                    <div className="sd-rel-body">
-                      <h3>{s.title}</h3>
-                      <p>{s.shortDescription}</p>
-                      <span className="sd-rel-go">
-                        Explore <ArrowUpRight size={16} />
-                      </span>
-                    </div>
-                  </Link>
-                </Reveal>
-              ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* Closing band */}
-      <section className="sd-close">
-        <Container>
-          <Reveal>
-            <div className="sd-close-box">
-              <span className="sd-blob a" />
-              <span className="sd-blob b" />
-              <div>
-                <h2>Ready to start with {service.title}?</h2>
-                <p>Tell us what you are building and we will propose an approach, team and timeline.</p>
-              </div>
-              <Link href="/contact" className="sd-btn sd-btn-primary">
-                Start a conversation <ArrowRight size={17} />
-              </Link>
-            </div>
-          </Reveal>
-        </Container>
-      </section>
+      {/* Section 4: Why Choose ROACS */}
+      <WhyChooseCurtainShowcase
+        heading={service.whyChooseHeading || `Why Choose ROACS for ${service.title}`}
+        description={
+          service.whyChooseDescription ||
+          `Empowering businesses with practical, secure and scalable ${service.title.toLowerCase()} solutions that turn complex challenges into meaningful business outcomes.`
+        }
+        slides={whyChooseSlides}
+      />
     </div>
   );
 }

@@ -32,9 +32,9 @@ export const insightsData: InsightItem[] = [
   {
     id: "top-7-benefits-react-nodejs-scalable-apps",
     slug: "top-7-benefits-of-using-react-and-nodejs-for-scalable-apps",
-    title: "Top 7 Benefits of Using React & Node.js for Scalable Apps",
-    excerpt: "Explore the architectural synergy between React frontend components and high-throughput Node.js backends for powering modern, responsive, and horizontally scalable web applications.",
-    category: "Full Stack Engineering",
+    title: "Practical AI Integration: Connecting LLMs to Your Existing Stack",
+    excerpt: "A practical look at integrating large language models into existing databases, APIs, and internal tools without disrupting core operations.",
+    category: "Applied AI",
     readTime: "6 min read",
     publishedDate: "10 Mar, 2026",
     author: "Roacs Team",

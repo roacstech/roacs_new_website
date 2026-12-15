@@ -4,6 +4,8 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Container } from "@/components/common/Container";
+import { useLanguage } from "@/lib/i18n";
+import { NAV_FOOTER_TRANSLATIONS } from "@/lib/translations/navFooter";
 import { Globe, Mail, Share2, ChevronRight } from "lucide-react";
 
 const FOOTER_OFFICES = [
@@ -108,6 +110,8 @@ function OfficeClock({ timeZone, now }: { timeZone: string; now: Date | null }) 
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
+  const { locale } = useLanguage();
+  const t = NAV_FOOTER_TRANSLATIONS[locale].footer;
   const [email, setEmail] = useState("");
   const [agreed, setAgreed] = useState(false);
   const [subscribed, setSubscribed] = useState(false);
@@ -167,7 +171,7 @@ export function Footer() {
             </Link>
 
             <div style={{ fontSize: "0.9rem", fontWeight: 600, color: "#18181B", lineHeight: 1.5 }}>
-              You can always contact us directly:
+              {t.contactIntro}
             </div>
 
             <div style={{ display: "flex", flexDirection: "column", gap: "0.45rem", fontSize: "0.86rem" }}>
@@ -178,10 +182,10 @@ export function Footer() {
                 +1 (320) 200-1910
               </a>
               <Link href="/privacy-policy" style={{ color: "#52525B", textDecoration: "none" }}>
-                Privacy Policy - Roacs
+                {t.privacyPolicy}
               </Link>
               <Link href="/terms-of-service" style={{ color: "#52525B", textDecoration: "none" }}>
-                Terms of Service - Roacs
+                {t.termsOfService}
               </Link>
             </div>
 
@@ -321,10 +325,9 @@ export function Footer() {
                 fontWeight: 600,
                 lineHeight: 1.4,
                 color: "#18181B",
-                whiteSpace: "nowrap",
               }}
             >
-              Stay with us for useful business and tech tips
+              {t.newsletterHeading}
             </h4>
 
             {subscribed ? (
@@ -338,7 +341,7 @@ export function Footer() {
                   color: "#18181B",
                 }}
               >
-                Thank you for subscribing to Roacs updates.
+                {t.newsletterSuccess}
               </div>
             ) : (
               <form onSubmit={handleSubscribe} style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
@@ -347,7 +350,7 @@ export function Footer() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter your email..."
+                  placeholder={t.newsletterPlaceholder}
                   style={{
                     width: "100%",
                     padding: "0.85rem 1rem",
@@ -379,9 +382,9 @@ export function Footer() {
                     style={{ marginTop: "3px", flexShrink: 0 }}
                   />
                   <span>
-                    By sending the email, I agree to the processing of my personal data{" "}
+                    {t.newsletterConsentPrefix}{" "}
                     <strong style={{ color: "#18181B", fontWeight: 600 }}>
-                      in accordance with the Privacy Policy of Roacs*
+                      {t.newsletterConsentBold}
                     </strong>
                   </span>
                 </label>
@@ -405,7 +408,7 @@ export function Footer() {
                       cursor: "pointer",
                     }}
                   >
-                    <span>SEND</span>
+                    <span>{t.send}</span>
                     <ChevronRight size={15} />
                   </button>
                 </div>
@@ -424,7 +427,7 @@ export function Footer() {
             color: "#64748B",
           }}
         >
-          Roacs Corporation {currentYear}. All rights reserved
+          {t.copyrightPrefix} {currentYear}. {t.copyrightSuffix}
         </div>
       </Container>
     </footer>

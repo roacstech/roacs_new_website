@@ -5,34 +5,26 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { useLanguage } from "@/lib/i18n";
+import { UI_TRANSLATIONS } from "@/lib/translations/ui";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-const RIGHT_HIGHLIGHTS = [
-  {
-    source: "Roacs Insights | November 2026",
-    title: "Why architectural agility, data and AI now define enterprise scale",
-    href: "/insights",
-  },
-  {
-    source: "Cloud Engineering | November 2026",
-    title: "Roacs Launches Sovereign AI & Multi-Cloud Automation Framework",
-    href: "/services",
-  },
-  {
-    source: "Enterprise Tech | October 2026",
-    title: "How resilient SaaS platforms cut operational latency by 60%",
-    href: "/projects",
-  },
-  {
-    source: "Product & AI | October 2026",
-    title: "Roacs Expands Intelligent Material & Supply Chain Automation",
-    href: "/material-management",
-  },
+const RIGHT_HREFS = [
+  "/insights",
+  "/services",
+  "/projects",
+  "/material-management",
 ];
 
 export function LatestHighlightsSection() {
   const shouldReduceMotion = useReducedMotion();
+  const { locale } = useLanguage();
+  const t = UI_TRANSLATIONS[locale].latestHighlights;
+  const RIGHT_HIGHLIGHTS = t.rightItems.map((item, idx) => ({
+    ...item,
+    href: RIGHT_HREFS[idx] ?? "/insights",
+  }));
 
   return (
     <section
@@ -67,7 +59,7 @@ export function LatestHighlightsSection() {
             margin: "0 0 clamp(1.75rem, 3vw, 2.5rem) 0",
           }}
         >
-          Latest Highlights
+          {t.heading}
         </motion.h2>
 
         <div className="highlights-bento-grid">
@@ -91,11 +83,11 @@ export function LatestHighlightsSection() {
                   />
                 </div>
                 <div className="highlight-card-body">
-                  <span className="highlight-tag">Technology</span>
+                  <span className="highlight-tag">{t.techTag}</span>
                   <h3 className="highlight-card-title">
-                    Speed meets sovereignty in the AI-powered enterprise
+                    {t.techTitle}
                   </h3>
-                  <span className="highlight-card-meta">Spotlight</span>
+                  <span className="highlight-card-meta">{t.spotlight}</span>
                 </div>
               </div>
             </motion.div>
@@ -147,15 +139,12 @@ export function LatestHighlightsSection() {
                 />
               </div>
               <div className="highlight-center-body">
-                <span className="highlight-tag">Corporate</span>
+                <span className="highlight-tag">{t.corporateTag}</span>
                 <h3 className="highlight-center-title">
-                  Roacs Core: Purpose-built to accelerate AI-led transformation in
-                  enterprises ready to scale
+                  {t.corporateTitle}
                 </h3>
                 <p className="highlight-center-desc">
-                  A dedicated Roacs engineering practice helping high-growth
-                  organizations combine enterprise reliability with the speed and
-                  agility modern digital platforms demand.
+                  {t.corporateDesc}
                 </p>
               </div>
             </Link>
@@ -176,7 +165,7 @@ export function LatestHighlightsSection() {
                   <span className="highlight-news-source">{item.source}</span>
                   <h3 className="highlight-news-title">{item.title}</h3>
                   <span className="highlight-news-link">
-                    <span>Learn more</span>
+                    <span>{t.learnMore}</span>
                     <ArrowUpRight size={15} strokeWidth={2} />
                   </span>
                 </Link>
