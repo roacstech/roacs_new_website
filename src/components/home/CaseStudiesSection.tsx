@@ -6,6 +6,8 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { projectsData } from "@/data/projects";
+import { useLanguage } from "@/lib/i18n";
+import { UI_TRANSLATIONS } from "@/lib/translations/ui";
 
 const AOS_EASE = [0.25, 0.46, 0.45, 0.94] as const;
 
@@ -18,6 +20,8 @@ const CLEAN_IMAGES = [
 
 export function CaseStudiesSection() {
   const shouldReduceMotion = useReducedMotion();
+  const { locale } = useLanguage();
+  const t = UI_TRANSLATIONS[locale].caseStudies;
   const featured = projectsData[0];
   const secondary = projectsData.slice(1, 4);
 
@@ -117,7 +121,7 @@ export function CaseStudiesSection() {
                 textAlign: "left",
               }}
             >
-              Software that delivers real outcomes.
+              {t.heading}
             </h2>
           </div>
 

@@ -3,18 +3,14 @@
 import React, { useRef, useEffect, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Pause, Play } from "lucide-react";
-
-const HERO_STATEMENTS = [
-  "AI-Powered Enterprise Systems",
-  "Building Autonomous AI Agents",
-  "Scalable AI & Cloud Platforms",
-  "Next-Gen AI Engineering",
-  "Architecting the AI Enterprise",
-];
+import { useLanguage } from "@/lib/i18n";
+import { UI_TRANSLATIONS } from "@/lib/translations/ui";
 
 const TRANSITION_EASE = [0.22, 1, 0.36, 1] as const;
 
 export function Hero() {
+  const { locale } = useLanguage();
+  const HERO_STATEMENTS = UI_TRANSLATIONS[locale].hero.statements;
   const sectionRef = useRef<HTMLElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const shouldReduceMotion = useReducedMotion();

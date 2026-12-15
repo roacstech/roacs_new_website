@@ -3,11 +3,15 @@
 import React from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
+import { useLanguage } from "@/lib/i18n";
+import { UI_TRANSLATIONS } from "@/lib/translations/ui";
 
 const AOS_EASE = [0.25, 0.46, 0.45, 0.94] as const;
 
 export function HomeCTACurtain() {
   const shouldReduceMotion = useReducedMotion();
+  const { locale } = useLanguage();
+  const t = UI_TRANSLATIONS[locale].homeCta;
 
   return (
     <section
@@ -52,7 +56,7 @@ export function HomeCTACurtain() {
             margin: "0 0 1rem",
           }}
         >
-          Ready to Bring Applied AI Into Your Business?
+          {t.heading}
         </h2>
 
         <p
@@ -64,8 +68,7 @@ export function HomeCTACurtain() {
             maxWidth: "680px",
           }}
         >
-          Partner with our engineering team to automate workflows, modernize
-          your stack, and ship dependable software.
+          {t.subtitle}
         </p>
 
         <Link
@@ -84,7 +87,7 @@ export function HomeCTACurtain() {
             boxShadow: "0 12px 30px rgba(0, 0, 0, 0.25)",
           }}
         >
-          Let&apos;s Connect
+          {t.button}
         </Link>
       </motion.div>
     </section>

@@ -5,10 +5,14 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, useScroll, useSpring, useTransform, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { useLanguage } from "@/lib/i18n";
+import { UI_TRANSLATIONS } from "@/lib/translations/ui";
 
 export function EngineeringSplitSection() {
   const trackRef = useRef<HTMLElement | null>(null);
   const shouldReduceMotion = useReducedMotion();
+  const { locale } = useLanguage();
+  const t = UI_TRANSLATIONS[locale].engineeringSplit;
 
   const { scrollYProgress } = useScroll({
     target: trackRef,
@@ -101,13 +105,12 @@ export function EngineeringSplitSection() {
               y: shouldReduceMotion ? 0 : textY,
             }}
           >
-            <span className="eng-split-eyebrow">OUR ENGINEERING</span>
+            <span className="eng-split-eyebrow">{t.eyebrow}</span>
             <h2 className="eng-split-heading">
-              Software and AI systems engineered to perform
+              {t.heading}
             </h2>
             <p className="eng-split-copy">
-              From custom AI integrations to resilient cloud backends, our team
-              builds dependable technology that moves your business forward.
+              {t.copy}
             </p>
             <Link
               href="/projects"
@@ -119,7 +122,7 @@ export function EngineeringSplitSection() {
               }}
             >
               <span className="eng-split-cta-label" style={{ lineHeight: 1 }}>
-                Explore our work
+                {t.cta}
               </span>
               <span
                 className="eng-split-cta-arrow"

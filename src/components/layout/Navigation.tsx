@@ -7,6 +7,9 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronDown, ArrowRight, FileText, BookOpen, TrendingUp, Download } from "lucide-react";
 import { productsData } from "@/data/products";
 import { ProductIcon } from "@/components/products/ProductIcon";
+import { useLanguage } from "@/lib/i18n";
+import { UI_TRANSLATIONS } from "@/lib/translations/ui";
+import { NAV_FOOTER_TRANSLATIONS } from "@/lib/translations/navFooter";
 
 interface NavigationProps {
   onMenuOpenChange?: (isOpen: boolean) => void;
@@ -64,7 +67,6 @@ const SERVICE_MEGA_COLUMNS: MegaMenuColumn[] = [
       { label: "Digital Transformation Roadmap", href: "/services/digital-transformation-roadmap" },
       { label: "Startup & MVP Consulting", href: "/services/startup-mvp-consulting" },
       { label: "Legacy System Modernization", href: "/services/legacy-system-modernization" },
-      { label: "Industry-Specific Solutions", href: "/industries" },
     ],
   },
 ];
@@ -206,6 +208,22 @@ function ColumnHeading({ title }: { title: string }) {
 
 export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
   const pathname = usePathname();
+  const { locale } = useLanguage();
+  const t = UI_TRANSLATIONS[locale];
+  const nf = NAV_FOOTER_TRANSLATIONS[locale];
+  const categoryTitleMap: Record<string, string> = {
+    "AI & Data": t.megaCategories.aiData,
+    "Development": t.megaCategories.development,
+    "Cloud & DevOps": t.megaCategories.cloudDevOps,
+    "Strategy & Consultation": t.megaCategories.strategyConsultation,
+    "Essential Sectors": nf.industryColumns["Essential Sectors"],
+    "Industrial & Core": nf.industryColumns["Industrial & Core"],
+    "Innovation & Digital": nf.industryColumns["Innovation & Digital"],
+    BLOGS: nf.resourceColumns.BLOGS.title,
+    "CASE STUDIES": nf.resourceColumns["CASE STUDIES"].title,
+    INSIGHTS: nf.resourceColumns.INSIGHTS.title,
+    WHITEPAPERS: nf.resourceColumns.WHITEPAPERS.title,
+  };
   const shouldReduceMotion = useReducedMotion();
   const [openMenu, setOpenMenu] = useState<MenuKey | null>(null);
   const closeTimeout = useRef<NodeJS.Timeout | null>(null);
@@ -274,8 +292,8 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
           aria-haspopup="true"
         >
           <span className="nav-flip">
-            <span>What We Do</span>
-            <span aria-hidden="true">What We Do</span>
+            <span>{t.header.whatWeDo}</span>
+            <span aria-hidden="true">{t.header.whatWeDo}</span>
           </span>
           <ChevronDown
             size={15}
@@ -305,8 +323,8 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
           aria-haspopup="true"
         >
           <span className="nav-flip">
-            <span>Products</span>
-            <span aria-hidden="true">Products</span>
+            <span>{t.header.products}</span>
+            <span aria-hidden="true">{t.header.products}</span>
           </span>
           <ChevronDown
             size={15}
@@ -334,8 +352,8 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
           aria-haspopup="true"
         >
           <span className="nav-flip">
-            <span>Industries</span>
-            <span aria-hidden="true">Industries</span>
+            <span>{t.header.industries}</span>
+            <span aria-hidden="true">{t.header.industries}</span>
           </span>
           <ChevronDown
             size={15}
@@ -374,8 +392,8 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
           }}
         >
           <span className="nav-flip">
-            <span>Resources</span>
-            <span aria-hidden="true">Resources</span>
+            <span>{t.header.resources}</span>
+            <span aria-hidden="true">{t.header.resources}</span>
           </span>
           <ChevronDown
             size={15}
@@ -394,8 +412,8 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
         className={`nav-link ${pathname === "/about" ? "active" : ""}`}
       >
         <span className="nav-flip">
-          <span>About Us</span>
-          <span aria-hidden="true">About Us</span>
+          <span>{t.header.aboutUs}</span>
+          <span aria-hidden="true">{t.header.aboutUs}</span>
         </span>
       </Link>
 
@@ -460,7 +478,7 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
                   >
                     {SERVICE_MEGA_COLUMNS.map((col) => (
                       <div key={col.title}>
-                        <ColumnHeading title={col.title} />
+                        <ColumnHeading title={categoryTitleMap[col.title] ?? col.title} />
                         <ul
                           style={{
                             listStyle: "none",
@@ -478,7 +496,7 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
                                 onClick={closeAll}
                                 className="mega-menu-link"
                               >
-                                {item.label}
+                                {t.servicesNav[item.label] ?? item.label}
                               </Link>
                             </li>
                           ))}
@@ -583,7 +601,7 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
                     >
                       {INDUSTRY_MEGA_COLUMNS.map((col) => (
                         <div key={col.title}>
-                          <ColumnHeading title={col.title} />
+                          <ColumnHeading title={categoryTitleMap[col.title] ?? col.title} />
                           <div style={{ display: "flex", flexDirection: "column", gap: "0.85rem" }}>
                             {col.items.map((item) => (
                               <Link
@@ -593,10 +611,10 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
                                 style={{ textDecoration: "none" }}
                               >
                                 <div style={{ fontSize: "0.92rem", fontWeight: 600, color: "#101D35" }}>
-                                  {item.label}
+                                  {nf.industryItems[item.label]?.label ?? item.label}
                                 </div>
                                 <div style={{ fontSize: "0.78rem", color: "#64748B", marginTop: "0.15rem" }}>
-                                  {item.desc}
+                                  {nf.industryItems[item.label]?.desc ?? item.desc}
                                 </div>
                               </Link>
                             ))}
@@ -676,7 +694,7 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
                           style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "1.25rem" }}
                         >
                           <div>
-                            <ColumnHeading title={col.title} />
+                            <ColumnHeading title={categoryTitleMap[col.title] ?? col.title} />
                             <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
                               {col.items.map((item) => (
                                 <Link
@@ -720,7 +738,7 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
                               textDecoration: "none",
                             }}
                           >
-                            <span>{col.ctaLabel}</span>
+                            <span>{nf.resourceColumns[col.title]?.ctaLabel ?? col.ctaLabel}</span>
                             <ArrowRight size={14} />
                           </Link>
                         </div>

@@ -427,10 +427,13 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
             `Practical ${title.toLowerCase()} tailored to your business goals and technical environment.`,
           img: mosaicImages[idx % mosaicImages.length],
         }))
-  ).map((card, idx) => ({
-    ...card,
-    cls: idx < 6 ? `c${idx + 1}` : card.colSpan === 2 ? "span2" : card.colSpan === 4 ? "span4" : "",
-  }));
+  ).map((card, idx) => {
+    const colSpan = "colSpan" in card ? card.colSpan : undefined;
+    return {
+      ...card,
+      cls: idx < 6 ? `c${idx + 1}` : colSpan === 2 ? "span2" : colSpan === 4 ? "span4" : "",
+    };
+  });
 
   const whyChooseSlides =
     service.whyChooseSlides && service.whyChooseSlides.length > 0

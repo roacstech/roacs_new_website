@@ -858,27 +858,110 @@ export const servicesData: ServiceItem[] = [
     id: "it-consultancy",
     slug: "it-consultancy",
     title: "Strategic IT Consultancy",
-    shortDescription: "Actionable technology advisory, enterprise architecture planning, tech stack evaluation, and digital transformation roadmaps.",
-    fullDescription: "Navigate rapid technological change with confident, experienced leadership. Roacs consultants collaborate with founders, CTOs, and enterprise leaders to evaluate tech debt, select future-proof frameworks, and formulate concrete roadmaps that drive long-term business valuation.",
+    shortDescription: "AI governance, portfolio build-vs-buy decisions, tech debt prioritization, and Cloud+ FinOps.",
+    fullDescription: "Strategic IT leadership has shifted from slide decks and speculative pilots to measurable operational control. We partner with founders, CTOs, and business leaders to govern production AI safely, prioritize technical debt blocking real growth, make disciplined build-vs-buy sourcing decisions, and rein in sprawling cloud, SaaS, and AI inference costs.",
     iconName: "TrendingUp",
     image: "/images/services/it-strategy-consultancy.jpg",
     features: [
-      "Technology Architecture Assessment",
-      "Vendor & Third-Party Stack Due Diligence",
-      "Digital Transformation Roadmap Planning",
-      "Cybersecurity Posture & Risk Mitigation"
+      "AI Governance & Control Loops",
+      "Portfolio Build vs. Buy Strategy",
+      "Tech Debt Prioritization",
+      "Cloud+ & AI FinOps Advisory",
+      "Vendor & Stack Due Diligence",
+      "Fractional CTO & ADRs"
     ],
     capabilities: [
-      "Fractional CTO & Advisory Services",
-      "Tech Debt Remediation Strategies",
-      "Data Strategy & Governance Frameworks",
-      "Engineering Team Enablement & Mentorship"
+      "Two-Tier AI Governance & Identity Attribution",
+      "Layered Core-vs-Custom Sourcing Blueprints",
+      "Data-Bottleneck & Modernization Scoring",
+      "Real-Time Runtime Spend & Budget Guardrails",
+      "Independent SaaS & Cloud Vendor Audits",
+      "Architecture Decision Records & Team Enablement"
     ],
     deliverables: [
-      "Enterprise technology audit report",
-      "Quarterly digital roadmap with priority matrices",
-      "Architecture decision records (ADRs)",
-      "Security & risk mitigation recommendations"
+      "Executive IT strategy and AI governance blueprint",
+      "Build-vs-buy scorecard and vendor evaluation matrix",
+      "Prioritized tech debt and modernization roadmap",
+      "Architecture decision records (ADRs) and FinOps baseline"
+    ],
+    mosaicHeading: "Our Strategic IT Consultancy Services",
+    mosaicCards: [
+      {
+        num: "01",
+        title: "AI Governance & Control Loops",
+        desc: "Move from ad-hoc pilots to governed production AI with clear ownership, identity-bound usage tracking, and compliance guardrails.",
+        img: "/images/services/it-strategy-consultancy.jpg"
+      },
+      {
+        num: "02",
+        title: "Portfolio Build vs. Buy Strategy",
+        desc: "Buy commodity infrastructure to move fast and build strictly what differentiates your business—avoiding both bloat and lock-in.",
+        img: "/images/blog/insight-1-hd.jpg"
+      },
+      {
+        num: "03",
+        title: "Tech Debt Prioritization",
+        desc: "Tie refactoring directly to business value by clearing the legacy bottlenecks blocking real-time data pipelines and AI adoption.",
+        img: "/images/about/cloud-infrastructure.jpg"
+      },
+      {
+        num: "04",
+        title: "Cloud+ & AI FinOps Advisory",
+        desc: "Govern total technology value across public cloud, SaaS licenses, and volatile AI token spend with runtime budget guardrails.",
+        img: "/images/services/genai/semantic-cache.jpg"
+      },
+      {
+        num: "05",
+        title: "Vendor & Stack Due Diligence",
+        desc: "Evaluate platforms, pricing tiers, security posture, and exit risks objectively before signing multi-year enterprise contracts.",
+        img: "/images/about/integrity.jpg"
+      },
+      {
+        num: "06",
+        title: "Fractional CTO & ADRs",
+        desc: "Equip growing teams with senior technical direction, documented Architecture Decision Records (ADRs), and clear hiring plans.",
+        img: "/images/highlights/highlight-team-v2.png"
+      }
+    ],
+    whyChooseHeading: "Why Choose ROACS for Strategic IT Consultancy",
+    whyChooseDescription: "Practical, engineering-grounded advisory focused on real risk, controllable spend, and decisions your team can execute.",
+    whyChooseSlides: [
+      {
+        num: "01",
+        title: "AI Governance Built for Execution",
+        desc: "Scaling AI without clear controls creates silent compliance and budget risk. We establish practical two-tier governance—tying model access and token spend to verified business identities while mapping guardrails to your regulatory environment.",
+        img: "/images/services/it-strategy-consultancy.jpg"
+      },
+      {
+        num: "02",
+        title: "Disciplined Build vs. Buy Decisions",
+        desc: "Buying generic SaaS creates rigid lock-in, while building everything in-house drains engineering capacity. We help leaders apply a clean portfolio approach: buy standard commodity layers, build proprietary differentiators, and keep data cleanly decoupled.",
+        img: "/images/blog/insight-1-hd.jpg"
+      },
+      {
+        num: "03",
+        title: "Tech Debt Tied to Business Value",
+        desc: "Rewriting working code for aesthetic perfection wastes budget. We target the specific legacy systems, monolithic bottlenecks, and siloed data stores that actively slow down product launches, analytics accuracy, or AI readiness.",
+        img: "/images/about/cloud-infrastructure.jpg"
+      },
+      {
+        num: "04",
+        title: "Expanded FinOps for Cloud, SaaS & AI",
+        desc: "Monthly invoices arrive far too late when bursty AI inference and sprawling SaaS seats overshoot budgets quickly. We introduce shift-left cost modeling, automated routing, and hard runtime spend guardrails so leadership controls total technology value.",
+        img: "/images/services/genai/semantic-cache.jpg"
+      },
+      {
+        num: "05",
+        title: "Unbiased Vendor & Stack Audits",
+        desc: "We do not resell third-party licenses. Our evaluations score frameworks, cloud providers, and AI vendors transparently on total cost of ownership, integration friction, security posture, and long-term exit flexibility.",
+        img: "/images/about/integrity.jpg"
+      },
+      {
+        num: "06",
+        title: "Senior Technical Leadership On Demand",
+        desc: "Every recommendation leaves behind clear Architecture Decision Records (ADRs), pragmatic quarterly milestones, and coaching for your internal engineers—so alignment outlives the engagement instead of gathering dust in a slide deck.",
+        img: "/images/highlights/highlight-team-v2.png"
+      }
     ]
   },
   {
@@ -2286,48 +2369,460 @@ export const servicesData: ServiceItem[] = [
     id: "technology-architecture-review",
     slug: "technology-architecture-review",
     title: "Technology Architecture Review",
-    shortDescription: "In-depth audits of your system architecture, performance, and scalability.",
-    fullDescription: "In-depth audits of your system architecture, performance, and scalability.",
+    shortDescription: "Well-Architected audits, SPOF blast-radius mapping, automated fitness functions, and AI readiness.",
+    fullDescription: "Periodic slide-deck reviews cannot keep up with rapid shipping and AI-assisted code generation. Our architecture reviews audit your live systems across reliability, security, cost, and AI readiness—exposing hidden Single Points of Failure (SPOFs), mapping blast radius, and introducing automated fitness functions so architectural rules hold on every pull request.",
     iconName: "Compass",
-    image: "/images/services/it-consultancy.jpg",
-    features: [],
-    capabilities: [],
-    deliverables: []
+    image: "/images/services/it-strategy-consultancy.jpg",
+    features: [
+      "Well-Architected Pillar Audits",
+      "SPOF & Blast-Radius Mapping",
+      "Automated Fitness Functions",
+      "AI-Readiness Data & API Audit",
+      "Cost-Aware Topology Review",
+      "Prioritized Remediation Plan"
+    ],
+    capabilities: [
+      "Reliability, Security & Performance Evaluations",
+      "Chaos & Failure-Injection Verification",
+      "PR-Level ArchUnit / Boundary Enforcement Rules",
+      "Deterministic Auth vs. Prompt Guardrail Checks",
+      "Data-Transfer, Egress & Compute Trade-off Analysis",
+      "Executive Risk Report & ADR Documentation"
+    ],
+    deliverables: [
+      "Scored Well-Architected review report with severity tiers",
+      "SPOF and cascading-failure dependency map",
+      "Starter suite of automated architecture fitness functions",
+      "Sequenced 90-day remediation roadmap and ADRs"
+    ],
+    mosaicHeading: "Our Technology Architecture Review Services",
+    mosaicCards: [
+      {
+        num: "01",
+        title: "Well-Architected Pillar Audits",
+        desc: "Evaluate live systems across reliability, security, performance, cost, and operational excellence—backed by real telemetry, not checklists.",
+        img: "/images/services/it-strategy-consultancy.jpg"
+      },
+      {
+        num: "02",
+        title: "SPOF & Blast-Radius Mapping",
+        desc: "Find hidden single points of failure and prove whether a non-critical vendor outage can cascade into core checkout or auth paths.",
+        img: "/images/services/cybersecurity.jpg"
+      },
+      {
+        num: "03",
+        title: "Automated Fitness Functions",
+        desc: "Codify boundary rules (ArchUnit / AST checks) that run on every pull request to stop circular imports and architectural decay.",
+        img: "/images/services/genai/mcp-tools.jpg"
+      },
+      {
+        num: "04",
+        title: "AI-Readiness Data & API Audit",
+        desc: "Check data lineage, API composability, and hard authorization boundaries required before scaling RAG or autonomous agents.",
+        img: "/images/services/rag/hybrid-search.jpg"
+      },
+      {
+        num: "05",
+        title: "Cost-Aware Topology Review",
+        desc: "Spot avoidable cross-zone egress, over-provisioned databases, and uncached inference calls inflating your monthly cloud bill.",
+        img: "/images/services/genai/semantic-cache.jpg"
+      },
+      {
+        num: "06",
+        title: "Prioritized Remediation Plan",
+        desc: "Turn findings into a ranked 90-day action list separating quick high-impact wins from deeper structural refactors.",
+        img: "/images/about/quality.jpg"
+      }
+    ],
+    whyChooseHeading: "Why Choose ROACS for Technology Architecture Review",
+    whyChooseDescription: "Honest, telemetry-backed architecture reviews that turn hidden risks into enforceable rules and clear next steps.",
+    whyChooseSlides: [
+      {
+        num: "01",
+        title: "Telemetry-Backed Well-Architected Reviews",
+        desc: "Filling out a self-reported questionnaire rarely catches real production bottlenecks. We pair cloud Well-Architected pillars with live traces, database metrics, and IAM posture to surface the issues actually slowing down or exposing your platform.",
+        img: "/images/services/it-strategy-consultancy.jpg"
+      },
+      {
+        num: "02",
+        title: "Concrete SPOF & Failure-Path Audits",
+        desc: "Every architecture looks resilient on a clean whiteboard diagram. We trace real synchronous dependencies, primary database replication gaps, and third-party APIs to expose single points of failure and verify circuit breakers through targeted failure tests.",
+        img: "/images/services/cybersecurity.jpg"
+      },
+      {
+        num: "03",
+        title: "Automated Fitness Functions Over Memory",
+        desc: "With AI coding tools and fast release cycles, manual reviews cannot stop structural drift alone. We help introduce automated fitness functions in CI that block circular dependencies, forbidden imports, and broken domain boundaries automatically.",
+        img: "/images/services/genai/mcp-tools.jpg"
+      },
+      {
+        num: "04",
+        title: "Practical AI-Readiness Checks",
+        desc: "Before plugging agents or LLMs into legacy APIs, systems need clean contracts, reliable data lineage, and hard service-level permissions. We audit where data silos or prompt-only checks would stall AI initiatives—before budgets are spent.",
+        img: "/images/services/rag/hybrid-search.jpg"
+      },
+      {
+        num: "05",
+        title: "Cost & Egress Trade-Off Clarity",
+        desc: "Many performance fixes also cut infrastructure spend dramatically. We inspect cross-region data transfer, idle compute, unindexed queries, and uncached model calls so architectural decisions improve both speed and unit margins.",
+        img: "/images/services/genai/semantic-cache.jpg"
+      },
+      {
+        num: "06",
+        title: "Actionable Roadmaps, Not 200-Page PDFs",
+        desc: "You receive a ranked remediation plan, concise Architecture Decision Records (ADRs), and clear effort-vs-risk scores—so leadership and engineers agree immediately on what to fix this week, this quarter, and next year.",
+        img: "/images/about/quality.jpg"
+      }
+    ]
   },
   {
     id: "digital-transformation-roadmap",
     slug: "digital-transformation-roadmap",
     title: "Digital Transformation Roadmap",
-    shortDescription: "Clear, phased roadmaps for modernizing operations and technology.",
-    fullDescription: "Clear, phased roadmaps for modernizing operations and technology.",
+    shortDescription: "Phased execution tied to hard business KPIs, clean data foundations, and workforce adoption.",
+    fullDescription: "Most transformation initiatives stall not because of bad software, but because teams jump straight into flashy AI pilots over fragmented data and unclear ownership. Our roadmaps anchor every phase to measurable business outcomes—fixing data foundations first, proving ROI in targeted sandboxes, redesigning workflows around human-AI collaboration, and supporting real team adoption.",
     iconName: "Compass",
-    image: "/images/services/it-consultancy.jpg",
-    features: [],
-    capabilities: [],
-    deliverables: []
+    image: "/images/services/it-strategy-consultancy.jpg",
+    features: [
+      "Outcome-Anchored KPIs",
+      "Data Foundation First",
+      "Phased Execution Waves",
+      "AI-First Operating Model",
+      "Cross-Functional Squads",
+      "Change & Team Enablement"
+    ],
+    capabilities: [
+      "Value-Mapping & Capability Audits",
+      "Quick-Win Pilot Sandbox Design",
+      "Human-in-the-Loop Process Redesign",
+      "Decision-Rights & AI Trust Governance",
+      "Role-Specific Digital Upskilling Plans",
+      "Quarterly Value Realization Reviews"
+    ],
+    deliverables: [
+      "Four-phase digital transformation roadmap with KPIs",
+      "Data-readiness and legacy bottleneck assessment",
+      "Pilot-to-production governance and risk checklist",
+      "Change-management and workforce training playbook"
+    ],
+    mosaicHeading: "Our Digital Transformation Roadmap Services",
+    mosaicCards: [
+      {
+        num: "01",
+        title: "Outcome-Anchored KPIs",
+        desc: "Tie every roadmap item to a measurable target—faster cycle times, lower churn, or reduced carrying costs—with clear business owners.",
+        img: "/images/services/it-strategy-consultancy.jpg"
+      },
+      {
+        num: "02",
+        title: "Data Foundation First",
+        desc: "Unify siloed records and clean core pipelines before scaling analytics, automation, or AI agents across departments.",
+        img: "/images/about/cloud-infrastructure.jpg"
+      },
+      {
+        num: "03",
+        title: "Phased Execution Waves",
+        desc: "Move methodically from discovery and quick wins into isolated pilots, workflow integration, and ongoing optimization.",
+        img: "/images/services/api-microservices.jpg"
+      },
+      {
+        num: "04",
+        title: "AI-First Operating Model",
+        desc: "Redesign processes so intelligent systems handle repetitive volume while experienced staff focus on judgment and exceptions.",
+        img: "/images/services/genai/llm-gateway.jpg"
+      },
+      {
+        num: "05",
+        title: "Cross-Functional Squads",
+        desc: "Pair engineering, ops, finance, and domain leads in short delivery cycles to break down slow departmental handoffs.",
+        img: "/images/highlights/highlight-team-v2.png"
+      },
+      {
+        num: "06",
+        title: "Change & Team Enablement",
+        desc: "Support adoption with role-specific training, transparent communication, and practical guidelines so new tools actually get used.",
+        img: "/images/about/customer-focus.jpg"
+      }
+    ],
+    whyChooseHeading: "Why Choose ROACS for Digital Transformation",
+    whyChooseDescription: "Realistic, phased transformation plans grounded in clean data, measurable ROI, and teams ready to adopt change.",
+    whyChooseSlides: [
+      {
+        num: "01",
+        title: "Business Outcomes Before Tools",
+        desc: "Technology for its own sake drains budgets and loses executive patience. We tie every milestone to a concrete operational metric and assign direct business-unit ownership—so progress is measured in real savings, speed, or revenue impact.",
+        img: "/images/services/it-strategy-consultancy.jpg"
+      },
+      {
+        num: "02",
+        title: "Fix Data Foundations First",
+        desc: "AI and automation only amplify the data sitting underneath them. Before recommending complex generative tools, we identify fragmented spreadsheets, broken schemas, and duplicate master records so core pipelines are trustworthy first.",
+        img: "/images/about/cloud-infrastructure.jpg"
+      },
+      {
+        num: "03",
+        title: "Controlled Four-Phase Execution",
+        desc: "Big-bang rollouts overwhelm teams and hide failures until too late. We structure execution into four clear waves: discovery and quick wins, foundation modernization and sandbox pilots, scaled workflow integration, and continuous quarterly tuning.",
+        img: "/images/services/api-microservices.jpg"
+      },
+      {
+        num: "04",
+        title: "Operating Model & Decision Rights",
+        desc: "Moving from rigid rules to probabilistic AI changes how teams approve work. We clarify human-in-the-loop review gates, explainability expectations, and who owns final sign-off whenever an automated system flags or recommends action.",
+        img: "/images/services/genai/llm-gateway.jpg"
+      },
+      {
+        num: "05",
+        title: "Embedded Cross-Functional Teams",
+        desc: "Transformation stalls when IT ships systems in isolation from daily operators. We bring engineers, process owners, and compliance reviewers into tight iteration loops so edge cases surface early and solutions match reality.",
+        img: "/images/highlights/highlight-team-v2.png"
+      },
+      {
+        num: "06",
+        title: "Adoption & Role-Specific Upskilling",
+        desc: "Even great software fails if staff avoid using it. We pair launches with honest communication, practical hands-on training, and clear day-to-day playbooks so teams feel confident reviewing, auditing, and benefiting from new digital tools.",
+        img: "/images/about/customer-focus.jpg"
+      }
+    ]
   },
   {
     id: "startup-mvp-consulting",
     slug: "startup-mvp-consulting",
     title: "Startup & MVP Consulting",
-    shortDescription: "Focused product strategy and rapid MVP engineering for startups.",
-    fullDescription: "Focused product strategy and rapid MVP engineering for startups.",
+    shortDescription: "Lean scope discipline, AI-first product engineering, and scalable foundations built to launch fast.",
+    fullDescription: "Today, writing boilerplate code is cheap—shipping the right product without accumulating fatal technical or AI-cost debt is the real challenge. We help founders isolate one high-pain workflow, avoid thin-wrapper traps, build on clean TypeScript/serverless foundations, and ship a reliable MVP wired with structured outputs, cost budgets, and real retention telemetry.",
     iconName: "Compass",
-    image: "/images/services/it-consultancy.jpg",
-    features: [],
-    capabilities: [],
-    deliverables: []
+    image: "/images/about/innovation.jpg",
+    features: [
+      "Lean Scope & Anti-Demo Focus",
+      "Serverless Edge-First Stack",
+      "Structured AI & Guardrails",
+      "Token-Cost & Latency Budgets",
+      "Human-in-the-Loop Co-Pilots",
+      "Golden Evals & Retention Metrics"
+    ],
+    capabilities: [
+      "Single-Workflow Product Discovery & Non-Goals",
+      "Next.js, TypeScript & Managed Postgres Foundations",
+      "Provider-Agnostic LLM Service Wrappers",
+      "Zod / JSON Schema Output Enforcement",
+      "Graceful Fallbacks & Rate-Limit Protection",
+      "Behavioral Analytics & 20–50 Case Eval Sets"
+    ],
+    deliverables: [
+      "Scoped MVP blueprint with explicit v1 non-goals",
+      "Clean, scalable production codebase in your repo",
+      "LLM observability, cost-per-task, and latency tracking",
+      "Golden test dataset for safe prompt and model updates"
+    ],
+    mosaicHeading: "Our Startup & MVP Consulting Services",
+    mosaicCards: [
+      {
+        num: "01",
+        title: "Lean Scope & Anti-Demo Focus",
+        desc: "Target one painful workflow—input, processing, review, outcome—and write explicit non-goals so your v1 ships in weeks, not quarters.",
+        img: "/images/about/innovation.jpg"
+      },
+      {
+        num: "02",
+        title: "Serverless Edge-First Stack",
+        desc: "Move fast with zero DevOps drag using Next.js, TypeScript, and managed Postgres that handle early traffic spikes effortlessly.",
+        img: "/images/services/web-app-development.jpg"
+      },
+      {
+        num: "03",
+        title: "Structured AI & Guardrails",
+        desc: "Avoid fragile free-text parsing by enforcing strict Zod/JSON schemas, clean provider wrappers, and safe timeout fallbacks.",
+        img: "/images/services/genai/mcp-tools.jpg"
+      },
+      {
+        num: "04",
+        title: "Token-Cost & Latency Budgets",
+        desc: "Track cost-per-task and p95 latency from day one, caching common queries and routing routine tasks to fast, affordable models.",
+        img: "/images/services/genai/semantic-cache.jpg"
+      },
+      {
+        num: "05",
+        title: "Human-in-the-Loop Co-Pilots",
+        desc: "Keep users reviewing and approving high-impact outputs—building early trust while collecting real corrections for future tuning.",
+        img: "/images/services/ui-ux-options/option-3-isometric-layers.jpg"
+      },
+      {
+        num: "06",
+        title: "Golden Evals & Retention Metrics",
+        desc: "Measure real workflow completion and repeat usage—not vanity sign-ups—paired with a 20–50 case regression suite for prompt changes.",
+        img: "/images/services/genai/llmops-evals.jpg"
+      }
+    ],
+    whyChooseHeading: "Why Choose ROACS for Startup & MVP Consulting",
+    whyChooseDescription: "Built for founders who want fast real-world validation without waking up to a messy rewrite three months after launch.",
+    whyChooseSlides: [
+      {
+        num: "01",
+        title: "Avoid the Thin-Wrapper Trap",
+        desc: "A single prompt inside a generic chat screen is easy to copy and hard to sell. We help founders focus on proprietary workflow loops, deep data integrations, domain guardrails, and user trust that create lasting value beyond the underlying model.",
+        img: "/images/about/innovation.jpg"
+      },
+      {
+        num: "02",
+        title: "Disciplined v1 Scope & Non-Goals",
+        desc: "Fast AI prototyping makes it dangerously easy to bloat an MVP with premature SSO, complex billing tiers, and ten half-finished screens. We lock down one clear user profile, one core loop, and explicit non-goals so you learn from real users quickly.",
+        img: "/images/services/it-strategy-consultancy.jpg"
+      },
+      {
+        num: "03",
+        title: "Clean, Swappable Foundations",
+        desc: "You do not need Kubernetes on day one—you need clean boundaries. We ship on modern TypeScript and serverless Postgres with provider-agnostic wrappers around AI APIs so swapping models or scaling databases later takes hours, not a rewrite.",
+        img: "/images/services/web-app-development.jpg"
+      },
+      {
+        num: "04",
+        title: "Variable AI Unit Economics Early",
+        desc: "Unlike classic SaaS, every AI action carries real marginal cost. We bake cost-per-completed-task tracking, semantic caching, and p95 latency targets into the MVP so margins stay healthy as early adoption grows.",
+        img: "/images/services/genai/semantic-cache.jpg"
+      },
+      {
+        num: "05",
+        title: "Co-Pilot UX & Safe Fallbacks",
+        desc: "Models occasionally time out, hit rate limits, or guess wrong. Positioning v1 as a reviewable co-pilot with strict schema validation and graceful fallbacks protects user trust on day one and captures clean feedback data.",
+        img: "/images/services/ui-ux-options/option-3-isometric-layers.jpg"
+      },
+      {
+        num: "06",
+        title: "Retention & Golden Eval Tracking",
+        desc: "Sign-up spikes hide weak product fit. We instrument real completion rates, repeat usage, and a lightweight golden evaluation dataset so every prompt edit or feature tweak is checked against real user expectations.",
+        img: "/images/services/genai/llmops-evals.jpg"
+      }
+    ]
   },
   {
     id: "legacy-system-modernization",
     slug: "legacy-system-modernization",
     title: "Legacy System Modernization",
-    shortDescription: "Incremental modernization of legacy software without disrupting operations.",
-    fullDescription: "Incremental modernization of legacy software without disrupting operations.",
+    shortDescription: "Strangler-fig migrations, CDC zero-downtime data sync, and AI-assisted refactoring with zero outages.",
+    fullDescription: "Multi-year big-bang rewrites rarely finish on schedule and put core revenue at risk. Modern legacy transformation replaces monoliths slice by slice—using the Strangler Fig pattern, Anti-Corruption Layers, real-time Change Data Capture (CDC), expand-and-contract database migrations, and characterization test nets so daily operations never stop.",
     iconName: "Code2",
-    image: "/images/services/custom-software.jpg",
-    features: [],
-    capabilities: [],
-    deliverables: []
+    image: "/images/about/cloud-infrastructure.jpg",
+    features: [
+      "Strangler Fig Pattern",
+      "Zero-Downtime CDC Sync",
+      "Anti-Corruption Layers (ACL)",
+      "AI-Assisted Code Discovery",
+      "Characterization Test Nets",
+      "Expand-and-Contract Schemas"
+    ],
+    capabilities: [
+      "Natural Seam & Call-Graph Dependency Mapping",
+      "Debezium / Streaming Log Database Replication",
+      "Dual-Write Validation & Instant Gateway Rollback",
+      "AI-Drafted Refactoring With Human Review",
+      "Dead-Code Removal & Hidden Rule Extraction",
+      "Shadow Traffic & Progressive Canary Cutovers"
+    ],
+    deliverables: [
+      "Dependency map and incremental strangler-fig roadmap",
+      "Characterization test suite locking down legacy behavior",
+      "CDC replication and expand-and-contract migration scripts",
+      "Gateway cutover switches with instant fallback controls"
+    ],
+    mosaicHeading: "Our Legacy System Modernization Services",
+    mosaicCards: [
+      {
+        num: "01",
+        title: "Strangler Fig Pattern",
+        desc: "Place an API gateway in front of your legacy monolith and replace isolated business capabilities incrementally—never all at once.",
+        img: "/images/about/cloud-infrastructure.jpg"
+      },
+      {
+        num: "02",
+        title: "Zero-Downtime CDC Sync",
+        desc: "Stream live inserts, updates, and deletes via Change Data Capture (Debezium/Kafka) to keep old and new databases synchronized.",
+        img: "/images/services/cloud-devops.jpg"
+      },
+      {
+        num: "03",
+        title: "Anti-Corruption Layers (ACL)",
+        desc: "Translate data models cleanly between old and new systems so legacy quirks never bleed into your modern architecture.",
+        img: "/images/services/api-microservices.jpg"
+      },
+      {
+        num: "04",
+        title: "AI-Assisted Code Discovery",
+        desc: "Use code-intelligence graphs and AI agents to map call paths, spot dead code, and surface hidden business rules fast.",
+        img: "/images/services/rag/graph-rag.jpg"
+      },
+      {
+        num: "05",
+        title: "Characterization Test Nets",
+        desc: "Lock down current inputs and outputs with approval tests before refactoring so subtle edge cases never break silently.",
+        img: "/images/services/rag/rag-evaluation.jpg"
+      },
+      {
+        num: "06",
+        title: "Expand-and-Contract Schemas",
+        desc: "Roll out non-breaking database changes in safe phases—add, dual-write, backfill, switch reads, and drop old columns later.",
+        img: "/images/services/rag/contextual-chunking.jpg"
+      },
+      {
+        num: "07",
+        title: "Shadow Traffic & Canary Cutovers",
+        desc: "Mirror real production requests against modernized slices to verify matching results and latency before flipping live traffic.",
+        img: "/images/services/genai/llmops-evals.jpg",
+        colSpan: 2
+      },
+      {
+        num: "08",
+        title: "Instant Config-Flag Rollbacks",
+        desc: "Every migrated slice keeps a fail-safe gateway toggle so traffic snaps straight back to legacy if an unexpected issue appears.",
+        img: "/images/services/cybersecurity.jpg",
+        colSpan: 2
+      }
+    ],
+    whyChooseHeading: "Why Choose ROACS for Legacy System Modernization",
+    whyChooseDescription: "Zero-downtime, slice-by-slice modernization that retires technical risk without betting the company on a rewrite.",
+    whyChooseSlides: [
+      {
+        num: "01",
+        title: "Incremental Strangler Fig Delivery",
+        desc: "Rewriting an entire core system behind closed doors for two years leaves the business frozen. We isolate natural seams—like billing, reporting, or catalog lookups—and replace them one bounded slice at a time while delivering immediate value.",
+        img: "/images/about/cloud-infrastructure.jpg"
+      },
+      {
+        num: "02",
+        title: "Zero-Downtime Data Sync via CDC",
+        desc: "Splitting legacy databases is usually the riskiest part of modernization. We stream live row changes with Change Data Capture (CDC), verify state alignment in parallel, and flip primary writes cleanly without weekend maintenance windows.",
+        img: "/images/services/cloud-devops.jpg"
+      },
+      {
+        num: "03",
+        title: "Clean Anti-Corruption Layers",
+        desc: "Connecting shiny new services directly to messy legacy tables spreads old constraints everywhere. Our Anti-Corruption Layers translate schemas and semantics at the boundary so new modules stay clean and easy to evolve.",
+        img: "/images/services/api-microservices.jpg"
+      },
+      {
+        num: "04",
+        title: "AI-Accelerated Discovery, Human Review",
+        desc: "Undocumented monoliths hide years of critical rules inside sprawling files. We combine code-intelligence tools and AI analysis to map call graphs, flag dead code, and draft initial refactors—with senior engineers reviewing all concurrency and security logic.",
+        img: "/images/services/rag/graph-rag.jpg"
+      },
+      {
+        num: "05",
+        title: "Characterization Tests Before Touching Code",
+        desc: "Legacy code rarely ships with reliable unit tests. Before modifying a workflow, we record real input/output behavior into automated characterization tests so any accidental change in edge-case rules fails immediately in CI.",
+        img: "/images/services/rag/rag-evaluation.jpg"
+      },
+      {
+        num: "06",
+        title: "Non-Breaking Expand-and-Contract Migrations",
+        desc: "Dropping or renaming columns while old code is still live causes instant outages. We apply strict expand-and-contract sequencing—adding new structures, dual-writing, backfilling, switching reads, and cleaning up only after old paths are retired.",
+        img: "/images/services/rag/contextual-chunking.jpg"
+      },
+      {
+        num: "07",
+        title: "Fail-Safe Rollback Toggles",
+        desc: "Confidence comes from reversibility. Every modernized component ships behind shadow testing and a gateway routing switch so if an edge case surfaces under live load, traffic flips back safely in seconds without a stressful redeployment.",
+        img: "/images/services/cybersecurity.jpg"
+      }
+    ]
   }
 ];
