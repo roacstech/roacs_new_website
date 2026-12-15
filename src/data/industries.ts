@@ -87,6 +87,25 @@ export const industriesData: IndustryItem[] = [
     ],
   },
   {
+    id: "e-governance-public-sector",
+    name: "E-Governance & Public Sector",
+    shortDescription:
+      "Citizen portals, digital identity verification, regulatory compliance workflows, and public-sector cloud platforms.",
+    focusAreas: [
+      "Citizen Service Portals",
+      "Digital Identity & Access",
+      "Regulatory Workflow Automation",
+    ],
+    iconName: "Landmark",
+    illustration: "/images/industries/saas-icon.png",
+    coverImage: "/images/industries/ind-egovernance.jpg",
+    capabilityImages: [
+      "/images/industries/ind-egovernance.jpg",
+      "/images/case-studies/cs-enterprise.jpg",
+      "/images/services/cloud-devops.jpg",
+    ],
+  },
+  {
     id: "smart-housing",
     name: "Prefab & Smart Housing",
     shortDescription:

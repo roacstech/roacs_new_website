@@ -202,7 +202,7 @@ export function DeliveryScroll({ steps }: { steps: Phase[] }) {
   );
 }
 
-export function DeliveryStepper({ steps }: { steps: Step[] }) {
+export function DeliveryStepper({ steps }: { steps: Phase[] }) {
   const [active, setActive] = useState(0);
   const current = steps[active] || steps[0];
 

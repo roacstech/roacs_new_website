@@ -55,8 +55,8 @@ background:var(--bg);color:var(--ink);font-family:var(--f-sans),system-ui,sans-s
 .x-facts{display:grid;grid-template-columns:repeat(3,1fr)}
 .x-fact{padding:clamp(1.6rem,3vw,2.4rem) clamp(1rem,2.5vw,2rem);border-right:1px solid var(--line)}
 .x-fact:first-child{padding-left:0}.x-fact:last-child{border-right:0}
-.x-fact b{display:block;font-size:clamp(3.25rem,5.5vw,4.75rem);font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
-.x-fact span{display:block;margin-top:.6rem;color:var(--mute);font-size:.92rem;max-width:26ch}
+.x-fact b,.x-fact b span{display:block;font-size:clamp(3.25rem,5.5vw,4.75rem);font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink);margin-top:0}
+.x-fact > span{display:block;margin-top:.6rem;color:var(--mute);font-size:.92rem;max-width:26ch}
 
 /* capabilities */
 .x-split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(2rem,6vw,5rem);align-items:start}
