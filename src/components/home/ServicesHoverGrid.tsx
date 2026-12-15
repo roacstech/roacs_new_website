@@ -3,72 +3,33 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useLanguage } from "@/lib/i18n";
+import { SERVICES_PAGE_TRANSLATIONS } from "@/lib/translations/servicesPage";
 
-interface ServiceGridItem {
-  id: string;
-  title: string;
-  href: string;
-  image: string;
-}
-
-const SERVICES_GRID: ServiceGridItem[] = [
-  {
-    id: "custom-software",
-    title: "CUSTOM SOFTWARE\nDEVELOPMENT",
-    href: "/services/custom-software-development",
-    image: "/images/services/custom-software.avif",
-  },
-  {
-    id: "web-development",
-    title: "WEB APPLICATION\nDEVELOPMENT",
-    href: "/services/web-development",
-    image: "/images/blog/insight-1-hd.jpg",
-  },
-  {
-    id: "mobile-development",
-    title: "MOBILE APP\nDEVELOPMENT",
-    href: "/services/mobile-development",
-    image: "/images/blog/insight-2-hd.jpg",
-  },
-  {
-    id: "ai-solutions",
-    title: "AI & INTELLIGENT\nAUTOMATION",
-    href: "/services/ai-solutions",
-    image: "/images/about/ai-cloud-solutions.jpg",
-  },
-  {
-    id: "cloud-devops",
-    title: "CLOUD & DEVOPS\nENGINEERING",
-    href: "/services/cloud-devops",
-    image: "/images/about/cloud-infrastructure.jpg",
-  },
-  {
-    id: "ui-ux-design",
-    title: "UI/UX & PRODUCT\nDESIGN",
-    href: "/services/ui-ux-design",
-    image: "/images/industries/ind-saas.jpg",
-  },
-  {
-    id: "it-consultancy",
-    title: "STRATEGIC IT\nCONSULTANCY",
-    href: "/services/it-consultancy",
-    image: "/images/services/it-strategy-consultancy.jpg",
-  },
-  {
-    id: "material-management",
-    title: "MATERIAL\nMANAGEMENT ERP",
-    href: "/material-management",
-    image: "/images/case-studies/cs-logistics.jpg",
-  },
+const SERVICES_META = [
+  { id: "custom-software", href: "/services/custom-software-development", image: "/images/services/custom-software.avif" },
+  { id: "web-development", href: "/services/web-development", image: "/images/blog/insight-1-hd.jpg" },
+  { id: "mobile-development", href: "/services/mobile-development", image: "/images/blog/insight-2-hd.jpg" },
+  { id: "ai-solutions", href: "/services/ai-solutions", image: "/images/about/ai-cloud-solutions.jpg" },
+  { id: "cloud-devops", href: "/services/cloud-devops", image: "/images/about/cloud-infrastructure.jpg" },
+  { id: "ui-ux-design", href: "/services/ui-ux-design", image: "/images/industries/ind-saas.jpg" },
+  { id: "it-consultancy", href: "/services/it-consultancy", image: "/images/services/it-strategy-consultancy.jpg" },
+  { id: "material-management", href: "/material-management", image: "/images/case-studies/cs-logistics.jpg" },
 ];
 
 export function ServicesHoverGrid() {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const { locale, isRTL } = useLanguage();
+  const t = SERVICES_PAGE_TRANSLATIONS[locale].hoverGrid;
+  const SERVICES_GRID = SERVICES_META.map((meta, idx) => ({
+    ...meta,
+    title: t.titles[idx] ?? "",
+  }));
   const hoveredService = SERVICES_GRID.find((s) => s.id === hoveredId) ?? null;
 
   return (
     <section
-      aria-label="Our Core Services"
+      aria-label={t.ariaLabel}
       style={{
         position: "relative",
         width: "100%",
@@ -228,7 +189,7 @@ export function ServicesHoverGrid() {
                 style={{
                   position: "absolute",
                   inset: 0,
-                  backgroundColor: "rgba(224, 25, 24, 0.68)",
+                  backgroundColor: "rgba(168, 16, 16, 0.72)",
                   opacity: isHovered ? 1 : 0,
                   transition: "opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1)",
                   zIndex: 1,
@@ -242,10 +203,10 @@ export function ServicesHoverGrid() {
                   zIndex: 2,
                   color: "#FFFFFF",
                   fontSize: "clamp(1rem, 1.35vw, 1.25rem)",
-                  fontWeight: 400,
-                  letterSpacing: "0.08em",
+                  fontWeight: isRTL ? 600 : 400,
+                  letterSpacing: isRTL ? "0" : "0.08em",
                   lineHeight: 1.4,
-                  textTransform: "uppercase",
+                  textTransform: isRTL ? "none" : "uppercase",
                   whiteSpace: "pre-line",
                   textShadow: "0 2px 12px rgba(0, 0, 0, 0.45)",
                 }}

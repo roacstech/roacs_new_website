@@ -4,84 +4,20 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import {
-  ArrowRight,
-  Code2,
-  Globe,
-  Smartphone,
-  BrainCircuit,
-  Cloud,
-  Palette,
-  Compass,
-  Boxes,
-} from "lucide-react";
-
-const SERVICE_CARDS = [
-  {
-    title: "Custom Software Development",
-    description:
-      "Tailored enterprise platforms, ERP integrations, and scalable backend architectures engineered for long-term reliability.",
-    href: "/services/custom-software-development",
-    icon: Code2,
-  },
-  {
-    title: "Web Application Development",
-    description:
-      "High-performance SaaS portals, Next.js web apps, and responsive customer-facing platforms built for speed and conversion.",
-    href: "/services/web-development",
-    icon: Globe,
-  },
-  {
-    title: "Mobile App Development",
-    description:
-      "Native and cross-platform iOS & Android applications with seamless offline sync, biometric security, and fluid UX.",
-    href: "/services/mobile-development",
-    icon: Smartphone,
-  },
-  {
-    title: "AI & Intelligent Automation",
-    description:
-      "Domain-specific LLM & RAG systems, computer vision, and automated workflows that turn operational data into action.",
-    href: "/services/ai-solutions",
-    icon: BrainCircuit,
-  },
-  {
-    title: "Cloud & DevOps Engineering",
-    description:
-      "Zero-downtime CI/CD pipelines, Kubernetes orchestration, and multi-cloud infrastructure hardened for enterprise scale.",
-    href: "/services/cloud-devops",
-    icon: Cloud,
-  },
-  {
-    title: "UI/UX & Product Design",
-    description:
-      "Research-driven product strategy, interactive prototypes, and unified design systems that elevate user engagement.",
-    href: "/services/ui-ux-design",
-    icon: Palette,
-  },
-  {
-    title: "Strategic IT Consultancy",
-    description:
-      "Architecture audits, digital transformation roadmaps, and fractional CTO guidance aligned with your business goals.",
-    href: "/services/it-consultancy",
-    icon: Compass,
-  },
-  {
-    title: "Material Management ERP",
-    description:
-      "End-to-end industrial inventory, procurement, and warehouse tracking built for manufacturing and supply chain teams.",
-    href: "/material-management",
-    icon: Boxes,
-  },
-];
+import { ArrowRight } from "lucide-react";
+import { useLanguage } from "@/lib/i18n";
+import { SERVICES_PAGE_TRANSLATIONS } from "@/lib/translations/servicesPage";
 
 const AOS_EASE = [0.25, 0.46, 0.45, 0.94] as const;
 
 export function ServicesCurtainShowcase() {
   const shouldReduceMotion = useReducedMotion();
+  const { locale, isRTL } = useLanguage();
+  const t = SERVICES_PAGE_TRANSLATIONS[locale].hero;
+
   return (
     <>
-      {/* 1. Dark Navy Hero with Fixed Background Image (Curtain Reveal on Scroll) */}
+      {/* Dark Navy Hero with Fixed Background Image */}
       <section
         style={{
           position: "relative",
@@ -106,9 +42,11 @@ export function ServicesCurtainShowcase() {
             gap: "clamp(2.5rem, 5vw, 4.5rem)",
           }}
         >
-          {/* Left Copy Column */}
+          {/* Start Copy Column */}
           <motion.div
-            initial={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: -360 }}
+            initial={
+              shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: isRTL ? 240 : -240 }
+            }
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.9, ease: AOS_EASE }}
           >
@@ -117,26 +55,27 @@ export function ServicesCurtainShowcase() {
                 fontFamily: "var(--font-heading)",
                 fontSize: "clamp(2.75rem, 5vw, 4.25rem)",
                 fontWeight: 700,
-                lineHeight: 1.05,
-                letterSpacing: "-0.025em",
+                lineHeight: isRTL ? 1.2 : 1.05,
+                letterSpacing: isRTL ? "0" : "-0.025em",
                 margin: "0 0 1.25rem",
                 color: "#FFFFFF",
               }}
             >
-              Our Services<span style={{ color: "#A81010" }}>.</span>
+              {t.heading}
+              <span style={{ color: "#A81010" }}>.</span>
             </h1>
 
             <div
               style={{
                 fontSize: "0.85rem",
                 fontWeight: 700,
-                letterSpacing: "0.1em",
-                textTransform: "uppercase",
+                letterSpacing: isRTL ? "0" : "0.1em",
+                textTransform: isRTL ? "none" : "uppercase",
                 color: "#A81010",
                 marginBottom: "1.25rem",
               }}
             >
-              WHAT WE OFFER
+              {t.eyebrow}
             </div>
 
             <p
@@ -148,10 +87,7 @@ export function ServicesCurtainShowcase() {
                 maxWidth: "540px",
               }}
             >
-              Roacs Corporation is a global digital engineering partner specializing in
-              scalable SaaS platforms, intelligent automation, and enterprise cloud
-              architectures. Our engineering teams work alongside yours to turn complex
-              operational challenges into reliable software.
+              {t.p1}
             </p>
 
             <p
@@ -163,9 +99,7 @@ export function ServicesCurtainShowcase() {
                 maxWidth: "540px",
               }}
             >
-              From initial product strategy and UI/UX design to full-stack development,
-              AI integration, and 24/7 DevOps support, we deliver measurable outcomes
-              across industries worldwide.
+              {t.p2}
             </p>
 
             <Link
@@ -176,13 +110,13 @@ export function ServicesCurtainShowcase() {
                 gap: "1rem",
                 textDecoration: "none",
                 color: "#FFFFFF",
-                fontSize: "0.875rem",
+                fontSize: isRTL ? "0.95rem" : "0.875rem",
                 fontWeight: 700,
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
+                letterSpacing: isRTL ? "0" : "0.08em",
+                textTransform: isRTL ? "none" : "uppercase",
               }}
             >
-              <span>CONTACT US TODAY</span>
+              <span>{t.cta}</span>
               <span
                 style={{
                   width: "44px",
@@ -195,28 +129,36 @@ export function ServicesCurtainShowcase() {
                   color: "#FFFFFF",
                 }}
               >
-                <ArrowRight size={18} />
+                <ArrowRight
+                  size={18}
+                  style={{ transform: isRTL ? "scaleX(-1)" : undefined }}
+                />
               </span>
             </Link>
           </motion.div>
 
-          {/* Right Offset Image Card */}
+          {/* End Offset Image Card */}
           <motion.div
-            initial={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: 360 }}
+            initial={
+              shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: isRTL ? -240 : 240 }
+            }
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.9, delay: 0.15, ease: AOS_EASE }}
-            style={{ position: "relative", padding: "1.5rem 0 0 1.5rem" }}
+            style={{
+              position: "relative",
+              padding: isRTL ? "1.5rem 1.5rem 0 0" : "1.5rem 0 0 1.5rem",
+            }}
           >
             <div
               aria-hidden="true"
               style={{
                 position: "absolute",
                 top: 0,
-                right: 0,
+                insetInlineEnd: 0,
                 width: "88%",
                 height: "88%",
                 backgroundColor: "rgba(255, 255, 255, 0.08)",
-                borderRadius: "2px",
+                borderRadius: 0,
               }}
             />
             <div
@@ -224,7 +166,7 @@ export function ServicesCurtainShowcase() {
                 position: "relative",
                 width: "100%",
                 aspectRatio: "16 / 10",
-                borderRadius: "2px",
+                borderRadius: 0,
                 overflow: "hidden",
                 boxShadow: "0 24px 60px rgba(0, 0, 0, 0.45)",
               }}

@@ -5,88 +5,15 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { useLanguage } from "@/lib/i18n";
+import { SERVICES_PAGE_TRANSLATIONS } from "@/lib/translations/servicesPage";
 
-interface EditorialServiceItem {
-  id: string;
-  number: string;
-  title: string;
-  description: string;
-  pills: string[];
-  href: string;
-  ctaLabel: string;
-}
-
-const EDITORIAL_SERVICES: EditorialServiceItem[] = [
-  {
-    id: "strategy",
-    number: "01",
-    title: "IT STRATEGY & CONSULTANCY",
-    description:
-      "From architecture audits and product discovery to MVP roadmaps, we help leadership teams make confident technical decisions before writing a single line of code.",
-    pills: [
-      "Technology Consulting",
-      "Product Discovery & Strategy",
-      "MVP Architecture",
-    ],
-    href: "/services/it-consultancy",
-    ctaLabel: "Explore Consultancy",
-  },
-  {
-    id: "design",
-    number: "02",
-    title: "UI/UX & PRODUCT DESIGN",
-    description:
-      "Research-driven wireframes, ergonomic enterprise portals, and reusable Figma design systems engineered cleanly for production.",
-    pills: [
-      "UI/UX Strategy & Audits",
-      "Enterprise Portal UX",
-      "Design Systems",
-    ],
-    href: "/services/ui-ux-design",
-    ctaLabel: "Explore UI/UX Design",
-  },
-  {
-    id: "engineering",
-    number: "03",
-    title: "WEB & MOBILE ENGINEERING",
-    description:
-      "Scalable web applications, cross-platform mobile products, bespoke ERPs, and multi-tenant SaaS engineered for daily enterprise operations.",
-    pills: [
-      "Web Applications",
-      "Mobile App Development",
-      "Custom Software & ERP",
-    ],
-    href: "/services/web-development",
-    ctaLabel: "Explore Engineering",
-  },
-  {
-    id: "cloud",
-    number: "04",
-    title: "CLOUD & DEVOPS",
-    description:
-      "Multi-region AWS, Google Cloud, and Kubernetes infrastructure with zero-downtime CI/CD automation and continuous 24/7 telemetry.",
-    pills: [
-      "Cloud Architecture",
-      "Kubernetes & Containers",
-      "Zero-Downtime CI/CD",
-    ],
-    href: "/services/cloud-devops",
-    ctaLabel: "Explore Cloud & DevOps",
-  },
-  {
-    id: "ai",
-    number: "05",
-    title: "AI & EMERGING TECH",
-    description:
-      "Private domain RAG assistants, automated OCR document extraction, and sub-50ms computer vision integrated into live operations.",
-    pills: [
-      "Domain LLM & RAG",
-      "OCR & Document Extraction",
-      "Computer Vision",
-    ],
-    href: "/services/ai-solutions",
-    ctaLabel: "Explore AI Solutions",
-  },
+const SERVICE_META = [
+  { id: "strategy", number: "01", href: "/services/it-consultancy" },
+  { id: "design", number: "02", href: "/services/ui-ux-design" },
+  { id: "engineering", number: "03", href: "/services/web-development" },
+  { id: "cloud", number: "04", href: "/services/cloud-devops" },
+  { id: "ai", number: "05", href: "/services/ai-solutions" },
 ];
 
 const CURTAIN_REVEAL_IMAGE = "/images/about/integrity.jpg";
@@ -98,6 +25,12 @@ export function ServicesEditorialDial({
   afterReveal?: React.ReactNode;
 }) {
   const shouldReduceMotion = useReducedMotion();
+  const { locale, isRTL } = useLanguage();
+  const t = SERVICES_PAGE_TRANSLATIONS[locale].editorial;
+  const EDITORIAL_SERVICES = t.items.map((item, idx) => ({
+    ...item,
+    ...SERVICE_META[idx],
+  }));
   const [isDesktop, setIsDesktop] = useState(false);
 
   useEffect(() => {
@@ -112,7 +45,7 @@ export function ServicesEditorialDial({
   return (
     <section
       id="services-editorial-dial"
-      aria-label="Capabilities Overview"
+      aria-label={t.ariaLabel}
       className="edial-outer"
     >
       <div className={`edial-track ${isDesktop ? "is-desktop" : ""}`}>
@@ -154,14 +87,9 @@ export function ServicesEditorialDial({
                     backfaceVisibility: "hidden",
                   }}
                 >
-                  <span className="edial-v2-eyebrow">What we do</span>
-                  <h2 className="edial-v2-heading">WHAT WE DO BEST</h2>
-                  <p className="edial-v2-lead">
-                    Five focused practice areas: technology strategy, product
-                    design, full-stack engineering, cloud DevOps, and enterprise
-                    AI. You get the right team for every stage of your digital
-                    journey.
-                  </p>
+                  <span className="edial-v2-eyebrow">{t.eyebrow}</span>
+                  <h2 className="edial-v2-heading" style={isRTL ? { letterSpacing: 0, textTransform: "none" } : undefined}>{t.heading}</h2>
+                  <p className="edial-v2-lead">{t.lead}</p>
                 </motion.div>
               </div>
 
@@ -187,12 +115,12 @@ export function ServicesEditorialDial({
                       backfaceVisibility: "hidden",
                     }}
                   >
-                    <div className="edial-v2-num" aria-hidden="true">
+                    <div className="edial-v2-num" dir="ltr" aria-hidden="true">
                       {service.number}
                     </div>
 
                     <div className="edial-v2-body">
-                      <h3 className="edial-v2-title">{service.title}</h3>
+                      <h3 className="edial-v2-title" style={isRTL ? { letterSpacing: 0, textTransform: "none" } : undefined}>{service.title}</h3>
                       <p className="edial-v2-desc">{service.description}</p>
 
                       <div className="edial-v2-pills">
@@ -210,6 +138,7 @@ export function ServicesEditorialDial({
                           strokeWidth={2.2}
                           className="edial-v2-cta-icon"
                           aria-hidden="true"
+                          style={isRTL ? { transform: "scaleX(-1)" } : undefined}
                         />
                       </Link>
                     </div>

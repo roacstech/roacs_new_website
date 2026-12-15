@@ -204,8 +204,8 @@ function OfficeClock({
       <g
         fontFamily='var(--font-sans), "Inter", sans-serif'
         fontSize="6.5"
-        fontWeight="700"
-        fill="#0B1528"
+        fontWeight="600"
+        fill="rgba(11, 21, 40, 0.38)"
         textAnchor="middle"
         dominantBaseline="central"
       >

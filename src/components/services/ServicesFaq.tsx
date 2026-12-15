@@ -10,54 +10,14 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { CardSpotlight } from "@/components/ui/card-spotlight";
-
-interface ServiceFaqItem {
-  question: string;
-  answer: string;
-  category?: string;
-}
-
-const serviceFaqs: ServiceFaqItem[] = [
-  {
-    category: "IP & Ownership",
-    question: "Who owns the intellectual property (IP), source code, and design assets?",
-    answer:
-      "You retain 100% complete ownership of all intellectual property, source code, UI/UX designs, and technical documentation. We execute strict mutual Non-Disclosure Agreements (NDAs) prior to discovery, and all Git repositories and cloud configurations are directly transferred to your organization upon milestone completion.",
-  },
-  {
-    category: "Engagement Models",
-    question: "What collaboration models do you support for IT and software projects?",
-    answer:
-      "We provide three flexible engagement models: (1) Dedicated Engineering Squads for long-term product roadmaps, (2) Fixed-Scope Milestone Delivery with guaranteed deadlines and budgets for defined scopes, and (3) Agile Time & Materials for rapidly evolving product development.",
-  },
-  {
-    category: "Legacy & Integration",
-    question: "Can Roacs modernize or integrate with our existing legacy systems?",
-    answer:
-      "Yes. We specialize in decoupling monolithic architectures into modern microservices, refactoring legacy codebases into Next.js/TypeScript, and integrating custom solutions with legacy ERPs, CRMs, and third-party APIs without interrupting live business operations.",
-  },
-  {
-    category: "Timelines & Onboarding",
-    question: "How quickly can an engineering squad or project kick off?",
-    answer:
-      "Following initial discovery and technical scoping, dedicated engineering squads or sprint teams typically onboard and commence Sprint Zero within 5 to 10 business days.",
-  },
-  {
-    category: "Quality & Security",
-    question: "How do you ensure enterprise security and code quality?",
-    answer:
-      "Security is engineered into our architecture from day zero. We enforce OWASP top-10 security practices, automated unit and integration test suites, end-to-end data encryption, and peer code reviews before any deployment to production.",
-  },
-  {
-    category: "Support & SLA",
-    question: "Do you provide post-launch maintenance and continuous support?",
-    answer:
-      "Yes. Every deployment includes post-launch warranty support. Additionally, we provide comprehensive SLA-backed maintenance plans covering 24/7 uptime monitoring, zero-downtime security patches, framework updates, and dedicated on-demand feature iterations.",
-  },
-];
+import { useLanguage } from "@/lib/i18n";
+import { SERVICES_PAGE_TRANSLATIONS } from "@/lib/translations/servicesPage";
 
 export function ServicesFaq() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const { locale, isRTL } = useLanguage();
+  const t = SERVICES_PAGE_TRANSLATIONS[locale].faq;
+  const serviceFaqs = t.items;
 
   const toggleFaq = (idx: number) => {
     setOpenIndex(openIndex === idx ? null : idx);
@@ -95,7 +55,7 @@ export function ServicesFaq() {
                   lineHeight: 1.25,
                 }}
               >
-                Frequently Asked Questions
+                {t.heading}
               </h2>
             </Reveal>
           </div>
@@ -151,7 +111,7 @@ export function ServicesFaq() {
                       letterSpacing: "-0.015em",
                     }}
                   >
-                    Have a specific technical requirement?
+                    {t.cardTitle}
                   </h3>
 
                   <p
@@ -162,8 +122,7 @@ export function ServicesFaq() {
                       marginBottom: "1.75rem",
                     }}
                   >
-                    Our senior solution architects can evaluate your project scope, review architectural
-                    feasibility, and provide an initial technical proposal.
+                    {t.cardDesc}
                   </p>
 
                   {/* Quick Trust Badges with Step & CheckIcon */}
@@ -185,10 +144,9 @@ export function ServicesFaq() {
                         gap: "0.9rem",
                       }}
                     >
-                      <Step title="Fast 5â€“10 Day Squad Onboarding" />
-                      <Step title="Full Modern Next.js, Cloud & AI Stack" />
-                      <Step title="Direct Communication with Lead Engineers" />
-                      <Step title="Enterprise Security & Clean Architecture" />
+                      {t.steps.map((step) => (
+                        <Step key={step} title={step} />
+                      ))}
                     </ul>
                   </div>
 
@@ -205,14 +163,17 @@ export function ServicesFaq() {
                       fontSize: "0.95rem",
                       fontWeight: 700,
                       padding: "0.85rem 1.5rem",
-                      borderRadius: "0.6rem",
+                      borderRadius: 0,
                       textDecoration: "none",
                       boxShadow: "0 6px 20px rgba(168, 16, 16, 0.35)",
                       transition: "all 0.25s ease",
                     }}
                   >
-                    <span>Talk with an Architect</span>
-                    <ArrowRight size={18} />
+                    <span>{t.cardCta}</span>
+                    <ArrowRight
+                      size={18}
+                      style={{ transform: isRTL ? "scaleX(-1)" : undefined }}
+                    />
                   </Link>
                 </CardSpotlight>
               </div>
@@ -257,7 +218,7 @@ export function ServicesFaq() {
                             alignItems: "center",
                             justifyContent: "space-between",
                             gap: "1.25rem",
-                            textAlign: "left",
+                            textAlign: isRTL ? "right" : "left",
                             backgroundColor: "transparent",
                             border: "none",
                             cursor: "pointer",

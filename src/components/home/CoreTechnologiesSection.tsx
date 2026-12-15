@@ -1,6 +1,8 @@
 ﻿"use client";
 
 import React from "react";
+import { useLanguage } from "@/lib/i18n";
+import { SERVICES_PAGE_TRANSLATIONS } from "@/lib/translations/servicesPage";
 
 interface TechItem {
   name: string;
@@ -119,9 +121,12 @@ const TECH_ROWS: { category: string; items: TechItem[]; reverse?: boolean }[] = 
 ];
 
 export function CoreTechnologiesSection() {
+  const { locale, isRTL } = useLanguage();
+  const t = SERVICES_PAGE_TRANSLATIONS[locale].coreTech;
+
   return (
     <section
-      aria-label="Our Core Technologies"
+      aria-label={t.heading}
       style={{
         position: "relative",
         backgroundColor: "#FFFFFF",
@@ -168,32 +173,32 @@ export function CoreTechnologiesSection() {
         <div
           style={{
             fontFamily: '"Cormorant Garamond", Georgia, serif',
-            fontStyle: "italic",
+            fontStyle: isRTL ? "normal" : "italic",
             fontSize: "1.05rem",
             color: "#64748B",
             marginBottom: "0.4rem",
           }}
         >
-          Tech Stack
+          {t.eyebrow}
         </div>
         <h2
           style={{
             fontFamily: '"Bebas Neue", var(--font-heading), sans-serif',
             fontSize: "clamp(1.85rem, 3vw, 2.75rem)",
             fontWeight: 400,
-            letterSpacing: "0.015em",
-            textTransform: "uppercase",
+            letterSpacing: isRTL ? "0" : "0.015em",
+            textTransform: isRTL ? "none" : "uppercase",
             color: "#101D35",
             margin: 0,
-            lineHeight: 1.02,
+            lineHeight: isRTL ? 1.25 : 1.02,
           }}
         >
-          Our Core Technologies
+          {t.heading}
         </h2>
       </div>
 
       <div style={{ display: "flex", flexDirection: "column", gap: "2.25rem" }}>
-        {TECH_ROWS.map((row) => {
+        {TECH_ROWS.map((row, rowIdx) => {
           const repeated = [...row.items, ...row.items, ...row.items, ...row.items];
           return (
             <div key={row.category}>
@@ -204,16 +209,17 @@ export function CoreTechnologiesSection() {
                   padding: "0 clamp(1.5rem, 5vw, 4.5rem)",
                   fontSize: "0.82rem",
                   fontWeight: 700,
-                  letterSpacing: "0.12em",
-                  textTransform: "uppercase",
+                  letterSpacing: isRTL ? "0" : "0.12em",
+                  textTransform: isRTL ? "none" : "uppercase",
                   color: "#A81010",
                 }}
               >
-                {row.category}
+                {t.categories[rowIdx] ?? row.category}
               </div>
 
               <div
                 className="tech-marquee-wrap"
+                dir="ltr"
                 style={{
                   position: "relative",
                   width: "100%",
