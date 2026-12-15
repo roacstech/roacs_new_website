@@ -4,63 +4,16 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { RotatingWords } from "./RotatingWords";
+import { ArrowRight } from "lucide-react";
+import { useLanguage } from "@/lib/i18n";
+import { INDUSTRIES_PAGE_TRANSLATIONS } from "@/lib/translations/industriesPage";
 
-interface IndustryPanel {
-  id: string;
-  number: string;
-  title: string;
-  headingWord: string;
-  description: string;
-  image: string;
-}
-
-const PANELS: IndustryPanel[] = [
-  {
-    id: "travel",
-    number: "01",
-    title: "Travels & Booking",
-    headingWord: "Transforms",
-    description:
-      "Booking engines, dynamic itinerary orchestration and seamless guest-facing platforms.",
-    image: "/images/industries/ind-travel-v2.jpg",
-  },
-  {
-    id: "healthcare",
-    number: "02",
-    title: "Healthcare",
-    headingWord: "Empowers",
-    description:
-      "Internal tools, patient-facing applications and clinical workflow automation.",
-    image: "/images/industries/ind-healthcare-v2.jpg",
-  },
-  {
-    id: "manufacturing",
-    number: "03",
-    title: "Manufacturing",
-    headingWord: "Accelerates",
-    description:
-      "Industrial IoT dashboards, predictive maintenance and supply-chain automation.",
-    image: "/images/industries/ind-manufacturing-v2.jpg",
-  },
-  {
-    id: "ai",
-    number: "04",
-    title: "AI Systems",
-    headingWord: "Powers",
-    description:
-      "Domain LLM assistants, RAG pipelines and real-time computer vision systems.",
-    image: "/images/industries/ind-ai-v2.jpg",
-  },
-  {
-    id: "saas",
-    number: "05",
-    title: "SaaS and Technology",
-    headingWord: "Scales",
-    description:
-      "Product engineering and scalable cloud architecture for software companies.",
-    image: "/images/industries/ind-saas-v2.jpg",
-  },
+const PANEL_META = [
+  { id: "travel", number: "01", image: "/images/industries/ind-travel-v2.jpg" },
+  { id: "healthcare", number: "02", image: "/images/industries/ind-healthcare-v2.jpg" },
+  { id: "manufacturing", number: "03", image: "/images/industries/ind-manufacturing-v2.jpg" },
+  { id: "ai", number: "04", image: "/images/industries/ind-ai-v2.jpg" },
+  { id: "saas", number: "05", image: "/images/industries/ind-saas-v2.jpg" },
 ];
 
 const AUTO_ADVANCE_MS = 2800;
@@ -68,6 +21,12 @@ const CURTAIN_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export function IndustriesShowcaseStrip() {
   const shouldReduceMotion = useReducedMotion();
+  const { locale, isRTL } = useLanguage();
+  const t = INDUSTRIES_PAGE_TRANSLATIONS[locale].hero;
+  const PANELS = PANEL_META.map((meta, idx) => ({
+    ...meta,
+    ...t.panels[idx],
+  }));
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
@@ -84,7 +43,7 @@ export function IndustriesShowcaseStrip() {
   return (
     <section
       id="industries-ribbon"
-      aria-label="Industries We Work With"
+      aria-label={t.ariaLabel}
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       style={{
@@ -177,14 +136,14 @@ export function IndustriesShowcaseStrip() {
         <span
           style={{
             fontFamily: '"Playfair Display", Georgia, serif',
-            fontStyle: "italic",
+            fontStyle: isRTL ? "normal" : "italic",
             fontWeight: 400,
             fontSize: "1.15rem",
             lineHeight: 1.4,
             color: "rgba(255, 255, 255, 0.82)",
           }}
         >
-          Industries We Work With
+          {t.eyebrow}
         </span>
 
         <h2
@@ -192,15 +151,15 @@ export function IndustriesShowcaseStrip() {
             fontFamily: '"Bebas Neue", var(--font-heading), sans-serif',
             fontSize: "clamp(1.65rem, 3.2vw, 3rem)",
             fontWeight: 400,
-            lineHeight: 1.12,
-            letterSpacing: "0.02em",
-            textTransform: "uppercase",
+            lineHeight: isRTL ? 1.25 : 1.12,
+            letterSpacing: isRTL ? "0" : "0.02em",
+            textTransform: isRTL ? "none" : "uppercase",
             color: "#FFFFFF",
             margin: 0,
-            whiteSpace: "nowrap",
+            whiteSpace: isRTL ? "normal" : "nowrap",
           }}
         >
-          Technology That{" "}
+          {t.headingPrefix}{" "}
           <span
             style={{
               display: "inline-block",
@@ -221,7 +180,7 @@ export function IndustriesShowcaseStrip() {
               </motion.span>
             </AnimatePresence>
           </span>{" "}
-          Businesses
+          {t.headingSuffix}
         </h2>
       </div>
 
@@ -287,7 +246,7 @@ export function IndustriesShowcaseStrip() {
                     backdropFilter: "blur(20px) saturate(160%)",
                     WebkitBackdropFilter: "blur(20px) saturate(160%)",
                     border: "1px solid rgba(255, 255, 255, 0.22)",
-                    borderRadius: "10px",
+                    borderRadius: 0,
                     color: "#FFFFFF",
                     padding: "1.5rem 1.35rem",
                     minHeight: "195px",
@@ -309,15 +268,16 @@ export function IndustriesShowcaseStrip() {
                     <span
                       style={{
                         fontFamily: '"Bebas Neue", var(--font-heading), sans-serif',
-                        fontSize: "1.35rem",
-                        letterSpacing: "0.04em",
-                        textTransform: "uppercase",
-                        lineHeight: 1.1,
+                        fontSize: isRTL ? "1.15rem" : "1.35rem",
+                        letterSpacing: isRTL ? "0" : "0.04em",
+                        textTransform: isRTL ? "none" : "uppercase",
+                        lineHeight: 1.2,
                       }}
                     >
                       {panel.title}
                     </span>
                     <span
+                      dir="ltr"
                       style={{
                         fontSize: "0.75rem",
                         fontWeight: 700,
@@ -343,17 +303,24 @@ export function IndustriesShowcaseStrip() {
                       href="/industries"
                       onClick={(e) => e.stopPropagation()}
                       style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: "0.35rem",
                         fontSize: "0.78rem",
                         fontWeight: 600,
-                        letterSpacing: "0.04em",
-                        textTransform: "uppercase",
+                        letterSpacing: isRTL ? "0" : "0.04em",
+                        textTransform: isRTL ? "none" : "uppercase",
                         color: "#F8D24A",
                         textDecoration: "none",
                         borderBottom: "1px solid rgba(248, 210, 74, 0.65)",
                         paddingBottom: "2px",
                       }}
                     >
-                      Explore â†’
+                      <span>{t.exploreLabel}</span>
+                      <ArrowRight
+                        size={13}
+                        style={{ transform: isRTL ? "scaleX(-1)" : undefined }}
+                      />
                     </Link>
                   </div>
                 </motion.div>
@@ -370,9 +337,9 @@ export function IndustriesShowcaseStrip() {
                   <span
                     style={{
                       fontFamily: '"Bebas Neue", var(--font-heading), sans-serif',
-                      fontSize: "1.15rem",
-                      letterSpacing: "0.04em",
-                      textTransform: "uppercase",
+                      fontSize: isRTL ? "1.02rem" : "1.15rem",
+                      letterSpacing: isRTL ? "0" : "0.04em",
+                      textTransform: isRTL ? "none" : "uppercase",
                       color: "rgba(255, 255, 255, 0.86)",
                       lineHeight: 1.2,
                       display: "block",

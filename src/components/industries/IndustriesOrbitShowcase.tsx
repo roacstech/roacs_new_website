@@ -16,6 +16,8 @@ import {
   Radio,
   ShieldCheck,
 } from "lucide-react";
+import { useLanguage } from "@/lib/i18n";
+import { INDUSTRIES_PAGE_TRANSLATIONS } from "@/lib/translations/industriesPage";
 
 interface OrbitTile {
   id: string;
@@ -138,6 +140,8 @@ interface Dimensions {
 
 export function IndustriesOrbitShowcase() {
   const shouldReduceMotion = useReducedMotion();
+  const { locale, isRTL } = useLanguage();
+  const t = INDUSTRIES_PAGE_TRANSLATIONS[locale].orbit;
   const [angleDeg, setAngleDeg] = useState(0);
   const [hoveredTile, setHoveredTile] = useState<OrbitTile | null>(null);
   const [dims, setDims] = useState<Dimensions>({
@@ -197,7 +201,7 @@ export function IndustriesOrbitShowcase() {
 
   return (
     <section
-      aria-label="Roacs Sector Ecosystem"
+      aria-label={t.ariaLabel}
       style={{
         position: "relative",
         backgroundColor: "#141519",
@@ -277,6 +281,10 @@ export function IndustriesOrbitShowcase() {
               const opacity = 0.58 + depth * 0.42;
               const isHovered = hoveredTile?.id === tile.id;
 
+              const localizedTile = t.tiles[tile.id];
+              const tileLabel = localizedTile?.label ?? tile.label;
+              const tileSector = localizedTile?.sector ?? tile.sector;
+
               return (
                 <button
                   key={tile.id}
@@ -286,7 +294,7 @@ export function IndustriesOrbitShowcase() {
                   onMouseLeave={() => setHoveredTile(null)}
                   onFocus={() => setHoveredTile(tile)}
                   onBlur={() => setHoveredTile(null)}
-                  aria-label={`${tile.label} â€” ${tile.sector}`}
+                  aria-label={`${tileLabel} — ${tileSector}`}
                   style={{
                     position: "absolute",
                     width: `${dims.cardSize}px`,
@@ -339,7 +347,7 @@ export function IndustriesOrbitShowcase() {
                         marginTop: dims.cardSize > 110 ? "0.15rem" : 0,
                       }}
                     >
-                      {tile.label}
+                      {tileLabel}
                     </span>
                   )}
                 </button>
@@ -365,12 +373,12 @@ export function IndustriesOrbitShowcase() {
                 fontWeight: 700,
                 color: "#FFFFFF",
                 lineHeight: 1.18,
-                letterSpacing: "-0.02em",
+                letterSpacing: isRTL ? "0" : "-0.02em",
                 margin: "0 0 0.85rem 0",
                 textShadow: "0 4px 24px rgba(0, 0, 0, 0.75)",
               }}
             >
-              Built for industries that demand precision
+              {t.heading}
             </h2>
             <p
               style={{
@@ -381,8 +389,8 @@ export function IndustriesOrbitShowcase() {
               }}
             >
               {hoveredTile
-                ? `${hoveredTile.label} â€” ${hoveredTile.sector}`
-                : "Every Roacs platform is engineered to your sector's workflows, compliance standards, and scale."}
+                ? `${t.tiles[hoveredTile.id]?.label ?? hoveredTile.label} — ${t.tiles[hoveredTile.id]?.sector ?? hoveredTile.sector}`
+                : t.defaultSubtitle}
             </p>
           </div>
         </div>

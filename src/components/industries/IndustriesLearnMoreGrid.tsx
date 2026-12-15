@@ -5,14 +5,20 @@ import Link from "next/link";
 import { Container } from "@/components/common/Container";
 import { industriesData, type IndustryItem } from "@/data/industries";
 import { ArrowRight, CheckCircle2, X } from "lucide-react";
+import { useLanguage } from "@/lib/i18n";
+import { INDUSTRIES_PAGE_TRANSLATIONS } from "@/lib/translations/industriesPage";
+import { NAV_FOOTER_TRANSLATIONS } from "@/lib/translations/navFooter";
 
 export function IndustriesLearnMoreGrid() {
   const [selectedIndustry, setSelectedIndustry] = useState<IndustryItem | null>(null);
+  const { locale, isRTL } = useLanguage();
+  const t = INDUSTRIES_PAGE_TRANSLATIONS[locale].grid;
+  const industryNames = NAV_FOOTER_TRANSLATIONS[locale].industryItems;
 
   return (
     <section
       id="industries-grid"
-      aria-label="Learn more by industry"
+      aria-label={t.heading}
       style={{
         background: "linear-gradient(180deg, #F1F4F8 0%, #FFFFFF 14%, #FFFFFF 100%)",
         borderTop: "1px solid rgba(15, 23, 42, 0.06)",
@@ -34,19 +40,21 @@ export function IndustriesLearnMoreGrid() {
             margin: "0 0 clamp(1.75rem, 3vw, 2.5rem) 0",
           }}
         >
-          Learn more by industry
+          {t.heading}
         </h2>
 
         {/* 3-Column Photo + Overlapping White Title Card Grid */}
         <div className="learn-more-industry-grid">
-          {industriesData.map((ind) => (
+          {industriesData.map((ind) => {
+            const localizedName = industryNames[ind.name]?.label ?? ind.name;
+            return (
             <Link
               key={ind.id}
               href={`/industries/${ind.id}`}
               className="industry-overlap-card"
               style={{
                 textDecoration: "none",
-                textAlign: "left",
+                textAlign: isRTL ? "right" : "left",
                 cursor: "pointer",
                 display: "flex",
                 flexDirection: "column",
@@ -60,13 +68,13 @@ export function IndustriesLearnMoreGrid() {
                   height: "clamp(195px, 18.5vw, 240px)",
                   overflow: "hidden",
                   backgroundColor: "#E2E8F0",
-                  borderRadius: "2px",
+                  borderRadius: 0,
                 }}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={ind.coverImage}
-                  alt={ind.name}
+                  alt={localizedName}
                   className="industry-overlap-img"
                   style={{
                     display: "block",
@@ -89,7 +97,7 @@ export function IndustriesLearnMoreGrid() {
                   margin: "-44px clamp(1rem, 2vw, 1.5rem) 0",
                   padding: "clamp(1.25rem, 2.2vw, 1.65rem) 1.25rem",
                   boxShadow: "0 12px 30px rgba(15, 23, 42, 0.08)",
-                  borderRadius: "2px",
+                  borderRadius: 0,
                   textAlign: "center",
                   transition: "transform 0.3s ease, box-shadow 0.3s ease",
                 }}
@@ -103,11 +111,12 @@ export function IndustriesLearnMoreGrid() {
                     margin: 0,
                   }}
                 >
-                  {ind.name}
+                  {localizedName}
                 </h3>
               </div>
             </Link>
-          ))}
+            );
+          })}
         </div>
       </Container>
 
@@ -156,7 +165,7 @@ export function IndustriesLearnMoreGrid() {
               <button
                 type="button"
                 onClick={() => setSelectedIndustry(null)}
-                aria-label="Close sector details"
+                aria-label={t.closeAria}
                 style={{
                   position: "absolute",
                   top: "0.85rem",
@@ -209,7 +218,7 @@ export function IndustriesLearnMoreGrid() {
                   marginBottom: "0.65rem",
                 }}
               >
-                Key Capabilities
+                {t.keyCapabilities}
               </div>
               <ul
                 style={{
@@ -254,8 +263,11 @@ export function IndustriesLearnMoreGrid() {
                     textDecoration: "none",
                   }}
                 >
-                  <span>Discuss Sector Requirements</span>
-                  <ArrowRight size={15} />
+                  <span>{t.discussCta}</span>
+                  <ArrowRight
+                    size={15}
+                    style={{ transform: isRTL ? "scaleX(-1)" : undefined }}
+                  />
                 </Link>
               </div>
             </div>

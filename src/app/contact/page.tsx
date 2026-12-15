@@ -5,11 +5,15 @@ import { motion, useReducedMotion } from "framer-motion";
 import { HomeSmoothScroll } from "@/components/home/HomeSmoothScroll";
 import { ContactInteractiveMap } from "@/components/contact/ContactInteractiveMap";
 import { CheckCircle2, AlertCircle } from "lucide-react";
+import { useLanguage } from "@/lib/i18n";
+import { CONTACT_PAGE_TRANSLATIONS } from "@/lib/translations/contactPage";
 
 const AOS_EASE = [0.25, 0.46, 0.45, 0.94] as const;
 
 export default function ContactPage() {
   const shouldReduceMotion = useReducedMotion();
+  const { locale, isRTL } = useLanguage();
+  const t = CONTACT_PAGE_TRANSLATIONS[locale];
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -27,28 +31,28 @@ export default function ContactPage() {
     setError("");
 
     if (!formData.firstName.trim() || !formData.email.trim() || !formData.message.trim()) {
-      setError("Please fill in your first name, email, and message.");
+      setError(t.errorRequired);
       return;
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(formData.email)) {
-      setError("Please provide a valid email address.");
+      setError(t.errorEmail);
       return;
     }
 
     const fullName = `${formData.firstName.trim()} ${formData.lastName.trim()}`.trim();
     const mailtoSubject = encodeURIComponent(
       formData.company.trim()
-        ? `Project Inquiry from ${fullName} (${formData.company.trim()})`
-        : `Project Inquiry from ${fullName}`
+        ? `${t.mailSubjectPrefix} ${fullName} (${formData.company.trim()})`
+        : `${t.mailSubjectPrefix} ${fullName}`
     );
     const mailtoBody = encodeURIComponent(
-      `Name: ${fullName}\n` +
-        `Company: ${formData.company}\n` +
-        `Email: ${formData.email}\n` +
-        `Phone: ${formData.phone}\n\n` +
-        `Message:\n${formData.message}`
+      `${t.firstName}: ${fullName}\n` +
+        `${t.company}: ${formData.company}\n` +
+        `${t.emailAria}: ${formData.email}\n` +
+        `${t.phone}: ${formData.phone}\n\n` +
+        `${t.messageAria}:\n${formData.message}`
     );
 
     window.location.href = `mailto:info@roacs.com?subject=${mailtoSubject}&body=${mailtoBody}`;
@@ -61,35 +65,40 @@ export default function ContactPage() {
 
       {/* Full-Screen Split Contact Section */}
       <section
-        aria-label="Contact Roacs Corporation"
+        aria-label={t.ariaLabel}
         style={{ padding: 0 }}
       >
         <div className="roacs-contact-card">
-          {/* Left Column: Dark Atmospheric Info Panel */}
+          {/* Start Column: Dark Atmospheric Info Panel */}
           <motion.div
             className="roacs-contact-left"
-            initial={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
+            initial={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: isRTL ? 30 : -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, ease: AOS_EASE }}
           >
             <div className="roacs-contact-left-inner">
-              <h1 className="roacs-contact-brand">ROACS CORPORATION</h1>
+              <h1 className="roacs-contact-brand" dir="ltr" style={{ textAlign: isRTL ? "right" : "left" }}>
+                ROACS CORPORATION
+              </h1>
 
               <div className="roacs-contact-details">
                 <p style={{ marginBottom: "1rem", color: "rgba(255, 255, 255, 0.78)" }}>
-                  Let&apos;s build something resilient together. Reach out to our
-                  global engineering hubs for architecture reviews, custom
-                  software, or AI integration.
+                  {t.introText}
                 </p>
-                <p>Enterprise Software &amp; AI Engineering</p>
-                <p>USA &middot; India &middot; Chile &middot; Réunion</p>
+                <p>{t.subtitle}</p>
+                <p>{t.locationsSummary}</p>
               </div>
 
-              <a href="mailto:info@roacs.com" className="roacs-contact-email">
+              <a
+                href="mailto:info@roacs.com"
+                className="roacs-contact-email"
+                dir="ltr"
+                style={{ unicodeBidi: "isolate" }}
+              >
                 info@roacs.com
               </a>
 
-              <p className="roacs-contact-phone">
+              <p className="roacs-contact-phone" dir="ltr" style={{ textAlign: isRTL ? "right" : "left", unicodeBidi: "isolate" }}>
                 <span>P</span> +1 (415) 890-4320 &nbsp;|&nbsp; <span>IN</span> +91 80 4123 8900
               </p>
 
@@ -135,28 +144,25 @@ export default function ContactPage() {
             </div>
           </motion.div>
 
-          {/* Right Column: Warm Off-White Minimalist Form */}
+          {/* End Column: Warm Off-White Minimalist Form */}
           <motion.div
             className="roacs-contact-right"
-            initial={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
+            initial={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: isRTL ? -30 : 30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, delay: 0.1, ease: AOS_EASE }}
           >
             <div className="roacs-form-header">
-              <h2 className="roacs-form-title">Contact Us</h2>
-              <p className="roacs-form-subtitle">
-                Tell us about your project, timeline, or technical goals and our
-                engineering team will get back to you within 24 hours.
-              </p>
+              <h2 className="roacs-form-title">{t.formTitle}</h2>
+              <p className="roacs-form-subtitle">{t.formSubtitle}</p>
             </div>
 
             {submitted ? (
               <div className="roacs-form-success">
                 <CheckCircle2 size={28} color="#12B886" />
-                <h3>Message Ready</h3>
+                <h3>{t.successTitle}</h3>
                 <p>
-                  Your default mail client has been opened with your inquiry for{" "}
-                  <strong>info@roacs.com</strong>.
+                  {t.successPrefix}{" "}
+                  <strong dir="ltr" style={{ unicodeBidi: "isolate" }}>info@roacs.com</strong>.
                 </p>
                 <button
                   type="button"
@@ -173,7 +179,7 @@ export default function ContactPage() {
                   }}
                   className="roacs-submit-btn"
                 >
-                  Send Another
+                  {t.sendAnother}
                 </button>
               </div>
             ) : (
@@ -188,16 +194,16 @@ export default function ContactPage() {
                 <div className="roacs-form-row-2">
                   <input
                     type="text"
-                    placeholder="First Name"
-                    aria-label="First Name"
+                    placeholder={t.firstName}
+                    aria-label={t.firstName}
                     value={formData.firstName}
                     onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
                     className="roacs-line-input"
                   />
                   <input
                     type="text"
-                    placeholder="Last Name"
-                    aria-label="Last Name"
+                    placeholder={t.lastName}
+                    aria-label={t.lastName}
                     value={formData.lastName}
                     onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
                     className="roacs-line-input"
@@ -206,8 +212,8 @@ export default function ContactPage() {
 
                 <input
                   type="text"
-                  placeholder="Company Name"
-                  aria-label="Company Name"
+                  placeholder={t.company}
+                  aria-label={t.company}
                   value={formData.company}
                   onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                   className="roacs-line-input"
@@ -216,16 +222,18 @@ export default function ContactPage() {
                 <div className="roacs-form-row-2">
                   <input
                     type="email"
-                    placeholder="you@company.com"
-                    aria-label="Email Address"
+                    dir={isRTL ? "rtl" : "ltr"}
+                    placeholder={t.emailPlaceholder}
+                    aria-label={t.emailAria}
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     className="roacs-line-input"
                   />
                   <input
                     type="tel"
-                    placeholder="Phone"
-                    aria-label="Phone Number"
+                    dir={isRTL ? "rtl" : "ltr"}
+                    placeholder={t.phone}
+                    aria-label={t.phone}
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     className="roacs-line-input"
@@ -234,15 +242,15 @@ export default function ContactPage() {
 
                 <textarea
                   rows={3}
-                  placeholder="What's up? Tell us about your project..."
-                  aria-label="Message"
+                  placeholder={t.messagePlaceholder}
+                  aria-label={t.messageAria}
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   className="roacs-line-input roacs-line-textarea"
                 />
 
                 <button type="submit" className="roacs-submit-btn">
-                  SEND MESSAGE
+                  {t.submitBtn}
                 </button>
               </form>
             )}

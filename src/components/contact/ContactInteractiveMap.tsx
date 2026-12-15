@@ -6,6 +6,8 @@ import { feature } from "topojson-client";
 import type { Topology, GeometryCollection } from "topojson-specification";
 import worldData from "world-atlas/countries-110m.json";
 import { MapPin, ExternalLink } from "lucide-react";
+import { useLanguage } from "@/lib/i18n";
+import { CONTACT_PAGE_TRANSLATIONS } from "@/lib/translations/contactPage";
 
 interface OfficePin {
   id: string;
@@ -32,16 +34,16 @@ const OFFICES: OfficePin[] = [
     isoNumeric: "152",
     country: "Chile",
     city: "Santiago",
-    address: "860, Santiago, RegiÃ³n Metropolitana de Santiago, Chile",
+    address: "860, Santiago, Región Metropolitana de Santiago, Chile",
     lat: -33.4489,
     lng: -70.6693,
   },
   {
     id: "reunion",
     isoNumeric: "",
-    country: "RÃ©union",
-    city: "Saint-AndrÃ©",
-    address: "670, chemin Lagourgue, 97440 Saint-Andre, RÃ©union island",
+    country: "Réunion",
+    city: "Saint-André",
+    address: "670, chemin Lagourgue, 97440 Saint-André, Réunion Island",
     lat: -20.9633,
     lng: 55.6506,
   },
@@ -61,6 +63,8 @@ const SVG_WIDTH = 1200;
 const SVG_HEIGHT = 560;
 
 export function ContactInteractiveMap() {
+  const { locale, isRTL } = useLanguage();
+  const t = CONTACT_PAGE_TRANSLATIONS[locale].map;
   const [activeOfficeId, setActiveOfficeId] = useState<string | null>(null);
   const [hoveredCountryId, setHoveredCountryId] = useState<string | null>(null);
 
@@ -104,7 +108,7 @@ export function ContactInteractiveMap() {
 
   return (
     <section
-      aria-label="Global Office Locations Map"
+      aria-label={t.ariaLabel}
       style={{
         width: "100%",
         backgroundColor: "#FFFFFF",
@@ -131,7 +135,7 @@ export function ContactInteractiveMap() {
               display: "block",
             }}
             role="img"
-            aria-label="World map highlighting Roacs office locations in USA, Chile, RÃ©union, and India"
+            aria-label={t.imgAriaLabel}
           >
             <g>
               {countries.map((country) => {
@@ -204,9 +208,9 @@ export function ContactInteractiveMap() {
                       fontSize={11}
                       fontWeight={700}
                       fontFamily="var(--font-sans), sans-serif"
-                      letterSpacing="0.04em"
+                      letterSpacing={isRTL ? "0" : "0.04em"}
                     >
-                      {pin.country}
+                      {t.countries[pin.id] ?? pin.country}
                     </text>
 
                     {/* Modern Radar Beacon Marker */}
@@ -242,7 +246,7 @@ export function ContactInteractiveMap() {
             <div
               style={{
                 position: "absolute",
-                right: "16px",
+                insetInlineEnd: "16px",
                 top: "16px",
                 zIndex: 10,
                 width: "280px",
@@ -250,7 +254,7 @@ export function ContactInteractiveMap() {
                 padding: "16px",
                 backgroundColor: "#FFFFFF",
                 border: "1px solid #E2E8F0",
-                borderRadius: "12px",
+                borderRadius: 0,
                 boxShadow: "0 12px 32px rgba(16, 29, 53, 0.14)",
               }}
             >
@@ -258,13 +262,13 @@ export function ContactInteractiveMap() {
                 style={{
                   fontSize: "10.5px",
                   fontWeight: 700,
-                  letterSpacing: "0.1em",
-                  textTransform: "uppercase",
+                  letterSpacing: isRTL ? "0" : "0.1em",
+                  textTransform: isRTL ? "none" : "uppercase",
                   color: "#A81010",
                   marginBottom: "2px",
                 }}
               >
-                {selectedOffice.country} Office
+                {t.countries[selectedOffice.id] ?? selectedOffice.country} · {t.officeSuffix}
               </div>
               <div
                 style={{
@@ -307,7 +311,7 @@ export function ContactInteractiveMap() {
                   textDecoration: "none",
                 }}
               >
-                <span>Open in Google Maps</span>
+                <span>{t.openInMaps}</span>
                 <ExternalLink size={12} />
               </a>
             </div>
