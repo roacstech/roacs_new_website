@@ -48,7 +48,7 @@ export interface ProductItem {
 export const productsData: ProductItem[] = [
   {
     slug: "knowledge-ai",
-    name: "Knowledge AI â€” Enterprise RAG Copilot",
+    name: "Knowledge AI — Enterprise RAG Copilot",
     shortName: "Knowledge AI",
     href: "/products/knowledge-ai",
     category: "Generative AI & Enterprise RAG",
@@ -156,7 +156,7 @@ export const productsData: ProductItem[] = [
   },
   {
     slug: "accupose",
-    name: "Accupose â€” AI Yoga & Posture Platform",
+    name: "Accupose — AI Yoga & Posture Platform",
     shortName: "Accupose",
     href: "/products/accupose",
     category: "Wellness & Biomechanics AI",
@@ -455,7 +455,7 @@ export const productsData: ProductItem[] = [
     shortDescription:
       "Orchestrate tool-using AI agents that triage tickets, qualify leads, update CRM records, and trigger multi-step business approvals safely.",
     overview:
-      "Roacs AI Agent Studio lets enterprises deploy reliable, guardrail-enforced AI agents across customer support, sales ops, and internal IT helpdesksâ€”with full human approval checkpoints and execution traces.",
+      "Roacs AI Agent Studio lets enterprises deploy reliable, guardrail-enforced AI agents across customer support, sales ops, and internal IT helpdesks—with full human approval checkpoints and execution traces.",
     icon: "bot",
     badge: "Agentic AI Automation",
     heroHeadline: "AUTONOMOUS AI AGENTS FOR ENTERPRISE OPS",
