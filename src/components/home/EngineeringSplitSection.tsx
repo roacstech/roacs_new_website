@@ -202,6 +202,24 @@ export function EngineeringSplitSection() {
           transform: translateX(5px);
         }
 
+        :global(html[dir="rtl"]) .eng-split-cta-arrow {
+          transform: scaleX(-1);
+        }
+
+        :global(html[dir="rtl"]) .eng-split-cta:hover .eng-split-cta-arrow {
+          transform: scaleX(-1) translateX(5px);
+        }
+
+        :global(html[dir="rtl"]) .eng-split-eyebrow {
+          letter-spacing: 0;
+          text-transform: none;
+        }
+
+        :global(html[dir="rtl"]) .eng-split-heading {
+          letter-spacing: 0;
+          line-height: 1.25;
+        }
+
         @media (max-width: 960px) {
           .eng-split-track {
             height: auto !important;

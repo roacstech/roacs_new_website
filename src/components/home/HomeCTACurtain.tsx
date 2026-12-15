@@ -10,12 +10,12 @@ const AOS_EASE = [0.25, 0.46, 0.45, 0.94] as const;
 
 export function HomeCTACurtain() {
   const shouldReduceMotion = useReducedMotion();
-  const { locale } = useLanguage();
+  const { locale, isRTL } = useLanguage();
   const t = UI_TRANSLATIONS[locale].homeCta;
 
   return (
     <section
-      aria-label="Innovate, Scale, and Succeed"
+      aria-label={t.heading}
       style={{
         position: "relative",
         backgroundColor: "#0B234E",
@@ -33,6 +33,35 @@ export function HomeCTACurtain() {
         overflow: "hidden",
       }}
     >
+      <style>{`
+        .home-cta-btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          background-color: #FFFFFF;
+          color: #101D35;
+          padding: 0.9rem 2.25rem;
+          border-radius: 0;
+          border: 1px solid #FFFFFF;
+          font-size: 0.92rem;
+          font-weight: 600;
+          text-decoration: none;
+          box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+          transition: background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+            border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+            color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+            transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+            box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .home-cta-btn:hover {
+          background-color: #A81010;
+          border-color: #A81010;
+          color: #FFFFFF;
+          transform: translateY(-2px);
+          box-shadow: 0 16px 36px rgba(168, 16, 16, 0.38);
+        }
+      `}</style>
+
       <motion.div
         initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -50,8 +79,8 @@ export function HomeCTACurtain() {
             fontFamily: "var(--font-heading)",
             fontSize: "clamp(1.85rem, 3.6vw, 2.85rem)",
             fontWeight: 700,
-            lineHeight: 1.2,
-            letterSpacing: "-0.02em",
+            lineHeight: isRTL ? 1.32 : 1.2,
+            letterSpacing: isRTL ? "0" : "-0.02em",
             color: "#FFFFFF",
             margin: "0 0 1rem",
           }}
@@ -71,22 +100,7 @@ export function HomeCTACurtain() {
           {t.subtitle}
         </p>
 
-        <Link
-          href="/contact"
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            justifyContent: "center",
-            backgroundColor: "#FFFFFF",
-            color: "#101D35",
-            padding: "0.9rem 2.25rem",
-            borderRadius: "2px",
-            fontSize: "0.92rem",
-            fontWeight: 600,
-            textDecoration: "none",
-            boxShadow: "0 12px 30px rgba(0, 0, 0, 0.25)",
-          }}
-        >
+        <Link href="/contact" className="home-cta-btn">
           {t.button}
         </Link>
       </motion.div>

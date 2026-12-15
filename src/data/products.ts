@@ -156,21 +156,21 @@ export const productsData: ProductItem[] = [
   },
   {
     slug: "accupose",
-    name: "Accupose â€” AI Yoga & Posture Platform",
-    shortName: "Accupose",
+    name: "Posture AI — AI Yoga & Posture Platform",
+    shortName: "Posture AI",
     href: "/products/accupose",
     category: "Wellness & Biomechanics AI",
     tagline: "AI-guided yoga alignment & clinical posture analytics",
     shortDescription:
       "Real-time computer-vision yoga pose alignment, biomechanical joint angle tracking, guided mobility flows, and longitudinal recovery insights.",
     overview:
-      "Accupose combines vision-based skeletal pose estimation with intuitive yoga and physical wellness coaching. Practitioners, yoga studios, and physiotherapy clinics receive instant posture alignment cues, symmetry scoring, and multi-week mobility progress analytics.",
+      "Posture AI combines vision-based skeletal pose estimation with intuitive yoga and physical wellness coaching. Practitioners, yoga studios, and physiotherapy clinics receive instant posture alignment cues, symmetry scoring, and multi-week mobility progress analytics.",
     icon: "activity",
     badge: "AI Yoga & Posture Suite",
     heroHeadline: "AI-POWERED YOGA & POSTURE PRECISION",
     heroSubtitle:
       "Transform every yoga practice and rehabilitation session with real-time skeletal alignment feedback, joint-angle telemetry, and guided recovery flows.",
-    heroImage: "/images/projects/accupose-banner.jpg",
+    heroImage: "/images/industries/ind-ai-v2.jpg",
     accentColor: "#A81010",
     metrics: [
       { label: "Pose Alignment Accuracy", value: "98.2%", detail: "33-point skeletal landmark tracking" },

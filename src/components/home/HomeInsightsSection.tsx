@@ -6,16 +6,22 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { insightsData } from "@/data/insights";
+import { useLanguage } from "@/lib/i18n";
+import { UI_TRANSLATIONS } from "@/lib/translations/ui";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function HomeInsightsSection() {
   const shouldReduceMotion = useReducedMotion();
-  const items = insightsData.slice(0, 3);
+  const { locale, isRTL } = useLanguage();
+  const t = UI_TRANSLATIONS[locale].homeInsights;
+  const rawItems = insightsData.slice(0, 3);
 
-  if (items.length < 3) return null;
+  if (rawItems.length < 3) return null;
 
-  const [featured, second, third] = items;
+  const featured = { ...rawItems[0], ...t.items[0] };
+  const second = { ...rawItems[1], ...t.items[1] };
+  const third = { ...rawItems[2], ...t.items[2] };
 
   return (
     <section
@@ -39,6 +45,7 @@ export function HomeInsightsSection() {
         >
           <div style={{ display: "flex", flexDirection: "column", gap: "0.55rem" }}>
             <span
+              className="cap-section-eyebrow"
               style={{
                 fontFamily: '"Playfair Display", Georgia, serif',
                 fontStyle: "italic",
@@ -48,7 +55,7 @@ export function HomeInsightsSection() {
                 color: "#525252",
               }}
             >
-              Insights
+              {t.eyebrow}
             </span>
 
             <motion.h2
@@ -66,13 +73,12 @@ export function HomeInsightsSection() {
                 fontSize: "clamp(2rem, 3.6vw, 3rem)",
                 fontWeight: 400,
                 lineHeight: 1.15,
-                letterSpacing: "-0.02em",
+                letterSpacing: isRTL ? "0" : "-0.02em",
                 color: "#101D35",
                 margin: 0,
-                textAlign: "left",
               }}
             >
-              Latest Insights
+              {t.heading}
             </motion.h2>
           </div>
         </div>
@@ -87,7 +93,9 @@ export function HomeInsightsSection() {
           >
             <motion.div
               className="cap-hero-image"
-              initial={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: -70 }}
+              initial={
+                shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: isRTL ? 70 : -70 }
+              }
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "0px 0px -60px 0px" }}
               transition={{ duration: 0.9, ease: EASE }}
@@ -103,7 +111,9 @@ export function HomeInsightsSection() {
 
             <motion.div
               className="cap-floating-card cap-floating-card--right"
-              initial={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: 70 }}
+              initial={
+                shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: isRTL ? -70 : 70 }
+              }
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "0px 0px -60px 0px" }}
               transition={{ duration: 0.9, delay: 0.75, ease: EASE }}
@@ -113,8 +123,8 @@ export function HomeInsightsSection() {
                 <h3 className="cap-card-title">{featured.title}</h3>
               </div>
               <span className="cap-card-link">
-                <span>Read article</span>
-                <ArrowRight size={15} strokeWidth={1.75} />
+                <span>{t.readArticle}</span>
+                <ArrowRight size={15} strokeWidth={1.75} className="cap-arrow-icon" />
               </span>
             </motion.div>
           </Link>
@@ -122,7 +132,9 @@ export function HomeInsightsSection() {
           {/* Row 2: Blue Card Left + Image from Left / Overlapping Card from Right */}
           <div className="cap-bottom-grid">
             <motion.div
-              initial={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: -60 }}
+              initial={
+                shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: isRTL ? 60 : -60 }
+              }
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "0px 0px -60px 0px" }}
               transition={{ duration: 0.9, ease: EASE }}
@@ -144,8 +156,8 @@ export function HomeInsightsSection() {
                 <div className="cap-blue-footer">
                   <span className="cap-blue-brand">Roacs</span>
                   <span className="cap-card-link cap-card-link--light">
-                    <span>Read perspective</span>
-                    <ArrowRight size={15} strokeWidth={1.75} />
+                    <span>{t.readPerspective}</span>
+                    <ArrowRight size={15} strokeWidth={1.75} className="cap-arrow-icon" />
                   </span>
                 </div>
               </Link>
@@ -158,7 +170,9 @@ export function HomeInsightsSection() {
             >
               <motion.div
                 className="cap-floating-card cap-floating-card--left"
-                initial={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: 70 }}
+                initial={
+                  shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: isRTL ? -70 : 70 }
+                }
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: "0px 0px -60px 0px" }}
                 transition={{ duration: 0.9, delay: 0.75, ease: EASE }}
@@ -168,14 +182,16 @@ export function HomeInsightsSection() {
                   <h3 className="cap-card-title">{third.title}</h3>
                 </div>
                 <span className="cap-card-link">
-                  <span>Explore insight</span>
-                  <ArrowRight size={15} strokeWidth={1.75} />
+                  <span>{t.exploreInsight}</span>
+                  <ArrowRight size={15} strokeWidth={1.75} className="cap-arrow-icon" />
                 </span>
               </motion.div>
 
               <motion.div
                 className="cap-overlap-image"
-                initial={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: -60 }}
+                initial={
+                  shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: isRTL ? 60 : -60 }
+                }
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: "0px 0px -60px 0px" }}
                 transition={{ duration: 0.9, ease: EASE }}
@@ -205,8 +221,8 @@ export function HomeInsightsSection() {
             className="cap-more-pill"
             style={{ textDecoration: "none" }}
           >
-            <span>More insights</span>
-            <ArrowRight size={16} strokeWidth={1.75} />
+            <span>{t.moreInsights}</span>
+            <ArrowRight size={16} strokeWidth={1.75} className="cap-arrow-icon" />
           </Link>
         </motion.div>
       </div>
@@ -253,7 +269,7 @@ export function HomeInsightsSection() {
 
         .cap-floating-card--right {
           width: 38%;
-          margin-left: -14%;
+          margin-inline-start: -14%;
         }
 
         .cap-hero-row:hover .cap-floating-card--right,
@@ -312,7 +328,7 @@ export function HomeInsightsSection() {
 
         .cap-floating-card--left {
           width: 44%;
-          margin-right: -12%;
+          margin-inline-end: -12%;
         }
 
         .cap-overlap-image {
@@ -384,6 +400,19 @@ export function HomeInsightsSection() {
           color: #ffffff;
         }
 
+        .cap-arrow-icon {
+          transition: transform 0.25s ease;
+          flex-shrink: 0;
+        }
+
+        html[dir="rtl"] .cap-arrow-icon {
+          transform: scaleX(-1);
+        }
+
+        html[dir="rtl"] .cap-section-eyebrow {
+          font-style: normal;
+        }
+
         @media (max-width: 960px) {
           .cap-hero-row,
           .cap-overlap-right {
@@ -402,6 +431,8 @@ export function HomeInsightsSection() {
           .cap-floating-card--left {
             width: 92%;
             margin: -2.5rem auto 0;
+            margin-inline-start: auto;
+            margin-inline-end: auto;
           }
 
           .cap-overlap-right {

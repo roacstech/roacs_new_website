@@ -14,6 +14,22 @@ export interface NavFooterTranslations {
     copyrightPrefix: string;
     copyrightSuffix: string;
   };
+  preFooterContact: {
+    ariaLabel: string;
+    title: string;
+    subtitle: string;
+    copyPrefix: string;
+    namePlaceholder: string;
+    companyPlaceholder: string;
+    emailPlaceholder: string;
+    phonePlaceholder: string;
+    messagePlaceholder: string;
+    sendButton: string;
+    successTitle: string;
+    successDesc: string;
+    sendAnother: string;
+    mailSubjectPrefix: string;
+  };
   industryColumns: Record<string, string>;
   industryItems: Record<string, { label: string; desc: string }>;
   resourceColumns: Record<string, { title: string; ctaLabel: string }>;
@@ -23,8 +39,8 @@ export const NAV_FOOTER_TRANSLATIONS: Record<Locale, NavFooterTranslations> = {
   en: {
     footer: {
       contactIntro: "You can always contact us directly:",
-      privacyPolicy: "Privacy Policy - Roacs",
-      termsOfService: "Terms of Service - Roacs",
+      privacyPolicy: "Privacy Policy",
+      termsOfService: "Terms of Service",
       newsletterHeading: "Stay with us for useful business and tech tips",
       newsletterPlaceholder: "Enter your email...",
       newsletterConsentPrefix:
@@ -34,6 +50,23 @@ export const NAV_FOOTER_TRANSLATIONS: Record<Locale, NavFooterTranslations> = {
       send: "SEND",
       copyrightPrefix: "Roacs Corporation",
       copyrightSuffix: "All rights reserved",
+    },
+    preFooterContact: {
+      ariaLabel: "Contact Us",
+      title: "Contact us",
+      subtitle: "Got an interesting project?",
+      copyPrefix: "We can help you with it! Just write us at",
+      namePlaceholder: "Name",
+      companyPlaceholder: "Company (Optional)",
+      emailPlaceholder: "Email",
+      phonePlaceholder: "Phone Number (Optional)",
+      messagePlaceholder: "Message",
+      sendButton: "Send Message",
+      successTitle: "Message ready in your email client",
+      successDesc:
+        "Thank you for reaching out. Our engineering team will get back to you shortly.",
+      sendAnother: "Send Another Message",
+      mailSubjectPrefix: "Project Inquiry from",
     },
     industryColumns: {
       "Essential Sectors": "Essential Sectors",
@@ -105,8 +138,8 @@ export const NAV_FOOTER_TRANSLATIONS: Record<Locale, NavFooterTranslations> = {
   fr: {
     footer: {
       contactIntro: "Vous pouvez toujours nous contacter directement :",
-      privacyPolicy: "Politique de confidentialité - Roacs",
-      termsOfService: "Conditions d'utilisation - Roacs",
+      privacyPolicy: "Politique de confidentialité",
+      termsOfService: "Conditions d'utilisation",
       newsletterHeading:
         "Restez informé de nos conseils business et technologiques",
       newsletterPlaceholder: "Entrez votre adresse e-mail...",
@@ -118,6 +151,23 @@ export const NAV_FOOTER_TRANSLATIONS: Record<Locale, NavFooterTranslations> = {
       send: "ENVOYER",
       copyrightPrefix: "Roacs Corporation",
       copyrightSuffix: "Tous droits réservés",
+    },
+    preFooterContact: {
+      ariaLabel: "Contactez-nous",
+      title: "Contactez-nous",
+      subtitle: "Vous avez un projet intéressant ?",
+      copyPrefix: "Nous pouvons vous aider ! Écrivez-nous simplement à",
+      namePlaceholder: "Nom",
+      companyPlaceholder: "Entreprise (Optionnel)",
+      emailPlaceholder: "E-mail",
+      phonePlaceholder: "Téléphone (Optionnel)",
+      messagePlaceholder: "Message",
+      sendButton: "Envoyer le message",
+      successTitle: "Message prêt dans votre client de messagerie",
+      successDesc:
+        "Merci de nous avoir contactés. Notre équipe d'ingénierie vous répondra très prochainement.",
+      sendAnother: "Envoyer un autre message",
+      mailSubjectPrefix: "Demande de projet de",
     },
     industryColumns: {
       "Essential Sectors": "Secteurs Essentiels",
@@ -195,8 +245,8 @@ export const NAV_FOOTER_TRANSLATIONS: Record<Locale, NavFooterTranslations> = {
   es: {
     footer: {
       contactIntro: "Siempre puede contactarnos directamente:",
-      privacyPolicy: "Política de Privacidad - Roacs",
-      termsOfService: "Términos de Servicio - Roacs",
+      privacyPolicy: "Política de Privacidad",
+      termsOfService: "Términos de Servicio",
       newsletterHeading:
         "Manténgase al día con consejos útiles de negocio y tecnología",
       newsletterPlaceholder: "Ingrese su correo electrónico...",
@@ -208,6 +258,23 @@ export const NAV_FOOTER_TRANSLATIONS: Record<Locale, NavFooterTranslations> = {
       send: "ENVIAR",
       copyrightPrefix: "Roacs Corporation",
       copyrightSuffix: "Todos los derechos reservados",
+    },
+    preFooterContact: {
+      ariaLabel: "Contáctenos",
+      title: "Contáctenos",
+      subtitle: "¿Tiene un proyecto interesante?",
+      copyPrefix: "¡Podemos ayudarle! Escríbanos directamente a",
+      namePlaceholder: "Nombre",
+      companyPlaceholder: "Empresa (Opcional)",
+      emailPlaceholder: "Correo electrónico",
+      phonePlaceholder: "Teléfono (Opcional)",
+      messagePlaceholder: "Mensaje",
+      sendButton: "Enviar Mensaje",
+      successTitle: "Mensaje listo en su cliente de correo",
+      successDesc:
+        "Gracias por contactarnos. Nuestro equipo de ingeniería le responderá en breve.",
+      sendAnother: "Enviar otro mensaje",
+      mailSubjectPrefix: "Consulta de proyecto de",
     },
     industryColumns: {
       "Essential Sectors": "Sectores Esenciales",
@@ -285,8 +352,8 @@ export const NAV_FOOTER_TRANSLATIONS: Record<Locale, NavFooterTranslations> = {
   ar: {
     footer: {
       contactIntro: "يمكنك دائماً التواصل معنا مباشرةً:",
-      privacyPolicy: "سياسة الخصوصية - Roacs",
-      termsOfService: "شروط الخدمة - Roacs",
+      privacyPolicy: "سياسة الخصوصية",
+      termsOfService: "شروط الخدمة",
       newsletterHeading: "ابقَ على اطلاع بأحدث النصائح التقنية وتطوير الأعمال",
       newsletterPlaceholder: "أدخل بريدك الإلكتروني...",
       newsletterConsentPrefix:
@@ -296,6 +363,23 @@ export const NAV_FOOTER_TRANSLATIONS: Record<Locale, NavFooterTranslations> = {
       send: "إرسال",
       copyrightPrefix: "Roacs Corporation",
       copyrightSuffix: "جميع الحقوق محفوظة",
+    },
+    preFooterContact: {
+      ariaLabel: "تواصل معنا",
+      title: "تواصل معنا",
+      subtitle: "هل لديك مشروع مميز؟",
+      copyPrefix: "يمكننا مساعدتك في تحقيقه! ما عليك سوى مراسلتنا على",
+      namePlaceholder: "الاسم",
+      companyPlaceholder: "الشركة (اختياري)",
+      emailPlaceholder: "البريد الإلكتروني",
+      phonePlaceholder: "رقم الهاتف (اختياري)",
+      messagePlaceholder: "الرسالة",
+      sendButton: "إرسال الرسالة",
+      successTitle: "الرسالة جاهزة في تطبيق البريد الخاص بك",
+      successDesc:
+        "شكراً لتواصلك معنا. سيتواصل معك فريق الهندسة لدينا في أقرب وقت.",
+      sendAnother: "إرسال رسالة أخرى",
+      mailSubjectPrefix: "استفسار مشروع من",
     },
     industryColumns: {
       "Essential Sectors": "القطاعات الأساسية",

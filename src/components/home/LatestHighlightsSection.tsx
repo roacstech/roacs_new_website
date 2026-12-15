@@ -28,7 +28,7 @@ export function LatestHighlightsSection() {
 
   return (
     <section
-      aria-label="Latest Highlights"
+      aria-label={t.heading}
       style={{
         position: "relative",
         zIndex: 2,
@@ -110,11 +110,11 @@ export function LatestHighlightsSection() {
                   />
                 </div>
                 <div className="highlight-card-body">
-                  <span className="highlight-tag">Engineering</span>
+                  <span className="highlight-tag">{t.teamTag}</span>
                   <h3 className="highlight-card-title">
-                    &ldquo;...it opens a completely new chapter of scalable cloud delivery...&rdquo;
+                    {t.teamTitle}
                   </h3>
-                  <span className="highlight-card-meta">Case Study</span>
+                  <span className="highlight-card-meta">{t.teamMeta}</span>
                 </div>
               </div>
             </motion.div>
@@ -195,7 +195,7 @@ export function LatestHighlightsSection() {
           flex: 1;
           background: rgba(255, 255, 255, 0.72);
           border: 1px solid rgba(15, 23, 42, 0.06);
-          border-radius: 6px;
+          border-radius: 0;
           overflow: hidden;
           text-decoration: none;
           color: inherit;
@@ -265,7 +265,7 @@ export function LatestHighlightsSection() {
           flex-direction: column;
           background: linear-gradient(180deg, #f8fafc 0%, #f1f0f6 100%);
           border: 1px solid rgba(15, 23, 42, 0.06);
-          border-radius: 6px;
+          border-radius: 0;
           overflow: hidden;
           text-decoration: none;
           color: inherit;
@@ -320,7 +320,7 @@ export function LatestHighlightsSection() {
           padding: 1.15rem 1.25rem;
           background: rgba(255, 255, 255, 0.72);
           border: 1px solid rgba(15, 23, 42, 0.06);
-          border-radius: 6px;
+          border-radius: 0;
           text-decoration: none;
           color: inherit;
           transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
@@ -354,6 +354,10 @@ export function LatestHighlightsSection() {
           font-size: 0.84rem;
           font-weight: 500;
           color: #2563eb;
+        }
+
+        :global(html[dir="rtl"]) .highlight-news-link :global(svg) {
+          transform: scaleX(-1);
         }
 
         @media (max-width: 1024px) {

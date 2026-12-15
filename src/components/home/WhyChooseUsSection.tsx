@@ -4,79 +4,59 @@ import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { Search, Smartphone, Code2, BrainCircuit, Layers, Quote } from "lucide-react";
+import { Smartphone, Code2, BrainCircuit, Layers, Quote } from "lucide-react";
 import { geoNaturalEarth1, geoPath } from "d3-geo";
 import { feature } from "topojson-client";
 import type { Topology, GeometryCollection } from "topojson-specification";
 import worldData from "world-atlas/countries-110m.json";
+import { useLanguage } from "@/lib/i18n";
+import { UI_TRANSLATIONS } from "@/lib/translations/ui";
 
 const AOS_EASE = [0.25, 0.46, 0.45, 0.94] as const;
 
-const CARDS = [
+const CARD_META = [
   {
-    num: "01",
-    title: "Intelligent AI Solutions",
-    description:
-      "Domain-specific LLM & RAG systems, intelligent workflows, and zero-downtime cloud infrastructure hardened for enterprise.",
     href: "/services/ai-solutions",
     image: "/images/industries/ind-ai.jpg",
     icon: BrainCircuit,
   },
   {
-    num: "02",
-    title: "Next-Gen Web Solutions",
-    description:
-      "High-performance web applications and multi-tenant SaaS portals engineered with Next.js for speed, SEO, and global scale.",
     href: "/services/web-development",
     image: "/images/industries/ind-saas.jpg",
     icon: Code2,
   },
   {
-    num: "03",
-    title: "Mobile Technology",
-    description:
-      "Native and cross-platform iOS & Android applications built for offline resilience, biometric security, and fluid user experiences.",
     href: "/services/mobile-development",
     image: "/images/industries/ind-healthcare.jpg",
     icon: Smartphone,
   },
   {
-    num: "04",
-    title: "Enterprise Software Systems",
-    description:
-      "Tailored ERP integrations, legacy modernization, and mission-critical backend architectures designed for long-term reliability.",
     href: "/services/custom-software-development",
     image: "/images/industries/ind-manufacturing.jpg",
     icon: Layers,
   },
 ];
 
-const TESTIMONIALS = [
-  {
-    quote:
-      "We are very fortunate to have chosen Roacs Corporation to engineer our enterprise platform. The creative process, technical depth, and ongoing support exceeded every expectation.",
-    author: "Marcus Vance, US",
-  },
-  {
-    quote:
-      "Their customer service, architectural know-how, and accountability on our digital transformation project were unmatched. Our team could not be more satisfied.",
-    author: "Elena Rostova, Chile",
-  },
-];
-
 export function WhyChooseUsSection() {
   const shouldReduceMotion = useReducedMotion();
+  const { locale, isRTL } = useLanguage();
+  const t = UI_TRANSLATIONS[locale].whyChooseUs;
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const [testimonialIdx, setTestimonialIdx] = useState(0);
 
+  const cards = t.cards.map((c, idx) => ({
+    ...c,
+    ...CARD_META[idx],
+  }));
+
   useEffect(() => {
     const timer = setInterval(() => {
-      setTestimonialIdx((prev) => (prev + 1) % TESTIMONIALS.length);
+      setTestimonialIdx((prev) => (prev + 1) % t.testimonials.length);
     }, 6000);
     return () => clearInterval(timer);
-  }, []);
+  }, [t.testimonials.length]);
 
-  const currentTestimonial = TESTIMONIALS[testimonialIdx];
+  const currentTestimonial = t.testimonials[testimonialIdx] ?? t.testimonials[0];
 
   const worldMapPaths = useMemo(() => {
     const topology = worldData as unknown as Topology<{
@@ -94,7 +74,7 @@ export function WhyChooseUsSection() {
 
   return (
     <section
-      aria-label="Why Choose Us"
+      aria-label={t.eyebrow}
       style={{
         position: "relative",
         backgroundColor: "#0B111C",
@@ -122,20 +102,37 @@ export function WhyChooseUsSection() {
           .why-choose-grid {
             grid-template-columns: 0.8fr 1.2fr;
           }
+          .why-quote-icon {
+            display: inline-flex;
+          }
+          html[dir="rtl"] .why-quote-icon {
+            transform: scaleX(-1);
+          }
+          html[dir="rtl"] .why-eyebrow {
+            font-style: normal;
+          }
+          html[dir="rtl"] .why-heading {
+            letter-spacing: 0;
+            text-transform: none;
+            line-height: 1.28;
+          }
           @media (max-width: 1024px) {
             .why-choose-grid {
               grid-template-columns: 1fr;
             }
           }
         `}</style>
-        {/* Left Column: Why Choose Us + Clean Testimonial */}
+        {/* Start Column: Why Choose Us + Clean Testimonial */}
         <motion.div
-          initial={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: -100 }}
+          initial={
+            shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: isRTL ? 100 : -100 }
+          }
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "0px 0px -120px 0px" }}
           transition={{ duration: 0.9, ease: AOS_EASE }}
         >
           <div
+            className="why-eyebrow"
             style={{
               fontFamily: '"Cormorant Garamond", Georgia, serif',
               fontStyle: "italic",
@@ -145,10 +142,11 @@ export function WhyChooseUsSection() {
               marginBottom: "0.65rem",
             }}
           >
-            Why Us
+            {t.eyebrow}
           </div>
 
           <h2
+            className="why-heading"
             style={{
               fontFamily: '"Bebas Neue", var(--font-heading), sans-serif',
               fontSize: "clamp(2rem, 3.2vw, 2.85rem)",
@@ -158,12 +156,12 @@ export function WhyChooseUsSection() {
               textTransform: "uppercase",
               color: "#FFFFFF",
               margin: "0 0 1.25rem",
-              paddingLeft: "1rem",
-              borderLeft: "4px solid #FFFFFF",
+              paddingInlineStart: "1rem",
+              borderInlineStart: "4px solid #FFFFFF",
               position: "relative",
             }}
           >
-            We deal with the aspects of professional IT Services
+            {t.heading}
           </h2>
 
           <p
@@ -174,9 +172,7 @@ export function WhyChooseUsSection() {
               margin: "0 0 2.25rem",
             }}
           >
-            We deliver top-notch quality assistance for all IT services. A dedicated
-            and inquisitive team of engineers gives you the confidence to focus on
-            running your business, backed by 24/7 support and scalable architecture.
+            {t.description}
           </p>
 
           {/* Clean Transparent Testimonial Carousel Card with World Map Watermark */}
@@ -192,7 +188,7 @@ export function WhyChooseUsSection() {
               boxShadow: "0 14px 34px rgba(0, 0, 0, 0.3)",
               position: "relative",
               overflow: "hidden",
-              height: "215px",
+              minHeight: "215px",
               display: "flex",
               flexDirection: "column",
               justifyContent: "space-between",
@@ -228,15 +224,17 @@ export function WhyChooseUsSection() {
                 alignItems: "center",
               }}
             >
-              <Quote size={20} fill="#A81010" />
+              <span className="why-quote-icon">
+                <Quote size={20} fill="#A81010" />
+              </span>
             </div>
 
             <AnimatePresence mode="wait">
               <motion.div
-                key={testimonialIdx}
-                initial={{ opacity: 0, x: 24 }}
+                key={`${locale}-${testimonialIdx}`}
+                initial={{ opacity: 0, x: isRTL ? -24 : 24 }}
                 animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -24 }}
+                exit={{ opacity: 0, x: isRTL ? 24 : -24 }}
                 transition={{ duration: 0.45, ease: AOS_EASE }}
                 style={{ position: "relative", zIndex: 1 }}
               >
@@ -271,10 +269,10 @@ export function WhyChooseUsSection() {
                   </div>
                   <div>
                     <div style={{ fontSize: "0.88rem", fontWeight: 700, color: "#FFFFFF" }}>
-                      {currentTestimonial.author.split(",")[0]}
+                      {currentTestimonial.author}
                     </div>
                     <div style={{ fontSize: "0.78rem", color: "rgba(255, 255, 255, 0.7)" }}>
-                      Enterprise Partner Â· {currentTestimonial.author.split(",")[1]?.trim() || "Global"}
+                      {t.partnerLabel} · {currentTestimonial.region}
                     </div>
                   </div>
                 </div>
@@ -283,7 +281,7 @@ export function WhyChooseUsSection() {
           </div>
         </motion.div>
 
-        {/* Right Column: 2x2 Cards with 900ms Reveal + Slow Zoom-Out Hover */}
+        {/* End Column: 2x2 Cards with 900ms Reveal + Slow Zoom-Out Hover */}
         <div
           style={{
             display: "grid",
@@ -291,14 +289,18 @@ export function WhyChooseUsSection() {
             gap: "1.25rem",
           }}
         >
-          {CARDS.map((card, idx) => {
+          {cards.map((card, idx) => {
             const Icon = card.icon;
             const isHovered = hoveredIdx === idx;
 
             return (
               <motion.div
                 key={card.num}
-                initial={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: 100 }}
+                initial={
+                  shouldReduceMotion
+                    ? { opacity: 1, x: 0 }
+                    : { opacity: 0, x: isRTL ? -100 : 100 }
+                }
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: "0px 0px -120px 0px" }}
                 transition={{ duration: 0.9, delay: idx * 0.14, ease: AOS_EASE }}
@@ -314,7 +316,8 @@ export function WhyChooseUsSection() {
                     display: "flex",
                     flexDirection: "column",
                     justifyContent: "space-between",
-                    height: "220px",
+                    minHeight: "220px",
+                    height: "100%",
                     padding: "1.45rem 1.6rem",
                     backgroundColor: "#1B3B78",
                     border: isHovered
@@ -389,6 +392,7 @@ export function WhyChooseUsSection() {
                     </div>
 
                     <span
+                      dir="ltr"
                       style={{
                         fontSize: "3.75rem",
                         fontWeight: 800,

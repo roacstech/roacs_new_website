@@ -5,23 +5,27 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { Sparkles } from "lucide-react";
+import { useLanguage } from "@/lib/i18n";
+import { UI_TRANSLATIONS } from "@/lib/translations/ui";
 
 const AOS_EASE = [0.25, 0.46, 0.45, 0.94] as const;
 
 export function ModernizeBusinessBanner() {
   const shouldReduceMotion = useReducedMotion();
+  const { locale, isRTL } = useLanguage();
+  const t = UI_TRANSLATIONS[locale].modernizeBanner;
 
   return (
     <section
       id="modernize-business"
-      aria-label="Future-Proof Your Business With AI-Infused Digital Solution"
+      aria-label={t.ariaLabel}
       className="modernize-section"
     >
-      {/* Full Single AI Scene Background (AOS-style 900ms Fade + Center -> Right 100px) */}
+      {/* Full Single AI Scene Background (AOS-style 900ms Fade + slide) */}
       <div className="modernize-bg-wrap" aria-hidden="true">
         <motion.div
           className="modernize-bg-motion"
-          initial={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: -100 }}
+          initial={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: isRTL ? 100 : -100 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "0px 0px -120px 0px" }}
           transition={{ duration: 0.9, ease: AOS_EASE }}
@@ -40,11 +44,11 @@ export function ModernizeBusinessBanner() {
         <div className="modernize-aura-glow" />
       </div>
 
-      {/* Foreground Content (AOS-style 900ms Fade + Center -> Left 100px) */}
+      {/* Foreground Content (AOS-style 900ms Fade + slide) */}
       <div className="modernize-container">
         <motion.div
           className="modernize-copy-col"
-          initial={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: 100 }}
+          initial={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: isRTL ? -100 : 100 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "0px 0px -120px 0px" }}
           transition={{ duration: 0.9, delay: 0.35, ease: AOS_EASE }}
@@ -53,30 +57,26 @@ export function ModernizeBusinessBanner() {
           {/* Dashed Eyebrow Badge */}
           <div className="modernize-eyebrow-pill">
             <Sparkles size={15} className="modernize-eyebrow-icon" aria-hidden="true" />
-            <span>Ready To Modernize Your Business?</span>
+            <span>{t.eyebrow}</span>
           </div>
 
           <h2 className="modernize-heading">
             <span className="modernize-heading-line-wrap">
               <span className="modernize-heading-line">
-                <span style={{ fontWeight: 300 }}>Future-Proof</span>{" "}
-                <strong style={{ fontWeight: 800 }}>Your Business</strong>{" "}
-                <span style={{ fontWeight: 300 }}>With</span>
+                <span style={{ fontWeight: 300 }}>{t.line1LightStart}</span>{" "}
+                <strong style={{ fontWeight: 800 }}>{t.line1Bold}</strong>{" "}
+                <span style={{ fontWeight: 300 }}>{t.line1LightEnd}</span>
               </span>
             </span>
             <span className="modernize-heading-line-wrap">
               <span className="modernize-heading-line">
-                <strong style={{ fontWeight: 800 }}>AI-Infused</strong>{" "}
-                <span style={{ fontWeight: 300 }}>Digital Solution</span>
+                <strong style={{ fontWeight: 800 }}>{t.line2Bold}</strong>{" "}
+                <span style={{ fontWeight: 300 }}>{t.line2Light}</span>
               </span>
             </span>
           </h2>
 
-          <p className="modernize-desc">
-            We can help you in embracing the latest technologies to digitize your
-            business and expand globally, driving growth and innovation at every
-            step of your journey.
-          </p>
+          <p className="modernize-desc">{t.description}</p>
 
           <div>
             <style>{`
@@ -86,7 +86,6 @@ export function ModernizeBusinessBanner() {
                 text-decoration: none;
                 color: #0E1A2E;
                 cursor: pointer;
-                group: true;
               }
               .modernize-arc-circle {
                 position: relative;
@@ -119,6 +118,22 @@ export function ModernizeBusinessBanner() {
               }
               .modernize-arc-btn:hover .modernize-arc-arrow {
                 transform: translateX(6px);
+              }
+              html[dir="rtl"] .modernize-arc-svg {
+                transform: scaleX(-1);
+              }
+              html[dir="rtl"] .modernize-arc-arrow {
+                transform: scaleX(-1);
+              }
+              html[dir="rtl"] .modernize-arc-label {
+                margin-left: 0;
+                margin-right: -6px;
+                letter-spacing: 0;
+                text-transform: none;
+                font-size: 1rem;
+              }
+              html[dir="rtl"] .modernize-arc-btn:hover .modernize-arc-arrow {
+                transform: scaleX(-1) translateX(6px);
               }
             `}</style>
             <Link href="/contact" className="modernize-arc-btn">
@@ -153,7 +168,7 @@ export function ModernizeBusinessBanner() {
                   />
                 </svg>
               </span>
-              <span className="modernize-arc-label">Partner With Us</span>
+              <span className="modernize-arc-label">{t.cta}</span>
             </Link>
           </div>
         </motion.div>

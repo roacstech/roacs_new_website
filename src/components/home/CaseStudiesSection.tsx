@@ -20,16 +20,22 @@ const CLEAN_IMAGES = [
 
 export function CaseStudiesSection() {
   const shouldReduceMotion = useReducedMotion();
-  const { locale } = useLanguage();
+  const { locale, isRTL } = useLanguage();
   const t = UI_TRANSLATIONS[locale].caseStudies;
-  const featured = projectsData[0];
-  const secondary = projectsData.slice(1, 4);
 
-  if (!featured) return null;
+  const featuredSlug = projectsData[0]?.slug ?? "";
+  const featuredItem = t.items[0];
+  const secondaryItems = t.items.slice(1, 4).map((item, idx) => ({
+    ...item,
+    slug: projectsData[idx + 1]?.slug ?? "",
+    image: CLEAN_IMAGES[(idx + 1) % CLEAN_IMAGES.length],
+  }));
+
+  if (!featuredSlug || !featuredItem) return null;
 
   return (
     <section
-      aria-label="Case Studies"
+      aria-label={t.eyebrow}
       style={{
         backgroundColor: "#F6F5F1",
         padding: "clamp(4.5rem, 8vw, 7rem) clamp(1.5rem, 5vw, 4rem)",
@@ -73,10 +79,37 @@ export function CaseStudiesSection() {
         .cs-card-link:hover .cs-card-img {
           transform: scale(1.04);
         }
+        .cs-arrow-icon {
+          transition: transform 0.25s ease;
+          flex-shrink: 0;
+        }
+        .cs-all-link:hover .cs-arrow-icon,
+        .cs-card-link:hover .cs-inline-arrow {
+          transform: translateX(4px);
+        }
+        html[dir="rtl"] .cs-arrow-icon,
+        html[dir="rtl"] .cs-inline-arrow {
+          transform: scaleX(-1);
+        }
+        html[dir="rtl"] .cs-all-link:hover .cs-arrow-icon,
+        html[dir="rtl"] .cs-card-link:hover .cs-inline-arrow {
+          transform: scaleX(-1) translateX(4px);
+        }
+        html[dir="rtl"] .cs-heading {
+          letter-spacing: 0;
+          text-transform: none;
+        }
+        html[dir="rtl"] .cs-eyebrow {
+          font-style: normal;
+        }
+        html[dir="rtl"] .cs-meta-label {
+          letter-spacing: 0;
+          text-transform: none;
+        }
       `}</style>
 
       <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
-        {/* Top 3-Column Header Row */}
+        {/* Top Header Row */}
         <motion.div
           initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 36 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -96,6 +129,7 @@ export function CaseStudiesSection() {
         >
           <div style={{ display: "flex", flexDirection: "column", gap: "0.85rem" }}>
             <span
+              className="cs-eyebrow"
               style={{
                 fontFamily: '"Playfair Display", Georgia, serif',
                 fontStyle: "italic",
@@ -105,10 +139,11 @@ export function CaseStudiesSection() {
                 color: "#525252",
               }}
             >
-              Case studies
+              {t.eyebrow}
             </span>
 
             <h2
+              className="cs-heading"
               style={{
                 fontFamily: '"Bebas Neue", var(--font-heading), sans-serif',
                 fontSize: "clamp(1.65rem, 2.75vw, 2.45rem)",
@@ -118,7 +153,6 @@ export function CaseStudiesSection() {
                 textTransform: "uppercase",
                 color: "#101D35",
                 margin: 0,
-                textAlign: "left",
               }}
             >
               {t.heading}
@@ -139,8 +173,8 @@ export function CaseStudiesSection() {
                 textDecoration: "none",
               }}
             >
-              <span>All case studies</span>
-              <ArrowRight size={15} />
+              <span>{t.allCaseStudies}</span>
+              <ArrowRight size={15} className="cs-arrow-icon" />
             </Link>
           </div>
         </motion.div>
@@ -154,14 +188,16 @@ export function CaseStudiesSection() {
           }}
         >
           <Link
-            href={`/projects/${featured.slug}`}
+            href={`/projects/${featuredSlug}`}
             className="cs-card-link"
             style={{ textDecoration: "none", color: "inherit", display: "block" }}
           >
             <div className="cs-featured-grid">
-              {/* Left Image */}
+              {/* Image */}
               <motion.div
-                initial={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: -100 }}
+                initial={
+                  shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: isRTL ? 100 : -100 }
+                }
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: "0px 0px -120px 0px" }}
                 transition={{ duration: 0.9, ease: [0.25, 0.46, 0.45, 0.94] }}
@@ -169,14 +205,14 @@ export function CaseStudiesSection() {
                   position: "relative",
                   width: "100%",
                   aspectRatio: "16 / 10",
-                  borderRadius: "8px",
+                  borderRadius: 0,
                   overflow: "hidden",
                   backgroundColor: "#E7E5DF",
                 }}
               >
                 <Image
                   src={CLEAN_IMAGES[0]}
-                  alt={featured.title}
+                  alt={featuredItem.title}
                   fill
                   sizes="(max-width: 1023px) 100vw, 60vw"
                   className="cs-card-img"
@@ -184,14 +220,17 @@ export function CaseStudiesSection() {
                 />
               </motion.div>
 
-              {/* Right Editorial Metric & Summary */}
+              {/* Editorial Metric & Summary */}
               <motion.div
-                initial={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: 100 }}
+                initial={
+                  shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: isRTL ? -100 : 100 }
+                }
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: "0px 0px -120px 0px" }}
                 transition={{ duration: 0.9, ease: [0.25, 0.46, 0.45, 0.94] }}
               >
                 <div
+                  dir="ltr"
                   style={{
                     fontFamily: '"Cormorant Garamond", Georgia, serif',
                     fontSize: "clamp(3.25rem, 5.2vw, 4.75rem)",
@@ -199,11 +238,13 @@ export function CaseStudiesSection() {
                     lineHeight: 1,
                     color: "#101D35",
                     marginBottom: "0.45rem",
+                    textAlign: isRTL ? "right" : "left",
                   }}
                 >
                   +44%
                 </div>
                 <div
+                  className="cs-meta-label"
                   style={{
                     fontSize: "0.72rem",
                     fontWeight: 600,
@@ -215,10 +256,11 @@ export function CaseStudiesSection() {
                     borderBottom: "1px solid rgba(16, 29, 53, 0.12)",
                   }}
                 >
-                  CONVERSION LIFT · {featured.client.toUpperCase()}
+                  {t.metricLabel}
                 </div>
 
                 <div
+                  className="cs-meta-label"
                   style={{
                     display: "flex",
                     justifyContent: "space-between",
@@ -231,8 +273,8 @@ export function CaseStudiesSection() {
                     marginBottom: "0.75rem",
                   }}
                 >
-                  <span>{featured.category}</span>
-                  <span>IMPACT</span>
+                  <span>{featuredItem.category}</span>
+                  <span>{t.impactLabel}</span>
                 </div>
 
                 <h3
@@ -240,12 +282,17 @@ export function CaseStudiesSection() {
                     fontFamily: '"Cormorant Garamond", Georgia, serif',
                     fontSize: "clamp(1.75rem, 2.6vw, 2.35rem)",
                     fontWeight: 400,
-                    lineHeight: 1.18,
+                    lineHeight: 1.2,
                     color: "#101D35",
                     margin: "0 0 0.85rem",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "0.45rem",
+                    flexWrap: "wrap",
                   }}
                 >
-                  {featured.title} →
+                  <span>{featuredItem.title}</span>
+                  <ArrowRight size={20} strokeWidth={1.6} className="cs-arrow-icon cs-inline-arrow" />
                 </h3>
 
                 <p
@@ -256,7 +303,7 @@ export function CaseStudiesSection() {
                     margin: 0,
                   }}
                 >
-                  {featured.description}
+                  {featuredItem.description}
                 </p>
               </motion.div>
             </div>
@@ -265,9 +312,9 @@ export function CaseStudiesSection() {
 
         {/* Bottom 3-Column Case Studies Grid */}
         <div className="cs-secondary-grid">
-          {secondary.map((project, idx) => (
+          {secondaryItems.map((project, idx) => (
             <motion.article
-              key={project.id}
+              key={project.slug}
               initial={
                 shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 36 }
               }
@@ -289,14 +336,14 @@ export function CaseStudiesSection() {
                     position: "relative",
                     width: "100%",
                     aspectRatio: "16 / 10",
-                    borderRadius: "8px",
+                    borderRadius: 0,
                     overflow: "hidden",
                     backgroundColor: "#E7E5DF",
                     marginBottom: "1.1rem",
                   }}
                 >
                   <Image
-                    src={CLEAN_IMAGES[(idx + 1) % CLEAN_IMAGES.length]}
+                    src={project.image}
                     alt={project.title}
                     fill
                     sizes="(max-width: 767px) 100vw, 33vw"
@@ -306,6 +353,7 @@ export function CaseStudiesSection() {
                 </div>
 
                 <div
+                  className="cs-meta-label"
                   style={{
                     display: "flex",
                     justifyContent: "space-between",
@@ -321,7 +369,7 @@ export function CaseStudiesSection() {
                   }}
                 >
                   <span>{project.category}</span>
-                  <span>IMPACT</span>
+                  <span>{t.impactLabel}</span>
                 </div>
 
                 <h3
@@ -329,7 +377,7 @@ export function CaseStudiesSection() {
                     fontFamily: '"Cormorant Garamond", Georgia, serif',
                     fontSize: "clamp(1.35rem, 1.8vw, 1.6rem)",
                     fontWeight: 400,
-                    lineHeight: 1.22,
+                    lineHeight: 1.25,
                     color: "#101D35",
                     margin: "0 0 0.55rem",
                   }}

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { cookies } from "next/headers";
 import "@/app/globals.css";
 import { Header } from "@/components/layout/Header";
 import { PreFooterContact } from "@/components/layout/PreFooterContact";
@@ -6,8 +7,10 @@ import { Footer } from "@/components/layout/Footer";
 import { TargetCursor } from "@/components/common/TargetCursor";
 import { CookieConsent } from "@/components/common/CookieConsent";
 import { HomeSmoothScroll } from "@/components/home/HomeSmoothScroll";
-import { LanguageProvider } from "@/lib/i18n";
+import { LanguageProvider, type Locale } from "@/lib/i18n";
 import { constructMetadata, generateOrganizationSchema } from "@/lib/metadata";
+
+const VALID_LOCALES: Locale[] = ["en", "fr", "es", "ar"];
 
 export const viewport: Viewport = {
   themeColor: "#101D35",
@@ -18,15 +21,22 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = constructMetadata();
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   const jsonLd = generateOrganizationSchema();
+  const cookieStore = await cookies();
+  const rawLocale = cookieStore.get("roacs_locale")?.value;
+  const initialLocale: Locale =
+    rawLocale && VALID_LOCALES.includes(rawLocale as Locale)
+      ? (rawLocale as Locale)
+      : "en";
+  const initialDir = initialLocale === "ar" ? "rtl" : "ltr";
 
   return (
-    <html lang="en">
+    <html lang={initialLocale} dir={initialDir}>
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -44,7 +54,7 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased">
-        <LanguageProvider>
+        <LanguageProvider initialLocale={initialLocale}>
           <HomeSmoothScroll />
           <TargetCursor />
           <Header />

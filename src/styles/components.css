@@ -4088,6 +4088,26 @@ p {
   object-position: right bottom;
 }
 
+/* RTL mirroring: keep robot on the left facing the Arabic copy */
+html[dir="rtl"] .modernize-section {
+  background: linear-gradient(270deg, #E89D34 0%, #F4B34C 55%, #F8C66D 100%);
+}
+
+html[dir="rtl"] .modernize-bg-motion {
+  left: clamp(2.25rem, 6vw, 5.75rem);
+  right: 0;
+}
+
+html[dir="rtl"] .modernize-bg-img {
+  object-position: right bottom;
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .modernize-heading {
+  letter-spacing: 0;
+  line-height: 1.38;
+}
+
 .modernize-bg-scrim {
   position: absolute;
   inset: 0;
@@ -4117,6 +4137,15 @@ p {
   .modernize-bg-scrim {
     background: linear-gradient(
       90deg,
+      rgba(224, 151, 50, 0.96) 0%,
+      rgba(231, 162, 62, 0.84) 65%,
+      rgba(238, 169, 70, 0.62) 100%
+    );
+  }
+
+  html[dir="rtl"] .modernize-bg-scrim {
+    background: linear-gradient(
+      270deg,
       rgba(224, 151, 50, 0.96) 0%,
       rgba(231, 162, 62, 0.84) 65%,
       rgba(238, 169, 70, 0.62) 100%

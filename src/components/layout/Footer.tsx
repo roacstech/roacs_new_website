@@ -1,42 +1,161 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/common/Container";
 import { useLanguage } from "@/lib/i18n";
 import { NAV_FOOTER_TRANSLATIONS } from "@/lib/translations/navFooter";
-import { Globe, Mail, Share2, ChevronRight } from "lucide-react";
 
-const FOOTER_OFFICES = [
+const FOOTER_OFFICES: {
+  code: string;
+  timeZone: string;
+  labels: Record<"en" | "fr" | "es" | "ar", string>;
+}[] = [
   {
     code: "US",
-    country: "USA",
     timeZone: "America/Chicago",
+    labels: {
+      en: "USA",
+      fr: "États-Unis",
+      es: "EE. UU.",
+      ar: "الولايات المتحدة",
+    },
   },
   {
     code: "KE",
-    country: "Kenya",
     timeZone: "Africa/Nairobi",
+    labels: {
+      en: "Kenya",
+      fr: "Kenya",
+      es: "Kenia",
+      ar: "كينيا",
+    },
   },
   {
     code: "CL",
-    country: "Chile",
     timeZone: "America/Santiago",
+    labels: {
+      en: "Chile",
+      fr: "Chili",
+      es: "Chile",
+      ar: "تشيلي",
+    },
   },
   {
     code: "RE",
-    country: "RÃ©union",
     timeZone: "Indian/Reunion",
+    labels: {
+      en: "Réunion",
+      fr: "La Réunion",
+      es: "Reunión",
+      ar: "ريونيون",
+    },
   },
   {
     code: "IN",
-    country: "India",
     timeZone: "Asia/Kolkata",
+    labels: {
+      en: "India",
+      fr: "Inde",
+      es: "India",
+      ar: "الهند",
+    },
   },
 ];
 
-function OfficeClock({ timeZone, now }: { timeZone: string; now: Date | null }) {
+const QUICK_LINKS: Record<
+  "en" | "fr" | "es" | "ar",
+  {
+    exploreTitle: string;
+    resourcesTitle: string;
+    explore: { label: string; href: string }[];
+    resources: { label: string; href: string }[];
+  }
+> = {
+  en: {
+    exploreTitle: "Explore",
+    resourcesTitle: "Resources",
+    explore: [
+      { label: "Services", href: "/services" },
+      { label: "Products", href: "/products" },
+      { label: "Industries", href: "/industries" },
+      { label: "About Us", href: "/about" },
+    ],
+    resources: [
+      { label: "Blogs", href: "/blog" },
+      { label: "Case Studies", href: "/projects" },
+      { label: "Insights", href: "/insights" },
+      { label: "Whitepapers", href: "/whitepapers" },
+    ],
+  },
+  fr: {
+    exploreTitle: "Explorer",
+    resourcesTitle: "Ressources",
+    explore: [
+      { label: "Services", href: "/services" },
+      { label: "Produits", href: "/products" },
+      { label: "Secteurs", href: "/industries" },
+      { label: "À propos", href: "/about" },
+    ],
+    resources: [
+      { label: "Blogs", href: "/blog" },
+      { label: "Études de cas", href: "/projects" },
+      { label: "Analyses", href: "/insights" },
+      { label: "Livres blancs", href: "/whitepapers" },
+    ],
+  },
+  es: {
+    exploreTitle: "Explorar",
+    resourcesTitle: "Recursos",
+    explore: [
+      { label: "Servicios", href: "/services" },
+      { label: "Productos", href: "/products" },
+      { label: "Industrias", href: "/industries" },
+      { label: "Nosotros", href: "/about" },
+    ],
+    resources: [
+      { label: "Blogs", href: "/blog" },
+      { label: "Casos de estudio", href: "/projects" },
+      { label: "Análisis", href: "/insights" },
+      { label: "Whitepapers", href: "/whitepapers" },
+    ],
+  },
+  ar: {
+    exploreTitle: "استكشف",
+    resourcesTitle: "الموارد",
+    explore: [
+      { label: "الخدمات", href: "/services" },
+      { label: "المنتجات", href: "/products" },
+      { label: "القطاعات", href: "/industries" },
+      { label: "من نحن", href: "/about" },
+    ],
+    resources: [
+      { label: "المدونة", href: "/blog" },
+      { label: "دراسات الحالة", href: "/projects" },
+      { label: "الرؤى والتحليلات", href: "/insights" },
+      { label: "الأوراق البيضاء", href: "/whitepapers" },
+    ],
+  },
+};
+
+const MARQUEE_TEXT: Record<"en" | "fr" | "es" | "ar", string> = {
+  en: "ROACS CORPORATION — ENTERPRISE AI — CLOUD ARCHITECTURE — CUSTOM SOFTWARE — ",
+  fr: "ROACS CORPORATION — IA D'ENTREPRISE — ARCHITECTURE CLOUD — LOGICIELS SUR MESURE — ",
+  es: "ROACS CORPORATION — IA EMPRESARIAL — ARQUITECTURA CLOUD — SOFTWARE A MEDIDA — ",
+  ar: "ROACS CORPORATION — ذكاء اصطناعي للمؤسسات — هندسة سحابية — برمجيات مخصصة — ",
+};
+
+function OfficeClock({
+  code,
+  timeZone,
+  now,
+}: {
+  code: string;
+  timeZone: string;
+  now: Date | null;
+}) {
   let hourDeg = 0;
   let minDeg = 0;
   let secDeg = 0;
@@ -62,56 +181,83 @@ function OfficeClock({ timeZone, now }: { timeZone: string; now: Date | null }) 
     secDeg = seconds * 6;
   }
 
+  const angles = Array.from({ length: 12 }, (_, i) => i * 30);
+
   return (
     <svg
-      width="96"
-      height="96"
-      viewBox="0 0 40 40"
+      width="76"
+      height="76"
+      viewBox="0 0 60 60"
       aria-hidden="true"
       style={{ flexShrink: 0 }}
     >
+      {/* Unified light solid hairline ring for all 5 clocks */}
+      <circle
+        cx="30"
+        cy="30"
+        r="28.5"
+        fill="none"
+        stroke="rgba(11, 21, 40, 0.1)"
+        strokeWidth="0.9"
+      />
+
+      <g
+        fontFamily='var(--font-sans), "Inter", sans-serif'
+        fontSize="6.5"
+        fontWeight="700"
+        fill="#0B1528"
+        textAnchor="middle"
+        dominantBaseline="central"
+      >
+        <text x="30" y="9">12</text>
+        <text x="51" y="30">3</text>
+        <text x="30" y="51">6</text>
+        <text x="9" y="30">9</text>
+      </g>
+
       {/* Hour hand */}
       <line
-        x1="20"
-        y1="20"
-        x2="20"
-        y2="10.5"
-        stroke="#18181B"
+        x1="30"
+        y1="30"
+        x2="30"
+        y2="17"
+        stroke="#0B1528"
         strokeWidth="2.2"
         strokeLinecap="round"
-        transform={`rotate(${hourDeg} 20 20)`}
+        transform={`rotate(${hourDeg} 30 30)`}
       />
       {/* Minute hand */}
       <line
-        x1="20"
-        y1="20"
-        x2="20"
-        y2="6.5"
+        x1="30"
+        y1="30"
+        x2="30"
+        y2="12"
         stroke="#A81010"
-        strokeWidth="1.8"
+        strokeWidth="1.6"
         strokeLinecap="round"
-        transform={`rotate(${minDeg} 20 20)`}
+        transform={`rotate(${minDeg} 30 30)`}
       />
       {/* Second hand */}
       <line
-        x1="20"
-        y1="20"
-        x2="20"
-        y2="5.5"
-        stroke="rgba(24, 24, 27, 0.45)"
-        strokeWidth="0.9"
+        x1="30"
+        y1="33"
+        x2="30"
+        y2="10"
+        stroke="rgba(11, 21, 40, 0.42)"
+        strokeWidth="0.85"
         strokeLinecap="round"
-        transform={`rotate(${secDeg} 20 20)`}
+        transform={`rotate(${secDeg} 30 30)`}
       />
-      <circle cx="20" cy="20" r="1.8" fill="#A81010" />
+      <circle cx="30" cy="30" r="2" fill="#A81010" />
     </svg>
   );
 }
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
-  const { locale } = useLanguage();
+  const { locale, isRTL } = useLanguage();
   const t = NAV_FOOTER_TRANSLATIONS[locale].footer;
+  const marqueeText = MARQUEE_TEXT[locale];
   const [email, setEmail] = useState("");
   const [agreed, setAgreed] = useState(false);
   const [subscribed, setSubscribed] = useState(false);
@@ -138,96 +284,352 @@ export function Footer() {
         borderTop: "1px solid #E2E8F0",
       }}
     >
-      <Container wide>
-        <div
-          style={{
-            paddingTop: "clamp(3.25rem, 6vw, 4.75rem)",
-            paddingBottom: "clamp(2.5rem, 5vw, 3.5rem)",
-            display: "grid",
-            gridTemplateColumns: "minmax(200px, 0.75fr) minmax(460px, 1.85fr) minmax(260px, 0.95fr)",
-            gap: "clamp(2rem, 4vw, 3.5rem)",
-            alignItems: "start",
-          }}
-          className="footer-main-grid"
-        >
-          <style>{`
-            @media (max-width: 1080px) {
-              .footer-main-grid {
-                grid-template-columns: 1fr !important;
-              }
-            }
-          `}</style>
+      <style>{`
+        .footer-main-grid {
+          padding: clamp(3rem, 5vw, 4rem) 0 clamp(2.5rem, 4vw, 3.25rem);
+          display: grid;
+          grid-template-columns: minmax(210px, 0.78fr) minmax(420px, 1.85fr) minmax(290px, 1.05fr);
+          gap: clamp(2rem, 3.5vw, 3.25rem);
+          align-items: center;
+        }
+        .footer-clocks-inline {
+          display: grid;
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+          gap: clamp(0.5rem, 1.2vw, 1.15rem);
+          align-items: center;
+          justify-items: center;
+        }
+        .footer-clock-item {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 0.45rem;
+        }
+        .footer-links-group {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 1.5rem 2rem;
+        }
+        .footer-col-heading {
+          font-size: 0.74rem;
+          font-weight: 700;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+          color: #64748B;
+          margin: 0 0 1rem;
+        }
+        html[dir="rtl"] .footer-col-heading {
+          letter-spacing: 0;
+          text-transform: none;
+          font-size: 0.86rem;
+        }
+        .footer-quick-list {
+          list-style: none;
+          margin: 0;
+          padding: 0;
+          display: flex;
+          flex-direction: column;
+          gap: 0.65rem;
+        }
+        .footer-quick-link {
+          color: #0B1528;
+          font-size: 0.92rem;
+          font-weight: 500;
+          text-decoration: none;
+          transition: color 0.2s ease, transform 0.2s ease;
+          display: inline-block;
+        }
+        .footer-quick-link:hover {
+          color: #A81010;
+          transform: translateX(3px);
+        }
+        html[dir="rtl"] .footer-quick-link:hover {
+          transform: translateX(-3px);
+        }
+        .footer-nl-bar {
+          display: flex;
+          align-items: center;
+          gap: 0.75rem;
+          border-bottom: 1px solid rgba(11, 21, 40, 0.28);
+          padding-bottom: 6px;
+          transition: border-color 0.25s ease;
+        }
+        .footer-nl-bar:focus-within {
+          border-bottom-color: #A81010;
+        }
+        .footer-nl-input {
+          flex: 1;
+          min-width: 0;
+          background: transparent;
+          border: none;
+          outline: none;
+          color: #18181B;
+          font-size: 0.92rem;
+          padding: 0.55rem 0;
+        }
+        .footer-nl-input::placeholder {
+          color: #64748B;
+        }
+        .footer-nl-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.45rem;
+          background-color: #A81010;
+          color: #FFFFFF;
+          border: none;
+          border-radius: 0;
+          padding: 0.65rem 1.25rem;
+          font-size: 0.78rem;
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          cursor: pointer;
+          flex-shrink: 0;
+          transition: background-color 0.22s ease;
+        }
+        .footer-nl-btn:hover {
+          background-color: #0B1528;
+        }
+        html[dir="rtl"] .footer-nl-btn {
+          letter-spacing: 0;
+          text-transform: none;
+          font-size: 0.88rem;
+        }
+        .footer-nl-arrow {
+          flex-shrink: 0;
+          transition: transform 0.22s ease;
+        }
+        .footer-nl-btn:hover .footer-nl-arrow {
+          transform: translateX(3px);
+        }
+        html[dir="rtl"] .footer-nl-arrow {
+          transform: scaleX(-1);
+        }
+        html[dir="rtl"] .footer-nl-btn:hover .footer-nl-arrow {
+          transform: scaleX(-1) translateX(3px);
+        }
+        .footer-marquee-wrap {
+          border: none;
+          overflow: hidden;
+          white-space: nowrap;
+          padding: 0.75rem 0;
+          background: transparent;
+          user-select: none;
+        }
+        .footer-marquee-track {
+          display: inline-flex;
+          animation: footer-marquee-scroll 34s linear infinite;
+        }
+        .footer-marquee-wrap:hover .footer-marquee-track {
+          animation-play-state: paused;
+        }
+        .footer-marquee-item {
+          font-family: "Space Grotesk", var(--font-heading), sans-serif;
+          font-size: clamp(0.95rem, 1.5vw, 1.2rem);
+          font-weight: 600;
+          letter-spacing: 0.08em;
+          color: rgba(11, 21, 40, 0.2);
+          padding-inline-end: 0.75rem;
+        }
+        @keyframes footer-marquee-scroll {
+          from { transform: translateX(0); }
+          to { transform: translateX(-50%); }
+        }
+        .footer-social-icon {
+          color: #94A3B8;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          cursor: default;
+          transition: color 0.22s ease, transform 0.22s ease;
+        }
+        .footer-social-icon:hover {
+          transform: translateY(-2px);
+        }
+        .footer-social--ig:hover { color: #E4405F; }
+        .footer-social--fb:hover { color: #1877F2; }
+        .footer-social--li:hover { color: #0A66C2; }
+        .footer-social--x:hover { color: #0B1528; }
+        @media (max-width: 1180px) {
+          .footer-main-grid {
+            grid-template-columns: 1fr;
+            align-items: start;
+          }
+          .footer-clocks-inline {
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            padding: 1rem 0;
+          }
+        }
+        @media (max-width: 640px) {
+          .footer-clocks-inline {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.25rem 0.75rem;
+          }
+        }
+      `}</style>
 
-          {/* Left Column: Roacs Logo + Direct Contact + Socials (Instagram, Indeed, LinkedIn, X) */}
-          <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
-            <Link href="/" style={{ display: "inline-block", width: "136px", height: "38px", position: "relative" }}>
+      <Container wide>
+        {/* Single Row Footer: Logo & Contact | 5 Borderless Clocks | Email Form */}
+        <div className="footer-main-grid">
+          {/* Start Column: Roacs Logo + Direct Contact + Socials */}
+          <div style={{ display: "flex", flexDirection: "column", gap: "1.15rem" }}>
+            <Link
+              href="/"
+              style={{
+                display: "inline-block",
+                width: "136px",
+                height: "38px",
+                position: "relative",
+              }}
+            >
               <Image
                 src="/logos/roacs-logo.png"
                 alt="Roacs Corporation"
                 fill
                 sizes="136px"
-                style={{ objectFit: "contain", objectPosition: "left center" }}
+                style={{
+                  objectFit: "contain",
+                  objectPosition: isRTL ? "right center" : "left center",
+                }}
               />
             </Link>
 
-            <div style={{ fontSize: "0.9rem", fontWeight: 600, color: "#18181B", lineHeight: 1.5 }}>
+            <div
+              style={{
+                fontSize: "0.9rem",
+                fontWeight: 600,
+                color: "#18181B",
+                lineHeight: 1.5,
+              }}
+            >
               {t.contactIntro}
             </div>
 
-            <div style={{ display: "flex", flexDirection: "column", gap: "0.45rem", fontSize: "0.86rem" }}>
-              <a href="mailto:info@roacs.com" style={{ color: "#A81010", textDecoration: "none" }}>
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: "0.45rem",
+                fontSize: "0.86rem",
+                alignItems: "flex-start",
+              }}
+            >
+              <a
+                href="mailto:info@roacs.com"
+                dir="ltr"
+                style={{
+                  color: "#A81010",
+                  textDecoration: "none",
+                  unicodeBidi: "isolate",
+                }}
+              >
                 info@roacs.com
               </a>
-              <a href="tel:+13202001910" style={{ color: "#18181B", textDecoration: "none", fontWeight: 500 }}>
+              <a
+                href="tel:+13202001910"
+                dir="ltr"
+                style={{
+                  color: "#18181B",
+                  textDecoration: "none",
+                  fontWeight: 500,
+                  unicodeBidi: "isolate",
+                }}
+              >
                 +1 (320) 200-1910
               </a>
-              <Link href="/privacy-policy" style={{ color: "#52525B", textDecoration: "none" }}>
+              <Link
+                href="/privacy-policy"
+                style={{ color: "#52525B", textDecoration: "none" }}
+              >
                 {t.privacyPolicy}
               </Link>
-              <Link href="/terms-of-service" style={{ color: "#52525B", textDecoration: "none" }}>
+              <Link
+                href="/terms-of-service"
+                style={{ color: "#52525B", textDecoration: "none" }}
+              >
                 {t.termsOfService}
               </Link>
             </div>
 
-            {/* Social Icons: Instagram, LinkedIn, X */}
-            <div style={{ display: "flex", alignItems: "center", gap: "1rem", paddingTop: "0.25rem" }}>
-              {/* Instagram */}
+            {/* Social Icons (hover colors active, links disabled for now) */}
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "1rem",
+                paddingTop: "0.2rem",
+              }}
+            >
               <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noopener noreferrer"
                 aria-label="Instagram"
-                style={{ color: "#A1A1AA", display: "inline-flex" }}
+                aria-disabled="true"
+                onClick={(e) => e.preventDefault()}
+                className="footer-social-icon footer-social--ig"
               >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
                   <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
                   <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                   <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
                 </svg>
               </a>
 
-              {/* LinkedIn */}
               <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                style={{ color: "#A1A1AA", display: "inline-flex" }}
+                aria-label="Facebook"
+                aria-disabled="true"
+                onClick={(e) => e.preventDefault()}
+                className="footer-social-icon footer-social--fb"
               >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                </svg>
+              </a>
+
+              <a
+                aria-label="LinkedIn"
+                aria-disabled="true"
+                onClick={(e) => e.preventDefault()}
+                className="footer-social-icon footer-social--li"
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
                   <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
                   <rect x="2" y="9" width="4" height="12" />
                   <circle cx="4" cy="4" r="2" />
                 </svg>
               </a>
 
-              {/* X / Twitter */}
               <a
-                href="https://x.com"
-                target="_blank"
-                rel="noopener noreferrer"
                 aria-label="X"
-                style={{ color: "#A1A1AA", display: "inline-flex" }}
+                aria-disabled="true"
+                onClick={(e) => e.preventDefault()}
+                className="footer-social-icon footer-social--x"
               >
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
@@ -236,95 +638,42 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Center Column: Top 3 + Bottom 2 Global Clocks with Bold Country Codes */}
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              gap: "1.75rem",
-            }}
-          >
-            {/* Top Row: 3 Clocks */}
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(3, auto)",
-                justifyContent: "center",
-                gap: "clamp(1.25rem, 2.2vw, 2.25rem)",
-              }}
-            >
-              {FOOTER_OFFICES.slice(0, 3).map((office) => (
-                <div
-                  key={office.code}
+          {/* Center Column: 5 Distinct Borderless Clocks Next to Logo */}
+          <div className="footer-clocks-inline">
+            {FOOTER_OFFICES.map((office) => (
+              <div key={office.code} className="footer-clock-item">
+                <OfficeClock code={office.code} timeZone={office.timeZone} now={now} />
+                <span
                   style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "0.65rem",
+                    fontFamily: isRTL
+                      ? '"Noto Sans Arabic", var(--font-sans), sans-serif'
+                      : '"Playfair Display", Georgia, serif',
+                    fontStyle: isRTL ? "normal" : "italic",
+                    fontSize: "clamp(0.95rem, 1.05vw, 1.08rem)",
+                    fontWeight: isRTL ? 600 : 500,
+                    lineHeight: 1.2,
+                    color: "#18181B",
+                    whiteSpace: "nowrap",
                   }}
                 >
-                  <span
-                    style={{
-                      fontFamily: '"Space Grotesk", var(--font-heading), sans-serif',
-                      fontSize: "clamp(2.25rem, 3.2vw, 3rem)",
-                      fontWeight: 700,
-                      lineHeight: 1,
-                      letterSpacing: "-0.03em",
-                      color: "#18181B",
-                    }}
-                  >
-                    {office.code}
-                  </span>
-                  <OfficeClock timeZone={office.timeZone} now={now} />
-                </div>
-              ))}
-            </div>
-
-            {/* Bottom Row: 2 Clocks */}
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(2, auto)",
-                justifyContent: "center",
-                gap: "clamp(1.25rem, 2.2vw, 2.25rem)",
-              }}
-            >
-              {FOOTER_OFFICES.slice(3, 5).map((office) => (
-                <div
-                  key={office.code}
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "0.65rem",
-                  }}
-                >
-                  <span
-                    style={{
-                      fontFamily: '"Space Grotesk", var(--font-heading), sans-serif',
-                      fontSize: "clamp(2.25rem, 3.2vw, 3rem)",
-                      fontWeight: 700,
-                      lineHeight: 1,
-                      letterSpacing: "-0.03em",
-                      color: "#18181B",
-                    }}
-                  >
-                    {office.code}
-                  </span>
-                  <OfficeClock timeZone={office.timeZone} now={now} />
-                </div>
-              ))}
-            </div>
+                  {office.labels[locale]}
+                </span>
+              </div>
+            ))}
           </div>
 
-          {/* Right Column: Newsletter / Updates Form */}
+          {/* End Column: Sleek Single-Line Underline Newsletter */}
           <div>
             <h4
               style={{
-                margin: "0 0 1.15rem",
-                fontSize: "0.94rem",
-                fontWeight: 600,
-                lineHeight: 1.4,
-                color: "#18181B",
+                fontFamily: isRTL
+                  ? '"Noto Sans Arabic", var(--font-sans), sans-serif'
+                  : 'var(--font-sans), "Inter", sans-serif',
+                fontSize: "0.98rem",
+                fontWeight: 700,
+                lineHeight: 1.45,
+                color: "#0B1528",
+                margin: "0 0 1rem",
               }}
             >
               {t.newsletterHeading}
@@ -333,10 +682,9 @@ export function Footer() {
             {subscribed ? (
               <div
                 style={{
-                  padding: "1rem",
-                  backgroundColor: "rgba(168, 16, 16, 0.08)",
-                  border: "1px solid rgba(168, 16, 16, 0.35)",
-                  borderRadius: "4px",
+                  padding: "0.95rem 1.15rem",
+                  backgroundColor: "#FFFFFF",
+                  border: "1px solid #A81010",
                   fontSize: "0.875rem",
                   color: "#18181B",
                 }}
@@ -344,24 +692,25 @@ export function Footer() {
                 {t.newsletterSuccess}
               </div>
             ) : (
-              <form onSubmit={handleSubscribe} style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder={t.newsletterPlaceholder}
-                  style={{
-                    width: "100%",
-                    padding: "0.85rem 1rem",
-                    backgroundColor: "#F8FAFC",
-                    border: "1px solid #CBD5E1",
-                    borderRadius: "2px",
-                    color: "#18181B",
-                    fontSize: "0.875rem",
-                    outline: "none",
-                  }}
-                />
+              <form
+                onSubmit={handleSubscribe}
+                style={{ display: "flex", flexDirection: "column", gap: "0.85rem" }}
+              >
+                <div className="footer-nl-bar">
+                  <input
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder={t.newsletterPlaceholder}
+                    aria-label={t.newsletterPlaceholder}
+                    className="footer-nl-input"
+                  />
+                  <button type="submit" className="footer-nl-btn">
+                    <span>{t.send}</span>
+                    <ArrowRight size={14} className="footer-nl-arrow" />
+                  </button>
+                </div>
 
                 <label
                   style={{
@@ -379,7 +728,7 @@ export function Footer() {
                     required
                     checked={agreed}
                     onChange={(e) => setAgreed(e.target.checked)}
-                    style={{ marginTop: "3px", flexShrink: 0 }}
+                    style={{ marginTop: "3px", flexShrink: 0, accentColor: "#A81010" }}
                   />
                   <span>
                     {t.newsletterConsentPrefix}{" "}
@@ -388,46 +737,37 @@ export function Footer() {
                     </strong>
                   </span>
                 </label>
-
-                <div>
-                  <button
-                    type="submit"
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "0.5rem",
-                      backgroundColor: "#A81010",
-                      color: "#FFFFFF",
-                      border: "none",
-                      borderRadius: "2px",
-                      padding: "0.75rem 1.75rem",
-                      fontSize: "0.82rem",
-                      fontWeight: 700,
-                      letterSpacing: "0.08em",
-                      textTransform: "uppercase",
-                      cursor: "pointer",
-                    }}
-                  >
-                    <span>{t.send}</span>
-                    <ChevronRight size={15} />
-                  </button>
-                </div>
               </form>
             )}
           </div>
         </div>
+      </Container>
 
-        {/* Bottom Copyright Bar */}
+      {/* Borderless Seamless Marquee Ticker */}
+      <div className="footer-marquee-wrap" aria-hidden="true" dir="ltr">
+        <div className="footer-marquee-track">
+          <span className="footer-marquee-item">{marqueeText}</span>
+          <span className="footer-marquee-item">{marqueeText}</span>
+          <span className="footer-marquee-item">{marqueeText}</span>
+          <span className="footer-marquee-item">{marqueeText}</span>
+        </div>
+      </div>
+
+      {/* Bottom Copyright Bar */}
+      <Container wide>
         <div
           style={{
-            borderTop: "1px solid #E2E8F0",
-            padding: "1.35rem 0",
+            padding: "1.25rem 0",
             textAlign: "center",
             fontSize: "0.82rem",
             color: "#64748B",
           }}
         >
-          {t.copyrightPrefix} {currentYear}. {t.copyrightSuffix}
+          <span dir="ltr" style={{ unicodeBidi: "isolate" }}>
+            {t.copyrightPrefix} {currentYear}
+          </span>
+          {" · "}
+          {t.copyrightSuffix}
         </div>
       </Container>
     </footer>

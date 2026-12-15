@@ -6,6 +6,8 @@ import { feature } from "topojson-client";
 import type { Topology, GeometryCollection } from "topojson-specification";
 import worldAtlas from "world-atlas/countries-110m.json";
 import { motion, useInView, useReducedMotion } from "framer-motion";
+import { useLanguage } from "@/lib/i18n";
+import { UI_TRANSLATIONS } from "@/lib/translations/ui";
 
 const OFFICE_COUNTRY_IDS = new Set([
   "840", // USA
@@ -27,28 +29,15 @@ const OFFICE_ORDER: Record<string, number> = {
   "036": 6, // Australia
 };
 
-const OFFICE_LABELS: Record<string, { name: string; city: string }> = {
-  "840": { name: "USA", city: "Enterprise Software & Cloud Delivery" },
-  "356": { name: "India", city: "Engineering & AI Delivery Hub" },
-  "404": { name: "Kenya", city: "Digital Transformation & Platforms" },
-  "152": { name: "Chile", city: "Enterprise Systems & Automation" },
-  "862": { name: "Venezuela", city: "Custom Software & Solutions" },
-  "140": { name: "Central African Republic", city: "Infrastructure & Digital Solutions" },
-  "036": { name: "Australia", city: "Cloud & SaaS Engineering" },
-  reunion: { name: "RÃ©union Island", city: "Enterprise Web & Platform Delivery" },
-};
-
 const OFFICE_MARKERS = [
   {
-    id: "reunion",
-    label: "RÃ©union Â· Saint-AndrÃ©",
+    id: "reunion" as const,
     coords: [55.6506, -20.9633] as [number, number],
     isHQ: false,
     delay: 0.95,
   },
   {
-    id: "india-hq",
-    label: "India Â· Coimbatore, Tamil Nadu (Headquarters)",
+    id: "indiaHq" as const,
     coords: [76.9558, 11.0168] as [number, number],
     isHQ: true,
     delay: 1.35,
@@ -58,13 +47,15 @@ const OFFICE_MARKERS = [
 const MAP_WIDTH = 1200;
 const MAP_HEIGHT = 560;
 const BASE_COLOR = "#EBE8E3";
-const ACTIVE_RED = "#D40F0E";
+const ACTIVE_RED = "#A81010";
 const REVEAL_EASE = [0.22, 1, 0.36, 1] as const;
 
 export function GlobalPresenceSection() {
   const mapRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
   const [hoveredCountry, setHoveredCountry] = useState<string | null>(null);
+  const { locale, isRTL } = useLanguage();
+  const t = UI_TRANSLATIONS[locale].globalPresence;
 
   // Trigger sequential one-by-one fill only once the map is centered in viewport
   const isMapCentered = useInView(mapRef, { once: true, amount: 0.72 });
@@ -116,7 +107,7 @@ export function GlobalPresenceSection() {
   return (
     <section
       id="global-presence"
-      aria-label="Global Presence"
+      aria-label={t.eyebrow}
       style={{
         backgroundColor: "#FFFFFF",
         color: "#101D35",
@@ -157,7 +148,7 @@ export function GlobalPresenceSection() {
               style={{
                 display: "block",
                 fontFamily: '"Playfair Display", Georgia, serif',
-                fontStyle: "italic",
+                fontStyle: isRTL ? "normal" : "italic",
                 fontWeight: 400,
                 fontSize: "1.15rem",
                 lineHeight: 1.4,
@@ -165,7 +156,7 @@ export function GlobalPresenceSection() {
                 marginBottom: "0.85rem",
               }}
             >
-              Global Presence
+              {t.eyebrow}
             </span>
 
             <h2
@@ -173,16 +164,16 @@ export function GlobalPresenceSection() {
                 fontFamily: '"Bebas Neue", var(--font-heading), sans-serif',
                 fontSize: "clamp(2.15rem, 3.6vw, 3.35rem)",
                 fontWeight: 400,
-                lineHeight: 1.08,
-                letterSpacing: "0.015em",
-                textTransform: "uppercase",
+                lineHeight: isRTL ? 1.25 : 1.08,
+                letterSpacing: isRTL ? "0" : "0.015em",
+                textTransform: isRTL ? "none" : "uppercase",
                 color: "#101D35",
                 margin: 0,
               }}
             >
-              Across the world,
+              {t.headingLine1}
               <br />
-              with one shared goal.
+              {t.headingLine2}
             </h2>
           </motion.div>
 
@@ -201,9 +192,7 @@ export function GlobalPresenceSection() {
               maxWidth: "46ch",
             }}
           >
-            In the countries where Roacs operates and builds partnerships, we
-            help businesses make their engineering more scalable, intelligent,
-            and efficient.
+            {t.description}
           </motion.p>
         </div>
 
@@ -212,7 +201,7 @@ export function GlobalPresenceSection() {
           <svg
             viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
             role="img"
-            aria-label="World map highlighting Roacs office locations in USA, Chile, RÃ©union, and India Headquarters"
+            aria-label={t.mapAriaLabel}
             style={{
               width: "100%",
               height: "auto",
@@ -245,8 +234,8 @@ export function GlobalPresenceSection() {
                     onMouseLeave={() => setHoveredCountry(null)}
                   >
                     <title>
-                      {OFFICE_LABELS[country.id]
-                        ? `${OFFICE_LABELS[country.id].name} â€” ${OFFICE_LABELS[country.id].city}`
+                      {t.offices[country.id]
+                        ? `${t.offices[country.id].name} — ${t.offices[country.id].city}`
                         : country.name}
                     </title>
                   </motion.path>
@@ -297,33 +286,33 @@ export function GlobalPresenceSection() {
                   }
                   onMouseLeave={() => setHoveredCountry(null)}
                 >
-                  <title>{marker.label}</title>
+                  <title>{t.markerLabels[marker.id]}</title>
                 </circle>
               </motion.g>
             ))}
           </svg>
 
           {/* Hover Readout */}
-          {hoveredCountry && OFFICE_LABELS[hoveredCountry] && (
+          {hoveredCountry && t.offices[hoveredCountry] && (
             <div
               style={{
                 position: "absolute",
                 top: "1rem",
-                right: "1rem",
+                insetInlineEnd: "1rem",
                 backgroundColor: "#101D35",
                 color: "#FFFFFF",
                 padding: "0.55rem 0.9rem",
                 fontSize: "0.82rem",
                 fontWeight: 500,
-                letterSpacing: "0.02em",
+                letterSpacing: isRTL ? "0" : "0.02em",
                 pointerEvents: "none",
                 boxShadow: "0 10px 25px rgba(16, 29, 53, 0.18)",
               }}
             >
-              <span style={{ color: "#A81010", fontWeight: 700 }}>
-                {OFFICE_LABELS[hoveredCountry].name}
+              <span style={{ color: "#FCA5A5", fontWeight: 700 }}>
+                {t.offices[hoveredCountry].name}
               </span>{" "}
-              Â· {OFFICE_LABELS[hoveredCountry].city}
+              · {t.offices[hoveredCountry].city}
             </div>
           )}
         </div>
@@ -345,21 +334,22 @@ export function GlobalPresenceSection() {
               style={{
                 width: "10px",
                 height: "10px",
-                borderRadius: "2px",
+                borderRadius: 0,
                 backgroundColor: ACTIVE_RED,
                 display: "inline-block",
+                flexShrink: 0,
               }}
             />
             <span
               style={{
                 fontSize: "0.75rem",
                 fontWeight: 500,
-                letterSpacing: "0.1em",
-                textTransform: "uppercase",
+                letterSpacing: isRTL ? "0" : "0.1em",
+                textTransform: isRTL ? "none" : "uppercase",
                 color: "#52525B",
               }}
             >
-              Projects Delivered Across Â· USA Â· India Â· RÃ©union Island Â· Kenya Â· Chile Â· Venezuela Â· Central African Republic Â· Australia
+              {t.legendText}
             </span>
           </div>
         </div>

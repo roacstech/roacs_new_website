@@ -10,28 +10,21 @@ import {
   useReducedMotion,
 } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { useLanguage } from "@/lib/i18n";
+import { UI_TRANSLATIONS } from "@/lib/translations/ui";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-const SOLUTION_CARDS = [
+const CARD_META = [
   {
-    title: "Industries",
-    description: "Select your industry. Discover our impact.",
-    ctaLabel: "Discover industries",
     image: "/images/solutions/industries-v5.png",
     href: "/industries",
   },
   {
-    title: "Services",
-    description: "Experience our services. Transform your business.",
-    ctaLabel: "Explore our services",
     image: "/images/solutions/services-real.png",
     href: "/services",
   },
   {
-    title: "Products and Platforms",
-    description: "Explore our products. Accelerate your performance.",
-    ctaLabel: "View platforms",
     image: "/images/solutions/platforms-pro.png",
     href: "/material-management",
   },
@@ -74,6 +67,12 @@ export function SolutionsCurtainSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const shouldReduceMotion = useReducedMotion();
   const [isCentered, setIsCentered] = useState(false);
+  const { locale } = useLanguage();
+  const t = UI_TRANSLATIONS[locale].solutionsCurtain;
+  const SOLUTION_CARDS = t.cards.map((card, idx) => ({
+    ...card,
+    ...CARD_META[idx],
+  }));
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -89,7 +88,7 @@ export function SolutionsCurtainSection() {
   return (
     <section
       ref={sectionRef}
-      aria-label="Enterprise Solutions"
+      aria-label={t.ariaLabel}
       style={{
         position: "relative",
         zIndex: 2,
@@ -126,7 +125,7 @@ export function SolutionsCurtainSection() {
             margin: "0 0 clamp(1.75rem, 3vw, 2.5rem) 0",
           }}
         >
-          Scalable digital solutions to power your enterprise
+          {t.heading}
         </motion.h2>
 
         <div className="sol-cards-grid">
@@ -270,6 +269,14 @@ export function SolutionsCurtainSection() {
 
         .sol-card:hover .sol-card-btn svg {
           transform: translateX(3px);
+        }
+
+        html[dir="rtl"] .sol-card-btn svg {
+          transform: scaleX(-1);
+        }
+
+        html[dir="rtl"] .sol-card:hover .sol-card-btn svg {
+          transform: scaleX(-1) translateX(3px);
         }
 
         @media (max-width: 960px) {

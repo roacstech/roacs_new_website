@@ -10,6 +10,7 @@ import { ProductIcon } from "@/components/products/ProductIcon";
 import { useLanguage } from "@/lib/i18n";
 import { UI_TRANSLATIONS } from "@/lib/translations/ui";
 import { NAV_FOOTER_TRANSLATIONS } from "@/lib/translations/navFooter";
+import { NAV_MENUS_TRANSLATIONS } from "@/lib/translations/navMenus";
 
 interface NavigationProps {
   onMenuOpenChange?: (isOpen: boolean) => void;
@@ -212,6 +213,7 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
   const { locale } = useLanguage();
   const t = UI_TRANSLATIONS[locale];
   const nf = NAV_FOOTER_TRANSLATIONS[locale];
+  const nm = NAV_MENUS_TRANSLATIONS[locale];
   const categoryTitleMap: Record<string, string> = {
     "AI & Data": t.megaCategories.aiData,
     "Development": t.megaCategories.development,
@@ -523,7 +525,7 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
                         marginBottom: "0.85rem",
                       }}
                     >
-                      <ColumnHeading title="Enterprise Platforms & Products" />
+                      <ColumnHeading title={nm.productsMenu.heading} />
                       <Link
                         href="/products"
                         onClick={closeAll}
@@ -537,7 +539,7 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
                           textDecoration: "none",
                         }}
                       >
-                        <span>View All Products</span>
+                        <span>{nm.productsMenu.viewAll}</span>
                         <ArrowRight size={14} />
                       </Link>
                     </div>
@@ -573,10 +575,10 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
                           />
                           <div>
                             <div style={{ fontSize: "0.9rem", fontWeight: 600, color: "#101D35", lineHeight: 1.25 }}>
-                              {product.shortName}
+                              {nm.productsMenu.items[product.slug]?.name ?? product.shortName}
                             </div>
                             <div style={{ fontSize: "0.76rem", color: "#64748B", marginTop: "0.12rem", lineHeight: 1.35 }}>
-                              {product.tagline}
+                              {nm.productsMenu.items[product.slug]?.tagline ?? product.tagline}
                             </div>
                           </div>
                         </Link>
@@ -626,9 +628,9 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
                       {/* 4th Column: Tailored Solutions CTA */}
                       <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
                         <div>
-                          <ColumnHeading title="Tailored Solutions" />
+                          <ColumnHeading title={nm.industriesTailored.heading} />
                           <p style={{ fontSize: "0.88rem", lineHeight: 1.6, color: "#475569", margin: "0 0 1.25rem" }}>
-                            Do not see your industry? Share your technical goals and our team will guide you to the right architecture.
+                            {nm.industriesTailored.description}
                           </p>
                           <Link
                             href="/contact"
@@ -643,7 +645,7 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
                               textDecoration: "none",
                             }}
                           >
-                            <span>Contact Us</span>
+                            <span>{nm.industriesTailored.contactUs}</span>
                             <ArrowRight size={15} />
                           </Link>
                         </div>
@@ -666,7 +668,7 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
                             textDecoration: "none",
                           }}
                         >
-                          <span>Explore All Industries</span>
+                          <span>{nm.industriesTailored.exploreAll}</span>
                           <ArrowRight size={14} />
                         </Link>
                       </div>
@@ -728,10 +730,10 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
                                         textOverflow: "ellipsis",
                                       }}
                                     >
-                                      {item.label}
+                                      {nm.resourceItems[item.label]?.label ?? item.label}
                                     </div>
                                     <div style={{ fontSize: "0.78rem", color: "#64748B", marginTop: "0.2rem", lineHeight: 1.45 }}>
-                                      {item.desc}
+                                      {nm.resourceItems[item.label]?.desc ?? item.desc}
                                     </div>
                                   </div>
                                 </Link>
