@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useMemo, useRef, useState } from "react";
 import { geoNaturalEarth1, geoPath } from "d3-geo";
@@ -35,20 +35,20 @@ const OFFICE_LABELS: Record<string, { name: string; city: string }> = {
   "862": { name: "Venezuela", city: "Custom Software & Solutions" },
   "140": { name: "Central African Republic", city: "Infrastructure & Digital Solutions" },
   "036": { name: "Australia", city: "Cloud & SaaS Engineering" },
-  reunion: { name: "Réunion Island", city: "Enterprise Web & Platform Delivery" },
+  reunion: { name: "RÃ©union Island", city: "Enterprise Web & Platform Delivery" },
 };
 
 const OFFICE_MARKERS = [
   {
     id: "reunion",
-    label: "Réunion · Saint-André",
+    label: "RÃ©union Â· Saint-AndrÃ©",
     coords: [55.6506, -20.9633] as [number, number],
     isHQ: false,
     delay: 0.95,
   },
   {
     id: "india-hq",
-    label: "India · Coimbatore, Tamil Nadu (Headquarters)",
+    label: "India Â· Coimbatore, Tamil Nadu (Headquarters)",
     coords: [76.9558, 11.0168] as [number, number],
     isHQ: true,
     delay: 1.35,
@@ -212,7 +212,7 @@ export function GlobalPresenceSection() {
           <svg
             viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
             role="img"
-            aria-label="World map highlighting Roacs office locations in USA, Chile, Réunion, and India Headquarters"
+            aria-label="World map highlighting Roacs office locations in USA, Chile, RÃ©union, and India Headquarters"
             style={{
               width: "100%",
               height: "auto",
@@ -246,7 +246,7 @@ export function GlobalPresenceSection() {
                   >
                     <title>
                       {OFFICE_LABELS[country.id]
-                        ? `${OFFICE_LABELS[country.id].name} — ${OFFICE_LABELS[country.id].city}`
+                        ? `${OFFICE_LABELS[country.id].name} â€” ${OFFICE_LABELS[country.id].city}`
                         : country.name}
                     </title>
                   </motion.path>
@@ -323,7 +323,7 @@ export function GlobalPresenceSection() {
               <span style={{ color: "#ED1918", fontWeight: 700 }}>
                 {OFFICE_LABELS[hoveredCountry].name}
               </span>{" "}
-              · {OFFICE_LABELS[hoveredCountry].city}
+              Â· {OFFICE_LABELS[hoveredCountry].city}
             </div>
           )}
         </div>
@@ -359,7 +359,7 @@ export function GlobalPresenceSection() {
                 color: "#52525B",
               }}
             >
-              Projects Delivered Across · USA · India · Réunion Island · Kenya · Chile · Venezuela · Central African Republic · Australia
+              Projects Delivered Across Â· USA Â· India Â· RÃ©union Island Â· Kenya Â· Chile Â· Venezuela Â· Central African Republic Â· Australia
             </span>
           </div>
         </div>

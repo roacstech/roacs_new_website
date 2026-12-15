@@ -1,4 +1,4 @@
-/* Global Reset & Base Typography */
+﻿/* Global Reset & Base Typography */
 *,
 *::before,
 *::after {
@@ -1421,7 +1421,7 @@ p {
   box-shadow: 0 6px 18px rgba(237, 25, 24, 0.35) !important;
 }
 
-/* Service Card â€” Modern Periwinkle / Soft Blue UI matching Reference */
+/* Service Card Ã¢â‚¬â€ Modern Periwinkle / Soft Blue UI matching Reference */
 .service-process-card {
   background: #EDF3FE;
   border: 1.5px solid #D6E4FF;
@@ -4717,7 +4717,7 @@ p {
 }
 
 /* ==========================================================================
-   Contact Page — Duotone Hero + Radial Steel-Slate Spotlight Surface & Map
+   Contact Page â€” Duotone Hero + Radial Steel-Slate Spotlight Surface & Map
    ========================================================================== */
 .contact-hero-section {
   position: relative;
@@ -5092,7 +5092,7 @@ p {
 }
 
 /* ==========================================================================
-   Contact Page — Our Global Presence Landmark Cards
+   Contact Page â€” Our Global Presence Landmark Cards
    ========================================================================== */
 .presence-section {
   background-color: #13151B;
@@ -5275,7 +5275,7 @@ p {
 }
 
 /* ==========================================================================
-   Contact Page — Editorial "OUR LOCATIONS" Hover-Reveal Section
+   Contact Page â€” Editorial "OUR LOCATIONS" Hover-Reveal Section
    ========================================================================== */
 .locations-ed-section {
   background-color: #EFEFED;
@@ -5391,7 +5391,7 @@ p {
 }
 
 /* ==========================================================================
-   Contact Page — Matte Obsidian Finish (Hero + Form Surface)
+   Contact Page â€” Matte Obsidian Finish (Hero + Form Surface)
    ========================================================================== */
 .contact-matte-page {
   background-color: #0E0C14;
@@ -5793,7 +5793,7 @@ p {
 }
 
 /* ==========================================================================
-   Contact Page — Clean Roacs Deep Navy Hero + Crisp Off-White Form Surface
+   Contact Page â€” Clean Roacs Deep Navy Hero + Crisp Off-White Form Surface
    ========================================================================== */
 .contact-roacs-page {
   background-color: #F6F5F1;
@@ -5992,7 +5992,7 @@ p {
 }
 
 /* ==========================================================================
-   Home Page — Horizontally Scrollable Industries Accordion Strip
+   Home Page â€” Horizontally Scrollable Industries Accordion Strip
    ========================================================================== */
 .ind-strip-section {
   background-color: #FFFFFF;
@@ -6271,7 +6271,7 @@ p {
   font-size: clamp(1.45rem, 2.1vw, 1.85rem);
   font-weight: 400;
   letter-spacing: 0;
-  color: #ed1918;
+  color: #ED1918;
   margin: 0 0 1.15rem;
 }
 
@@ -6294,7 +6294,7 @@ p {
 }
 
 .prefooter-contact-email:hover {
-  color: #ed1918;
+  color: #ED1918;
 }
 
 .prefooter-contact-form {
@@ -6330,7 +6330,7 @@ p {
 
 .prefooter-contact-input:focus,
 .prefooter-contact-textarea:focus {
-  border-color: #ed1918;
+  border-color: #ED1918;
   background-color: #ffffff;
   box-shadow: 0 0 0 3px rgba(237, 25, 24, 0.08);
 }
@@ -6346,9 +6346,9 @@ p {
   justify-content: center;
   gap: 0.55rem;
   padding: 0.82rem 1.65rem;
-  background-color: #ed1918;
+  background-color: #ED1918;
   color: #ffffff;
-  border: 1px solid #ed1918;
+  border: 1px solid #ED1918;
   border-radius: 0px;
   font-size: 0.9rem;
   font-weight: 600;
@@ -6399,8 +6399,8 @@ p {
 }
 
 .prefooter-contact-reset:hover {
-  border-color: #ed1918;
-  color: #ed1918;
+  border-color: #ED1918;
+  color: #ED1918;
 }
 
 @media (max-width: 900px) {
@@ -6425,7 +6425,7 @@ p {
 }
 
 .cs-all-link:hover {
-  color: #ed1918 !important;
+  color: #ED1918 !important;
 }
 
 .cs-all-link:hover svg {

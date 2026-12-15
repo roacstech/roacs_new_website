@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useMemo, useState } from "react";
 import { geoNaturalEarth1, geoPath } from "d3-geo";
@@ -32,16 +32,16 @@ const OFFICES: OfficePin[] = [
     isoNumeric: "152",
     country: "Chile",
     city: "Santiago",
-    address: "860, Santiago, Región Metropolitana de Santiago, Chile",
+    address: "860, Santiago, RegiÃ³n Metropolitana de Santiago, Chile",
     lat: -33.4489,
     lng: -70.6693,
   },
   {
     id: "reunion",
     isoNumeric: "",
-    country: "Réunion",
-    city: "Saint-André",
-    address: "670, chemin Lagourgue, 97440 Saint-Andre, Réunion island",
+    country: "RÃ©union",
+    city: "Saint-AndrÃ©",
+    address: "670, chemin Lagourgue, 97440 Saint-Andre, RÃ©union island",
     lat: -20.9633,
     lng: 55.6506,
   },
@@ -131,7 +131,7 @@ export function ContactInteractiveMap() {
               display: "block",
             }}
             role="img"
-            aria-label="World map highlighting Roacs office locations in USA, Chile, Réunion, and India"
+            aria-label="World map highlighting Roacs office locations in USA, Chile, RÃ©union, and India"
           >
             <g>
               {countries.map((country) => {

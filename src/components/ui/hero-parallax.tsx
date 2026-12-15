@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useRef } from "react";
 import {
@@ -204,7 +204,7 @@ export function HeroParallax({
         </div>
 
         <div style={{ textAlign: "center", fontSize: "0.75rem", color: "#64748B", fontWeight: 600, marginTop: "0.25rem" }}>
-          ← Swipe horizontally to explore capabilities →
+          â† Swipe horizontally to explore capabilities â†’
         </div>
       </div>
     );

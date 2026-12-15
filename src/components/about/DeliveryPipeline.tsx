@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { Check } from "lucide-react";
@@ -22,7 +22,7 @@ type Stage = {
 const STAGES: Stage[] = [
   {
     name: "Discover",
-    window: "Week 1–2",
+    window: "Week 1â€“2",
     status: "Mapping requirements",
     summary: "We map your goals, users, and constraints before anyone writes a line of code.",
     points: [
@@ -36,7 +36,7 @@ const STAGES: Stage[] = [
   },
   {
     name: "Architect",
-    window: "Week 2–4",
+    window: "Week 2â€“4",
     status: "Drafting the blueprint",
     summary: "Senior architects turn those findings into a modular system that fits today and scales tomorrow.",
     points: [

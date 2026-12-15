@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
@@ -26,7 +26,7 @@ const FOOTER_OFFICES = [
   },
   {
     code: "RE",
-    country: "Réunion",
+    country: "RÃ©union",
     timeZone: "Indian/Reunion",
   },
   {

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { Container } from "@/components/common/Container";
@@ -185,7 +185,7 @@ export function ServicesFaq() {
                         gap: "0.9rem",
                       }}
                     >
-                      <Step title="Fast 5–10 Day Squad Onboarding" />
+                      <Step title="Fast 5â€“10 Day Squad Onboarding" />
                       <Step title="Full Modern Next.js, Cloud & AI Stack" />
                       <Step title="Direct Communication with Lead Engineers" />
                       <Step title="Enterprise Security & Clean Architecture" />

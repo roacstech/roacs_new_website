@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -101,7 +101,7 @@ export const StickyScroll = ({
               }}
             >
               <span>{num}</span>
-              <span style={{ opacity: 0.7 }}>•</span>
+              <span style={{ opacity: 0.7 }}>â€¢</span>
               <span>SERVICE</span>
             </div>
             <h2

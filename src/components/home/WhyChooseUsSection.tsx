@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
@@ -274,7 +274,7 @@ export function WhyChooseUsSection() {
                       {currentTestimonial.author.split(",")[0]}
                     </div>
                     <div style={{ fontSize: "0.78rem", color: "rgba(255, 255, 255, 0.7)" }}>
-                      Enterprise Partner · {currentTestimonial.author.split(",")[1]?.trim() || "Global"}
+                      Enterprise Partner Â· {currentTestimonial.author.split(",")[1]?.trim() || "Global"}
                     </div>
                   </div>
                 </div>

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useRef, useState, useEffect } from "react";
 import Link from "next/link";
@@ -306,7 +306,7 @@ export function ServicesSection() {
             </div>
 
             <div style={{ textAlign: "center", fontSize: "0.78rem", color: "#94A3B8", fontWeight: 600 }}>
-              ← Swipe horizontally to view all services →
+              â† Swipe horizontally to view all services â†’
             </div>
           </Container>
         </div>

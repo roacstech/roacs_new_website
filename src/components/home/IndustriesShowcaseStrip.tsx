@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
@@ -353,7 +353,7 @@ export function IndustriesShowcaseStrip() {
                         paddingBottom: "2px",
                       }}
                     >
-                      Explore →
+                      Explore â†’
                     </Link>
                   </div>
                 </motion.div>

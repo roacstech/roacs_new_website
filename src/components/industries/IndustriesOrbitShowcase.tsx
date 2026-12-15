@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
@@ -286,7 +286,7 @@ export function IndustriesOrbitShowcase() {
                   onMouseLeave={() => setHoveredTile(null)}
                   onFocus={() => setHoveredTile(tile)}
                   onBlur={() => setHoveredTile(null)}
-                  aria-label={`${tile.label} — ${tile.sector}`}
+                  aria-label={`${tile.label} â€” ${tile.sector}`}
                   style={{
                     position: "absolute",
                     width: `${dims.cardSize}px`,
@@ -381,7 +381,7 @@ export function IndustriesOrbitShowcase() {
               }}
             >
               {hoveredTile
-                ? `${hoveredTile.label} — ${hoveredTile.sector}`
+                ? `${hoveredTile.label} â€” ${hoveredTile.sector}`
                 : "Every Roacs platform is engineered to your sector's workflows, compliance standards, and scale."}
             </p>
           </div>
