@@ -8,6 +8,7 @@ import React, {
   useCallback,
   useRef,
 } from "react";
+import { useRouter } from "next/navigation";
 
 export type Locale = "en" | "fr" | "es" | "ar";
 
@@ -67,6 +68,7 @@ export function LanguageProvider({
   const [locale, setLocaleState] = useState<Locale>(initialLocale);
   const [isSwitching, setIsSwitching] = useState(false);
   const switchTimerRef = useRef<number | null>(null);
+  const router = useRouter();
 
   // One-time migration fallback if user had localStorage saved before cookie existed
   useEffect(() => {
@@ -120,12 +122,13 @@ export function LanguageProvider({
       // Apply locale cleanly while loader overlay covers the RTL/LTR swap
       window.requestAnimationFrame(() => {
         setLocaleState(next);
+        router.refresh();
         switchTimerRef.current = window.setTimeout(() => {
           setIsSwitching(false);
         }, 320);
       });
     },
-    [locale]
+    [locale, router]
   );
 
   return (

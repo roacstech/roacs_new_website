@@ -1,11 +1,19 @@
 import React from "react";
 import { notFound } from "next/navigation";
+import { cookies } from "next/headers";
 import Link from "next/link";
 import Image from "next/image";
 import { Manrope } from "next/font/google";
 import { Container } from "@/components/common/Container";
 import { servicesData } from "@/data/services";
 import { constructMetadata } from "@/lib/metadata";
+import type { Locale } from "@/lib/i18n";
+import {
+  SERVICE_DETAIL_COMMON,
+  SERVICE_DETAIL_OVERRIDES,
+} from "@/lib/translations/serviceDetailPages";
+
+const VALID_LOCALES: Locale[] = ["en", "fr", "es", "ar"];
 import {
   ScrollProgress,
   Reveal,
@@ -130,13 +138,14 @@ html::-webkit-scrollbar{display:none}
 .sd-hero-grid{display:grid;grid-template-columns:1fr;gap:clamp(2.5rem,5vw,4rem);align-items:center}
 @media(min-width:960px){.sd-hero-grid{grid-template-columns:1fr 1.05fr}}
 .sd-hero h1{font-size:clamp(2.6rem,5.5vw,4.35rem);font-weight:800;line-height:1.02;letter-spacing:-.045em;margin:0;max-width:14ch;color:#101D35}
-.sd-hero-title-wrap{position:relative;padding-left:1.5rem;margin-bottom:1.5rem}
-.sd-hero-bar{position:absolute;left:0;top:-.35rem;bottom:-.35rem;width:54px;border-radius:10px;background:rgba(200,162,122,.28);z-index:0}
+.sd-hero-title-wrap{position:relative;padding-inline-start:1.5rem;margin-bottom:1.5rem}
+.sd-hero-bar{position:absolute;inset-inline-start:0;top:-.35rem;bottom:-.35rem;width:54px;border-radius:0;background:rgba(200,162,122,.28);z-index:0}
 .sd-hero-title-wrap h1{position:relative;z-index:1;margin:0}
 .sd-hero-tagline{position:relative;display:inline-block;margin:0;padding:.75rem 0}
 .sd-hero-tagline-text{font-size:clamp(1.1rem,1.65vw,1.35rem);font-weight:700;color:#101D35;line-height:1.35;margin:0}
-.sd-slash-top{width:76px;height:8px;background:#c8a27a;transform:skewX(-28deg);margin-bottom:.5rem;border-radius:2px}
-.sd-slash-bot{width:84px;height:8px;background:#101D35;transform:skewX(-28deg);margin-top:.5rem;margin-left:2.5rem;border-radius:2px}
+.sd-slash-top{width:76px;height:8px;background:#c8a27a;transform:skewX(-28deg);margin-bottom:.5rem;border-radius:0}
+.sd-slash-bot{width:84px;height:8px;background:#101D35;transform:skewX(-28deg);margin-top:.5rem;margin-inline-start:2.5rem;border-radius:0}
+html[dir="rtl"] .sd-hero h1{letter-spacing:0;line-height:1.25;max-width:none}
 .sd-lifecycle-card{position:relative;padding:0;background:transparent;border:none;box-shadow:none;transform-style:preserve-3d;perspective:1000px}
 @keyframes sd-node-bob{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-4px,0)}}
 @keyframes sd-dash-flow{to{stroke-dashoffset:-24}}
@@ -393,7 +402,34 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
     notFound();
   }
 
-  const words = service.title.split(" ");
+  const cookieStore = await cookies();
+  const rawLocale = cookieStore.get("roacs_locale")?.value;
+  const locale: Locale =
+    rawLocale && VALID_LOCALES.includes(rawLocale as Locale)
+      ? (rawLocale as Locale)
+      : "en";
+  const common = SERVICE_DETAIL_COMMON[locale];
+  const localized = SERVICE_DETAIL_OVERRIDES[slug]?.[locale];
+
+  const displayTitle = localized?.title ?? service.title;
+  const displayShortDesc = localized?.shortDescription ?? service.shortDescription;
+  const displayFullDesc = localized?.fullDescription ?? service.fullDescription;
+  const displayWhatIs =
+    localized?.whatIsTitle ?? `${common.whatIsPrefix}${displayTitle}${common.whatIsSuffix}`;
+  const displayMosaicHeading =
+    localized?.mosaicHeading ??
+    service.mosaicHeading ??
+    `${common.ourServicesPrefix}${displayTitle}${common.ourServicesSuffix}`;
+  const displayWhyChooseHeading =
+    localized?.whyChooseHeading ??
+    service.whyChooseHeading ??
+    `${common.whyChoosePrefix}${displayTitle}`;
+  const displayWhyChooseDesc =
+    localized?.whyChooseDescription ??
+    service.whyChooseDescription ??
+    `Empowering businesses with practical, secure and scalable ${displayTitle.toLowerCase()} solutions that turn complex challenges into meaningful business outcomes.`;
+
+  const words = displayTitle.split(" ");
   const loop = [...service.capabilities, ...service.capabilities];
 
   const mosaicImages = [
@@ -406,13 +442,18 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
   ];
 
   const mosaicCards = (
-    service.mosaicCards && service.mosaicCards.length > 0
+    localized?.mosaicCards && localized.mosaicCards.length > 0
+      ? localized.mosaicCards.map((c, idx) => ({
+          ...c,
+          img: mosaicImages[idx % mosaicImages.length],
+        }))
+      : service.mosaicCards && service.mosaicCards.length > 0
       ? service.mosaicCards
       : (service.features.length >= 6
           ? service.features.slice(0, 6)
           : [
               ...service.features,
-              `${service.title} Strategy`,
+              `${displayTitle} Strategy`,
               "Architecture & Design",
               "Custom Implementation",
               "Workflow Automation",
@@ -436,7 +477,12 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
   });
 
   const whyChooseSlides =
-    service.whyChooseSlides && service.whyChooseSlides.length > 0
+    localized?.whyChooseSlides && localized.whyChooseSlides.length > 0
+      ? localized.whyChooseSlides.map((s, idx) => ({
+          ...s,
+          img: mosaicImages[idx % mosaicImages.length],
+        }))
+      : service.whyChooseSlides && service.whyChooseSlides.length > 0
       ? service.whyChooseSlides
       : (service.capabilities.length >= 4
           ? service.capabilities.slice(0, 6)
@@ -470,7 +516,7 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
               <div>
                 <div className="sd-hero-title-wrap">
                   <span className="sd-hero-bar" aria-hidden="true" />
-                  <h1 aria-label={service.title}>
+                  <h1 aria-label={displayTitle}>
                     {words.map((w, i) => (
                       <span className="sd-w" key={i} aria-hidden="true">
                         <span style={{ animationDelay: `${0.15 + i * 0.09}s` }}>{w}</span>
@@ -480,7 +526,7 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
                 </div>
                 <div className="sd-hero-tagline">
                   <div className="sd-slash-top" aria-hidden="true" />
-                  <SlideInText text={service.shortDescription} />
+                  <SlideInText text={displayShortDesc} />
                   <div className="sd-slash-bot" aria-hidden="true" />
                 </div>
               </div>
@@ -532,50 +578,50 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
                     <circle cx="378" cy="316" r="6" fill="#101D35" opacity="0.28" />
 
                     {/* Bold Center Typography */}
-                    <text x="280" y="216" textAnchor="middle" fontFamily="inherit" letterSpacing="-0.04em">
-                      <tspan fill="#c8a27a" fontSize="22" fontWeight="800" dy="-14">AI-</tspan>
-                      <tspan fill="#101D35" fontSize="42" fontWeight="900" dy="14">Powered</tspan>
-                      <tspan fill="#101D35" fontSize="18" fontWeight="700" dx="4">Systems</tspan>
+                    <text x="280" y="216" textAnchor="middle" fontFamily="inherit" letterSpacing={locale === "ar" ? "0" : "-0.04em"}>
+                      <tspan fill="#c8a27a" fontSize={locale === "ar" ? "20" : "22"} fontWeight="800" dy="-14">{common.lifecycleCenterTop}</tspan>
+                      <tspan fill="#101D35" fontSize={locale === "ar" ? "34" : "42"} fontWeight="900" dy="14">{common.lifecycleCenterMain}</tspan>
+                      <tspan fill="#101D35" fontSize={locale === "ar" ? "16" : "18"} fontWeight="700" dx="4">{common.lifecycleCenterSub}</tspan>
                     </text>
 
                     {/* PLAN */}
                     <g className="sd-node d1">
-                      <text x="82" y="82" textAnchor="end" fontSize="14" fontWeight="700" fill="#101D35">PLAN</text>
+                      <text x="82" y="82" textAnchor="end" fontSize="14" fontWeight="700" fill="#101D35">{common.lifecycleNodes.plan}</text>
                       <circle cx="122" cy="76" r="24" fill="#FFFFFF" stroke="#101D35" strokeWidth="1.6" strokeDasharray="4 3" />
                       <path d="M114 82l3-8 7-7 3 3-7 7-6 5z M122 69l3 3" stroke="#101D35" strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
                     </g>
 
                     {/* CODE */}
                     <g className="sd-node d2">
-                      <text x="208" y="130" textAnchor="end" fontSize="14" fontWeight="700" fill="#101D35">CODE</text>
+                      <text x="208" y="130" textAnchor="end" fontSize="14" fontWeight="700" fill="#101D35">{common.lifecycleNodes.code}</text>
                       <circle cx="248" cy="122" r="24" fill="#FFFFFF" stroke="#101D35" strokeWidth="1.7" />
                       <path d="M242 117l-5 5 5 5 M254 117l5 5-5 5 M250 115l-4 14" stroke="#101D35" strokeWidth="1.7" fill="none" strokeLinecap="round" strokeLinejoin="round" />
                     </g>
 
                     {/* BUILD */}
                     <g className="sd-node d3">
-                      <text x="345" y="76" textAnchor="end" fontSize="14" fontWeight="700" fill="#101D35">BUILD</text>
+                      <text x="345" y="76" textAnchor="end" fontSize="14" fontWeight="700" fill="#101D35">{common.lifecycleNodes.build}</text>
                       <circle cx="408" cy="60" r="24" fill="#FFFFFF" stroke="#101D35" strokeWidth="1.6" strokeDasharray="4 3" />
                       <path d="M400 68h16 M403 68v-7l6-5 5 4 M412 60v4" stroke="#101D35" strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
                     </g>
 
                     {/* OPERATE */}
                     <g className="sd-node d4">
-                      <text x="455" y="168" textAnchor="end" fontSize="14" fontWeight="700" fill="#101D35">OPERATE</text>
+                      <text x="455" y="168" textAnchor="end" fontSize="14" fontWeight="700" fill="#101D35">{common.lifecycleNodes.operate}</text>
                       <circle cx="496" cy="160" r="24" fill="#FFFFFF" stroke="#101D35" strokeWidth="1.7" />
                       <path d="M492 165a6 6 0 1 1 8 0c-1 1-1.5 2-1.5 3h-5c0-1-.5-2-1.5-3z M493.5 170h5" stroke="#101D35" strokeWidth="1.6" fill="none" strokeLinecap="round" />
                     </g>
 
                     {/* RELEASE */}
                     <g className="sd-node d1">
-                      <text x="466" y="316" textAnchor="start" fontSize="14" fontWeight="700" fill="#101D35">RELEASE</text>
+                      <text x="466" y="316" textAnchor="start" fontSize="14" fontWeight="700" fill="#101D35">{common.lifecycleNodes.release}</text>
                       <circle cx="432" cy="310" r="24" fill="#FFFFFF" stroke="#101D35" strokeWidth="1.7" />
                       <path d="M432 299c3 3 4 7 4 11l-4 3-4-3c0-4 1-8 4-11z M428 310l-3 3 M436 310l3 3" stroke="#101D35" strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
                     </g>
 
                     {/* MONITOR */}
                     <g className="sd-node d2">
-                      <text x="275" y="366" textAnchor="middle" fontSize="14" fontWeight="700" fill="#101D35">MONITOR</text>
+                      <text x="275" y="366" textAnchor="middle" fontSize="14" fontWeight="700" fill="#101D35">{common.lifecycleNodes.monitor}</text>
                       <circle cx="332" cy="316" r="24" fill="#FFFFFF" stroke="#101D35" strokeWidth="1.6" strokeDasharray="4 3" />
                       <rect x="322" y="308" width="20" height="13" rx="2" stroke="#101D35" strokeWidth="1.6" fill="none" />
                       <path d="M328 325h8 M332 321v4 M325 315l4-3 3 3 5-4" stroke="#101D35" strokeWidth="1.5" fill="none" strokeLinecap="round" />
@@ -583,14 +629,14 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
 
                     {/* TEST */}
                     <g className="sd-node d3">
-                      <text x="172" y="348" textAnchor="middle" fontSize="14" fontWeight="700" fill="#101D35">TEST</text>
+                      <text x="172" y="348" textAnchor="middle" fontSize="14" fontWeight="700" fill="#101D35">{common.lifecycleNodes.test}</text>
                       <circle cx="222" cy="312" r="24" fill="#FFFFFF" stroke="#101D35" strokeWidth="1.7" />
                       <path d="M219 304h6 M220 304v5l-5 8a1.5 1.5 0 0 0 1.3 2.2h11.4a1.5 1.5 0 0 0 1.3-2.2l-5-8v-5" stroke="#101D35" strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
                     </g>
 
                     {/* DEPLOY */}
                     <g className="sd-node d4">
-                      <text x="92" y="362" textAnchor="middle" fontSize="14" fontWeight="700" fill="#101D35">DEPLOY</text>
+                      <text x="92" y="362" textAnchor="middle" fontSize="14" fontWeight="700" fill="#101D35">{common.lifecycleNodes.deploy}</text>
                       <circle cx="96" cy="308" r="24" fill="#FFFFFF" stroke="#101D35" strokeWidth="1.7" />
                       <circle cx="96" cy="302" r="2.5" stroke="#101D35" strokeWidth="1.5" fill="none" />
                       <circle cx="90" cy="313" r="2.5" stroke="#101D35" strokeWidth="1.5" fill="none" />
@@ -605,9 +651,9 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
         </div>
       </section>
         }
-        nextTitle={`What is ${service.title}?`}
-        nextDescription={service.fullDescription}
-        thirdTitle={service.mosaicHeading || `Our ${service.title} Services`}
+        nextTitle={displayWhatIs}
+        nextDescription={displayFullDesc}
+        thirdTitle={displayMosaicHeading}
         thirdGrid={
           <div className="sd-mosaic-grid">
             {mosaicCards.slice(0, 6).map((card) => (
@@ -740,11 +786,8 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
 
       {/* Section 4: Why Choose ROACS */}
       <WhyChooseCurtainShowcase
-        heading={service.whyChooseHeading || `Why Choose ROACS for ${service.title}`}
-        description={
-          service.whyChooseDescription ||
-          `Empowering businesses with practical, secure and scalable ${service.title.toLowerCase()} solutions that turn complex challenges into meaningful business outcomes.`
-        }
+        heading={displayWhyChooseHeading}
+        description={displayWhyChooseDesc}
         slides={whyChooseSlides}
       />
     </div>
