@@ -2,7 +2,8 @@ import { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/common/Container";
 import { Button } from "@/components/common/Button";
-import { ProductsWaveBanner } from "@/components/products/ProductsWaveBanner";
+import { ProductsMncHero } from "@/components/products/ProductsMncHero";
+import { ProductsCtaThree } from "@/components/products/ProductsCtaThree";
 import { ProductsCatalogView } from "@/components/products/ProductsCatalogView";
 import { constructMetadata } from "@/lib/metadata";
 
@@ -15,15 +16,15 @@ export const metadata: Metadata = constructMetadata({
 
 export default function ProductsOverviewPage() {
   return (
-    <div>
-      {/* Moving Wave Editorial Hero Band */}
-      <ProductsWaveBanner />
+    <div style={{ backgroundColor: "#FAF9F6" }}>
+      {/* MNC Enterprise Hero (Three.js + GSAP + Motion) */}
+      <ProductsMncHero />
 
       {/* Color-Block Product Mosaic Grid */}
       <section
         id="product-suite"
         style={{
-          backgroundColor: "#F3F4F6",
+          backgroundColor: "#FAF9F6",
           paddingTop: "clamp(3.75rem, 6vw, 5rem)",
           paddingBottom: "clamp(4.25rem, 7vw, 5.75rem)",
         }}
@@ -58,17 +59,7 @@ export default function ProductsOverviewPage() {
           <ProductsCatalogView />
 
           {/* Consultation CTA */}
-          <div
-            className="material-cta-card"
-            style={{
-              marginTop: "4.5rem",
-              backgroundColor: "var(--color-primary-navy)",
-              color: "#FFFFFF",
-              borderRadius: "var(--radius-lg)",
-              padding: "clamp(2rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 2.5rem)",
-              textAlign: "center",
-            }}
-          >
+          <ProductsCtaThree>
             <h2
               style={{
                 fontSize: "clamp(1.5rem, 3.8vw, 2rem)",
@@ -83,7 +74,7 @@ export default function ProductsOverviewPage() {
             <p
               style={{
                 fontSize: "clamp(0.925rem, 2vw, 1.05rem)",
-                color: "var(--color-muted-blue)",
+                color: "#E2E8F0",
                 maxWidth: "680px",
                 margin: "0 auto 2rem auto",
                 lineHeight: 1.6,
@@ -101,7 +92,7 @@ export default function ProductsOverviewPage() {
                 Request Enterprise Consultation
               </Button>
             </div>
-          </div>
+          </ProductsCtaThree>
         </Container>
       </section>
     </div>
