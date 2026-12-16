@@ -3,8 +3,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, Check, Link2, Mail } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpLeft, ArrowUpRight, Check, Link2, Mail } from "lucide-react";
 import type { InsightItem } from "@/data/insights";
+import { useLanguage } from "@/lib/i18n";
+import { INSIGHTS_PAGE_TRANSLATIONS } from "@/lib/translations/insightsPage";
 import "./RecentPostsSidebar.css";
 
 interface RecentPostsSidebarProps {
@@ -41,6 +43,8 @@ export function RecentPostsSidebar({
   const [copied, setCopied] = useState(false);
   const [shareUrl, setShareUrl] = useState("");
   const [title, setTitle] = useState(shareTitle ?? "");
+  const { locale, isRTL } = useLanguage();
+  const t = INSIGHTS_PAGE_TRANSLATIONS[locale];
 
   const postsToShow = recentPosts.filter((p) => p.slug !== currentSlug).slice(0, 4);
 
@@ -132,7 +136,12 @@ export function RecentPostsSidebar({
   }, [shareUrl]);
 
   const minLeft = totalMin ? Math.max(0, Math.ceil(totalMin * (1 - percent / 100))) : 0;
-  const status = percent >= 99 ? "Finished" : totalMin ? `${minLeft} min left` : "Reading";
+  const status =
+    percent >= 99
+      ? t.sidebar.finished
+      : totalMin
+      ? `${minLeft} ${t.sidebar.minLeftSuffix}`
+      : t.sidebar.reading;
   const enc = encodeURIComponent;
 
   return (
@@ -147,13 +156,17 @@ export function RecentPostsSidebar({
           <span className="rs-ring-pct">{percent}%</span>
           <div>
             <p className="rs-progress-status">{status}</p>
-            {totalMin > 0 && <p className="rs-progress-sub">{totalMin} min read</p>}
+            {totalMin > 0 && (
+              <p className="rs-progress-sub">
+                {totalMin} {t.sidebar.minReadSuffix}
+              </p>
+            )}
           </div>
         </div>
 
         {headings.length > 1 && (
-          <nav className="rs-toc" aria-label="On this page">
-            <p className="rs-label">On this page</p>
+          <nav className="rs-toc" aria-label={t.sidebar.onThisPage}>
+            <p className="rs-label">{t.sidebar.onThisPage}</p>
             <ol>
               {headings.map((h) => (
                 <li key={h.id} className={h.level === 3 ? "is-sub" : undefined}>
@@ -169,11 +182,11 @@ export function RecentPostsSidebar({
 
       {/* 2. SHARE */}
       <section className="rs-block">
-        <p className="rs-label">Share this article</p>
+        <p className="rs-label">{t.sidebar.shareArticle}</p>
         <div className="rs-share">
           <button type="button" onClick={copyLink} className={copied ? "is-done" : undefined}>
             {copied ? <Check size={16} aria-hidden /> : <Link2 size={16} aria-hidden />}
-            <span>{copied ? "Copied" : "Copy link"}</span>
+            <span>{copied ? t.sidebar.copied : t.sidebar.copyLink}</span>
           </button>
           <a
             href={`https://www.linkedin.com/sharing/share-offsite/?url=${enc(shareUrl)}`}
@@ -211,29 +224,33 @@ export function RecentPostsSidebar({
       {postsToShow.length > 0 && (
         <section className="rs-block">
           <div className="rs-head">
-            <p className="rs-label">Recent insights</p>
+            <p className="rs-label">{t.sidebar.recentInsights}</p>
             <Link href="/insights" className="rs-all">
-              View all <ArrowRight size={14} aria-hidden />
+              {t.sidebar.viewAll}{" "}
+              {isRTL ? <ArrowLeft size={14} aria-hidden /> : <ArrowRight size={14} aria-hidden />}
             </Link>
           </div>
           <ol className="rs-posts">
-            {postsToShow.map((post, i) => (
-              <li key={post.id || post.slug}>
-                <Link href={`/insights/${post.slug}`} className="rs-post">
-                  <span className="rs-post-n" aria-hidden>
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="rs-post-body">
-                    <span className="rs-post-cat">{post.category}</span>
-                    <span className="rs-post-title">{post.title}</span>
-                    <span className="rs-post-date">{post.publishedDate}</span>
-                  </span>
-                  <span className="rs-thumb">
-                    <Image src={post.image || "/images/blog/blog-1.jpg"} alt="" fill sizes="64px" />
-                  </span>
-                </Link>
-              </li>
-            ))}
+            {postsToShow.map((post, i) => {
+              const loc = t.items[post.slug];
+              return (
+                <li key={post.id || post.slug}>
+                  <Link href={`/insights/${post.slug}`} className="rs-post">
+                    <span className="rs-post-n" aria-hidden>
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="rs-post-body">
+                      <span className="rs-post-cat">{loc?.category ?? post.category}</span>
+                      <span className="rs-post-title">{loc?.title ?? post.title}</span>
+                      <span className="rs-post-date">{loc?.publishedDate ?? post.publishedDate}</span>
+                    </span>
+                    <span className="rs-thumb">
+                      <Image src={post.image || "/images/blog/blog-1.jpg"} alt="" fill sizes="64px" />
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
           </ol>
         </section>
       )}
@@ -241,17 +258,25 @@ export function RecentPostsSidebar({
       {/* 4. TOPICS (match the #topic- links on the insights page) */}
       {categories.length > 0 && (
         <section className="rs-block">
-          <p className="rs-label">Explore topics</p>
+          <p className="rs-label">{t.sidebar.exploreTopics}</p>
           <ul className="rs-topics">
-            {categories.map((cat) => (
-              <li key={cat.name}>
-                <Link href={`/insights#topic-${slugify(cat.name)}`}>
-                  <span>{cat.name}</span>
-                  <span className="rs-topic-n">{cat.count}</span>
-                  <ArrowUpRight size={15} className="rs-topic-arrow" aria-hidden />
-                </Link>
-              </li>
-            ))}
+            {categories.map((cat) => {
+              const matchedSlug = recentPosts.find((p) => p.category === cat.name)?.slug;
+              const localizedCat = (matchedSlug && t.items[matchedSlug]?.category) || cat.name;
+              return (
+                <li key={cat.name}>
+                  <Link href={`/insights#topic-${slugify(cat.name)}`}>
+                    <span>{localizedCat}</span>
+                    <span className="rs-topic-n">{cat.count}</span>
+                    {isRTL ? (
+                      <ArrowUpLeft size={15} className="rs-topic-arrow" aria-hidden />
+                    ) : (
+                      <ArrowUpRight size={15} className="rs-topic-arrow" aria-hidden />
+                    )}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </section>
       )}

@@ -161,7 +161,7 @@ export function CaseStudiesSection() {
 
           <div style={{ display: "flex", justifyContent: "flex-end" }}>
             <Link
-              href="/projects"
+              href="/case-studies"
               className="cs-all-link"
               style={{
                 display: "inline-flex",
@@ -188,7 +188,7 @@ export function CaseStudiesSection() {
           }}
         >
           <Link
-            href={`/projects/${featuredSlug}`}
+            href={`/case-studies/${featuredSlug}`}
             className="cs-card-link"
             style={{ textDecoration: "none", color: "inherit", display: "block" }}
           >
@@ -327,7 +327,7 @@ export function CaseStudiesSection() {
               }}
             >
               <Link
-                href={`/projects/${project.slug}`}
+                href={`/case-studies/${project.slug}`}
                 className="cs-card-link"
                 style={{ textDecoration: "none", color: "inherit", display: "block" }}
               >

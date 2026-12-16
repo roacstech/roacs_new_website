@@ -1,17 +1,22 @@
 "use client";
 
-import { Fragment, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Outfit, Instrument_Sans } from "next/font/google";
+import { ArrowLeft, ArrowRight, ArrowUpLeft, ArrowUpRight, Check } from "lucide-react";
 import type { InsightItem } from "@/data/insights";
 import { ReadingProgress } from "./ReadingProgress";
 import { RecentPostsSidebar } from "./RecentPostsSidebar";
 import { getArticleDetails } from "./articleContent";
+import { useLanguage } from "@/lib/i18n";
+import { INSIGHTS_PAGE_TRANSLATIONS } from "@/lib/translations/insightsPage";
+import { INSIGHT_ARTICLES_BODY } from "@/lib/translations/insightArticlesBody";
 import "./ArticleDetailView.css";
 
-const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display", display: "swap" });
+const display = Outfit({ subsets: ["latin"], weight: ["500", "600", "700", "800"], variable: "--font-display", display: "swap" });
 const body = Instrument_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
 interface ArticleDetailViewProps {
@@ -30,8 +35,14 @@ const initials = (name?: string) =>
     .join("");
 
 export function ArticleDetailView({ item, recentPosts, categories }: ArticleDetailViewProps) {
-  const details = getArticleDetails(item.slug);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const rawDetails = getArticleDetails(item.slug);
   const [quoteCopied, setQuoteCopied] = useState(false);
+  const { locale, isRTL } = useLanguage();
+  const t = INSIGHTS_PAGE_TRANSLATIONS[locale];
+  const localizedItem = { ...item, ...(t.items[item.slug] ?? {}) };
+  const bodyOverride = locale === "en" ? undefined : INSIGHT_ARTICLES_BODY[item.slug]?.[locale];
+  const details = bodyOverride ? { ...rawDetails, ...bodyOverride } : rawDetails;
 
   /* Next article: the one after this in the list, wrapping round; never this article */
   const nextPost = (() => {
@@ -58,8 +69,80 @@ export function ArticleDetailView({ item, recentPosts, categories }: ArticleDeta
     }
   };
 
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+    const root = rootRef.current;
+    if (!root) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
+      tl.from(".ad-kicker", { y: 12, opacity: 0, duration: 0.45 })
+        .fromTo(
+          ".ad-title .ad-word",
+          { yPercent: 115, skewY: 3 },
+          { yPercent: 0, skewY: 0, duration: 0.85, stagger: 0.045 },
+          "-=0.25"
+        )
+        .from(".ad-dek", { y: 16, opacity: 0, duration: 0.6, ease: "power3.out" }, "-=0.55")
+        .from(".ad-meta", { y: 14, opacity: 0, duration: 0.55, ease: "power3.out" }, "-=0.45");
+
+      const heroMedia = root.querySelector<HTMLElement>(".ad-hero-media");
+      const heroImg = root.querySelector<HTMLImageElement>(".ad-hero-media img");
+      if (heroMedia) {
+        gsap.fromTo(
+          heroMedia,
+          { clipPath: "polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)" },
+          {
+            clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
+            duration: 1.0,
+            ease: "expo.inOut",
+          }
+        );
+      }
+      if (heroMedia && heroImg) {
+        gsap.fromTo(
+          heroImg,
+          { yPercent: -6, scale: 1.12 },
+          {
+            yPercent: 6,
+            scale: 1.04,
+            ease: "none",
+            scrollTrigger: {
+              trigger: heroMedia,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.7,
+            },
+          }
+        );
+      }
+
+      gsap.from(".ad-summary li", {
+        y: 16,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.07,
+        ease: "power3.out",
+        scrollTrigger: { trigger: ".ad-summary", start: "top 85%", once: true },
+      });
+
+      gsap.utils.toArray<HTMLElement>(".ad-article h2").forEach((h2) => {
+        gsap.from(h2, {
+          y: 20,
+          opacity: 0,
+          duration: 0.65,
+          ease: "power3.out",
+          scrollTrigger: { trigger: h2, start: "top 88%", once: true },
+        });
+      });
+    }, root);
+
+    return () => ctx.revert();
+  }, [item.slug, locale]);
+
   return (
-    <div className={`ad ${display.variable} ${body.variable}`}>
+    <div ref={rootRef} className={`ad ${display.variable} ${body.variable}`}>
       <ReadingProgress />
 
       {/* ---------- HEADER ---------- */}
@@ -67,18 +150,34 @@ export function ArticleDetailView({ item, recentPosts, categories }: ArticleDeta
         <div className="ad-wrap">
           <nav className="ad-crumb" aria-label="Breadcrumb">
             <Link href="/insights" className="ad-back">
-              <ArrowLeft size={15} aria-hidden />
-              Insights
+              {isRTL ? <ArrowRight size={15} aria-hidden /> : <ArrowLeft size={15} aria-hidden />}
+              {t.detail.backToInsights}
             </Link>
             <span aria-hidden>/</span>
-            <Link href={`/insights#topic-${slugify(item.category)}`}>{item.category}</Link>
+            <Link href={`/insights#topic-${slugify(item.category)}`}>{localizedItem.category}</Link>
           </nav>
 
           <div className="ad-head-grid">
             <div>
-              <p className="ad-kicker">{item.category}</p>
-              <h1 className="ad-title">{item.title}</h1>
-              <p className="ad-dek">{item.excerpt}</p>
+              <p className="ad-kicker">{localizedItem.category}</p>
+              <h1 className="ad-title">
+                {localizedItem.title.split(" ").map((word, idx) => (
+                  <span
+                    key={idx}
+                    style={{
+                      display: "inline-block",
+                      overflow: "hidden",
+                      verticalAlign: "bottom",
+                      marginInlineEnd: "0.26em",
+                    }}
+                  >
+                    <span className="ad-word" style={{ display: "inline-block" }}>
+                      {word}
+                    </span>
+                  </span>
+                ))}
+              </h1>
+              <p className="ad-dek">{localizedItem.excerpt}</p>
             </div>
 
             <div className="ad-meta">
@@ -93,13 +192,13 @@ export function ArticleDetailView({ item, recentPosts, categories }: ArticleDeta
               </div>
               <dl className="ad-meta-facts">
                 <div>
-                  <dt>Published</dt>
-                  <dd>{item.publishedDate}</dd>
+                  <dt>{t.detail.publishedLabel}</dt>
+                  <dd>{localizedItem.publishedDate}</dd>
                 </div>
-                {item.readTime && (
+                {localizedItem.readTime && (
                   <div>
-                    <dt>Reading time</dt>
-                    <dd>{item.readTime}</dd>
+                    <dt>{t.detail.readingTimeLabel}</dt>
+                    <dd>{localizedItem.readTime}</dd>
                   </div>
                 )}
               </dl>
@@ -132,7 +231,7 @@ export function ArticleDetailView({ item, recentPosts, categories }: ArticleDeta
               {/* Executive summary */}
               <aside className="ad-summary" aria-labelledby="ad-summary-title">
                 <p id="ad-summary-title" className="ad-summary-title">
-                  Executive summary
+                  {t.detail.executiveSummary}
                 </p>
                 <ol>
                   {details.bullets.map((b, i) => (
@@ -173,7 +272,7 @@ export function ArticleDetailView({ item, recentPosts, categories }: ArticleDeta
                       <p className="ad-quote-text">{details.takeawayText}</p>
                       <button type="button" className="ad-quote-copy" onClick={copyQuote}>
                         {quoteCopied ? <Check size={15} aria-hidden /> : null}
-                        {quoteCopied ? "Quote copied" : "Copy this quote"}
+                        {quoteCopied ? t.detail.quoteCopied : t.detail.copyQuote}
                       </button>
                     </blockquote>
                   )}
@@ -184,7 +283,7 @@ export function ArticleDetailView({ item, recentPosts, categories }: ArticleDeta
             {/* Tags */}
             {item.tags && item.tags.length > 0 && (
               <div className="ad-tags">
-                <span className="ad-tags-label">Topics</span>
+                <span className="ad-tags-label">{t.detail.topicsLabel}</span>
                 <ul>
                   {item.tags.map((tag) => (
                     <li key={tag}>{tag}</li>
@@ -199,36 +298,37 @@ export function ArticleDetailView({ item, recentPosts, categories }: ArticleDeta
                 {initials(item.author)}
               </span>
               <div>
-                <p className="ad-author-kicker">Written by</p>
+                <p className="ad-author-kicker">{t.detail.writtenBy}</p>
                 <p className="ad-author-name">{item.author}</p>
                 {item.authorRole && <p className="ad-author-role">{item.authorRole}</p>}
-                <p className="ad-author-bio">
-                  Specializing in custom software architecture, distributed systems, enterprise full-stack engineering,
-                  and cloud platforms.
-                </p>
+                <p className="ad-author-bio">{t.detail.authorBio}</p>
               </div>
             </div>
 
             {/* Up next */}
-            {nextPost && (
-              <article className="ad-next">
-                <div className="ad-next-media">
-                  <Image src={nextPost.image || "/images/blog/blog-1.jpg"} alt="" fill sizes="(max-width: 700px) 100vw, 280px" className="ad-img" />
-                </div>
-                <div className="ad-next-body">
-                  <p className="ad-next-label">Up next</p>
-                  <p className="ad-next-cat">{nextPost.category}</p>
-                  <h2 className="ad-next-title">
-                    <Link href={`/insights/${nextPost.slug}`} className="ad-stretch">
-                      {nextPost.title}
-                    </Link>
-                  </h2>
-                  <span className="ad-next-link">
-                    Read next <ArrowRight size={16} aria-hidden />
-                  </span>
-                </div>
-              </article>
-            )}
+            {nextPost && (() => {
+              const locNext = t.items[nextPost.slug];
+              return (
+                <article className="ad-next">
+                  <div className="ad-next-media">
+                    <Image src={nextPost.image || "/images/blog/blog-1.jpg"} alt="" fill sizes="(max-width: 700px) 100vw, 280px" className="ad-img" />
+                  </div>
+                  <div className="ad-next-body">
+                    <p className="ad-next-label">{t.detail.upNext}</p>
+                    <p className="ad-next-cat">{locNext?.category ?? nextPost.category}</p>
+                    <h2 className="ad-next-title">
+                      <Link href={`/insights/${nextPost.slug}`} className="ad-stretch">
+                        {locNext?.title ?? nextPost.title}
+                      </Link>
+                    </h2>
+                    <span className="ad-next-link">
+                      {t.detail.readNext}{" "}
+                      {isRTL ? <ArrowLeft size={16} aria-hidden /> : <ArrowRight size={16} aria-hidden />}
+                    </span>
+                  </div>
+                </article>
+              );
+            })()}
 
             {/* Architectural review CTA */}
             <section className="ad-cta" aria-labelledby="ad-cta-title">
@@ -236,21 +336,20 @@ export function ArticleDetailView({ item, recentPosts, categories }: ArticleDeta
               <div className="ad-cta-inner">
                 <p className="ad-kicker is-dark">
                   <span aria-hidden />
-                  Architectural review
+                  {t.detail.ctaKicker}
                 </p>
                 <h2 id="ad-cta-title" className="ad-cta-title">
-                  Need an architectural review for your software?
+                  {t.detail.ctaTitle}
                 </h2>
-                <p className="ad-cta-text">
-                  Improve your system&apos;s scalability, performance, and maintainability with a review from our senior
-                  architects.
-                </p>
+                <p className="ad-cta-text">{t.detail.ctaText}</p>
                 <div className="ad-cta-actions">
                   <Link href="/contact" className="ad-btn ad-btn-primary">
-                    Consult our architects <ArrowRight size={18} aria-hidden />
+                    {t.detail.ctaPrimary}{" "}
+                    {isRTL ? <ArrowLeft size={18} aria-hidden /> : <ArrowRight size={18} aria-hidden />}
                   </Link>
                   <Link href="/services" className="ad-btn ad-btn-ghost">
-                    Explore services <ArrowUpRight size={18} aria-hidden />
+                    {t.detail.ctaSecondary}{" "}
+                    {isRTL ? <ArrowUpLeft size={18} aria-hidden /> : <ArrowUpRight size={18} aria-hidden />}
                   </Link>
                 </div>
               </div>

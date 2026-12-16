@@ -5,8 +5,10 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion } from "framer-motion";
-import { ArrowUpRight, FileText } from "lucide-react";
+import { ArrowUpLeft, ArrowUpRight, FileText } from "lucide-react";
 import { whitepapersData } from "@/data/whitepapers";
+import { useLanguage } from "@/lib/i18n";
+import { WHITEPAPERS_PAGE_TRANSLATIONS } from "@/lib/translations/whitepapersPage";
 import "./WhitepapersLibrary.css";
 
 const ALL_CATEGORY = "All";
@@ -15,6 +17,18 @@ export function WhitepapersLibrary() {
   const pageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [category, setCategory] = useState(ALL_CATEGORY);
+  const { locale, isRTL } = useLanguage();
+  const t = WHITEPAPERS_PAGE_TRANSLATIONS[locale];
+
+  const localizedPapers = useMemo(
+    () =>
+      whitepapersData.map((w) => ({
+        ...w,
+        ...(t.items[w.slug] ?? {}),
+        rawCategory: w.category,
+      })),
+    [t]
+  );
 
   const categories = useMemo(
     () => [ALL_CATEGORY, ...Array.from(new Set(whitepapersData.map((w) => w.category)))],
@@ -24,9 +38,9 @@ export function WhitepapersLibrary() {
   const filtered = useMemo(
     () =>
       category === ALL_CATEGORY
-        ? whitepapersData
-        : whitepapersData.filter((w) => w.category === category),
-    [category]
+        ? localizedPapers
+        : localizedPapers.filter((w) => w.rawCategory === category),
+    [category, localizedPapers]
   );
 
   // Interactive 3D Rotating Wireframe Blueprint Cube / Octahedron (60fps Canvas 3D projection)
@@ -199,36 +213,36 @@ export function WhitepapersLibrary() {
       <div className="wpl-wrap">
         <header className="wpl-hero">
           <div>
-            <p className="wpl-eyebrow wpl-hero-fade">Whitepapers</p>
+            <p className="wpl-eyebrow wpl-hero-fade">{t.library.eyebrow}</p>
             <h1 className="wpl-title">
-              {"Technical blueprints".split(" ").map((word, idx) => (
+              {t.library.headingLine1.split(" ").map((word, idx) => (
                 <span key={idx} className="wpl-word-mask">
                   <span className="wpl-word">{word}</span>
                 </span>
               ))}
               <br />
-              {"built for scale.".split(" ").map((word, idx) => (
+              {t.library.headingLine2.split(" ").map((word, idx) => (
                 <span key={idx} className="wpl-word-mask">
                   <span className="wpl-word">{word}</span>
                 </span>
               ))}
             </h1>
             <p className="wpl-sub wpl-hero-fade">
-              In-depth architecture guides, security standards, and modernization playbooks authored for CTOs, architects, and enterprise delivery teams.
+              {t.library.subtitle}
             </p>
 
             <div className="wpl-hero-stats wpl-hero-fade">
               <div>
                 <p className="wpl-stat-val">0{whitepapersData.length}</p>
-                <p className="wpl-stat-label">Monographs</p>
+                <p className="wpl-stat-label">{t.library.monographsLabel}</p>
               </div>
               <div>
                 <p className="wpl-stat-val">106</p>
-                <p className="wpl-stat-label">Total Pages</p>
+                <p className="wpl-stat-label">{t.library.totalPagesLabel}</p>
               </div>
               <div>
-                <p className="wpl-stat-val">Free</p>
-                <p className="wpl-stat-label">Read &amp; Save PDF</p>
+                <p className="wpl-stat-val">{t.library.freeValue}</p>
+                <p className="wpl-stat-label">{t.library.readSaveLabel}</p>
               </div>
             </div>
           </div>
@@ -258,7 +272,11 @@ export function WhitepapersLibrary() {
                       transition={{ type: "spring", stiffness: 460, damping: 36 }}
                     />
                   )}
-                  <span className="wpl-tab-text">{cat}</span>
+                  <span className="wpl-tab-text">
+                    {cat === ALL_CATEGORY
+                      ? t.library.allCategory
+                      : localizedPapers.find((w) => w.rawCategory === cat)?.category ?? cat}
+                  </span>
                 </button>
               );
             })}
@@ -266,7 +284,7 @@ export function WhitepapersLibrary() {
 
           <p className="wpl-count">
             {String(filtered.length).padStart(2, "0")}{" "}
-            {filtered.length === 1 ? "Report" : "Reports"}
+            {filtered.length === 1 ? t.library.reportSingular : t.library.reportPlural}
           </p>
         </div>
 
@@ -280,7 +298,7 @@ export function WhitepapersLibrary() {
               <div className={`wpl-cover is-${wp.theme}`}>
                 <div className="wpl-cover-pattern" aria-hidden="true" />
                 <div className="wpl-cover-top">
-                  <span>Roacs Research</span>
+                  <span>{t.library.researchLabel}</span>
                   <span>{wp.edition}</span>
                 </div>
                 <div>
@@ -301,12 +319,12 @@ export function WhitepapersLibrary() {
 
                 <div className="wpl-foot">
                   <span className="wpl-cta">
-                    <span>Read Whitepaper</span>
-                    <ArrowUpRight size={15} aria-hidden="true" />
+                    <span>{t.library.readWhitepaper}</span>
+                    {isRTL ? <ArrowUpLeft size={15} aria-hidden="true" /> : <ArrowUpRight size={15} aria-hidden="true" />}
                   </span>
                   <span className="wpl-pdf-tag">
                     <FileText size={13} aria-hidden="true" />
-                    <span>PDF Ready</span>
+                    <span>{t.library.pdfReady}</span>
                   </span>
                 </div>
               </div>

@@ -4,7 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpLeft, ArrowUpRight } from "lucide-react";
+import { useLanguage } from "@/lib/i18n";
+import { CASE_STUDIES_TRANSLATIONS } from "@/lib/translations/caseStudiesPage";
 import "./CaseStudiesExperience.css";
 
 interface CaseStudyEntry {
@@ -111,7 +113,18 @@ export function CaseStudiesExperience() {
   const pageRef = useRef<HTMLDivElement>(null);
   const [activeIdx, setActiveIdx] = useState(0);
 
-  const featuredPanels = CASE_STUDIES.slice(0, 5);
+  const { locale, isRTL } = useLanguage();
+  const t = CASE_STUDIES_TRANSLATIONS[locale];
+  const localizedStudies = CASE_STUDIES.map((s) => ({
+    ...s,
+    ...(t.studies[s.slug] ?? {}),
+  }));
+  const featuredPanels = localizedStudies.slice(0, 5);
+  const heroWords = [
+    ...t.experience.headingLine1.split(" ").map((text) => ({ text, accent: false })),
+    ...t.experience.headingLine2.split(" ").map((text) => ({ text, accent: false })),
+    { text: t.experience.headingAccent, accent: true },
+  ];
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -183,12 +196,12 @@ export function CaseStudiesExperience() {
         <div className="cse-wrap">
           <p className="cse-eyebrow">
             <span className="cse-eyebrow-line" aria-hidden="true" />
-            <span>Case Studies</span>
+            <span>{t.experience.eyebrow}</span>
           </p>
 
           <div className="cse-hero-row">
             <h1 className="cse-hero-title">
-              {HERO_WORDS.map((word, idx) => (
+              {heroWords.map((word, idx) => (
                 <span key={idx} className="cse-word-mask">
                   <span className={`cse-word${word.accent ? " is-accent" : ""}`}>
                     {word.text}
@@ -198,7 +211,7 @@ export function CaseStudiesExperience() {
             </h1>
 
             <p className="cse-hero-lead">
-              Explore anonymized production systems by domain, architecture, and business outcome — hover any panel to expand.
+              {t.experience.subtitle}
             </p>
           </div>
         </div>
@@ -211,7 +224,7 @@ export function CaseStudiesExperience() {
             {featuredPanels.map((study, idx) => (
               <Link
                 key={study.slug}
-                href={`/projects/${study.slug}`}
+                href={`/case-studies/${study.slug}`}
                 className={`cse-panel${activeIdx === idx ? " is-active" : ""}`}
                 onMouseEnter={() => setActiveIdx(idx)}
                 onFocus={() => setActiveIdx(idx)}
@@ -231,8 +244,8 @@ export function CaseStudiesExperience() {
                   <h2 className="cse-panel-title">{study.title}</h2>
                   <p className="cse-panel-desc">{study.description}</p>
                   <span className="cse-panel-cta">
-                    <span>Read Case Study</span>
-                    <ArrowUpRight size={15} aria-hidden="true" />
+                    <span>{t.experience.exploreLabel}</span>
+                    {isRTL ? <ArrowUpLeft size={15} aria-hidden="true" /> : <ArrowUpRight size={15} aria-hidden="true" />}
                   </span>
                 </div>
               </Link>
@@ -246,17 +259,17 @@ export function CaseStudiesExperience() {
         <div className="cse-wrap">
           <div className="cse-dossier-head">
             <h2 id="cse-dossier-title" className="cse-dossier-title">
-              All Case Studies
+              {t.experience.eyebrow}
             </h2>
             <p className="cse-dossier-count">
-              {String(CASE_STUDIES.length).padStart(2, "0")} Deliveries
+              {String(localizedStudies.length).padStart(2, "0")}
             </p>
             <span className="cse-rule" aria-hidden="true" />
           </div>
 
           <div>
-            {CASE_STUDIES.map((study) => (
-              <Link key={study.slug} href={`/projects/${study.slug}`} className="cse-row">
+            {localizedStudies.map((study) => (
+              <Link key={study.slug} href={`/case-studies/${study.slug}`} className="cse-row">
                 <span className="cse-row-num">{study.num}</span>
 
                 <div>
@@ -269,7 +282,7 @@ export function CaseStudiesExperience() {
                 <p className="cse-row-outcome">{study.outcome}</p>
 
                 <span className="cse-row-arrow" aria-hidden="true">
-                  <ArrowUpRight size={17} />
+                  {isRTL ? <ArrowUpLeft size={17} /> : <ArrowUpRight size={17} />}
                 </span>
 
                 <span className="cse-rule" aria-hidden="true" />

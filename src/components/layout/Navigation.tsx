@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
@@ -129,16 +129,16 @@ const RESOURCE_COLUMNS = [
       {
         label: "Smart Modular Housing Platform",
         desc: "Modular commerce, specs & interactive configurator.",
-        href: "/projects/cazanoo-prefab-smart-housing",
+        href: "/case-studies/cazanoo-prefab-smart-housing",
       },
       {
         label: "Clinical Posture Analytics",
         desc: "Alignment charts & encrypted clinician reporting.",
-        href: "/projects/clinical-posture-analytics-healthtech",
+        href: "/case-studies/clinical-posture-analytics-healthtech",
       },
     ],
     ctaLabel: "View All Case Studies",
-    ctaHref: "/projects",
+    ctaHref: "/case-studies",
   },
   {
     title: "INSIGHTS",
@@ -380,7 +380,7 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
           onClick={() => setOpenMenu((prev) => (prev === "resources" ? null : "resources"))}
           onFocus={() => handleEnter("resources")}
           className={`nav-link ${
-            pathname?.startsWith("/insights") || pathname?.startsWith("/blog") || pathname?.startsWith("/projects")
+            pathname?.startsWith("/insights") || pathname?.startsWith("/blog") || pathname?.startsWith("/case-studies")
               ? "active"
               : ""
           } ${openMenu === "resources" ? "open" : ""}`}

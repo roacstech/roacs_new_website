@@ -1,7 +1,7 @@
-﻿import { Metadata } from "next";
+import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans, Inter } from "next/font/google";
 import { Container } from "@/components/common/Container";
 import { Button } from "@/components/common/Button";
 import { Counter } from "@/components/common/Counter";
@@ -10,14 +10,14 @@ import { CoreValuesShowcase } from "@/components/about/CoreValuesShowcase";
 import { LogoCloudSection } from "@/components/home/LogoCloudSection";
 import { DeliveryPipeline } from "@/components/about/DeliveryPipeline";
 import { LensWord } from "@/components/about/LensWord";
-import { AboutHeroText, AboutHeroDiagram } from "@/components/about/AboutHeroText";
+import { AboutImageScaleHero } from "@/components/about/AboutImageScaleHero";
 import { ScrollFillStatement } from "@/components/about/ScrollFillStatement";
 import { ArrowRight, ArrowUpRight, Plus } from "lucide-react";
 import "./about.css";
 import { AboutCta } from "@/components/about/AboutCta";
 
-const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display", display: "swap" });
-const body = Instrument_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+const display = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-display", display: "swap" });
+const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
 export const metadata: Metadata = constructMetadata({
   title: "About Us | Roacs Corporation",
@@ -69,72 +69,10 @@ const story = [
   },
 ];
 
-/* Reference architecture: nodes and animated request paths */
-const nodes = [
-  { x: 40, y: 30, w: 120, t: "Web app" },
-  { x: 200, y: 30, w: 120, t: "Mobile app" },
-  { x: 360, y: 30, w: 120, t: "Partner API" },
-  { x: 40, y: 140, w: 440, t: "API gateway", solid: true },
-  { x: 40, y: 250, w: 120, t: "Auth" },
-  { x: 200, y: 250, w: 120, t: "Orders" },
-  { x: 360, y: 250, w: 120, t: "Analytics" },
-  { x: 40, y: 360, w: 200, t: "Database" },
-  { x: 260, y: 360, w: 220, t: "Event queue" },
-];
-
-const flows = [
-  "M100 74V140", "M260 74V140", "M420 74V140",
-  "M100 184V250", "M260 184V250", "M420 184V250",
-  "M100 294V360", "M290 294V360", "M420 294V360",
-];
-
-function Architecture() {
-  return (
-    <svg viewBox="0 0 520 440" role="img" aria-label="Reference architecture: clients, API gateway, services, and data layer inside cloud infrastructure">
-      <rect x="20" y="100" width="480" height="324" rx="10" fill="none" stroke="#1E3A8A" strokeWidth="1.2" strokeDasharray="5 5" />
-      <text x="36" y="120" fontSize="11" fontWeight="600" style={{ fill: "#1E3A8A" }}>Cloud infrastructure</text>
-
-      {flows.map((d) => (
-        <path key={d} d={d} stroke="#1E3A8A" strokeWidth="1.4" strokeDasharray="4 3" className="ab-flow" fill="none" />
-      ))}
-
-      {nodes.map((n) => (
-        <g key={n.t}>
-          <rect x={n.x} y={n.y} width={n.w} height="44" rx="6" fill={n.solid ? "#0B1020" : "#fff"} stroke="#0B1020" strokeWidth="1.2" />
-          <text x={n.x + n.w / 2} y={n.y + 27} textAnchor="middle" fontSize="14" fontWeight="600" style={n.solid ? { fill: "#fff" } : undefined}>
-            {n.t}
-          </text>
-        </g>
-      ))}
-
-      {flows.map((d, i) => (
-        <circle key={`p-${d}`} className="ab-packet" r="4.5" fill="#A81010">
-          <animateMotion path={d} dur="2.1s" begin={`${-(i % 3) * 0.7}s`} repeatCount="indefinite" />
-        </circle>
-      ))}
-    </svg>
-  );
-}
-
 export default function AboutPage() {
   return (
     <div className={`ab ${display.variable} ${body.variable}`}>
-      {/* HERO */}
-      <section className="ab-hero">
-        <Container wide>
-          <div className="ab-hero-grid ab-pad">
-            <AboutHeroText />
-
-            <AboutHeroDiagram>
-              <figcaption className="ab-diagram-bar">
-                <span>Reference architecture</span>
-                <span className="ab-live"><i /> Requests flowing</span>
-              </figcaption>
-              <Architecture />
-            </AboutHeroDiagram>
-          </div>
-        </Container>
-      </section>
+      <AboutImageScaleHero />
 
       <LogoCloudSection />
 

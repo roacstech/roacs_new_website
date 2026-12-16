@@ -185,7 +185,7 @@ export function AboutPreview() {
                   Discover More About Us
                 </Button>
                 <Button
-                  href="/projects"
+                  href="/case-studies"
                   variant="outline-navy"
                 >
                   View More

@@ -113,7 +113,7 @@ export function EngineeringSplitSection() {
               {t.copy}
             </p>
             <Link
-              href="/projects"
+              href="/case-studies"
               className="eng-split-cta"
               style={{
                 display: "inline-flex",

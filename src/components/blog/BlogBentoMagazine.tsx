@@ -6,11 +6,20 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight } from "lucide-react";
 import { blogPostsData } from "@/data/blogs";
+import { useLanguage } from "@/lib/i18n";
+import { BLOGS_PAGE_TRANSLATIONS } from "@/lib/translations/blogsPage";
 import "./BlogBentoMagazine.css";
 
 export function BlogBentoMagazine() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [featured, ...rest] = blogPostsData;
+  const { locale, isRTL } = useLanguage();
+  const t = BLOGS_PAGE_TRANSLATIONS[locale].magazine;
+  const postMeta = BLOGS_PAGE_TRANSLATIONS[locale].posts;
+  const localizedPosts = blogPostsData.map((p) => ({
+    ...p,
+    ...(postMeta[p.slug] ?? {}),
+  }));
+  const [featured, ...rest] = localizedPosts;
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -200,14 +209,14 @@ export function BlogBentoMagazine() {
       <div className="bbm-wrap">
         <header className="bbm-head">
           <div>
-            <p className="bbm-eyebrow">Journal</p>
+            <p className="bbm-eyebrow">{t.eyebrow}</p>
             <div className="bbm-title-clip">
               <h2 id="bbm-heading" className="bbm-heading">
-                Latest from engineering.
+                {t.heading}
               </h2>
             </div>
           </div>
-          <p className="bbm-count">{blogPostsData.length} articles</p>
+          <p className="bbm-count">{localizedPosts.length} {t.articlesLabel}</p>
           <span className="bbm-head-rule" aria-hidden="true" />
         </header>
 
@@ -230,8 +239,12 @@ export function BlogBentoMagazine() {
               <p className="bbm-feat-excerpt">{featured.excerpt}</p>
 
               <span className="bbm-read-link">
-                <span>Read article</span>
-                <ArrowUpRight size={16} aria-hidden="true" />
+                <span>{t.readArticle}</span>
+                <ArrowUpRight
+                  size={16}
+                  aria-hidden="true"
+                  style={isRTL ? { transform: "scaleX(-1)" } : undefined}
+                />
               </span>
             </div>
           </Link>
@@ -255,8 +268,12 @@ export function BlogBentoMagazine() {
               <div className="bbm-card-foot">
                 <span className="bbm-card-rule" aria-hidden="true" />
                 <span className="bbm-read-link">
-                  <span>Read article</span>
-                  <ArrowUpRight size={15} aria-hidden="true" />
+                  <span>{t.readArticle}</span>
+                  <ArrowUpRight
+                    size={15}
+                    aria-hidden="true"
+                    style={isRTL ? { transform: "scaleX(-1)" } : undefined}
+                  />
                 </span>
                 <span className="bbm-readtime">{post.readTime}</span>
               </div>

@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, CheckSquare, Printer } from "lucide-react";
 import type { WhitepaperItem } from "@/data/whitepapers";
+import { useLanguage } from "@/lib/i18n";
+import { WHITEPAPERS_PAGE_TRANSLATIONS } from "@/lib/translations/whitepapersPage";
 import "./WhitepaperReader.css";
 
 interface WhitepaperReaderProps {
@@ -11,14 +13,19 @@ interface WhitepaperReaderProps {
 }
 
 export function WhitepaperReader({ paper, nextPaper }: WhitepaperReaderProps) {
+  const { locale, isRTL } = useLanguage();
+  const t = WHITEPAPERS_PAGE_TRANSLATIONS[locale];
+  const localizedPaper = { ...paper, ...(t.items[paper.slug] ?? {}) };
+  const localizedNext = { ...nextPaper, ...(t.items[nextPaper.slug] ?? {}) };
+
   return (
     <article className="wpr-page">
       <div className="wpr-wrap">
         <header className="wpr-header">
           <div className="wpr-top-actions">
             <Link href="/whitepapers" className="wpr-back">
-              <ArrowLeft size={15} aria-hidden="true" />
-              <span>All Whitepapers</span>
+              {isRTL ? <ArrowRight size={15} aria-hidden="true" /> : <ArrowLeft size={15} aria-hidden="true" />}
+              <span>{t.reader.backToAll}</span>
             </Link>
 
             <button
@@ -27,24 +34,24 @@ export function WhitepaperReader({ paper, nextPaper }: WhitepaperReaderProps) {
               className="wpr-print-btn"
             >
               <Printer size={14} aria-hidden="true" />
-              <span>Print / Save PDF</span>
+              <span>{t.reader.printSavePdf}</span>
             </button>
           </div>
 
           <div className="wpr-meta">
-            <span className="wpr-code">{paper.code}</span>
-            <span className="wpr-cat">{paper.category}</span>
+            <span className="wpr-code">{localizedPaper.code}</span>
+            <span className="wpr-cat">{localizedPaper.category}</span>
             <span className="wpr-ed">
-              {paper.edition} · {paper.pages} · {paper.readTime}
+              {localizedPaper.edition} · {localizedPaper.pages} · {localizedPaper.readTime}
             </span>
           </div>
 
-          <h1 className="wpr-title">{paper.title}</h1>
-          <p className="wpr-subtitle">{paper.subtitle}</p>
+          <h1 className="wpr-title">{localizedPaper.title}</h1>
+          <p className="wpr-subtitle">{localizedPaper.subtitle}</p>
         </header>
 
         <div className="wpr-highlights">
-          {paper.highlights.map((hl) => (
+          {localizedPaper.highlights.map((hl) => (
             <div key={hl.label}>
               <p className="wpr-hl-label">{hl.label}</p>
               <p className="wpr-hl-val">{hl.value}</p>
@@ -54,18 +61,18 @@ export function WhitepaperReader({ paper, nextPaper }: WhitepaperReaderProps) {
 
         <div className="wpr-body">
           <aside className="wpr-toc" aria-label="Contents">
-            <p className="wpr-toc-title">Chapters</p>
+            <p className="wpr-toc-title">{t.reader.chaptersTitle}</p>
             <nav className="wpr-toc-list">
-              {paper.chapters.map((ch) => (
+              {localizedPaper.chapters.map((ch) => (
                 <a key={ch.num} href={`#wp-ch-${ch.num}`} className="wpr-toc-link">
                   {ch.num}. {ch.title}
                 </a>
               ))}
             </nav>
 
-            <p className="wpr-toc-title">Intended Audience</p>
+            <p className="wpr-toc-title">{t.reader.audienceTitle}</p>
             <ul className="wpr-audience-list">
-              {paper.audience.map((role) => (
+              {localizedPaper.audience.map((role) => (
                 <li key={role}>— {role}</li>
               ))}
             </ul>
@@ -73,13 +80,13 @@ export function WhitepaperReader({ paper, nextPaper }: WhitepaperReaderProps) {
 
           <div className="wpr-content">
             <div className="wpr-abstract">
-              <p className="wpr-abstract-label">Executive Abstract</p>
-              <p>{paper.abstract}</p>
+              <p className="wpr-abstract-label">{t.reader.executiveAbstract}</p>
+              <p>{localizedPaper.abstract}</p>
             </div>
 
-            {paper.chapters.map((ch) => (
+            {localizedPaper.chapters.map((ch) => (
               <section key={ch.num} id={`wp-ch-${ch.num}`} className="wpr-chapter">
-                <p className="wpr-ch-num">Chapter {ch.num}</p>
+                <p className="wpr-ch-num">{t.reader.chapterPrefix} {ch.num}</p>
                 <h2 className="wpr-ch-title">{ch.title}</h2>
                 <p className="wpr-ch-summary">{ch.summary}</p>
 
@@ -103,12 +110,12 @@ export function WhitepaperReader({ paper, nextPaper }: WhitepaperReaderProps) {
         </div>
 
         <div className="wpr-next">
-          <Link href={`/whitepapers/${nextPaper.slug}`} className="wpr-next-link">
+          <Link href={`/whitepapers/${localizedNext.slug}`} className="wpr-next-link">
             <span className="wpr-next-label">
-              <span>Next Whitepaper ({nextPaper.code})</span>
-              <ArrowRight size={14} aria-hidden="true" />
+              <span>{t.reader.nextWhitepaper} ({localizedNext.code})</span>
+              {isRTL ? <ArrowLeft size={14} aria-hidden="true" /> : <ArrowRight size={14} aria-hidden="true" />}
             </span>
-            <span className="wpr-next-title">{nextPaper.title}</span>
+            <span className="wpr-next-title">{localizedNext.title}</span>
           </Link>
         </div>
       </div>

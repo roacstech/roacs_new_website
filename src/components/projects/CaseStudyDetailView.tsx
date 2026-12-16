@@ -4,8 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpLeft, ArrowUpRight } from "lucide-react";
 import type { AnonymousCaseStudy } from "@/data/caseStudiesMeta";
+import { useLanguage } from "@/lib/i18n";
+import { CASE_STUDIES_TRANSLATIONS } from "@/lib/translations/caseStudiesPage";
 import "./CaseStudyDetailView.css";
 
 interface CaseStudyDetailViewProps {
@@ -27,6 +29,11 @@ export function CaseStudyDetailView({
 }: CaseStudyDetailViewProps) {
   const pageRef = useRef<HTMLDivElement>(null);
   const [activeChapter, setActiveChapter] = useState(CHAPTERS[0].id);
+  const { locale, isRTL } = useLanguage();
+  const t = CASE_STUDIES_TRANSLATIONS[locale];
+  const localizedStudy = { ...study, ...(t.studies[study.slug] ?? {}) };
+  const localizedPrev = { ...prevStudy, ...(t.studies[prevStudy.slug] ?? {}) };
+  const localizedNext = { ...nextStudy, ...(t.studies[nextStudy.slug] ?? {}) };
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -186,22 +193,22 @@ export function CaseStudyDetailView({
       <div className="csd-wrap">
         <header className="csd-hero">
           <div className="csd-hero-top">
-            <Link href="/projects" className="csd-back">
-              <ArrowLeft size={15} aria-hidden="true" />
-              <span>All Case Studies</span>
+            <Link href="/case-studies" className="csd-back">
+              {isRTL ? <ArrowRight size={15} aria-hidden="true" /> : <ArrowLeft size={15} aria-hidden="true" />}
+              <span>{t.detail.backToAll}</span>
             </Link>
           </div>
 
           <div className="csd-hero-grid">
             <div>
               <div className="csd-hero-kicker">
-                <span className="csd-hero-num">{study.num}</span>
+                <span className="csd-hero-num">{localizedStudy.num}</span>
                 <span className="csd-cat-line" aria-hidden="true" />
-                <span className="csd-cat">{study.category}</span>
+                <span className="csd-cat">{localizedStudy.category}</span>
               </div>
 
               <h1 className="csd-title">
-                {study.title.split(" ").map((word, idx, arr) => (
+                {localizedStudy.title.split(" ").map((word, idx, arr) => (
                   <span key={idx} className="csd-word-mask">
                     <span className={`csd-word${idx === arr.length - 1 ? " is-last" : ""}`}>
                       {word}
@@ -209,25 +216,25 @@ export function CaseStudyDetailView({
                   </span>
                 ))}
               </h1>
-              <p className="csd-lead">{study.description}</p>
+              <p className="csd-lead">{localizedStudy.description}</p>
             </div>
 
             <div className="csd-hero-ledger" aria-label="Case study overview">
               <div className="csd-ledger-row">
-                <p className="csd-ledger-label">Industry</p>
-                <p className="csd-ledger-val">{study.industry}</p>
+                <p className="csd-ledger-label">{t.detail.industryLabel}</p>
+                <p className="csd-ledger-val">{localizedStudy.industry}</p>
               </div>
               <div className="csd-ledger-row">
-                <p className="csd-ledger-label">Domain</p>
-                <p className="csd-ledger-val">{study.category}</p>
+                <p className="csd-ledger-label">{t.detail.categoryLabel}</p>
+                <p className="csd-ledger-val">{localizedStudy.category}</p>
               </div>
               <div className="csd-ledger-row">
-                <p className="csd-ledger-label">Scope</p>
-                <p className="csd-ledger-val">End-to-End Delivery</p>
+                <p className="csd-ledger-label">{t.detail.scopeLabel}</p>
+                <p className="csd-ledger-val">{t.detail.scopeValue}</p>
               </div>
               <div className="csd-ledger-row">
-                <p className="csd-ledger-label">Status</p>
-                <p className="csd-ledger-val">In Production</p>
+                <p className="csd-ledger-label">{t.detail.statusLabel}</p>
+                <p className="csd-ledger-val">{t.detail.statusValue}</p>
               </div>
             </div>
           </div>
@@ -240,7 +247,7 @@ export function CaseStudyDetailView({
         {/* Sticky Chapter Narrative */}
         <section className="csd-story" aria-label="Case study details">
           <nav className="csd-rail" aria-label="Sections">
-            {CHAPTERS.map((chapter) => (
+            {CHAPTERS.map((chapter, idx) => (
               <button
                 key={chapter.id}
                 type="button"
@@ -248,68 +255,65 @@ export function CaseStudyDetailView({
                 className={`csd-rail-item${activeChapter === chapter.id ? " is-active" : ""}`}
               >
                 <span>{chapter.num}</span>
-                {chapter.label}
+                {t.detail.chapters[idx] ?? chapter.label}
               </button>
             ))}
           </nav>
 
           <div className="csd-chapters">
             <div id="chapter-challenge" className="csd-chapter">
-              <p className="csd-chapter-eyebrow">01 / Challenge</p>
+              <p className="csd-chapter-eyebrow">01 / {t.detail.challengeTitle}</p>
               <h2 className="csd-h2">
-                {"The Operational Challenge".split(" ").map((word, idx) => (
+                {t.detail.challengeTitle.split(" ").map((word, idx) => (
                   <span key={idx} className="csd-word-mask">
                     <span className="csd-word">{word}</span>
                   </span>
                 ))}
               </h2>
-              <p className="csd-text">{study.challenge}</p>
+              <p className="csd-text">{localizedStudy.challenge}</p>
               <ul className="csd-points">
-                <li>Fragmented workflows slowed down customer response and review cycles.</li>
-                <li>High technical specifications needed clear, scannable presentation across devices.</li>
-                <li>Performance bottlenecks hurt mobile engagement during peak traffic windows.</li>
-                <li>Manual handoffs created unnecessary operational overhead for internal teams.</li>
+                {t.detail.challengePoints.map((pt, idx) => (
+                  <li key={idx}>{pt}</li>
+                ))}
               </ul>
             </div>
 
             <div id="chapter-solution" className="csd-chapter">
-              <p className="csd-chapter-eyebrow">02 / Architecture</p>
+              <p className="csd-chapter-eyebrow">02 / {t.detail.solutionTitle}</p>
               <h2 className="csd-h2">
-                {"The Engineering Solution".split(" ").map((word, idx) => (
+                {t.detail.solutionTitle.split(" ").map((word, idx) => (
                   <span key={idx} className="csd-word-mask">
                     <span className="csd-word">{word}</span>
                   </span>
                 ))}
               </h2>
-              <p className="csd-text">{study.solution}</p>
+              <p className="csd-text">{localizedStudy.solution}</p>
               <ul className="csd-points">
-                <li>Modular component architecture built for rapid updates and long-term scale.</li>
-                <li>Optimized media delivery, caching layers, and responsive layout engineering.</li>
-                <li>Clean API boundaries with validation, structured logging, and error handling.</li>
-                <li>Role-aware access patterns and automated QA checks across critical user flows.</li>
+                {t.detail.solutionPoints.map((pt, idx) => (
+                  <li key={idx}>{pt}</li>
+                ))}
               </ul>
             </div>
 
             <div id="chapter-stack" className="csd-chapter">
-              <p className="csd-chapter-eyebrow">03 / Capabilities</p>
+              <p className="csd-chapter-eyebrow">03 / {t.detail.techLabel}</p>
               <h2 className="csd-h2">
-                {"Core Focus Areas".split(" ").map((word, idx) => (
+                {t.detail.techLabel.split(" ").map((word, idx) => (
                   <span key={idx} className="csd-word-mask">
                     <span className="csd-word">{word}</span>
                   </span>
                 ))}
               </h2>
               <p className="csd-text">
-                Engineered for reliability, maintainability, and seamless handoff to internal operations teams with clean documentation, automated quality gates, and clear observability.
+                {t.detail.capabilitiesText}
               </p>
               <ul className="csd-points">
-                <li>End-to-end architecture review and technical discovery blueprint.</li>
-                <li>Accessible, responsive UI engineered for speed and clarity.</li>
-                <li>Automated CI/CD deployment pipeline with zero-downtime releases.</li>
-                <li>Complete handover documentation and operational runbooks.</li>
+                {t.detail.capabilitiesPoints.map((pt, idx) => (
+                  <li key={idx}>{pt}</li>
+                ))}
               </ul>
               <div className="csd-tags">
-                {study.tags.map((tag) => (
+                {localizedStudy.tags.map((tag) => (
                   <span key={tag} className="csd-tag">
                     {tag}
                   </span>
@@ -325,9 +329,9 @@ export function CaseStudyDetailView({
         <div className="csd-wrap">
           <div className="csd-impact-head">
             <div>
-              <p className="csd-impact-eyebrow">Verified Impact</p>
+              <p className="csd-impact-eyebrow">{t.detail.resultsTitle}</p>
               <h2 id="csd-impact-title" className="csd-impact-title">
-                {"Delivered Outcomes".split(" ").map((word, idx) => (
+                {t.detail.resultsTitle.split(" ").map((word, idx) => (
                   <span key={idx} className="csd-word-mask">
                     <span className="csd-word">{word}</span>
                   </span>
@@ -336,13 +340,13 @@ export function CaseStudyDetailView({
             </div>
 
             <Link href="/contact" className="csd-impact-cta">
-              <span>Start a Similar Build</span>
-              <ArrowUpRight size={15} aria-hidden="true" />
+              <span>{t.detail.ctaButton}</span>
+              {isRTL ? <ArrowUpLeft size={15} aria-hidden="true" /> : <ArrowUpRight size={15} aria-hidden="true" />}
             </Link>
           </div>
 
           <div className="csd-outcomes-list">
-            {study.results.map((item, idx) => (
+            {localizedStudy.results.map((item, idx) => (
               <div key={idx} className="csd-outcome-row">
                 <span className="csd-outcome-progress" aria-hidden="true" />
                 <p className="csd-outcome-num">0{idx + 1}</p>
@@ -359,24 +363,24 @@ export function CaseStudyDetailView({
       {/* Next Case Study Visual Teaser */}
       <section className="csd-next-section" aria-label="Next case study">
         <div className="csd-wrap">
-          <Link href={`/projects/${nextStudy.slug}`} className="csd-next-card">
+          <Link href={`/case-studies/${localizedNext.slug}`} className="csd-next-card">
             <div>
               <p className="csd-next-label">
-                <span>Next Case Study</span>
-                <ArrowRight size={15} aria-hidden="true" />
+                <span>{t.detail.nextStudy}</span>
+                {isRTL ? <ArrowLeft size={15} aria-hidden="true" /> : <ArrowRight size={15} aria-hidden="true" />}
               </p>
-              <h2 className="csd-next-title">{nextStudy.title}</h2>
-              <p className="csd-text">{nextStudy.description}</p>
+              <h2 className="csd-next-title">{localizedNext.title}</h2>
+              <p className="csd-text">{localizedNext.description}</p>
             </div>
 
             <div className="csd-next-media">
-              <img src={nextStudy.image} alt={nextStudy.title} loading="lazy" />
+              <img src={localizedNext.image} alt={localizedNext.title} loading="lazy" />
             </div>
           </Link>
 
-          <Link href={`/projects/${prevStudy.slug}`} className="csd-next-prev">
-            <ArrowLeft size={14} aria-hidden="true" />
-            <span>Previous: {prevStudy.title}</span>
+          <Link href={`/case-studies/${localizedPrev.slug}`} className="csd-next-prev">
+            {isRTL ? <ArrowRight size={14} aria-hidden="true" /> : <ArrowLeft size={14} aria-hidden="true" />}
+            <span>{t.detail.prevStudy}: {localizedPrev.title}</span>
           </Link>
         </div>
       </section>

@@ -21,7 +21,7 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
 
   return (
     <Link
-      href={`/projects/${project.slug}`}
+      href={`/case-studies/${project.slug}`}
       className="case-study-card"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}

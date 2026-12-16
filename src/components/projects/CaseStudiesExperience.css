@@ -353,6 +353,10 @@
   transform: rotate(45deg);
 }
 
+[dir="rtl"] .cse-row:hover .cse-row-arrow {
+  transform: rotate(-45deg);
+}
+
 .cse-row-active-rule {
   position: absolute;
   left: 0;

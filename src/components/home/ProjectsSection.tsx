@@ -73,7 +73,7 @@ export function ProjectsSection() {
             }}
           >
             <Link
-              href="/projects"
+              href="/case-studies"
               className="explore-all-projects-btn"
               style={{
                 display: "inline-flex",

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -134,7 +134,7 @@ export function IndustriesEditorialHero() {
                 <Layers size={15} strokeWidth={1.8} />
               </a>
               <Link
-                href="/projects"
+                href="/case-studies"
                 aria-label="View Industry Case Studies"
                 title="View Industry Case Studies"
                 style={{

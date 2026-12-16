@@ -34,7 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/projects`,
+      url: `${baseUrl}/case-studies`,
       lastModified,
       changeFrequency: "weekly",
       priority: 0.8,
@@ -75,7 +75,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Dynamic Project case study pages
   const projectRoutes: MetadataRoute.Sitemap = projectsData.map((p) => ({
-    url: `${baseUrl}/projects/${p.slug}`,
+    url: `${baseUrl}/case-studies/${p.slug}`,
     lastModified,
     changeFrequency: "monthly",
     priority: 0.7,

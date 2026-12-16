@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React from "react";
 import Image from "next/image";
@@ -148,7 +148,7 @@ const servicesList: ServiceDetail[] = [
       "HIPAA-Compliant Encrypted Telehealth Data Storage",
       "Real-Time Itinerary Generation & Multi-Currency Processing",
     ],
-    link: "/projects",
+    link: "/case-studies",
     image: "/images/services/travel-healthcare.jpg",
   },
   {

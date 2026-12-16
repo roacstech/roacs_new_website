@@ -4,6 +4,8 @@ import { useCallback, useEffect, useRef } from "react";
 import gsap from "gsap";
 import { CustomEase } from "gsap/CustomEase";
 import { ChevronDown, ChevronUp } from "lucide-react";
+import { useLanguage } from "@/lib/i18n";
+import { BLOGS_PAGE_TRANSLATIONS } from "@/lib/translations/blogsPage";
 import "./BlogHeroSlider.css";
 
 interface BlogSlide {
@@ -12,45 +14,33 @@ interface BlogSlide {
   image: string;
 }
 
-const BLOG_SLIDES: BlogSlide[] = [
-  {
-    title: "Applied AI",
-    description: "Private RAG & Enterprise LLMs",
-    image: "/images/blog/hero/01-applied-ai.png",
-  },
-  {
-    title: "Edge Vision",
-    description: "Real-Time PPE & Safety AI",
-    image: "/images/blog/hero/02-edge-vision.png",
-  },
-  {
-    title: "Cloud Native",
-    description: "Kubernetes & CI/CD Pipelines",
-    image: "/images/blog/hero/03-cloud-native.png",
-  },
-  {
-    title: "Custom SaaS",
-    description: "Multi-Tenant Web Platforms",
-    image: "/images/blog/hero/04-custom-saas.png",
-  },
-  {
-    title: "Web Security",
-    description: "Zero-Trust & OWASP Practices",
-    image: "/images/blog/hero/05-web-security.png",
-  },
-  {
-    title: "E-Governance",
-    description: "Modern Citizen Portals",
-    image: "/images/blog/hero/06-e-governance.png",
-  },
-  {
-    title: "Smart Logistics",
-    description: "IoT Fleet & Supply Systems",
-    image: "/images/blog/hero/07-smart-logistics.png",
-  },
+const SLIDE_IMAGES = [
+  "/images/blog/hero/01-applied-ai.png",
+  "/images/blog/hero/02-edge-vision.png",
+  "/images/blog/hero/03-cloud-native.png",
+  "/images/blog/hero/04-custom-saas.png",
+  "/images/blog/hero/05-web-security.png",
+  "/images/blog/hero/06-e-governance.png",
+  "/images/blog/hero/07-smart-logistics.png",
 ];
 
+const ALL_ARTICLES_LABEL: Record<"en" | "fr" | "es" | "ar", string> = {
+  en: "All Articles ↓",
+  fr: "Tous les articles ↓",
+  es: "Todos los artículos ↓",
+  ar: "جميع المقالات ↓",
+};
+
 export function BlogHeroSlider() {
+  const { locale } = useLanguage();
+  const BLOG_SLIDES: BlogSlide[] = BLOGS_PAGE_TRANSLATIONS[locale].heroSlides.map(
+    (s, idx) => ({
+      ...s,
+      image: SLIDE_IMAGES[idx],
+    })
+  );
+  const slidesRef = useRef<BlogSlide[]>(BLOG_SLIDES);
+  slidesRef.current = BLOG_SLIDES;
   const sliderRef = useRef<HTMLElement>(null);
   const bgLayerRef = useRef<HTMLDivElement>(null);
   const mainImgRef = useRef<HTMLDivElement>(null);
@@ -88,7 +78,7 @@ export function BlogHeroSlider() {
     state.isAnimating = true;
     state.scrollAllowed = false;
 
-    const totalSlides = BLOG_SLIDES.length;
+    const totalSlides = slidesRef.current.length;
     const currentBgSlide = bgLayer.querySelector<HTMLDivElement>(".bhs-slide");
     const currentMainWrapper = mainImgContainer.querySelector<HTMLDivElement>(".bhs-main-img-wrapper");
     const currentTitle = titleContainer.querySelector<HTMLHeadingElement>("h1");
@@ -101,7 +91,7 @@ export function BlogHeroSlider() {
       state.currentSlide = state.currentSlide === 1 ? totalSlides : state.currentSlide - 1;
     }
 
-    const slideData = BLOG_SLIDES[state.currentSlide - 1];
+    const slideData = slidesRef.current[state.currentSlide - 1];
 
     // New background slide
     const newSlide = document.createElement("div");
@@ -244,7 +234,7 @@ export function BlogHeroSlider() {
 
     const onWheel = (e: WheelEvent) => {
       const state = stateRef.current;
-      const totalSlides = BLOG_SLIDES.length;
+      const totalSlides = slidesRef.current.length;
       const direction = e.deltaY > 0 ? "down" : "up";
       const rect = el.getBoundingClientRect();
       const isPinnedAtTop = Math.abs(rect.top - 70) <= 6;
@@ -281,7 +271,7 @@ export function BlogHeroSlider() {
       if (Math.abs(diff) > 12) {
         const direction = diff > 0 ? "down" : "up";
         const state = stateRef.current;
-        const totalSlides = BLOG_SLIDES.length;
+        const totalSlides = slidesRef.current.length;
         const rect = el.getBoundingClientRect();
         const isPinnedAtTop = Math.abs(rect.top - 70) <= 6;
 
@@ -362,7 +352,7 @@ export function BlogHeroSlider() {
           className="bhs-footer-label"
           style={{ textDecoration: "none" }}
         >
-          All Articles ↓
+          {ALL_ARTICLES_LABEL[locale]}
         </a>
 
         <div className="bhs-footer-right">

@@ -18,7 +18,7 @@
 .rs .rs-ring{width:52px;height:52px;flex-shrink:0;transform:rotate(-90deg)}
 .rs .rs-ring-track{fill:none;stroke:rgba(11,16,32,.1);stroke-width:3}
 .rs .rs-ring-fill{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-dasharray:138.23;stroke-dashoffset:138.23;transition:stroke-dashoffset .15s linear}
-.rs .rs-ring-pct{position:absolute;left:0;top:50%;width:52px;transform:translateY(-50%);text-align:center;font-size:.72rem;font-weight:700;font-variant-numeric:tabular-nums}
+.rs .rs-ring-pct{position:absolute;inset-inline-start:0;top:50%;width:52px;transform:translateY(-50%);text-align:center;font-size:.72rem;font-weight:700;font-variant-numeric:tabular-nums}
 .rs .rs-progress-status{font-family:var(--font-display),system-ui,sans-serif;font-size:1.1rem;font-weight:700;letter-spacing:-.02em}
 .rs .rs-progress-sub{font-size:.82rem;color:var(--ink-3);margin-top:.1rem}
 

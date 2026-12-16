@@ -59,7 +59,7 @@ export const servicesParallaxProducts: ParallaxProduct[] = [
   },
   {
     title: "Travel & Healthcare Platforms",
-    link: "/projects",
+    link: "/case-studies",
     thumbnail: "/images/services/travel-healthcare.jpg",
     category: "Industry Solutions",
   },

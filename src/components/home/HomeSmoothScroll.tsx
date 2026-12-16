@@ -3,6 +3,8 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 export function HomeSmoothScroll() {
   const lenisRef = useRef<Lenis | null>(null);
@@ -14,6 +16,8 @@ export function HomeSmoothScroll() {
     ).matches;
     if (prefersReducedMotion) return;
 
+    gsap.registerPlugin(ScrollTrigger);
+
     const lenis = new Lenis({
       lerp: 0.028,
       wheelMultiplier: 0.55,
@@ -23,12 +27,13 @@ export function HomeSmoothScroll() {
     });
     lenisRef.current = lenis;
 
-    let rafId = 0;
-    const raf = (time: number) => {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
+    lenis.on("scroll", ScrollTrigger.update);
+
+    const tick = (time: number) => {
+      lenis.raf(time * 1000);
     };
-    rafId = requestAnimationFrame(raf);
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
 
     const resizeObserver = new ResizeObserver(() => {
       lenis.resize();
@@ -37,7 +42,7 @@ export function HomeSmoothScroll() {
 
     return () => {
       resizeObserver.disconnect();
-      cancelAnimationFrame(rafId);
+      gsap.ticker.remove(tick);
       lenis.destroy();
       lenisRef.current = null;
     };

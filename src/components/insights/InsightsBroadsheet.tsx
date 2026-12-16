@@ -5,8 +5,10 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion } from "framer-motion";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpLeft, ArrowUpRight } from "lucide-react";
 import { insightsData } from "@/data/insights";
+import { useLanguage } from "@/lib/i18n";
+import { INSIGHTS_PAGE_TRANSLATIONS } from "@/lib/translations/insightsPage";
 import "./InsightsBroadsheet.css";
 
 const ALL_TOPIC = "All";
@@ -15,6 +17,18 @@ export function InsightsBroadsheet() {
   const pageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [topic, setTopic] = useState(ALL_TOPIC);
+  const { locale, isRTL } = useLanguage();
+  const t = INSIGHTS_PAGE_TRANSLATIONS[locale];
+
+  const localizedInsights = useMemo(
+    () =>
+      insightsData.map((item) => ({
+        ...item,
+        ...(t.items[item.slug] ?? {}),
+        rawCategory: item.category,
+      })),
+    [t]
+  );
 
   const topics = useMemo(
     () => [ALL_TOPIC, ...Array.from(new Set(insightsData.map((i) => i.category)))],
@@ -22,8 +36,11 @@ export function InsightsBroadsheet() {
   );
 
   const filtered = useMemo(
-    () => (topic === ALL_TOPIC ? insightsData : insightsData.filter((i) => i.category === topic)),
-    [topic]
+    () =>
+      topic === ALL_TOPIC
+        ? localizedInsights
+        : localizedInsights.filter((i) => i.rawCategory === topic),
+    [topic, localizedInsights]
   );
 
   // Interactive 3D orbital particle mesh canvas (lightweight 60fps Three.js-style hero backdrop)
@@ -213,31 +230,31 @@ export function InsightsBroadsheet() {
 
         <div className="ib-wrap">
           <div className="ib-hero-inner">
-            <p className="ib-hero-kicker">Insights &amp; Research</p>
+            <p className="ib-hero-kicker">{t.broadsheet.kicker}</p>
             <h1 className="ib-hero-title">
-              {"Engineering perspective".split(" ").map((word, idx) => (
+              {t.broadsheet.headingLine1.split(" ").map((word, idx) => (
                 <span key={idx} className="ib-word-mask">
                   <span className="ib-word">{word}</span>
                 </span>
               ))}
               <br />
-              {"for leaders.".split(" ").map((word, idx) => (
+              {t.broadsheet.headingLine2.split(" ").map((word, idx) => (
                 <span key={idx} className="ib-word-mask">
                   <span className="ib-word">{word}</span>
                 </span>
               ))}
             </h1>
             <p className="ib-hero-sub">
-              Practical executive briefings on custom software, applied AI, cloud performance, security, and delivery strategy.
+              {t.broadsheet.subtitle}
             </p>
 
             <div className="ib-hero-actions">
               <a href="#insights-list" className="ib-hero-cta">
-                <span>Explore Briefings</span>
+                <span>{t.broadsheet.exploreCta}</span>
                 <ArrowDown size={15} aria-hidden="true" />
               </a>
               <span className="ib-hero-meta">
-                {String(insightsData.length).padStart(2, "0")} Published Briefings
+                {String(insightsData.length).padStart(2, "0")} {t.broadsheet.publishedSuffix}
               </span>
             </div>
           </div>
@@ -249,15 +266,15 @@ export function InsightsBroadsheet() {
         <div className="ib-wrap">
           <div className="ib-toolbar">
             <div className="ib-tabs" role="tablist" aria-label="Filter insights">
-              {topics.map((t) => {
-                const isActive = topic === t;
+              {topics.map((top) => {
+                const isActive = topic === top;
                 return (
                   <button
-                    key={t}
+                    key={top}
                     type="button"
                     role="tab"
                     aria-selected={isActive}
-                    onClick={() => setTopic(t)}
+                    onClick={() => setTopic(top)}
                     className={`ib-tab${isActive ? " is-active" : ""}`}
                   >
                     {isActive && (
@@ -267,7 +284,11 @@ export function InsightsBroadsheet() {
                         transition={{ type: "spring", stiffness: 460, damping: 36 }}
                       />
                     )}
-                    <span className="ib-tab-text">{t}</span>
+                    <span className="ib-tab-text">
+                      {top === ALL_TOPIC
+                        ? t.broadsheet.allTopic
+                        : localizedInsights.find((i) => i.rawCategory === top)?.category ?? top}
+                    </span>
                   </button>
                 );
               })}
@@ -275,7 +296,7 @@ export function InsightsBroadsheet() {
 
             <p className="ib-count">
               {String(filtered.length).padStart(2, "0")}{" "}
-              {filtered.length === 1 ? "Briefing" : "Briefings"}
+              {filtered.length === 1 ? t.broadsheet.briefingSingular : t.broadsheet.briefingPlural}
             </p>
           </div>
 
@@ -308,8 +329,8 @@ export function InsightsBroadsheet() {
                   <p className="ib-row-excerpt">{item.excerpt}</p>
 
                   <span className="ib-row-cta">
-                    <span>Read Briefing</span>
-                    <ArrowUpRight size={15} aria-hidden="true" />
+                    <span>{t.broadsheet.readBriefing}</span>
+                    {isRTL ? <ArrowUpLeft size={15} aria-hidden="true" /> : <ArrowUpRight size={15} aria-hidden="true" />}
                   </span>
                 </div>
               </Link>

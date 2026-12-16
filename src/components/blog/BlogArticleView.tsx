@@ -6,6 +6,9 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { BlogPost } from "@/data/blogs";
+import { useLanguage } from "@/lib/i18n";
+import { BLOGS_PAGE_TRANSLATIONS } from "@/lib/translations/blogsPage";
+import { BLOG_ARTICLES_BODY } from "@/lib/translations/blogArticlesBody";
 import "./BlogArticleView.css";
 
 interface BlogArticleViewProps {
@@ -17,6 +20,20 @@ interface BlogArticleViewProps {
 export function BlogArticleView({ post, prevPost, nextPost }: BlogArticleViewProps) {
   const progressRef = useRef<HTMLDivElement>(null);
   const articleRef = useRef<HTMLElement>(null);
+  const { locale, isRTL } = useLanguage();
+  const t = BLOGS_PAGE_TRANSLATIONS[locale].articleView;
+  const postMeta = BLOGS_PAGE_TRANSLATIONS[locale].posts;
+  const localizedPost = { ...post, ...(postMeta[post.slug] ?? {}) };
+  const localizedPrev = { ...prevPost, ...(postMeta[prevPost.slug] ?? {}) };
+  const localizedNext = { ...nextPost, ...(postMeta[nextPost.slug] ?? {}) };
+  const bodyOverride = locale === "en" ? undefined : BLOG_ARTICLES_BODY[post.slug]?.[locale];
+  const localizedSections = bodyOverride
+    ? bodyOverride.sections.map((sec, idx) => ({
+        ...sec,
+        codeSnippet: post.sections[idx]?.codeSnippet,
+      }))
+    : post.sections;
+  const localizedTakeaways = bodyOverride?.keyTakeaways ?? post.keyTakeaways;
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -57,20 +74,24 @@ export function BlogArticleView({ post, prevPost, nextPost }: BlogArticleViewPro
       <div className="bav-wrap">
         <header className="bav-header">
           <Link href="/blog#all-articles" className="bav-back">
-            <ArrowLeft size={16} aria-hidden="true" />
-            <span>Back to Engineering Blog</span>
+            <ArrowLeft
+              size={16}
+              aria-hidden="true"
+              style={isRTL ? { transform: "scaleX(-1)" } : undefined}
+            />
+            <span>{t.backToBlog}</span>
           </Link>
 
           <div className="bav-meta-top bav-reveal">
-            <span className="bav-cat">{post.category}</span>
+            <span className="bav-cat">{localizedPost.category}</span>
             <span className="bav-dot" aria-hidden="true" />
-            <span className="bav-meta-item">{post.date}</span>
+            <span className="bav-meta-item">{localizedPost.date}</span>
             <span className="bav-dot" aria-hidden="true" />
-            <span className="bav-meta-item">{post.readTime}</span>
+            <span className="bav-meta-item">{localizedPost.readTime}</span>
           </div>
 
-          <h1 className="bav-title bav-reveal">{post.title}</h1>
-          <p className="bav-excerpt bav-reveal">{post.excerpt}</p>
+          <h1 className="bav-title bav-reveal">{localizedPost.title}</h1>
+          <p className="bav-excerpt bav-reveal">{localizedPost.excerpt}</p>
 
           <div className="bav-author-row bav-reveal">
             <div>
@@ -80,7 +101,7 @@ export function BlogArticleView({ post, prevPost, nextPost }: BlogArticleViewPro
 
             <div className="bav-tags">
               {post.tags.map((tag) => (
-                <span key={tag} className="bav-tag">
+                <span key={tag} className="bav-tag" dir="ltr" style={{ unicodeBidi: "isolate" }}>
                   #{tag}
                 </span>
               ))}
@@ -94,7 +115,7 @@ export function BlogArticleView({ post, prevPost, nextPost }: BlogArticleViewPro
 
         <div className="bav-body-grid">
           <div className="bav-content">
-            {post.sections.map((section) => (
+            {localizedSections.map((section) => (
               <section key={section.heading} className="bav-section">
                 <h2 className="bav-h2">{section.heading}</h2>
 
@@ -113,7 +134,7 @@ export function BlogArticleView({ post, prevPost, nextPost }: BlogArticleViewPro
                 )}
 
                 {section.codeSnippet && (
-                  <div className="bav-code-block">
+                  <div className="bav-code-block" dir="ltr">
                     <div className="bav-code-label">{section.codeSnippet.label}</div>
                     <pre>
                       <code>{section.codeSnippet.code}</code>
@@ -126,17 +147,21 @@ export function BlogArticleView({ post, prevPost, nextPost }: BlogArticleViewPro
             ))}
           </div>
 
-          <aside className="bav-side" aria-label="Key Takeaways">
-            <h3 className="bav-side-title">Key Takeaways</h3>
+          <aside className="bav-side" aria-label={t.keyTakeaways}>
+            <h3 className="bav-side-title">{t.keyTakeaways}</h3>
             <ul className="bav-takeaways">
-              {post.keyTakeaways.map((item, idx) => (
+              {localizedTakeaways.map((item, idx) => (
                 <li key={idx}>{item}</li>
               ))}
             </ul>
 
             <Link href="/contact" className="bav-side-cta">
-              <span>Discuss this architecture</span>
-              <ArrowRight size={15} aria-hidden="true" />
+              <span>{t.discussCta}</span>
+              <ArrowRight
+                size={15}
+                aria-hidden="true"
+                style={isRTL ? { transform: "scaleX(-1)" } : undefined}
+              />
             </Link>
           </aside>
         </div>
@@ -144,18 +169,26 @@ export function BlogArticleView({ post, prevPost, nextPost }: BlogArticleViewPro
         <nav className="bav-nav" aria-label="More blog articles">
           <Link href={`/blog/${prevPost.slug}`} className="bav-nav-link">
             <span className="bav-nav-label">
-              <ArrowLeft size={14} aria-hidden="true" />
-              <span>Previous Article</span>
+              <ArrowLeft
+                size={14}
+                aria-hidden="true"
+                style={isRTL ? { transform: "scaleX(-1)" } : undefined}
+              />
+              <span>{t.prevArticle}</span>
             </span>
-            <span className="bav-nav-title">{prevPost.title}</span>
+            <span className="bav-nav-title">{localizedPrev.title}</span>
           </Link>
 
           <Link href={`/blog/${nextPost.slug}`} className="bav-nav-link is-next">
             <span className="bav-nav-label">
-              <span>Next Article</span>
-              <ArrowRight size={14} aria-hidden="true" />
+              <span>{t.nextArticle}</span>
+              <ArrowRight
+                size={14}
+                aria-hidden="true"
+                style={isRTL ? { transform: "scaleX(-1)" } : undefined}
+              />
             </span>
-            <span className="bav-nav-title">{nextPost.title}</span>
+            <span className="bav-nav-title">{localizedNext.title}</span>
           </Link>
         </nav>
       </div>

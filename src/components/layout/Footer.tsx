@@ -85,7 +85,7 @@ const QUICK_LINKS: Record<
     ],
     resources: [
       { label: "Blogs", href: "/blog" },
-      { label: "Case Studies", href: "/projects" },
+      { label: "Case Studies", href: "/case-studies" },
       { label: "Insights", href: "/insights" },
       { label: "Whitepapers", href: "/whitepapers" },
     ],
@@ -101,7 +101,7 @@ const QUICK_LINKS: Record<
     ],
     resources: [
       { label: "Blogs", href: "/blog" },
-      { label: "Études de cas", href: "/projects" },
+      { label: "Études de cas", href: "/case-studies" },
       { label: "Analyses", href: "/insights" },
       { label: "Livres blancs", href: "/whitepapers" },
     ],
@@ -117,7 +117,7 @@ const QUICK_LINKS: Record<
     ],
     resources: [
       { label: "Blogs", href: "/blog" },
-      { label: "Casos de estudio", href: "/projects" },
+      { label: "Casos de estudio", href: "/case-studies" },
       { label: "Análisis", href: "/insights" },
       { label: "Whitepapers", href: "/whitepapers" },
     ],
@@ -133,7 +133,7 @@ const QUICK_LINKS: Record<
     ],
     resources: [
       { label: "المدونة", href: "/blog" },
-      { label: "دراسات الحالة", href: "/projects" },
+      { label: "دراسات الحالة", href: "/case-studies" },
       { label: "الرؤى والتحليلات", href: "/insights" },
       { label: "الأوراق البيضاء", href: "/whitepapers" },
     ],
