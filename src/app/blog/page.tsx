@@ -1,19 +1,13 @@
 import { Metadata } from "next";
-import { Space_Grotesk, Inter } from "next/font/google";
+import { Bona_Nova } from "next/font/google";
 import { constructMetadata } from "@/lib/metadata";
 import { BlogHeroSlider } from "@/components/blog/BlogHeroSlider";
 import { BlogBentoMagazine } from "@/components/blog/BlogBentoMagazine";
 
-const display = Space_Grotesk({
+const bonaNova = Bona_Nova({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-display",
-  display: "swap",
-});
-const body = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-body",
+  weight: ["400", "700"],
+  variable: "--font-bona-nova",
   display: "swap",
 });
 
@@ -27,8 +21,12 @@ export const metadata: Metadata = constructMetadata({
 export default function BlogPage() {
   return (
     <main
-      className={`${display.variable} ${body.variable}`}
-      style={{ fontFamily: "var(--font-body), system-ui, sans-serif" }}
+      className={bonaNova.variable}
+      style={{
+        fontFamily: "var(--font-bona-nova), serif",
+        "--font-display": "var(--font-bona-nova)",
+        "--font-body": "var(--font-bona-nova)",
+      } as React.CSSProperties}
     >
       <BlogHeroSlider />
       <BlogBentoMagazine />

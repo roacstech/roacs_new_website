@@ -155,7 +155,7 @@ p {
   gap: 0.5rem;
   font-size: 0.8125rem;
   font-weight: 600;
-  text-transform: uppercase;
+  text-transform: none;
   letter-spacing: 0.08em;
   padding: 0.35rem 0.85rem;
   border-radius: var(--radius-full);
@@ -374,11 +374,12 @@ p {
 
 /* Header Navigation Link Styles (EY-Inspired Roacs Dark Navy Corporate Theme) */
 .nav-link {
-  font-size: 0.875rem;
+  font-family: var(--font-bona-nova), serif;
+  font-size: 1rem;
   font-weight: 400;
   color: #18181B;
   opacity: 1;
-  text-transform: uppercase;
+  text-transform: none;
   letter-spacing: 0.08em;
   word-spacing: 0.04em;
   transition: color 0.2s ease, opacity var(--transition-fast);
@@ -471,11 +472,11 @@ p {
 /* Mega Menu Link Styles (Clean White Dropdown Panel) */
 .mega-menu-link {
   display: inline-block;
-  font-size: 0.9rem;
-  font-weight: 500;
+  font-size: 1.02rem;
+  font-weight: 400;
   color: #334155;
-  line-height: 1.5;
-  padding: 0.16rem 0;
+  line-height: 1.65;
+  padding: 0.28rem 0;
   text-decoration: none;
   transition: color 0.16s ease, transform 0.16s ease;
 }
@@ -1066,7 +1067,7 @@ p {
   gap: 0.5rem;
   font-size: 0.8125rem;
   font-weight: 600;
-  text-transform: uppercase;
+  text-transform: none;
   letter-spacing: 0.08em;
   color: var(--color-brand-accent);
   background-color: rgba(168, 16, 16, 0.1);
@@ -1198,7 +1199,7 @@ p {
 .hero-parallax-card-category {
   font-size: 0.72rem;
   font-weight: 700;
-  text-transform: uppercase;
+  text-transform: none;
   letter-spacing: 0.08em;
   color: var(--color-brand-accent);
 }
@@ -1629,7 +1630,7 @@ p {
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.1em;
-  text-transform: uppercase;
+  text-transform: none;
   color: #334155;
   line-height: 1.35;
   transition: color 0.35s ease;
@@ -2003,7 +2004,7 @@ p {
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.06em;
-  text-transform: uppercase;
+  text-transform: none;
   margin-bottom: 1.5rem;
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
 }
@@ -2419,7 +2420,7 @@ p {
   font-size: 0.62rem;
   font-weight: 700;
   letter-spacing: 0.04em;
-  text-transform: uppercase;
+  text-transform: none;
   margin-bottom: 0.2rem;
 }
 
@@ -3123,7 +3124,7 @@ p {
   font-weight: 400;
   line-height: 0.96;
   letter-spacing: 0.015em;
-  text-transform: uppercase;
+  text-transform: none;
   color: #0A0A0A;
   margin: 0 0 1.25rem;
 }
@@ -3178,7 +3179,7 @@ p {
   font-weight: 400;
   line-height: 1.04;
   letter-spacing: 0.02em;
-  text-transform: uppercase;
+  text-transform: none;
   color: #0A0A0A;
   margin: 0 0 0.8rem;
 }
@@ -3404,7 +3405,7 @@ p {
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: 0.04em;
-  text-transform: uppercase;
+  text-transform: none;
   margin: 0;
 }
 
@@ -3604,7 +3605,7 @@ p {
   font-size: clamp(0.78rem, 0.9vw, 0.92rem);
   font-weight: 700;
   letter-spacing: 0.2em;
-  text-transform: uppercase;
+  text-transform: none;
   color: #A81010;
   margin-bottom: 1.15rem;
 }
@@ -3677,7 +3678,7 @@ p {
   font-size: clamp(0.8rem, 0.9vw, 0.92rem);
   font-weight: 700;
   letter-spacing: 0.18em;
-  text-transform: uppercase;
+  text-transform: none;
   color: #FFFFFF;
   text-decoration: none;
   transition: color 0.2s ease;
@@ -3869,7 +3870,7 @@ p {
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.025em;
-  text-transform: uppercase;
+  text-transform: none;
   margin: 0;
 }
 
@@ -4889,7 +4890,7 @@ html[dir="rtl"] .modernize-heading {
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.16em;
-  text-transform: uppercase;
+  text-transform: none;
   color: #A81010;
   margin-bottom: 0.55rem;
 }
@@ -5324,7 +5325,7 @@ html[dir="rtl"] .modernize-heading {
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.025em;
-  text-transform: uppercase;
+  text-transform: none;
   color: #0A0A0A;
   margin: 0 0 clamp(2.5rem, 5vw, 4rem);
 }
@@ -5389,7 +5390,7 @@ html[dir="rtl"] .modernize-heading {
   font-weight: 500;
   line-height: 0.92;
   letter-spacing: -0.03em;
-  text-transform: uppercase;
+  text-transform: none;
   color: #0A0A0A;
   transition: color 0.3s ease;
 }
@@ -5400,7 +5401,7 @@ html[dir="rtl"] .modernize-heading {
   font-weight: 500;
   line-height: 1.1;
   letter-spacing: 0.02em;
-  text-transform: uppercase;
+  text-transform: none;
   color: #404040;
   padding-top: clamp(0.15rem, 0.4vw, 0.35rem);
   transition: color 0.3s ease;
@@ -6079,7 +6080,7 @@ html[dir="rtl"] .modernize-heading {
   font-weight: 400;
   line-height: 1.1;
   letter-spacing: 0.02em;
-  text-transform: uppercase;
+  text-transform: none;
   color: #0A0A0A;
   margin: 0;
 }

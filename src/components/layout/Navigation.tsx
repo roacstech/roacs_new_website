@@ -119,7 +119,7 @@ const RESOURCE_COLUMNS = [
         href: "/blog/real-time-ai-ppe-detection-at-the-edge",
       },
     ],
-    ctaLabel: "View All Blogs",
+    ctaLabel: "All Blogs",
     ctaHref: "/blog",
   },
   {
@@ -137,7 +137,7 @@ const RESOURCE_COLUMNS = [
         href: "/case-studies/clinical-posture-analytics-healthtech",
       },
     ],
-    ctaLabel: "View All Case Studies",
+    ctaLabel: "All Case Studies",
     ctaHref: "/case-studies",
   },
   {
@@ -155,7 +155,7 @@ const RESOURCE_COLUMNS = [
         href: "/insights/top-7-benefits-of-using-react-and-nodejs-for-scalable-apps",
       },
     ],
-    ctaLabel: "View All Insights",
+    ctaLabel: "All Insights",
     ctaHref: "/insights",
   },
   {
@@ -173,7 +173,7 @@ const RESOURCE_COLUMNS = [
         href: "/whitepapers/legacy-modernization-zero-downtime-blueprint",
       },
     ],
-    ctaLabel: "View All Whitepapers",
+    ctaLabel: "All Whitepapers",
     ctaHref: "/whitepapers",
   },
 ];
@@ -574,7 +574,7 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
                             style={{ color: "#A81010", flexShrink: 0 }}
                           />
                           <div>
-                            <div style={{ fontSize: "0.9rem", fontWeight: 600, color: "#101D35", lineHeight: 1.25 }}>
+                            <div style={{ fontSize: "1.02rem", fontWeight: 400, color: "#101D35", lineHeight: 1.45 }}>
                               {nm.productsMenu.items[product.slug]?.name ?? product.shortName}
                             </div>
                             <div style={{ fontSize: "0.76rem", color: "#64748B", marginTop: "0.12rem", lineHeight: 1.35 }}>
@@ -613,7 +613,7 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
                                 onClick={closeAll}
                                 style={{ textDecoration: "none" }}
                               >
-                                <div style={{ fontSize: "0.92rem", fontWeight: 600, color: "#101D35" }}>
+                                <div style={{ fontSize: "1.02rem", fontWeight: 400, color: "#101D35", lineHeight: 1.45 }}>
                                   {nf.industryItems[item.label]?.label ?? item.label}
                                 </div>
                                 <div style={{ fontSize: "0.78rem", color: "#64748B", marginTop: "0.15rem" }}>
@@ -721,10 +721,10 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
                                   <div style={{ minWidth: 0 }}>
                                     <div
                                       style={{
-                                        fontSize: "0.9rem",
-                                        fontWeight: 600,
+                                        fontSize: "1.02rem",
+                                        fontWeight: 400,
                                         color: "#101D35",
-                                        lineHeight: 1.35,
+                                        lineHeight: 1.45,
                                         whiteSpace: "nowrap",
                                         overflow: "hidden",
                                         textOverflow: "ellipsis",
@@ -732,7 +732,7 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
                                     >
                                       {nm.resourceItems[item.label]?.label ?? item.label}
                                     </div>
-                                    <div style={{ fontSize: "0.78rem", color: "#64748B", marginTop: "0.2rem", lineHeight: 1.45 }}>
+                                    <div style={{ fontSize: "0.78rem", color: "#64748B", marginTop: "0.3rem", lineHeight: 1.55, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                                       {nm.resourceItems[item.label]?.desc ?? item.desc}
                                     </div>
                                   </div>

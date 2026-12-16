@@ -128,10 +128,10 @@ export const NAV_FOOTER_TRANSLATIONS: Record<Locale, NavFooterTranslations> = {
       },
     },
     resourceColumns: {
-      BLOGS: { title: "BLOGS", ctaLabel: "View All Blogs" },
-      "CASE STUDIES": { title: "CASE STUDIES", ctaLabel: "View All Case Studies" },
-      INSIGHTS: { title: "INSIGHTS", ctaLabel: "View All Insights" },
-      WHITEPAPERS: { title: "WHITEPAPERS", ctaLabel: "View All Whitepapers" },
+      BLOGS: { title: "BLOGS", ctaLabel: "All Blogs" },
+      "CASE STUDIES": { title: "CASE STUDIES", ctaLabel: "All Case Studies" },
+      INSIGHTS: { title: "INSIGHTS", ctaLabel: "All Insights" },
+      WHITEPAPERS: { title: "WHITEPAPERS", ctaLabel: "All Whitepapers" },
     },
   },
 

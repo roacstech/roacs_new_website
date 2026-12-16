@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Bona_Nova } from "next/font/google";
 import { cookies } from "next/headers";
 import "@/app/globals.css";
 import { Header } from "@/components/layout/Header";
@@ -11,6 +12,13 @@ import { LanguageProvider, type Locale } from "@/lib/i18n";
 import { constructMetadata, generateOrganizationSchema } from "@/lib/metadata";
 
 const VALID_LOCALES: Locale[] = ["en", "fr", "es", "ar"];
+
+const bonaNova = Bona_Nova({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-bona-nova",
+  display: "swap",
+});
 
 export const viewport: Viewport = {
   themeColor: "#101D35",
@@ -36,7 +44,7 @@ export default async function RootLayout({
   const initialDir = initialLocale === "ar" ? "rtl" : "ltr";
 
   return (
-    <html lang={initialLocale} dir={initialDir}>
+    <html lang={initialLocale} dir={initialDir} className={bonaNova.variable}>
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />

@@ -1,13 +1,12 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Manrope, Inter } from "next/font/google";
+import { Bona_Nova } from "next/font/google";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "./AboutImageScaleHero.css";
 
-const syne = Manrope({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-about-display", display: "swap" });
-const dmSans = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-about-body", display: "swap" });
+const bonaNova = Bona_Nova({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-bona-nova", display: "swap" });
 
 export function AboutImageScaleHero() {
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -135,7 +134,7 @@ export function AboutImageScaleHero() {
   }, []);
 
   return (
-    <div ref={wrapperRef} className={`image-scale__wrapper ${syne.variable} ${dmSans.variable}`}>
+    <div ref={wrapperRef} className={`image-scale__wrapper ${bonaNova.variable}`}>
       <section ref={sectionRef} className="image-scale__section">
       <div className="divider" />
       <div className="box box--one">
