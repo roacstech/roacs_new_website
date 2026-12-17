@@ -141,7 +141,7 @@ export function EngineeringSplitSection() {
         </div>
       </div>
 
-      <style jsx>{`
+      <style jsx global>{`
         .eng-split-eyebrow {
           display: block;
           font-family: var(--font-bona-nova), Georgia, serif;
@@ -228,12 +228,14 @@ export function EngineeringSplitSection() {
           .eng-split-sticky {
             position: relative !important;
             height: auto !important;
+            min-height: 0 !important;
           }
 
           .eng-split-wrap {
             flex-direction: column !important;
             align-items: stretch !important;
             height: auto !important;
+            padding: 2.5rem 1.25rem !important;
             gap: 2rem;
           }
 

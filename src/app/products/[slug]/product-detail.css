@@ -1122,3 +1122,34 @@ html[dir="rtl"] .pd-h1 {
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 600px) {
+  .pd-media-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .pd-media-stat {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .pd-media-stat:last-child {
+    border-bottom: 0;
+  }
+
+  .pd-kpi-row {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+    padding: 1.05rem 1.15rem;
+  }
+
+  .pd-actions {
+    flex-direction: column;
+  }
+
+  .pd-actions > a,
+  .pd-actions > button {
+    width: 100%;
+    justify-content: center;
+  }
+}

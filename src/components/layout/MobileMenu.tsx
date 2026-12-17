@@ -313,20 +313,6 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             >
               {t.header.aboutUs}
             </Link>
-
-            <Link
-              href="/faq"
-              onClick={onClose}
-              style={{
-                fontSize: "1.02rem",
-                fontWeight: 600,
-                color: pathname === "/faq" ? "#FDCB58" : "#FFFFFF",
-                padding: "0.75rem 0",
-                borderBottom: "1px solid rgba(255, 255, 255, 0.07)",
-              }}
-            >
-              FAQ
-            </Link>
           </div>
         </div>
 

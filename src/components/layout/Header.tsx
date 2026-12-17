@@ -93,6 +93,7 @@ export function Header() {
         }}
       >
         <div
+          className="header-inner-pad"
           style={{
             width: "100%",
             maxWidth: "1360px",
@@ -121,6 +122,7 @@ export function Header() {
                 aria-label="Roacs Corporation Home"
               >
                 <div
+                  className="header-logo-box"
                   style={{
                     position: "relative",
                     width: "145px",
@@ -178,7 +180,9 @@ export function Header() {
                 aria-label="Open Navigation Menu"
                 style={{
                   color: isSeamlessHeroTop ? "#FFFFFF" : "#18181B",
-                  padding: "0.5rem",
+                  width: "38px",
+                  height: "38px",
+                  padding: 0,
                   borderRadius: "8px",
                   border: isSeamlessHeroTop
                     ? "1px solid rgba(255, 255, 255, 0.18)"

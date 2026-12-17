@@ -621,3 +621,14 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 520px) {
+  .csd-specs {
+    grid-template-columns: 1fr;
+  }
+
+  .csd-outcome-row {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+}
