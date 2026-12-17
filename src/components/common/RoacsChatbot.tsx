@@ -1127,21 +1127,6 @@ export function RoacsChatbot({
                 );
               })}
 
-              {isEmptyChat && !loading && (
-                <div className="rcb-start">
-                  {SUGGESTIONS.map(({ title, prompt }) => (
-                    <button
-                      key={title}
-                      type="button"
-                      className="rcb-start-pill"
-                      onClick={() => sendMessage(prompt)}
-                    >
-                      {title}
-                    </button>
-                  ))}
-                </div>
-              )}
-
               {loading && (
                 <div className="rcb-msg is-bot">
                   <div className="rcb-col">
