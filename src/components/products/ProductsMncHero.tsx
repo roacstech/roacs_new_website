@@ -7,9 +7,82 @@ import gsap from "gsap";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { productsData } from "@/data/products";
+import { useLanguage, type Locale } from "@/lib/i18n";
 import "./ProductsMncHero.css";
 
+const HERO_COPY: Record<
+  Locale,
+  {
+    ariaLabel: string;
+    eyebrow: string;
+    line1: string;
+    line2: string;
+    lead: string;
+    ctaPrimary: string;
+    ctaSecondary: string;
+    stat1Label: string;
+    stat2Label: string;
+    stat3Value: string;
+    stat3Label: string;
+  }
+> = {
+  en: {
+    ariaLabel: "Enterprise Software Products",
+    eyebrow: "ROACS ENTERPRISE PRODUCTS",
+    line1: "Intelligent platforms built",
+    line2: "for modern enterprises.",
+    lead: "Production-grade AI copilots, edge computer vision safety systems, and modular enterprise operations software engineered for global scale.",
+    ctaPrimary: "Explore Product Suite",
+    ctaSecondary: "Book Architecture Briefing",
+    stat1Label: "Enterprise Platforms",
+    stat2Label: "Production SLA",
+    stat3Value: "VPC & Cloud",
+    stat3Label: "Ready",
+  },
+  fr: {
+    ariaLabel: "Produits logiciels d'entreprise",
+    eyebrow: "PRODUITS ENTREPRISE ROACS",
+    line1: "Des plateformes intelligentes",
+    line2: "pour les entreprises modernes.",
+    lead: "Copilotes IA de production, systèmes de sécurité par vision par ordinateur et logiciels d'opérations modulaires conçus pour l'échelle mondiale.",
+    ctaPrimary: "Explorer la suite produits",
+    ctaSecondary: "Planifier un briefing",
+    stat1Label: "Plateformes Entreprise",
+    stat2Label: "SLA Production",
+    stat3Value: "VPC & Cloud",
+    stat3Label: "Prêt",
+  },
+  es: {
+    ariaLabel: "Productos de software empresarial",
+    eyebrow: "PRODUCTOS EMPRESARIALES ROACS",
+    line1: "Plataformas inteligentes para",
+    line2: "empresas modernas.",
+    lead: "Copilotos de IA en producción, sistemas de seguridad con visión por computadora y software modular de operaciones diseñado a escala global.",
+    ctaPrimary: "Explorar productos",
+    ctaSecondary: "Agendar sesión técnica",
+    stat1Label: "Plataformas Empresariales",
+    stat2Label: "SLA de Producción",
+    stat3Value: "VPC y Nube",
+    stat3Label: "Listo",
+  },
+  ar: {
+    ariaLabel: "منتجات البرمجيات المؤسسية",
+    eyebrow: "منتجات روكس للمؤسسات",
+    line1: "منصات ذكية مصممة",
+    line2: "للمؤسسات الحديثة.",
+    lead: "مساعدات ذكاء اصطناعي جاهزة للإنتاج، وأنظمة سلامة بالرؤية الحاسوبية، وبرمجيات عمليات مؤسسية معيارية مصممة للتوسع العالمي.",
+    ctaPrimary: "استكشف مجموعة المنتجات",
+    ctaSecondary: "احجز جلسة معمارية",
+    stat1Label: "منصات مؤسسية",
+    stat2Label: "اتفاقية مستوى الخدمة",
+    stat3Value: "VPC والسحابة",
+    stat3Label: "جاهز",
+  },
+};
+
 export function ProductsMncHero() {
+  const { locale, isRTL } = useLanguage();
+  const copy = HERO_COPY[locale] || HERO_COPY.en;
   const heroRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -42,11 +115,11 @@ export function ProductsMncHero() {
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
+    const desktopX = isRTL ? -3.8 : 3.8;
     const globeGroup = new THREE.Group();
-    globeGroup.position.set(3.8, 0, 0);
+    globeGroup.position.set(desktopX, 0, 0);
     scene.add(globeGroup);
 
-    // Fibonacci sphere of crisp architectural points
     const dotCount = 950;
     const radius = 3.65;
     const positions = new Float32Array(dotCount * 3);
@@ -85,7 +158,6 @@ export function ProductsMncHero() {
     const spherePoints = new THREE.Points(dotGeo, dotMat);
     globeGroup.add(spherePoints);
 
-    // Subtle orbital equator & meridian rings
     const ringGeo = new THREE.TorusGeometry(4.15, 0.012, 12, 120);
     const ringMat = new THREE.MeshBasicMaterial({
       color: 0x1e3a8a,
@@ -126,7 +198,7 @@ export function ProductsMncHero() {
         globeGroup.position.set(0, 0, -2);
         globeGroup.scale.setScalar(0.75);
       } else {
-        globeGroup.position.set(3.8, 0, 0);
+        globeGroup.position.set(desktopX, 0, 0);
         globeGroup.scale.setScalar(1);
       }
     };
@@ -163,7 +235,7 @@ export function ProductsMncHero() {
       ring2Mat.dispose();
       renderer.dispose();
     };
-  }, []);
+  }, [isRTL]);
 
   /* 2. GSAP Clean Sequential Entrance */
   useEffect(() => {
@@ -180,7 +252,7 @@ export function ProductsMncHero() {
   }, []);
 
   return (
-    <section ref={heroRef} className="pmh-hero" aria-label="Enterprise Software Products">
+    <section ref={heroRef} className="pmh-hero" aria-label={copy.ariaLabel}>
       <div className="pmh-dot-grid" aria-hidden="true" />
       <canvas ref={canvasRef} className="pmh-canvas" aria-hidden="true" />
       <div className="pmh-scrim" aria-hidden="true" />
@@ -189,42 +261,39 @@ export function ProductsMncHero() {
         <div className="pmh-content">
           <div className="pmh-eyebrow">
             <span className="pmh-dot" />
-            <span>ROACS ENTERPRISE PRODUCTS</span>
+            <span>{copy.eyebrow}</span>
           </div>
 
           <h1 className="pmh-title">
             <span className="pmh-line-mask">
-              <span className="pmh-line-inner">Intelligent platforms built</span>
+              <span className="pmh-line-inner">{copy.line1}</span>
             </span>
             <span className="pmh-line-mask">
-              <span className="pmh-line-inner pmh-accent-line">for modern enterprises.</span>
+              <span className="pmh-line-inner pmh-accent-line">{copy.line2}</span>
             </span>
           </h1>
 
-          <p className="pmh-lead">
-            Production-grade AI copilots, edge computer vision safety systems, and modular
-            enterprise operations software engineered for global scale.
-          </p>
+          <p className="pmh-lead">{copy.lead}</p>
 
           <motion.div
             className="pmh-actions"
             whileHover={{ transition: { staggerChildren: 0.05 } }}
           >
             <Link href="#product-suite" className="pmh-btn-primary">
-              <span>Explore Product Suite</span>
-              <ArrowRight size={16} />
+              <span>{copy.ctaPrimary}</span>
+              <ArrowRight size={16} style={isRTL ? { transform: "scaleX(-1)" } : undefined} />
             </Link>
             <Link href="/contact" className="pmh-btn-secondary">
-              <span>Book Architecture Briefing</span>
+              <span>{copy.ctaSecondary}</span>
             </Link>
           </motion.div>
 
           <div className="pmh-meta-row">
-            <span><strong>{productsData.length}</strong> Enterprise Platforms</span>
+            <span><strong>{productsData.length}</strong> {copy.stat1Label}</span>
             <i aria-hidden="true" />
-            <span><strong>99.98%</strong> Production SLA</span>
+            <span><strong>99.98%</strong> {copy.stat2Label}</span>
             <i aria-hidden="true" />
-            <span><strong>VPC &amp; Cloud</strong> Ready</span>
+            <span><strong>{copy.stat3Value}</strong> {copy.stat3Label}</span>
           </div>
         </div>
       </div>

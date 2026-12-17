@@ -83,7 +83,7 @@
 }
 
 .bav-title {
-  font-family: var(--font-display), "Space Grotesk", system-ui, sans-serif;
+  font-family: var(--font-bona-nova), Georgia, serif;
   font-size: clamp(2.1rem, 4.1vw, 3.35rem);
   font-weight: 600;
   line-height: 1.08;
@@ -174,7 +174,7 @@
 }
 
 .bav-h2 {
-  font-family: var(--font-display), "Space Grotesk", system-ui, sans-serif;
+  font-family: var(--font-bona-nova), Georgia, serif;
   font-size: clamp(1.45rem, 2.2vw, 1.85rem);
   font-weight: 600;
   letter-spacing: -0.025em;
@@ -343,7 +343,7 @@
 }
 
 .bav-nav-title {
-  font-family: var(--font-display), "Space Grotesk", system-ui, sans-serif;
+  font-family: var(--font-bona-nova), Georgia, serif;
   font-size: 1.15rem;
   font-weight: 600;
   line-height: 1.3;

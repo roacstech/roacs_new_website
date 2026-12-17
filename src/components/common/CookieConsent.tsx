@@ -3,6 +3,8 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { X } from "lucide-react";
+import { useLanguage } from "@/lib/i18n";
+import { SITE_MISC_TRANSLATIONS } from "@/lib/translations/siteMisc";
 
 interface CookiePreferences {
   essential: boolean;
@@ -13,6 +15,8 @@ interface CookiePreferences {
 const STORAGE_KEY = "roacs_cookie_consent";
 
 export function CookieConsent() {
+  const { locale } = useLanguage();
+  const c = SITE_MISC_TRANSLATIONS[locale].cookie;
   const [visible, setVisible] = useState(false);
   const [showCustomize, setShowCustomize] = useState(false);
   const [prefs, setPrefs] = useState<CookiePreferences>({
@@ -22,14 +26,16 @@ export function CookieConsent() {
   });
 
   useEffect(() => {
+    let shouldShow = false;
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-      if (!saved) {
-        setVisible(true);
-      }
+      shouldShow = !saved;
     } catch {
-      setVisible(true);
+      shouldShow = true;
     }
+    if (!shouldShow) return;
+    const rafId = window.requestAnimationFrame(() => setVisible(true));
+    return () => window.cancelAnimationFrame(rafId);
   }, []);
 
   const savePreferences = (nextPrefs: CookiePreferences) => {
@@ -52,7 +58,7 @@ export function CookieConsent() {
       {/* Bottom Cookie Consent Banner */}
       <div
         role="dialog"
-        aria-label="Cookie Consent"
+        aria-label={c.ariaLabel}
         style={{
           position: "fixed",
           bottom: 0,
@@ -90,7 +96,7 @@ export function CookieConsent() {
               }}
             >
               <span aria-hidden="true">🍪</span>
-              <span>Accept Cookies &amp; Privacy Policy?</span>
+              <span>{c.title}</span>
             </div>
             <p
               style={{
@@ -100,8 +106,7 @@ export function CookieConsent() {
                 margin: 0,
               }}
             >
-              We use cookies to enable website functionality, understand the performance of our site,
-              and serve more relevant content to you. For more information, please review our{" "}
+              {c.bodyPrefix}{" "}
               <Link
                 href="/privacy-policy"
                 style={{
@@ -110,7 +115,7 @@ export function CookieConsent() {
                   textUnderlineOffset: "3px",
                 }}
               >
-                Privacy Policy and Cookies Policy
+                {c.policyLink}
               </Link>
               .
             </p>
@@ -141,7 +146,7 @@ export function CookieConsent() {
                 whiteSpace: "nowrap",
               }}
             >
-              Accept Cookies
+              {c.accept}
             </button>
 
             <button
@@ -159,7 +164,7 @@ export function CookieConsent() {
                 whiteSpace: "nowrap",
               }}
             >
-              Customise Cookies
+              {c.customise}
             </button>
           </div>
         </div>
@@ -170,7 +175,7 @@ export function CookieConsent() {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Customise Cookie Preferences"
+          aria-label={c.modalAria}
           style={{
             position: "fixed",
             inset: 0,
@@ -203,12 +208,12 @@ export function CookieConsent() {
               }}
             >
               <h3 style={{ margin: 0, fontSize: "1.1rem", fontWeight: 600 }}>
-                Cookie Preferences
+                {c.modalTitle}
               </h3>
               <button
                 type="button"
                 onClick={() => setShowCustomize(false)}
-                aria-label="Close"
+                aria-label={c.closeAria}
                 style={{
                   background: "transparent",
                   border: "none",
@@ -224,16 +229,16 @@ export function CookieConsent() {
             <div style={{ display: "flex", flexDirection: "column", gap: "0.9rem", marginBottom: "1.5rem" }}>
               <label style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "1rem" }}>
                 <div>
-                  <div style={{ fontSize: "0.9rem", fontWeight: 600 }}>Essential Cookies</div>
-                  <div style={{ fontSize: "0.78rem", color: "#A1A1AA" }}>Required for core site functionality.</div>
+                  <div style={{ fontSize: "0.9rem", fontWeight: 600 }}>{c.essentialTitle}</div>
+                  <div style={{ fontSize: "0.78rem", color: "#A1A1AA" }}>{c.essentialDesc}</div>
                 </div>
                 <input type="checkbox" checked disabled />
               </label>
 
               <label style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "1rem", cursor: "pointer" }}>
                 <div>
-                  <div style={{ fontSize: "0.9rem", fontWeight: 600 }}>Analytics &amp; Performance</div>
-                  <div style={{ fontSize: "0.78rem", color: "#A1A1AA" }}>Helps us measure traffic and improve UX.</div>
+                  <div style={{ fontSize: "0.9rem", fontWeight: 600 }}>{c.analyticsTitle}</div>
+                  <div style={{ fontSize: "0.78rem", color: "#A1A1AA" }}>{c.analyticsDesc}</div>
                 </div>
                 <input
                   type="checkbox"
@@ -244,8 +249,8 @@ export function CookieConsent() {
 
               <label style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "1rem", cursor: "pointer" }}>
                 <div>
-                  <div style={{ fontSize: "0.9rem", fontWeight: 600 }}>Marketing &amp; Personalisation</div>
-                  <div style={{ fontSize: "0.78rem", color: "#A1A1AA" }}>Used to deliver relevant content and campaigns.</div>
+                  <div style={{ fontSize: "0.9rem", fontWeight: 600 }}>{c.marketingTitle}</div>
+                  <div style={{ fontSize: "0.78rem", color: "#A1A1AA" }}>{c.marketingDesc}</div>
                 </div>
                 <input
                   type="checkbox"
@@ -269,7 +274,7 @@ export function CookieConsent() {
                   cursor: "pointer",
                 }}
               >
-                Reject Non-Essential
+                {c.reject}
               </button>
               <button
                 type="button"
@@ -285,7 +290,7 @@ export function CookieConsent() {
                   cursor: "pointer",
                 }}
               >
-                Save Preferences
+                {c.save}
               </button>
             </div>
           </div>

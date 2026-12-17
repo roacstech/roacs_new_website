@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useLanguage } from "@/lib/i18n";
+import { ABOUT_PAGE_TRANSLATIONS } from "@/lib/translations/aboutPage";
 
 interface ClientLogo {
   name: string;
@@ -111,6 +113,8 @@ const LOGO_SETS: number[][] = [
 ];
 
 export function LogoCloudSection() {
+  const { locale } = useLanguage();
+  const lc = ABOUT_PAGE_TRANSLATIONS[locale].logoCloud;
   const [setIndex, setSetIndex] = useState(0);
   const shouldReduceMotion = useReducedMotion();
 
@@ -128,7 +132,7 @@ export function LogoCloudSection() {
 
   return (
     <section
-      aria-label="Trusted Clients"
+      aria-label={lc.ariaLabel}
       style={{
         backgroundColor: "#FFFFFF",
         paddingTop: "clamp(2.5rem, 4.5vw, 3.75rem)",
@@ -166,7 +170,7 @@ export function LogoCloudSection() {
             margin: "0 0 clamp(1.75rem, 3vw, 2.35rem)",
           }}
         >
-          TRUSTED BY US AND GLOBAL BRANDS
+          {lc.eyebrow}
         </motion.p>
 
         {/* Centered 2-Row Blur-Crossfade Logo Slots */}

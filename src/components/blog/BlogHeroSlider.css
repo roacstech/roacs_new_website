@@ -11,7 +11,7 @@
   min-height: 540px;
   overflow: hidden;
   background: #0b1020;
-  font-family: var(--font-body), "Montserrat", system-ui, sans-serif;
+  font-family: var(--font-bona-nova), Georgia, serif;
   user-select: none;
   outline: none;
   z-index: 1;
@@ -107,7 +107,7 @@
   top: 0;
   left: 0;
   margin: 0;
-  font-family: var(--font-display), "Space Grotesk", system-ui, sans-serif;
+  font-family: var(--font-bona-nova), Georgia, serif;
   color: #ffffff;
   font-size: clamp(2.25rem, 3.8vw, 3.35rem);
   font-weight: 700;

@@ -47,7 +47,7 @@ export function HomeInsightsSection() {
             <span
               className="cap-section-eyebrow"
               style={{
-                fontFamily: '"Playfair Display", Georgia, serif',
+                fontFamily: 'var(--font-bona-nova), Georgia, serif',
                 fontStyle: "italic",
                 fontWeight: 400,
                 fontSize: "1.15rem",
@@ -69,7 +69,7 @@ export function HomeInsightsSection() {
               viewport={{ once: true, margin: "0px 0px -80px 0px" }}
               transition={{ duration: 0.9, ease: EASE }}
               style={{
-                fontFamily: '"Space Grotesk", var(--font-heading), sans-serif',
+                fontFamily: 'var(--font-bona-nova), Georgia, serif',
                 fontSize: "clamp(2rem, 3.6vw, 3rem)",
                 fontWeight: 400,
                 lineHeight: 1.15,
@@ -310,7 +310,7 @@ export function HomeInsightsSection() {
         }
 
         .cap-blue-brand {
-          font-family: var(--font-heading), "Manrope", sans-serif;
+          font-family: var(--font-bona-nova), Georgia, serif;
           font-size: 1.3rem;
           font-weight: 700;
           letter-spacing: -0.02em;
@@ -342,7 +342,7 @@ export function HomeInsightsSection() {
 
         .cap-card-eyebrow {
           display: block;
-          font-family: var(--font-sans), "Inter", sans-serif;
+          font-family: var(--font-bona-nova), Georgia, serif;
           font-size: 0.85rem;
           font-weight: 400;
           color: #475569;
@@ -354,7 +354,7 @@ export function HomeInsightsSection() {
         }
 
         .cap-card-title {
-          font-family: "Space Grotesk", var(--font-heading), sans-serif;
+          font-family: var(--font-bona-nova), Georgia, serif;
           font-size: clamp(1.2rem, 1.75vw, 1.48rem);
           font-weight: 400;
           line-height: 1.35;
@@ -371,7 +371,7 @@ export function HomeInsightsSection() {
           display: inline-flex;
           align-items: center;
           gap: 0.45rem;
-          font-family: var(--font-sans), "Inter", sans-serif;
+          font-family: var(--font-bona-nova), Georgia, serif;
           font-size: 0.85rem;
           font-weight: 500;
           color: #005fa8;
@@ -388,7 +388,7 @@ export function HomeInsightsSection() {
           padding: 0.85rem 1.75rem;
           border-radius: 9999px;
           border: 1px solid #0f172a;
-          font-family: var(--font-sans), "Inter", sans-serif;
+          font-family: var(--font-bona-nova), Georgia, serif;
           font-size: 0.95rem;
           font-weight: 400;
           color: #0f172a;

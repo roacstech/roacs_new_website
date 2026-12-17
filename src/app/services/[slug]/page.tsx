@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { cookies } from "next/headers";
 import Link from "next/link";
 import Image from "next/image";
-import { Manrope } from "next/font/google";
 import { Container } from "@/components/common/Container";
 import { servicesData } from "@/data/services";
 import { constructMetadata } from "@/lib/metadata";
@@ -42,8 +41,6 @@ import {
   Code2,
   Mail,
 } from "lucide-react";
-
-const font = Manrope({ subsets: ["latin"], display: "swap" });
 
 interface ServiceDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -504,7 +501,7 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
         }));
 
   return (
-    <div className={`sd ${font.className}`}>
+    <div className="sd">
       <style>{css}</style>
 
       <ServiceHeroScrollCurtain

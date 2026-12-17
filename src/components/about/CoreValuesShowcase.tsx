@@ -3,62 +3,33 @@
 import { useState } from "react";
 import { Container } from "@/components/common/Container";
 import { Sparkles, ShieldCheck, Users, BadgeCheck, Check, Plus } from "lucide-react";
+import { useLanguage } from "@/lib/i18n";
+import { ABOUT_PAGE_TRANSLATIONS } from "@/lib/translations/aboutPage";
 import "./core-values.css";
 
-const values = [
-  {
-    icon: Sparkles,
-    title: "Innovation",
-    subtitle: "Pioneering modern stacks and cloud-native systems",
-    text: "We treat innovation as the core of our growth. Our team keeps exploring emerging technologies and modern development practices so we can build scalable, future-ready solutions that keep our clients ahead of their competition.",
-    points: ["Modern tech stacks", "Cloud-native architecture", "Automated CI/CD"],
-    badge: "Cloud-native first",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Integrity",
-    subtitle: "Transparent delivery and ethical governance",
-    text: "We say what we will build, show what we have built, and tell you early when plans change. Honest timelines, open code delivery, and careful handling of your data are how we earn long-term trust.",
-    points: ["Transparent progress reporting", "Responsible data handling", "Honest timelines and estimates"],
-    badge: "Transparent by default",
-  },
-  {
-    icon: Users,
-    title: "Customer focus",
-    subtitle: "A partnership that continues after launch",
-    text: "Your goals set our priorities. We work as an extension of your team, communicate clearly at every stage, and measure success by the outcomes your business sees, not by the number of features shipped.",
-    points: ["Dedicated delivery teams", "Clear, regular communication", "Outcome-driven planning"],
-    badge: "Your goals first",
-  },
-  {
-    icon: BadgeCheck,
-    title: "Quality",
-    subtitle: "Engineered to last, tested to be trusted",
-    text: "Quality is built into every step, not added at the end. Peer reviews, automated tests, and continuous monitoring keep our systems fast, secure, and dependable long after release.",
-    points: ["Peer code reviews", "Automated testing", "Performance monitoring"],
-    badge: "Reviewed and tested",
-  },
-];
+const VALUE_ICONS = [Sparkles, ShieldCheck, Users, BadgeCheck];
 
 export function CoreValuesShowcase() {
+  const { locale } = useLanguage();
+  const cv = ABOUT_PAGE_TRANSLATIONS[locale].coreValues;
   const [active, setActive] = useState(0);
 
   return (
     <section className="ab-sec ab-paper" aria-labelledby="core-values-title">
       <Container wide>
         <div className="ab-pad">
-          <p className="ab-kicker">Our core values</p>
+          <p className="ab-kicker">{cv.kicker}</p>
           <h2 id="core-values-title" className="ab-h2" style={{ maxWidth: "20ch" }}>
-            Four values behind every line of code.
+            {cv.heading}
           </h2>
           <p className="ab-body" style={{ marginTop: "1.25rem" }}>
-            Select a value to see how it shapes the way we work.
+            {cv.subtitle}
           </p>
 
           <div className="cv-row">
-            {values.map((v, i) => {
+            {cv.items.map((v, i) => {
               const open = i === active;
-              const Icon = v.icon;
+              const Icon = VALUE_ICONS[i] ?? Sparkles;
               return (
                 <article className={`cv-panel${open ? " is-open" : ""}`} key={v.title}>
                   <button

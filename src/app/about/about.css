@@ -5,10 +5,12 @@
 .ab h1,.ab h2,.ab h3{font-family:var(--font-display),system-ui,sans-serif;font-weight:800;letter-spacing:-0.035em}
 .ab a:focus-visible,.ab button:focus-visible,.ab summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .ab-pad{padding-left:clamp(1rem,3vw,2rem);padding-right:clamp(1rem,3vw,2rem)}
-.ab-body{color:var(--ink-2);font-size:1.075rem;line-height:1.7;max-width:62ch}
-.ab-sec{padding-top:clamp(4.5rem,8vw,7rem);padding-bottom:clamp(4.5rem,8vw,7rem)}
+.ab-body{color:var(--ink-2);font-size:clamp(0.98rem,1.15vw,1.075rem);line-height:1.7;max-width:62ch}
+.ab-sec{padding-top:clamp(3.25rem,8vw,7rem);padding-bottom:clamp(3.25rem,8vw,7rem)}
 .ab-kicker{font-size:.95rem;font-weight:600;color:var(--ink-2);margin-bottom:1.25rem}
-.ab-h2{font-size:clamp(2.1rem,4.4vw,3.75rem);line-height:1.05}
+.ab-h2{font-size:clamp(1.85rem,4.4vw,3.75rem);line-height:1.08}
+.ab-curtain-sticky{position:sticky;top:70px;z-index:1}
+@media (max-width:899px),(max-height:699px){.ab-curtain-sticky{position:relative;top:auto}}
 
 /* ---------- NEW HERO (LIGHT EDITORIAL + ASYMMETRIC BENTO + GSAP) ---------- */
 .ab-newhero{position:relative;background:#FFFFFF;color:var(--ink);overflow:hidden;border-bottom:1px solid var(--line);padding:clamp(3rem,5.5vw,4.75rem) clamp(1rem,3vw,2rem)}
@@ -111,16 +113,17 @@
 
 /* ---------- MISSION / VISION ---------- */
 .ab-mv{display:grid;grid-template-columns:1fr 1fr}
-.ab-mv-col{padding:clamp(3.5rem,7vw,6.5rem) clamp(1.25rem,4vw,4rem);display:flex;flex-direction:column;gap:1.5rem}
+.ab-mv-col{padding:clamp(2.75rem,7vw,6.5rem) clamp(1.25rem,4vw,4rem);display:flex;flex-direction:column;gap:1.5rem}
 .ab-mv-col.light{background:#fff}
 .ab-mv-col.dark{background:var(--blue);color:#fff}
-.ab-mv-word{font-family:var(--font-display),system-ui,sans-serif;font-size:clamp(3.5rem,9vw,8rem);font-weight:800;letter-spacing:-0.05em;line-height:.9;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.ab-mv-word{font-family:var(--font-display),system-ui,sans-serif;font-size:clamp(2.5rem,9vw,8rem);font-weight:800;letter-spacing:-0.05em;line-height:.9;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
 .dark .ab-mv-word{-webkit-text-stroke-color:#fff}
-.ab-mv-col p.lead{font-size:1.25rem;line-height:1.55;max-width:44ch}
+.ab-mv-col p.lead{font-size:clamp(1.08rem,1.4vw,1.25rem);line-height:1.55;max-width:44ch}
 .light p.lead{color:var(--ink-2)}.dark p.lead{color:#D6E0FF}
 .ab-mv-col ul{list-style:none;margin-top:.5rem}
 .ab-mv-col li{padding:.95rem 0;border-top:1px solid var(--line);font-size:1rem}
 .dark li{border-top-color:rgba(255,255,255,.28)}
+@media (hover:none){.ab-lens-wrap{cursor:auto}.ab-lens-ring{display:none}}
 
 /* ---------- STORY ---------- */
 .ab-story{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2.5rem,6vw,6rem)}

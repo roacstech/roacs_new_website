@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/lib/i18n";
 import { UI_TRANSLATIONS } from "@/lib/translations/ui";
@@ -14,25 +15,7 @@ export function HomeCTACurtain() {
   const t = UI_TRANSLATIONS[locale].homeCta;
 
   return (
-    <section
-      aria-label={t.heading}
-      style={{
-        position: "relative",
-        backgroundColor: "#0B234E",
-        backgroundImage:
-          "linear-gradient(rgba(11, 35, 78, 0.78), rgba(8, 26, 62, 0.86)), url('/images/about/about-hero-bg.jpg')",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundAttachment: "fixed",
-        color: "#FFFFFF",
-        paddingTop: "clamp(4.5rem, 8vw, 6.5rem)",
-        paddingBottom: "clamp(5.5rem, 9vw, 7.5rem)",
-        paddingLeft: "1.5rem",
-        paddingRight: "1.5rem",
-        textAlign: "center",
-        overflow: "hidden",
-      }}
-    >
+    <>
       <style>{`
         .home-cta-btn {
           display: inline-flex;
@@ -62,48 +45,96 @@ export function HomeCTACurtain() {
         }
       `}</style>
 
-      <motion.div
-        initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "0px 0px -100px 0px" }}
-        transition={{ duration: 0.9, ease: AOS_EASE }}
+      {/* Sticky Image Layer ONLY (revealed by Map, closed by Contact Us) */}
+      <div
+        aria-hidden="true"
         style={{
-          maxWidth: "880px",
-          margin: "0 auto",
-          position: "relative",
-          zIndex: 2,
+          position: "sticky",
+          top: "70px",
+          height: "calc(100vh - 70px)",
+          marginTop: "calc(-100vh + 70px)",
+          zIndex: 5,
+          overflow: "hidden",
+          backgroundColor: "#0B162C",
+          pointerEvents: "none",
         }}
       >
-        <h2
+        <Image
+          src="/images/home/cta-handshake-v2.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          style={{ objectFit: "cover", objectPosition: "center center" }}
+        />
+        <div
           style={{
-            fontFamily: "var(--font-heading)",
-            fontSize: "clamp(1.85rem, 3.6vw, 2.85rem)",
-            fontWeight: 700,
-            lineHeight: isRTL ? 1.32 : 1.2,
-            letterSpacing: isRTL ? "0" : "-0.02em",
-            color: "#FFFFFF",
-            margin: "0 0 1rem",
+            position: "absolute",
+            inset: 0,
+            background:
+              "linear-gradient(180deg, rgba(8, 18, 40, 0.56) 0%, rgba(8, 18, 40, 0.72) 100%)",
+          }}
+        />
+      </div>
+
+      {/* Scrollable Foreground Text & CTA */}
+      <section
+        aria-label={t.heading}
+        style={{
+          position: "relative",
+          zIndex: 6,
+          minHeight: "calc(100vh - 70px)",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          color: "#FFFFFF",
+          textAlign: "center",
+        }}
+      >
+        <motion.div
+          initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "0px 0px -100px 0px" }}
+          transition={{ duration: 0.9, ease: AOS_EASE }}
+          style={{
+            maxWidth: "880px",
+            margin: "0 auto",
+            paddingTop: "clamp(4.5rem, 8vw, 6.5rem)",
+            paddingBottom: "clamp(5.5rem, 9vw, 7.5rem)",
+            paddingLeft: "1.5rem",
+            paddingRight: "1.5rem",
           }}
         >
-          {t.heading}
-        </h2>
+          <h2
+            style={{
+              fontFamily: "var(--font-heading)",
+              fontSize: "clamp(1.85rem, 3.6vw, 2.85rem)",
+              fontWeight: 700,
+              lineHeight: isRTL ? 1.32 : 1.2,
+              letterSpacing: isRTL ? "0" : "-0.02em",
+              color: "#FFFFFF",
+              margin: "0 0 1rem",
+            }}
+          >
+            {t.heading}
+          </h2>
 
-        <p
-          style={{
-            fontSize: "clamp(0.95rem, 1.2vw, 1.08rem)",
-            lineHeight: 1.65,
-            color: "rgba(255, 255, 255, 0.86)",
-            margin: "0 auto 2.25rem",
-            maxWidth: "680px",
-          }}
-        >
-          {t.subtitle}
-        </p>
+          <p
+            style={{
+              fontSize: "clamp(0.95rem, 1.2vw, 1.08rem)",
+              lineHeight: 1.65,
+              color: "rgba(255, 255, 255, 0.88)",
+              margin: "0 auto 2.25rem",
+              maxWidth: "680px",
+            }}
+          >
+            {t.subtitle}
+          </p>
 
-        <Link href="/contact" className="home-cta-btn">
-          {t.button}
-        </Link>
-      </motion.div>
-    </section>
+          <Link href="/contact" className="home-cta-btn">
+            {t.button}
+          </Link>
+        </motion.div>
+      </section>
+    </>
   );
 }

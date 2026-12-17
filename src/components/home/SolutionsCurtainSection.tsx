@@ -116,7 +116,7 @@ export function SolutionsCurtainSection() {
           }
           transition={{ duration: 0.95, delay: 0.05, ease: EASE }}
           style={{
-            fontFamily: '"Space Grotesk", var(--font-heading), sans-serif',
+            fontFamily: 'var(--font-bona-nova), Georgia, serif',
             fontSize: "clamp(1.75rem, 3vw, 2.5rem)",
             fontWeight: 400,
             lineHeight: 1.15,
@@ -225,7 +225,7 @@ export function SolutionsCurtainSection() {
         }
 
         .sol-card-title {
-          font-family: "Space Grotesk", var(--font-heading), sans-serif;
+          font-family: var(--font-bona-nova), Georgia, serif;
           font-size: clamp(1.35rem, 1.9vw, 1.65rem);
           font-weight: 500;
           line-height: 1.25;
@@ -235,7 +235,7 @@ export function SolutionsCurtainSection() {
         }
 
         .sol-card-desc {
-          font-family: var(--font-sans), "Inter", sans-serif;
+          font-family: var(--font-bona-nova), Georgia, serif;
           font-size: clamp(0.86rem, 0.98vw, 0.94rem);
           line-height: 1.5;
           color: #475569;
@@ -249,7 +249,7 @@ export function SolutionsCurtainSection() {
           gap: 0.65rem;
           padding: 0.65rem 1.15rem;
           border: 1px solid #101d35;
-          font-family: var(--font-sans), "Inter", sans-serif;
+          font-family: var(--font-bona-nova), Georgia, serif;
           font-size: 0.85rem;
           font-weight: 500;
           color: #101d35;

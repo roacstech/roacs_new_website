@@ -144,7 +144,7 @@ export function EngineeringSplitSection() {
       <style jsx>{`
         .eng-split-eyebrow {
           display: block;
-          font-family: var(--font-sans), "Inter", sans-serif;
+          font-family: var(--font-bona-nova), Georgia, serif;
           font-size: 0.78rem;
           font-weight: 700;
           letter-spacing: 0.14em;
@@ -154,7 +154,7 @@ export function EngineeringSplitSection() {
         }
 
         .eng-split-heading {
-          font-family: var(--font-sans), "Inter", sans-serif;
+          font-family: var(--font-bona-nova), Georgia, serif;
           font-size: clamp(2rem, 3.5vw, 3.15rem);
           font-weight: 600;
           line-height: 1.12;
@@ -176,7 +176,7 @@ export function EngineeringSplitSection() {
           display: inline-flex;
           align-items: center;
           gap: 0.65rem;
-          font-family: var(--font-sans), "Inter", sans-serif;
+          font-family: var(--font-bona-nova), Georgia, serif;
           font-size: 1rem;
           font-weight: 600;
           color: #ffffff;

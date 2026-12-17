@@ -9,107 +9,29 @@ import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
-  BarChart3,
   Boxes,
   CheckCircle2,
-  Clock,
   Cpu,
   Database,
   Globe,
   Layers,
   Lock,
   Server,
-  ShieldCheck,
   Truck,
-  Workflow,
   Zap,
 } from "lucide-react";
 import { ProductsCtaThree } from "@/components/products/ProductsCtaThree";
 import { Button } from "@/components/common/Button";
+import { useLanguage } from "@/lib/i18n";
+import { PRODUCTS_TRANSLATIONS } from "@/lib/translations/productsPage";
 import "@/app/products/[slug]/product-detail.css";
 
-const MODULES = [
-  {
-    id: "multi-warehouse",
-    title: "Real-Time Multi-Warehouse Stock",
-    icon: Boxes,
-    description:
-      "Unified visibility across regional distribution centers, production floors, and staging hubs with bin-level precision.",
-    highlights: [
-      "Live bin, aisle, and pallet-level stock ledger",
-      "Cross-facility transfer orders & reservations",
-      "Real-time low-stock & expiry alerts",
-    ],
-  },
-  {
-    id: "approval-hierarchies",
-    title: "Automated Approval Hierarchies",
-    icon: Workflow,
-    description:
-      "Dynamic rule-based purchase order routing with multi-tiered authority approvals and digital sign-offs.",
-    highlights: [
-      "Configurable spend-threshold escalation rules",
-      "Mobile & email one-click executive sign-off",
-      "Full PO-to-GRN three-way matching",
-    ],
-  },
-  {
-    id: "vendor-scorecards",
-    title: "Vendor Lead-Time & Scorecards",
-    icon: BarChart3,
-    description:
-      "Automated tracking of supplier delivery fulfillment, pricing volatility, quality rejection rates, and compliance.",
-    highlights: [
-      "Automated OTIF (On-Time In-Full) scoring",
-      "Historical unit-price variance analytics",
-      "Supplier SLA & compliance document vault",
-    ],
-  },
-  {
-    id: "rfid-gate",
-    title: "Barcode & RFID Gate Logistics",
-    icon: Truck,
-    description:
-      "Rapid goods receipt and dispatch verification through mobile handheld scanners, reducing intake errors by 98%.",
-    highlights: [
-      "Zebra & Honeywell handheld scanner ready",
-      "Automated dock-door RFID portal triggers",
-      "Instant discrepancy photo & exception logs",
-    ],
-  },
-  {
-    id: "audit-compliance",
-    title: "Audit & Compliance Readiness",
-    icon: ShieldCheck,
-    description:
-      "Immutable transactional event logs, lot traceability, and automated discrepancy reporting for financial auditing.",
-    highlights: [
-      "End-to-end batch & serial lot genealogy",
-      "Tamper-evident user action audit trail",
-      "Automated ERP & general ledger reconciliation",
-    ],
-  },
-  {
-    id: "smart-reorder",
-    title: "Smart Reorder Thresholds",
-    icon: Clock,
-    description:
-      "Predictive minimum stock calculations that trigger automated purchase requisitions before stock-outs occur.",
-    highlights: [
-      "Seasonal demand & lead-time forecasting",
-      "Auto-generated RFQ drafts to preferred vendors",
-      "Safety-stock buffer optimization",
-    ],
-  },
-];
-
-const DEPLOY_MODES = [
-  { id: "vpc", label: "Private Cloud VPC", latency: "12ms", sla: "99.98%", sync: "Real-Time WebSockets" },
-  { id: "hybrid", label: "Multi-Plant Hybrid", latency: "16ms", sla: "99.99%", sync: "Edge-to-Cloud Sync" },
-  { id: "onprem", label: "On-Premise ERP", latency: "5ms", sla: "99.99%", sync: "Local LAN / Air-Gapped" },
-] as const;
-
 export function MaterialManagementClient() {
+  const { locale, isRTL } = useLanguage();
+  const pt = PRODUCTS_TRANSLATIONS[locale] || PRODUCTS_TRANSLATIONS.en;
+  const ui = pt.detailUi;
+  const mm = pt.materialManagement;
+
   const rootRef = useRef<HTMLDivElement>(null);
   const heroCanvasRef = useRef<HTMLCanvasElement>(null);
   const [activeModIdx, setActiveModIdx] = useState(0);
@@ -120,8 +42,9 @@ export function MaterialManagementClient() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 28 });
 
-  const activeModule = MODULES[activeModIdx] || MODULES[0];
-  const currentDeploy = DEPLOY_MODES.find((d) => d.id === deployMode) || DEPLOY_MODES[0];
+  const activeModule = mm.modules[activeModIdx] || mm.modules[0];
+  const currentDeploy =
+    mm.deployModes.find((d) => d.id === deployMode) || mm.deployModes[0];
 
   const roiStats = useMemo(() => {
     const hoursSaved = Math.round(skuCount * 0.14);
@@ -174,7 +97,12 @@ export function MaterialManagementClient() {
     const geo = new THREE.BufferGeometry();
     geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
     geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-    const mat = new THREE.PointsMaterial({ size: 0.08, vertexColors: true, transparent: true, opacity: 0.35 });
+    const mat = new THREE.PointsMaterial({
+      size: 0.08,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.35,
+    });
     const pts = new THREE.Points(geo, mat);
     scene.add(pts);
 
@@ -240,6 +168,8 @@ export function MaterialManagementClient() {
     setTilt({ rx: -y * 6, ry: x * 6 });
   };
 
+  const flipRtl = isRTL ? { transform: "scaleX(-1)" } : undefined;
+
   return (
     <div ref={rootRef} className="pd-page">
       <motion.div className="pd-progress-bar" style={{ scaleX }} aria-hidden="true" />
@@ -251,41 +181,38 @@ export function MaterialManagementClient() {
         <div className="pd-wrap">
           <div className="pd-hero-grid">
             <div className="pd-hero-left">
-              <nav className="pd-crumb" aria-label="Breadcrumb">
+              <nav className="pd-crumb" aria-label={ui.breadcrumbAria}>
                 <Link href="/products">
-                  <ArrowLeft size={14} />
-                  <span>Products</span>
+                  <ArrowLeft size={14} style={flipRtl} />
+                  <span>{ui.breadcrumbRoot}</span>
                 </Link>
                 <span aria-hidden>/</span>
-                <span className="pd-crumb-cur">Material Management</span>
+                <span className="pd-crumb-cur">{mm.titleLine1}</span>
               </nav>
 
               <div className="pd-badge">
                 <Boxes size={15} color="#ED1918" />
-                <span>ENTERPRISE INVENTORY &amp; SUPPLY ERP</span>
+                <span>{mm.badge}</span>
               </div>
 
               <h1 className="pd-h1">
                 <span className="pd-mask">
-                  <span className="pd-title-line">Material Management</span>
+                  <span className="pd-title-line">{mm.titleLine1}</span>
                 </span>
                 <span className="pd-mask">
-                  <span className="pd-title-line pd-h1-sub">Supply Chain Control Tower</span>
+                  <span className="pd-title-line pd-h1-sub">{mm.titleLine2}</span>
                 </span>
               </h1>
 
-              <p className="pd-sub">
-                Unified multi-warehouse stock telemetry, RFID gate verification, automated
-                procurement hierarchies, and predictive reorder intelligence.
-              </p>
+              <p className="pd-sub">{mm.subtitle}</p>
 
               <div className="pd-actions">
                 <Link href="/contact" className="pd-btn-primary">
-                  <span>Request Live Demo</span>
-                  <ArrowRight size={16} />
+                  <span>{ui.requestDemo}</span>
+                  <ArrowRight size={16} style={flipRtl} />
                 </Link>
                 <a href="#modules" className="pd-btn-secondary">
-                  <span>Explore 6 Core Modules</span>
+                  <span>{mm.exploreModulesBtn}</span>
                 </a>
               </div>
             </div>
@@ -302,8 +229,8 @@ export function MaterialManagementClient() {
               >
                 <div className="pd-media-img-wrap">
                   <Image
-                    src="/images/material/factory-hero-bg.jpg"
-                    alt="Roacs Material Management Supply Chain Control Tower"
+                    src="/images/products/material-management-o2.1.jpg"
+                    alt={`${mm.titleLine1} — ${mm.titleLine2}`}
                     fill
                     priority
                     sizes="(max-width: 960px) 100vw, 50vw"
@@ -313,9 +240,9 @@ export function MaterialManagementClient() {
                 </div>
 
                 <div className="pd-exec-glance">
-                  <div className="pd-exec-val">98%</div>
-                  <div className="pd-exec-lbl">Intake Error Reduction</div>
-                  <div className="pd-exec-sub">Automated Barcode &amp; RFID gate verification</div>
+                  <div className="pd-exec-val">{mm.glanceVal}</div>
+                  <div className="pd-exec-lbl">{mm.glanceLabel}</div>
+                  <div className="pd-exec-sub">{mm.glanceSub}</div>
                 </div>
               </motion.div>
             </div>
@@ -326,12 +253,12 @@ export function MaterialManagementClient() {
       {/* 2. Sticky Editorial Sub-Nav */}
       <div className="pd-subnav">
         <div className="pd-wrap pd-subnav-in">
-          <strong>Material Management</strong>
-          <nav aria-label="Product sections">
-            <a href="#overview">Overview</a>
-            <a href="#simulator">Supply Lab</a>
-            <a href="#modules">6 Core Modules</a>
-            <a href="#deploy">Enterprise Consultation</a>
+          <strong>{mm.titleLine1}</strong>
+          <nav aria-label={ui.subnavAria}>
+            <a href="#overview">{mm.subnavSections.overview}</a>
+            <a href="#simulator">{mm.subnavSections.simulator}</a>
+            <a href="#modules">{mm.subnavSections.modules}</a>
+            <a href="#deploy">{mm.subnavSections.deploy}</a>
           </nav>
         </div>
       </div>
@@ -347,25 +274,17 @@ export function MaterialManagementClient() {
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           >
             <div>
-              <div className="pd-label">SUPPLY CHAIN EXCELLENCE</div>
-              <h2 className="pd-h2">Engineered to solve the most demanding supply chain bottlenecks.</h2>
-              <p className="pd-body">
-                Built modularly so your operations can deploy real-time stock control immediately
-                and scale into RFID gate automation, vendor scorecards, and predictive procurement
-                as transaction volume grows.
-              </p>
+              <div className="pd-label">{mm.overviewLabel}</div>
+              <h2 className="pd-h2">{mm.overviewTitle}</h2>
+              <p className="pd-body">{mm.overviewBody}</p>
             </div>
 
             <div className="pd-kpi-ledger">
-              {[
-                { val: "-98%", name: "Intake Error Rate", detail: "Handheld barcode & RFID dock verification" },
-                { val: "99.9%", name: "Stock Ledger Accuracy", detail: "Immutable lot-level audit traceability" },
-                { val: "3.4x", name: "Faster PO Approvals", detail: "Automated multi-tier authority routing" },
-              ].map((m, idx) => (
+              {mm.kpis.map((m, idx) => (
                 <motion.div
                   key={m.name}
                   className="pd-kpi-row"
-                  initial={{ opacity: 0, x: 18 }}
+                  initial={{ opacity: 0, x: isRTL ? -18 : 18 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.45, delay: idx * 0.08 }}
@@ -387,12 +306,12 @@ export function MaterialManagementClient() {
         <div className="pd-wrap">
           <div className="pd-lab-head">
             <div>
-              <div className="pd-label">SUPPLY CHAIN LAB</div>
-              <h2 className="pd-h2">Simulate Warehouse Sync &amp; ROI</h2>
+              <div className="pd-label">{mm.labLabel}</div>
+              <h2 className="pd-h2">{mm.labTitle}</h2>
             </div>
 
-            <div className="pd-mode-switch" role="tablist" aria-label="Deployment mode">
-              {DEPLOY_MODES.map((m) => {
+            <div className="pd-mode-switch" role="tablist" aria-label={ui.deployModeAria}>
+              {mm.deployModes.map((m) => {
                 const isSelected = deployMode === m.id;
                 return (
                   <button
@@ -422,49 +341,51 @@ export function MaterialManagementClient() {
               <div className="pd-topo-nodes">
                 <div className="pd-topo-node">
                   <Truck size={18} color="#ED1918" />
-                  <b>RFID &amp; Scanners</b>
-                  <span>Dock Gate Capture</span>
+                  <b>{mm.topoNodes.ingestTitle}</b>
+                  <span>{mm.topoNodes.ingestSub}</span>
                 </div>
                 <div className="pd-topo-wire"><i /></div>
                 <div className="pd-topo-node is-core">
                   <Boxes size={18} color="#FFFFFF" />
-                  <b>Control Tower</b>
+                  <b>{mm.topoNodes.coreTitle}</b>
                   <span>{currentDeploy.label}</span>
                 </div>
                 <div className="pd-topo-wire"><i /></div>
                 <div className="pd-topo-node">
                   <Lock size={18} color="#1E3A8A" />
-                  <b>PO &amp; Audit</b>
-                  <span>3-Way Match</span>
+                  <b>{mm.topoNodes.auditTitle}</b>
+                  <span>{mm.topoNodes.auditSub}</span>
                 </div>
                 <div className="pd-topo-wire"><i /></div>
                 <div className="pd-topo-node">
                   <Globe size={18} color="#0F172A" />
-                  <b>SAP / Tally ERP</b>
-                  <span>{currentDeploy.latency} Sync</span>
+                  <b>{mm.topoNodes.erpTitle}</b>
+                  <span>{currentDeploy.latency} {mm.topoNodes.erpSyncSuffix}</span>
                 </div>
               </div>
 
               <div className="pd-topo-specs">
                 <div>
                   <Zap size={15} color="#ED1918" />
-                  <span>Sync Latency: <strong>{currentDeploy.latency}</strong></span>
+                  <span>{mm.specLatency} <strong>{currentDeploy.latency}</strong></span>
                 </div>
                 <div>
                   <Server size={15} color="#1E3A8A" />
-                  <span>Uptime SLA: <strong>{currentDeploy.sla}</strong></span>
+                  <span>{mm.specSla} <strong>{currentDeploy.sla}</strong></span>
                 </div>
                 <div>
                   <Database size={15} color="#0F172A" />
-                  <span>Transport: <strong>{currentDeploy.sync}</strong></span>
+                  <span>{mm.specTransport} <strong>{currentDeploy.sync}</strong></span>
                 </div>
               </div>
             </div>
 
             <div className="pd-roi-card">
               <div className="pd-roi-top">
-                <span className="pd-roi-tag">INVENTORY ROI ESTIMATOR</span>
-                <strong>{skuCount.toLocaleString("en-US")} Active SKUs Managed</strong>
+                <span className="pd-roi-tag">{mm.roiTag}</span>
+                <strong>
+                  {skuCount.toLocaleString("en-US")} {mm.roiSkusLabel}
+                </strong>
               </div>
 
               <input
@@ -474,17 +395,17 @@ export function MaterialManagementClient() {
                 step={1000}
                 value={skuCount}
                 onChange={(e) => setSkuCount(Number(e.target.value))}
-                aria-label="Simulated active SKUs"
+                aria-label={mm.roiSkusLabel}
                 className="pd-roi-slider"
               />
 
               <div className="pd-roi-results">
                 <div>
-                  <span>Est. Monthly Hours Saved</span>
-                  <b>{roiStats.hoursSaved} hrs</b>
+                  <span>{mm.roiHoursLabel}</span>
+                  <b>{roiStats.hoursSaved} {mm.roiHoursUnit}</b>
                 </div>
                 <div>
-                  <span>Est. Annual Savings</span>
+                  <span>{mm.roiSavingsLabel}</span>
                   <b className="is-red">{roiStats.annualGain}</b>
                 </div>
               </div>
@@ -497,13 +418,13 @@ export function MaterialManagementClient() {
       <section id="modules" className="pd-sec pd-sec-alt">
         <div className="pd-wrap">
           <div className="pd-sec-head">
-            <div className="pd-label">ENTERPRISE MODULES</div>
-            <h2 className="pd-h2">Six Specialized Supply Chain Engines</h2>
+            <div className="pd-label">{mm.modulesLabel}</div>
+            <h2 className="pd-h2">{mm.modulesTitle}</h2>
           </div>
 
           <div className="pd-inspector">
-            <div className="pd-mod-tabs" role="tablist" aria-label="Material management modules">
-              {MODULES.map((mod, idx) => {
+            <div className="pd-mod-tabs" role="tablist" aria-label={ui.modulesTabAria}>
+              {mm.modules.map((mod, idx) => {
                 const isActive = idx === activeModIdx;
                 return (
                   <button
@@ -531,7 +452,7 @@ export function MaterialManagementClient() {
             <div className="pd-mod-stage">
               <AnimatePresence mode="wait">
                 <motion.div
-                  key={activeModule.id}
+                  key={`${locale}-${activeModule.id}`}
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
@@ -541,11 +462,11 @@ export function MaterialManagementClient() {
                   <div className="pd-mod-card-top">
                     <span className="pd-mod-chip">
                       <Layers size={14} />
-                      MODULE 0{activeModIdx + 1}
+                      {ui.moduleChipPrefix} 0{activeModIdx + 1}
                     </span>
                     <span className="pd-mod-ready">
                       <Cpu size={15} color="#ED1918" />
-                      Enterprise Ready
+                      {mm.moduleReady}
                     </span>
                   </div>
 
@@ -553,7 +474,7 @@ export function MaterialManagementClient() {
                   <p>{activeModule.description}</p>
 
                   <div className="pd-mod-highlights">
-                    <h4>Key Capabilities</h4>
+                    <h4>{ui.keyCapabilities}</h4>
                     <ul>
                       {activeModule.highlights.map((hl) => (
                         <li key={hl}>
@@ -580,10 +501,10 @@ export function MaterialManagementClient() {
                 fontWeight: 800,
                 color: "#FFFFFF",
                 marginBottom: "1rem",
-                lineHeight: 1.2,
+                lineHeight: 1.25,
               }}
             >
-              Ready to modernize your material &amp; inventory operations?
+              {mm.ctaTitle}
             </h2>
             <p
               style={{
@@ -591,15 +512,19 @@ export function MaterialManagementClient() {
                 color: "#E2E8F0",
                 maxWidth: "680px",
                 margin: "0 auto 2rem auto",
-                lineHeight: 1.6,
+                lineHeight: 1.65,
               }}
             >
-              Schedule a personalized technical demonstration with Roacs solution architects to
-              explore deployment options for your enterprise.
+              {mm.ctaSubtitle}
             </p>
             <div style={{ display: "flex", justifyContent: "center" }}>
-              <Button href="/contact" variant="primary" size="md" icon={<ArrowRight size={18} />}>
-                Request Enterprise Consultation
+              <Button
+                href="/contact"
+                variant="primary"
+                size="md"
+                icon={<ArrowRight size={18} style={flipRtl} />}
+              >
+                {mm.ctaButton}
               </Button>
             </div>
           </ProductsCtaThree>

@@ -542,7 +542,7 @@ export function IndustriesRibbonSection() {
           <span
             style={{
               display: "block",
-              fontFamily: '"Playfair Display", Georgia, serif',
+              fontFamily: 'var(--font-bona-nova), Georgia, serif',
               fontStyle: "italic",
               fontWeight: 400,
               fontSize: "1.15rem",
@@ -555,7 +555,7 @@ export function IndustriesRibbonSection() {
 
           <h2
             style={{
-              fontFamily: '"Bebas Neue", var(--font-heading), sans-serif',
+              fontFamily: 'var(--font-bona-nova), Georgia, serif',
               fontSize: "clamp(1.45rem, 2.7vw, 2.55rem)",
               fontWeight: 400,
               lineHeight: 1.08,

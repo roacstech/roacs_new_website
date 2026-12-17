@@ -5,7 +5,6 @@ import Link from "next/link";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Outfit, Instrument_Sans } from "next/font/google";
 import { ArrowLeft, ArrowRight, ArrowUpLeft, ArrowUpRight, Check } from "lucide-react";
 import type { InsightItem } from "@/data/insights";
 import { ReadingProgress } from "./ReadingProgress";
@@ -15,9 +14,6 @@ import { useLanguage } from "@/lib/i18n";
 import { INSIGHTS_PAGE_TRANSLATIONS } from "@/lib/translations/insightsPage";
 import { INSIGHT_ARTICLES_BODY } from "@/lib/translations/insightArticlesBody";
 import "./ArticleDetailView.css";
-
-const display = Outfit({ subsets: ["latin"], weight: ["500", "600", "700", "800"], variable: "--font-display", display: "swap" });
-const body = Instrument_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
 interface ArticleDetailViewProps {
   item: InsightItem;
@@ -142,7 +138,7 @@ export function ArticleDetailView({ item, recentPosts, categories }: ArticleDeta
   }, [item.slug, locale]);
 
   return (
-    <div ref={rootRef} className={`ad ${display.variable} ${body.variable}`}>
+    <div ref={rootRef} className="ad">
       <ReadingProgress />
 
       {/* ---------- HEADER ---------- */}

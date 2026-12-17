@@ -5,8 +5,12 @@ import Link from "next/link";
 import { Container } from "@/components/common/Container";
 import { Reveal } from "@/components/common/Reveal";
 import { ArrowRight, ArrowLeft, Mail, Phone, X, Send, CheckCircle2, AlertCircle } from "lucide-react";
+import { useLanguage } from "@/lib/i18n";
+import { SITE_MISC_TRANSLATIONS } from "@/lib/translations/siteMisc";
 
 export function ContactCTA() {
+  const { locale, isRTL } = useLanguage();
+  const ct = SITE_MISC_TRANSLATIONS[locale].contactCta;
   const [isFlipped, setIsFlipped] = useState(false);
   const [isPrimaryHovered, setIsPrimaryHovered] = useState(false);
   const [isSecondaryHovered, setIsSecondaryHovered] = useState(false);
@@ -178,7 +182,7 @@ export function ContactCTA() {
                       textShadow: "0 2px 20px rgba(0, 0, 0, 0.5)",
                     }}
                   >
-                    Let&apos;s build what&apos;s next.
+                    {ct.heading}
                   </h2>
 
                   {/* Subtitle Description */}
@@ -192,7 +196,7 @@ export function ContactCTA() {
                       fontWeight: 400,
                     }}
                   >
-                    Whether you are architecting a new enterprise SaaS platform, modernizing mission-critical legacy software, or scaling cloud infrastructure, our engineering teams are ready to collaborate.
+                    {ct.subtitle}
                   </p>
 
                   {/* CTA Action Buttons */}
@@ -232,8 +236,8 @@ export function ContactCTA() {
                         transition: "all 0.25s cubic-bezier(0.16, 1, 0.3, 1)",
                       }}
                     >
-                      <span>Start a Conversation</span>
-                      <ArrowRight size={18} />
+                      <span>{ct.startBtn}</span>
+                      <ArrowRight size={18} style={isRTL ? { transform: "scaleX(-1)" } : undefined} />
                     </button>
 
                     <Link
@@ -258,7 +262,7 @@ export function ContactCTA() {
                         backdropFilter: "blur(4px)",
                       }}
                     >
-                      <span>Review Service Capabilities</span>
+                      <span>{ct.exploreBtn}</span>
                     </Link>
                   </div>
 

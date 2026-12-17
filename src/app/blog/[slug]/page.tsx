@@ -1,22 +1,8 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Space_Grotesk, Inter } from "next/font/google";
 import { blogPostsData, getBlogBySlug } from "@/data/blogs";
 import { constructMetadata } from "@/lib/metadata";
 import { BlogArticleView } from "@/components/blog/BlogArticleView";
-
-const display = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-display",
-  display: "swap",
-});
-const body = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-body",
-  display: "swap",
-});
 
 export function generateStaticParams() {
   return blogPostsData.map((post) => ({ slug: post.slug }));
@@ -53,10 +39,7 @@ export default async function BlogDetailPage({
   const nextPost = blogPostsData[(index + 1) % blogPostsData.length];
 
   return (
-    <main
-      className={`${display.variable} ${body.variable}`}
-      style={{ fontFamily: "var(--font-body), system-ui, sans-serif" }}
-    >
+    <main style={{ fontFamily: "var(--font-bona-nova), Georgia, serif" }}>
       <BlogArticleView post={post} prevPost={prevPost} nextPost={nextPost} />
     </main>
   );

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useMemo, useRef, useState } from "react";
 import { geoNaturalEarth1, geoPath } from "d3-geo";
@@ -147,7 +147,7 @@ export function GlobalPresenceSection() {
             <span
               style={{
                 display: "block",
-                fontFamily: '"Playfair Display", Georgia, serif',
+                fontFamily: 'var(--font-bona-nova), Georgia, serif',
                 fontStyle: isRTL ? "normal" : "italic",
                 fontWeight: 400,
                 fontSize: "1.15rem",
@@ -161,7 +161,7 @@ export function GlobalPresenceSection() {
 
             <h2
               style={{
-                fontFamily: '"Bebas Neue", var(--font-heading), sans-serif',
+                fontFamily: 'var(--font-bona-nova), Georgia, serif',
                 fontSize: "clamp(2.15rem, 3.6vw, 3.35rem)",
                 fontWeight: 400,
                 lineHeight: isRTL ? 1.25 : 1.08,

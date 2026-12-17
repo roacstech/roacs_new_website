@@ -55,7 +55,7 @@ const SHOWCASE_SLIDES: ShowcaseSlide[] = [
   },
   {
     id: "accupose",
-    title: "Accupose Computer Vision AI Platform",
+    title: "Posture AI Computer Vision Platform",
     category: "AI & Motion Estimation Engine",
     metric: "Sub-50ms Real-Time Inference",
     highlight: "30+ Spatial Keypoints",

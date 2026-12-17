@@ -54,7 +54,7 @@
 
 .bht-heading {
   position: relative;
-  font-family: var(--font-body), "Plus Jakarta Sans", system-ui, sans-serif;
+  font-family: var(--font-bona-nova), Georgia, serif;
   font-size: clamp(2.1rem, 4vw, 3.25rem);
   font-weight: 800;
   letter-spacing: -0.035em;
@@ -221,7 +221,7 @@
 }
 
 .bht-card-title {
-  font-family: var(--font-body), "Plus Jakarta Sans", system-ui, sans-serif;
+  font-family: var(--font-bona-nova), Georgia, serif;
   font-size: clamp(1.12rem, 1.45vw, 1.32rem);
   font-weight: 700;
   line-height: 1.28;

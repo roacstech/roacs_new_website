@@ -6,40 +6,12 @@ import { SectionHeading } from "@/components/common/SectionHeading";
 import { Reveal } from "@/components/common/Reveal";
 import { ChevronDown, HelpCircle, ArrowRight } from "lucide-react";
 import Link from "next/link";
-
-interface FaqItem {
-  question: string;
-  answer: string;
-}
-
-const faqs: FaqItem[] = [
-  {
-    question: "What services does Roacs IT Consulting provide?",
-    answer: "Roacs Corporation offers end-to-end IT consulting and engineering services, including custom software development, modern web applications (Next.js/React), native and cross-platform mobile apps, cloud infrastructure (AWS/DevOps), UI/UX product design, and dedicated post-launch technical support with guaranteed SLAs.",
-  },
-  {
-    question: "Do you build custom web applications and SaaS platforms?",
-    answer: "Yes, we specialize in building full-scale, customized web applications and multi-tenant SaaS platforms tailored to specific enterprise workflows using Next.js 16, React 19, Node.js, distributed microservices, and modern cloud database architectures.",
-  },
-  {
-    question: "Can you upgrade, modernize, or maintain existing software?",
-    answer: "Absolutely. We routinely modernize legacy software systems, migrate monolithic applications to decoupled cloud architectures, optimize database query performance, remediate technical debt, and provide continuous SLA-backed maintenance and feature enhancements.",
-  },
-  {
-    question: "How long does it typically take to develop a web application or software system?",
-    answer: "Project timelines depend on feature complexity and architectural requirements. A focused MVP or custom web application typically delivers in 3–6 weeks, while extensive enterprise software systems with third-party ERP integrations and custom microservices span 8–16 weeks with transparent weekly milestone sprints.",
-  },
-  {
-    question: "Do you handle cloud hosting, DevOps automation, and deployment?",
-    answer: "Yes, our engineering team manages complete cloud infrastructure deployment across AWS, Google Cloud, Docker container clusters, and VPS environments. We implement automated CI/CD deployment pipelines, zero-downtime rolling updates, SSL security, and proactive APM telemetry.",
-  },
-  {
-    question: "Who owns the Intellectual Property (IP) and source code?",
-    answer: "You own 100% of all intellectual property, design assets, and source code upon project completion. We execute strict Non-Disclosure Agreements (NDAs) prior to project kickoff, and deliver the complete Git repository, documentation, and deployment runbooks directly to your organization.",
-  },
-];
+import { useLanguage } from "@/lib/i18n";
+import { SITE_MISC_TRANSLATIONS } from "@/lib/translations/siteMisc";
 
 export function FaqSection() {
+  const { locale, isRTL } = useLanguage();
+  const fp = SITE_MISC_TRANSLATIONS[locale].faqPage;
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const toggleFaq = (idx: number) => {
@@ -51,10 +23,10 @@ export function FaqSection() {
       <Container wide>
         <Reveal delay={0.1}>
           <SectionHeading
-            eyebrow="Frequently Asked Questions"
+            eyebrow={fp.sectionEyebrow}
             eyebrowVariant="tech"
-            title="Clear answers on our engineering process, pricing, and timelines."
-            description="Everything you need to know about partnering with Roacs Corporation. We prioritize upfront clarity, transparent contracts, and predictable software delivery."
+            title={fp.sectionTitle}
+            description={fp.sectionDesc}
             align="center"
           />
         </Reveal>
@@ -62,7 +34,7 @@ export function FaqSection() {
         <div style={{ maxWidth: "880px", margin: "0 auto" }}>
           {/* Interactive Accordion */}
           <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-            {faqs.map((faq, idx) => {
+            {fp.items.map((faq, idx) => {
               const isOpen = openIndex === idx;
               return (
                 <Reveal key={idx} delay={0.1 + idx * 0.05}>
@@ -86,7 +58,7 @@ export function FaqSection() {
                         alignItems: "center",
                         justifyContent: "space-between",
                         gap: "1rem",
-                        textAlign: "left",
+                        textAlign: "start",
                         backgroundColor: "transparent",
                         cursor: "pointer",
                       }}
@@ -163,11 +135,11 @@ export function FaqSection() {
                 <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "0.5rem" }}>
                   <HelpCircle size={20} color="var(--color-brand-accent)" />
                   <h4 style={{ fontSize: "1.1rem", fontWeight: 700, color: "#FFFFFF", margin: 0 }}>
-                    Have a unique requirement?
+                    {fp.bannerTitle}
                   </h4>
                 </div>
                 <p style={{ fontSize: "0.925rem", color: "var(--color-muted-blue)", lineHeight: 1.6, margin: 0 }}>
-                  Our technical directors are ready to review your project scope, evaluate tech stack options, and provide a tailored consultation without obligation.
+                  {fp.bannerDesc}
                 </p>
               </div>
               <Link
@@ -188,8 +160,8 @@ export function FaqSection() {
                 }}
                 className="btn-primary"
               >
-                <span>Speak With an Engineer</span>
-                <ArrowRight size={16} />
+                <span>{fp.bannerBtn}</span>
+                <ArrowRight size={16} style={isRTL ? { transform: "scaleX(-1)" } : undefined} />
               </Link>
             </div>
           </Reveal>

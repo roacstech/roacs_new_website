@@ -139,7 +139,7 @@ export function Hero() {
               }
               transition={{ duration: 0.4, ease: TRANSITION_EASE }}
               style={{
-                fontFamily: 'var(--font-sans), "Inter", sans-serif',
+                fontFamily: 'var(--font-bona-nova), Georgia, serif',
                 fontSize: "clamp(2.4rem, 5.6vw, 5.4rem)",
                 fontWeight: 400,
                 lineHeight: 1.15,

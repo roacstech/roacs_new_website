@@ -303,7 +303,7 @@ export function ProductsWaveBanner() {
           >
             <p
               style={{
-                fontFamily: '"Playfair Display", Georgia, serif',
+                fontFamily: 'var(--font-bona-nova), Georgia, serif',
                 fontSize: "clamp(1.15rem, 1.8vw, 1.52rem)",
                 fontWeight: 400,
                 lineHeight: 1.55,

@@ -172,7 +172,7 @@ export function CoreTechnologiesSection() {
       >
         <div
           style={{
-            fontFamily: '"Cormorant Garamond", Georgia, serif',
+            fontFamily: 'var(--font-bona-nova), Georgia, serif',
             fontStyle: isRTL ? "normal" : "italic",
             fontSize: "1.05rem",
             color: "#64748B",
@@ -183,7 +183,7 @@ export function CoreTechnologiesSection() {
         </div>
         <h2
           style={{
-            fontFamily: '"Bebas Neue", var(--font-heading), sans-serif',
+            fontFamily: 'var(--font-bona-nova), Georgia, serif',
             fontSize: "clamp(1.85rem, 3vw, 2.75rem)",
             fontWeight: 400,
             letterSpacing: isRTL ? "0" : "0.015em",

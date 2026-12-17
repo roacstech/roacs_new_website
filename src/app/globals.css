@@ -1,5 +1,10 @@
+@import "lenis/dist/lenis.css";
 @import "../styles/variables.css";
 @import "../styles/components.css";
+
+html.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
 
 /* Mobile Responsive Global Viewport & Scroll Locking */
 html,
@@ -7,39 +12,39 @@ body {
   overflow-x: clip;
   max-width: 100vw;
   width: 100%;
+  font-family: var(--font-bona-nova), Georgia, serif;
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
+html:not([dir="rtl"]) body,
+html:not([dir="rtl"]) h1,
+html:not([dir="rtl"]) h2,
+html:not([dir="rtl"]) h3,
+html:not([dir="rtl"]) h4,
+html:not([dir="rtl"]) h5,
+html:not([dir="rtl"]) h6,
+html:not([dir="rtl"]) p,
+html:not([dir="rtl"]) a,
+html:not([dir="rtl"]) button,
+html:not([dir="rtl"]) span,
+html:not([dir="rtl"]) li,
+html:not([dir="rtl"]) dt,
+html:not([dir="rtl"]) dd,
+html:not([dir="rtl"]) label,
+html:not([dir="rtl"]) input,
+html:not([dir="rtl"]) textarea,
+html:not([dir="rtl"]) select {
+  font-family: var(--font-bona-nova), Georgia, serif;
 }
 
-::-webkit-scrollbar-track {
-  background: #F3F5F7;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
-  border-radius: 5px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #94A3B8;
-}
-
-/* Hide main page scrollbar on Home Page & About Page while keeping scrolling active */
-html:has([data-home-page="true"]),
-html:has([data-home-page="true"]) body,
-html:has(.ab),
-html:has(.ab) body {
+/* Hide main page scrollbar across all pages while keeping scrolling active */
+html,
+body {
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
 
-html:has([data-home-page="true"])::-webkit-scrollbar,
-html:has([data-home-page="true"]) body::-webkit-scrollbar,
-html:has(.ab)::-webkit-scrollbar,
-html:has(.ab) body::-webkit-scrollbar {
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
   display: none;
   width: 0;
   height: 0;
@@ -61,6 +66,11 @@ html[dir="rtl"] h4,
 html[dir="rtl"] p,
 html[dir="rtl"] a,
 html[dir="rtl"] button,
-html[dir="rtl"] span {
+html[dir="rtl"] span,
+html[dir="rtl"] li,
+html[dir="rtl"] dt,
+html[dir="rtl"] dd,
+html[dir="rtl"] label {
   font-family: "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
+  letter-spacing: 0 !important;
 }

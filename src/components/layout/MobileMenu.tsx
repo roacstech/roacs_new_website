@@ -1,10 +1,15 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { servicesData } from "@/data/services";
-import { X, ChevronDown, Phone, Mail, ArrowRight, Boxes } from "lucide-react";
+import { productsData } from "@/data/products";
+import { ProductIcon } from "@/components/products/ProductIcon";
+import { useLanguage } from "@/lib/i18n";
+import { UI_TRANSLATIONS } from "@/lib/translations/ui";
+import { NAV_MENUS_TRANSLATIONS } from "@/lib/translations/navMenus";
+import { X, ChevronDown, Phone, Mail, ArrowRight } from "lucide-react";
 import Image from "next/image";
 
 interface MobileMenuProps {
@@ -14,6 +19,9 @@ interface MobileMenuProps {
 
 export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
   const pathname = usePathname();
+  const { locale, isRTL } = useLanguage();
+  const t = UI_TRANSLATIONS[locale];
+  const nm = NAV_MENUS_TRANSLATIONS[locale];
   const [servicesExpanded, setServicesExpanded] = useState(false);
   const [productsExpanded, setProductsExpanded] = useState(false);
 
@@ -32,6 +40,8 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
   }, [isOpen]);
 
   if (!isOpen) return null;
+
+  const flipRtl = isRTL ? { transform: "scaleX(-1)" } : undefined;
 
   return (
     <div
@@ -54,7 +64,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
           height: "100%",
           maxHeight: "100dvh",
           backgroundColor: "#3B3E44",
-          borderLeft: "1px solid rgba(255, 255, 255, 0.1)",
+          borderInlineStart: "1px solid rgba(255, 255, 255, 0.1)",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
@@ -82,7 +92,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                 alt="Roacs Corporation"
                 fill
                 sizes="135px"
-                style={{ objectFit: "contain", objectPosition: "left center" }}
+                style={{ objectFit: "contain", objectPosition: isRTL ? "right center" : "left center" }}
               />
             </div>
             <button
@@ -127,7 +137,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                   borderBottom: "1px solid rgba(255, 255, 255, 0.07)",
                 }}
               >
-                <span>What We Do</span>
+                <span>{t.header.whatWeDo}</span>
                 <ChevronDown
                   size={16}
                   style={{
@@ -140,7 +150,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
               {servicesExpanded && (
                 <div
                   style={{
-                    paddingLeft: "1rem",
+                    paddingInlineStart: "1rem",
                     paddingTop: "0.5rem",
                     paddingBottom: "0.5rem",
                     display: "flex",
@@ -159,7 +169,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                         padding: "0.35rem 0",
                       }}
                     >
-                      {s.title}
+                      {t.servicesNav[s.title] ?? s.title}
                     </Link>
                   ))}
                   <Link
@@ -175,8 +185,8 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                       gap: "0.25rem",
                     }}
                   >
-                    <span>All Services Overview</span>
-                    <ArrowRight size={14} />
+                    <span>{t.header.whatWeDo}</span>
+                    <ArrowRight size={14} style={flipRtl} />
                   </Link>
                 </div>
               )}
@@ -192,13 +202,16 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                   justifyContent: "space-between",
                   fontSize: "1.02rem",
                   fontWeight: 600,
-                  color: pathname?.startsWith("/material-management") ? "#FDCB58" : "#FFFFFF",
+                  color:
+                    pathname?.startsWith("/products") || pathname?.startsWith("/material-management")
+                      ? "#FDCB58"
+                      : "#FFFFFF",
                   padding: "0.75rem 0",
                   cursor: "pointer",
                   borderBottom: "1px solid rgba(255, 255, 255, 0.07)",
                 }}
               >
-                <span>Products</span>
+                <span>{t.header.products}</span>
                 <ChevronDown
                   size={16}
                   style={{
@@ -211,28 +224,49 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
               {productsExpanded && (
                 <div
                   style={{
-                    paddingLeft: "1rem",
+                    paddingInlineStart: "1rem",
                     paddingTop: "0.5rem",
                     paddingBottom: "0.5rem",
                     display: "flex",
                     flexDirection: "column",
-                    gap: "0.5rem",
+                    gap: "0.4rem",
                   }}
                 >
+                  {productsData.map((product) => (
+                    <Link
+                      key={product.slug}
+                      href={product.href}
+                      onClick={onClose}
+                      style={{
+                        fontSize: "0.9rem",
+                        color: "rgba(226, 232, 240, 0.9)",
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "0.55rem",
+                        padding: "0.35rem 0",
+                        textDecoration: "none",
+                      }}
+                    >
+                      <ProductIcon name={product.icon} size={15} color="#FDCB58" />
+                      <span>{nm.productsMenu.items[product.slug]?.name ?? product.shortName}</span>
+                    </Link>
+                  ))}
                   <Link
-                    href="/material-management"
+                    href="/products"
                     onClick={onClose}
                     style={{
                       fontSize: "0.9rem",
-                      color: "#FFFFFF",
+                      fontWeight: 600,
+                      color: "#FDCB58",
+                      paddingTop: "0.35rem",
                       display: "flex",
                       alignItems: "center",
-                      gap: "0.5rem",
-                      padding: "0.4rem 0",
+                      gap: "0.3rem",
+                      textDecoration: "none",
                     }}
                   >
-                    <Boxes size={16} color="#FDCB58" />
-                    <span>Material Management</span>
+                    <span>{nm.productsMenu.viewAll}</span>
+                    <ArrowRight size={14} style={flipRtl} />
                   </Link>
                 </div>
               )}
@@ -249,7 +283,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                 borderBottom: "1px solid rgba(255, 255, 255, 0.07)",
               }}
             >
-              Industries
+              {t.header.industries}
             </Link>
 
             <Link
@@ -263,7 +297,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                 borderBottom: "1px solid rgba(255, 255, 255, 0.07)",
               }}
             >
-              Insights
+              {t.header.resources}
             </Link>
 
             <Link
@@ -277,7 +311,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                 borderBottom: "1px solid rgba(255, 255, 255, 0.07)",
               }}
             >
-              About Roacs
+              {t.header.aboutUs}
             </Link>
 
             <Link
@@ -335,7 +369,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
               textDecoration: "none",
             }}
           >
-            Contact Us
+            {t.header.contactUs}
           </Link>
         </div>
       </div>

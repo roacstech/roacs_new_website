@@ -4,6 +4,8 @@ import React from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { Phone, Mail } from "lucide-react";
+import { useLanguage } from "@/lib/i18n";
+import { SITE_MISC_TRANSLATIONS } from "@/lib/translations/siteMisc";
 
 interface PresenceOffice {
   id: string;
@@ -105,11 +107,13 @@ function CountryFlag({ id }: { id: string }) {
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function GlobalPresenceCards() {
+  const { locale } = useLanguage();
+  const cl = SITE_MISC_TRANSLATIONS[locale].contactLocations;
   const shouldReduceMotion = useReducedMotion();
 
   return (
     <section
-      aria-label="Our Global Presence"
+      aria-label={cl.globalPresenceTitle}
       className="presence-section"
     >
       <div className="presence-container">
@@ -120,7 +124,7 @@ export function GlobalPresenceCards() {
           transition={{ duration: 0.65, ease: EASE }}
           className="presence-heading"
         >
-          Our Global Presence
+          {cl.globalPresenceTitle}
         </motion.h2>
 
         <div className="presence-grid">
@@ -150,7 +154,9 @@ export function GlobalPresenceCards() {
               <div className="presence-card-top">
                 <div className="presence-card-title-row">
                   <CountryFlag id={office.id} />
-                  <h3 className="presence-card-country">{office.country}</h3>
+                  <h3 className="presence-card-country">
+                    {cl.countries[office.id]?.country ?? office.country}
+                  </h3>
                 </div>
                 <p className="presence-card-address">{office.address}</p>
               </div>

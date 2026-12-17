@@ -66,8 +66,10 @@ export default async function RootLayout({
           <HomeSmoothScroll />
           <TargetCursor />
           <Header />
-          <main style={{ minHeight: "calc(100vh - 70px)" }}>{children}</main>
-          <PreFooterContact />
+          <div style={{ minHeight: "calc(100vh - 70px)", position: "relative" }}>
+            <main style={{ display: "contents" }}>{children}</main>
+            <PreFooterContact />
+          </div>
           <Footer />
           <CookieConsent />
         </LanguageProvider>

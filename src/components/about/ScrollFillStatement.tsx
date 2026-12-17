@@ -39,7 +39,7 @@ export function ScrollFillStatement({ text }: ScrollFillStatementProps) {
       <p
         className="ab-statement"
         style={{
-          fontFamily: '"Space Grotesk", var(--font-heading), sans-serif',
+          fontFamily: 'var(--font-bona-nova), Georgia, serif',
           color: "#101D35",
         }}
       >
@@ -56,7 +56,7 @@ export function ScrollFillStatement({ text }: ScrollFillStatementProps) {
       ref={containerRef}
       className="ab-statement"
       style={{
-        fontFamily: '"Space Grotesk", var(--font-heading), sans-serif',
+        fontFamily: 'var(--font-bona-nova), Georgia, serif',
       }}
     >
       {chars.map((char, idx) => {

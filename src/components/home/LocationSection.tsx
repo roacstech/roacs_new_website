@@ -143,7 +143,7 @@ export function LocationSection() {
 
               <h3
                 style={{
-                  fontFamily: 'var(--font-sans), "Inter", system-ui, sans-serif',
+                  fontFamily: 'var(--font-bona-nova), Georgia, serif',
                   fontSize: "clamp(1.1rem, 1.45vw, 1.3rem)",
                   fontWeight: 600,
                   letterSpacing: "-0.01em",

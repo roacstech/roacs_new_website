@@ -3,7 +3,7 @@
   background-color: #FAF9F6;
   color: #0B1020;
   overflow: hidden;
-  padding: clamp(4.25rem, 8vw, 7rem) 0;
+  padding: clamp(2.75rem, 5vw, 4.25rem) 0;
   border-bottom: 1px solid rgba(11, 16, 32, 0.1);
 }
 
@@ -23,6 +23,8 @@
   inset: 0;
   width: 100%;
   height: 100%;
+  transform: scale(0.82);
+  transform-origin: 78% 50%;
   pointer-events: none;
   z-index: 1;
 }
@@ -44,7 +46,7 @@
 }
 
 .pmh-content {
-  max-width: 650px;
+  max-width: 760px;
 }
 
 .pmh-eyebrow {
@@ -67,18 +69,23 @@
 
 .pmh-title {
   font-family: var(--font-heading), sans-serif;
-  font-size: clamp(2.65rem, 5.2vw, 4.5rem);
+  font-size: clamp(2.25rem, 3.8vw, 3.5rem);
   font-weight: 800;
-  line-height: 1.04;
-  letter-spacing: -0.04em;
-  margin: 0 0 1.35rem 0;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  margin: 0 0 1.15rem 0;
   color: #0B1020;
+}
+
+html[dir="rtl"] .pmh-title {
+  line-height: 1.28;
+  letter-spacing: 0;
 }
 
 .pmh-line-mask {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.05em;
+  padding-bottom: 0.1em;
 }
 
 .pmh-line-inner {
@@ -165,8 +172,22 @@
   display: inline-block;
 }
 
+html[dir="rtl"] .pmh-dot-grid {
+  -webkit-mask-image: linear-gradient(250deg, #000 15%, transparent 78%);
+  mask-image: linear-gradient(250deg, #000 15%, transparent 78%);
+}
+
+html[dir="rtl"] .pmh-canvas {
+  transform-origin: 22% 50%;
+}
+
+html[dir="rtl"] .pmh-scrim {
+  background: linear-gradient(270deg, rgba(250, 249, 246, 0.94) 0%, rgba(250, 249, 246, 0.72) 48%, rgba(250, 249, 246, 0.05) 100%);
+}
+
 @media (max-width: 920px) {
-  .pmh-scrim {
+  .pmh-scrim,
+  html[dir="rtl"] .pmh-scrim {
     background: linear-gradient(180deg, rgba(250, 249, 246, 0.92) 0%, rgba(250, 249, 246, 0.78) 100%);
   }
 }

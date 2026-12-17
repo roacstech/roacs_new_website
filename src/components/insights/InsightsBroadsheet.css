@@ -61,7 +61,7 @@
 }
 
 .ib-hero-title {
-  font-family: var(--font-display), "Space Grotesk", system-ui, sans-serif;
+  font-family: var(--font-bona-nova), Georgia, serif;
   font-size: clamp(2.4rem, 4.6vw, 4.1rem);
   font-weight: 700;
   line-height: 1.04;
@@ -249,7 +249,7 @@
   padding: 0.48rem 0.85rem;
   background: #a81010;
   color: #ffffff;
-  font-family: var(--font-display), "Space Grotesk", system-ui, sans-serif;
+  font-family: var(--font-bona-nova), Georgia, serif;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -275,7 +275,7 @@
 }
 
 .ib-row-title {
-  font-family: var(--font-display), "Space Grotesk", system-ui, sans-serif;
+  font-family: var(--font-bona-nova), Georgia, serif;
   font-size: clamp(1.65rem, 2.7vw, 2.35rem);
   font-weight: 700;
   line-height: 1.12;

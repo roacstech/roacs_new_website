@@ -1,4 +1,4 @@
-﻿/* Global Reset & Base Typography */
+/* Global Reset & Base Typography */
 *,
 *::before,
 *::after {
@@ -1249,7 +1249,7 @@ p {
   display: flex;
   align-items: baseline;
   gap: 0.65rem;
-  font-family: 'Plus Jakarta Sans', var(--font-heading), sans-serif;
+  font-family: var(--font-bona-nova), Georgia, serif;
   font-weight: 800;
   letter-spacing: -0.025em;
   line-height: 1.25;
@@ -2710,7 +2710,7 @@ p {
   transform-style: preserve-3d;
   margin-left: 0.28em;
   white-space: nowrap;
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-bona-nova), Georgia, serif;
   font-weight: 400;
   font-size: 1.16em;
   text-transform: none;
@@ -3110,7 +3110,7 @@ p {
 
 .edial-v2-eyebrow {
   display: block;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--font-bona-nova), Georgia, serif;
   font-style: italic;
   font-weight: 400;
   font-size: 1.15rem;
@@ -3119,7 +3119,7 @@ p {
 }
 
 .edial-v2-heading {
-  font-family: "Bebas Neue", var(--font-heading), sans-serif;
+  font-family: var(--font-bona-nova), Georgia, serif;
   font-size: clamp(2.85rem, 4.6vw, 4.35rem);
   font-weight: 400;
   line-height: 0.96;
@@ -3159,7 +3159,7 @@ p {
 }
 
 .edial-v2-num {
-  font-family: "Bebas Neue", var(--font-heading), sans-serif;
+  font-family: var(--font-bona-nova), Georgia, serif;
   font-size: clamp(2.25rem, 3vw, 2.75rem);
   font-weight: 400;
   line-height: 0.95;
@@ -3174,7 +3174,7 @@ p {
 }
 
 .edial-v2-title {
-  font-family: "Bebas Neue", var(--font-heading), sans-serif;
+  font-family: var(--font-bona-nova), Georgia, serif;
   font-size: clamp(1.65rem, 2.3vw, 2.15rem);
   font-weight: 400;
   line-height: 1.04;
@@ -5549,7 +5549,7 @@ html[dir="rtl"] .modernize-heading {
 }
 
 .contact-matte-hero-title {
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--font-bona-nova), Georgia, serif;
   font-size: clamp(2.4rem, 5.4vw, 4.4rem);
   font-weight: 600;
   line-height: 1.08;
@@ -5622,7 +5622,7 @@ html[dir="rtl"] .modernize-heading {
 }
 
 .contact-matte-section-title {
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--font-bona-nova), Georgia, serif;
   font-size: clamp(1.9rem, 3.2vw, 2.5rem);
   font-weight: 600;
   color: #FFFFFF;
@@ -5662,7 +5662,7 @@ html[dir="rtl"] .modernize-heading {
 }
 
 .contact-matte-info-label {
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--font-bona-nova), Georgia, serif;
   font-size: 1.05rem;
   font-weight: 600;
   color: #FFFFFF;
@@ -5713,7 +5713,7 @@ html[dir="rtl"] .modernize-heading {
 }
 
 .contact-matte-form-title {
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--font-bona-nova), Georgia, serif;
   font-size: clamp(1.75rem, 2.8vw, 2.25rem);
   font-weight: 600;
   color: #FFFFFF;
@@ -6066,7 +6066,7 @@ html[dir="rtl"] .modernize-heading {
 
 .ind-strip-eyebrow {
   display: block;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--font-bona-nova), Georgia, serif;
   font-style: italic;
   font-weight: 400;
   font-size: 1.05rem;
@@ -6075,7 +6075,7 @@ html[dir="rtl"] .modernize-heading {
 }
 
 .ind-strip-heading {
-  font-family: "Bebas Neue", var(--font-heading), sans-serif;
+  font-family: var(--font-bona-nova), Georgia, serif;
   font-size: clamp(1.5rem, 2.4vw, 2.15rem);
   font-weight: 400;
   line-height: 1.1;
@@ -6242,11 +6242,13 @@ html[dir="rtl"] .modernize-heading {
    ========================================================= */
 .prefooter-contact-section {
   position: relative;
+  z-index: 8;
   overflow: hidden;
   background: linear-gradient(135deg, #f6f5f1 0%, #efece4 55%, #e7e2d6 100%);
   color: #101d35;
   padding: clamp(3.5rem, 6vw, 5rem) 0;
   border-top: 1px solid rgba(16, 29, 53, 0.08);
+  box-shadow: 0 -16px 44px rgba(10, 15, 28, 0.14);
 }
 
 .prefooter-contact-glow {
@@ -6286,7 +6288,7 @@ html[dir="rtl"] .modernize-heading {
 }
 
 .prefooter-contact-title {
-  font-family: 'Instrument Serif', Georgia, serif;
+  font-family: var(--font-bona-nova), Georgia, serif;
   font-size: clamp(2.85rem, 4.8vw, 4rem);
   font-weight: 400;
   letter-spacing: -0.02em;
@@ -6296,7 +6298,7 @@ html[dir="rtl"] .modernize-heading {
 }
 
 .prefooter-contact-subtitle {
-  font-family: 'Instrument Serif', Georgia, serif;
+  font-family: var(--font-bona-nova), Georgia, serif;
   font-style: italic;
   font-size: clamp(1.45rem, 2.1vw, 1.85rem);
   font-weight: 400;

@@ -131,7 +131,7 @@ export function CaseStudiesSection() {
             <span
               className="cs-eyebrow"
               style={{
-                fontFamily: '"Playfair Display", Georgia, serif',
+                fontFamily: 'var(--font-bona-nova), Georgia, serif',
                 fontStyle: "italic",
                 fontWeight: 400,
                 fontSize: "1.15rem",
@@ -145,7 +145,7 @@ export function CaseStudiesSection() {
             <h2
               className="cs-heading"
               style={{
-                fontFamily: '"Bebas Neue", var(--font-heading), sans-serif',
+                fontFamily: 'var(--font-bona-nova), Georgia, serif',
                 fontSize: "clamp(1.65rem, 2.75vw, 2.45rem)",
                 fontWeight: 400,
                 lineHeight: 1.15,
@@ -232,7 +232,7 @@ export function CaseStudiesSection() {
                 <div
                   dir="ltr"
                   style={{
-                    fontFamily: '"Cormorant Garamond", Georgia, serif',
+                    fontFamily: 'var(--font-bona-nova), Georgia, serif',
                     fontSize: "clamp(3.25rem, 5.2vw, 4.75rem)",
                     fontWeight: 400,
                     lineHeight: 1,
@@ -279,7 +279,7 @@ export function CaseStudiesSection() {
 
                 <h3
                   style={{
-                    fontFamily: '"Cormorant Garamond", Georgia, serif',
+                    fontFamily: 'var(--font-bona-nova), Georgia, serif',
                     fontSize: "clamp(1.75rem, 2.6vw, 2.35rem)",
                     fontWeight: 400,
                     lineHeight: 1.2,
@@ -374,7 +374,7 @@ export function CaseStudiesSection() {
 
                 <h3
                   style={{
-                    fontFamily: '"Cormorant Garamond", Georgia, serif',
+                    fontFamily: 'var(--font-bona-nova), Georgia, serif',
                     fontSize: "clamp(1.35rem, 1.8vw, 1.6rem)",
                     fontWeight: 400,
                     lineHeight: 1.25,

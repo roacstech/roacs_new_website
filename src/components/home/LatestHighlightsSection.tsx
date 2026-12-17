@@ -51,7 +51,7 @@ export function LatestHighlightsSection() {
           viewport={{ once: true, margin: "0px 0px -80px 0px" }}
           transition={{ duration: 0.55, ease: EASE }}
           style={{
-            fontFamily: '"Space Grotesk", var(--font-heading), sans-serif',
+            fontFamily: 'var(--font-bona-nova), Georgia, serif',
             fontSize: "clamp(2rem, 3.6vw, 3rem)",
             fontWeight: 400,
             letterSpacing: "-0.02em",
@@ -246,7 +246,7 @@ export function LatestHighlightsSection() {
         }
 
         .highlight-card-title {
-          font-family: "Space Grotesk", var(--font-heading), sans-serif;
+          font-family: var(--font-bona-nova), Georgia, serif;
           font-size: 1rem;
           font-weight: 500;
           line-height: 1.4;
@@ -290,7 +290,7 @@ export function LatestHighlightsSection() {
         }
 
         .highlight-center-title {
-          font-family: "Space Grotesk", var(--font-heading), sans-serif;
+          font-family: var(--font-bona-nova), Georgia, serif;
           font-size: clamp(1.25rem, 1.85vw, 1.6rem);
           font-weight: 500;
           line-height: 1.32;
@@ -339,7 +339,7 @@ export function LatestHighlightsSection() {
         }
 
         .highlight-news-title {
-          font-family: "Space Grotesk", var(--font-heading), sans-serif;
+          font-family: var(--font-bona-nova), Georgia, serif;
           font-size: 0.96rem;
           font-weight: 500;
           line-height: 1.4;

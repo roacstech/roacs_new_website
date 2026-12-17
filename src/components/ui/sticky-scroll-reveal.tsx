@@ -134,7 +134,7 @@ export const StickyScroll = ({
                 lineHeight: 1,
                 userSelect: "none",
                 pointerEvents: "none",
-                fontFamily: "'Bebas Neue', Impact, 'Arial Narrow', sans-serif",
+                fontFamily: "var(--font-bona-nova), Georgia, serif",
                 zIndex: 0,
               }}
             >
@@ -201,7 +201,7 @@ export const StickyScroll = ({
             <h2
               className="page-sticky-heading-industrial"
               style={{
-                fontFamily: "'Plus Jakarta Sans', var(--font-heading), sans-serif",
+                fontFamily: "var(--font-bona-nova), Georgia, serif",
                 fontWeight: 800,
                 letterSpacing: "-0.025em",
                 ...headingStyle,
@@ -213,7 +213,7 @@ export const StickyScroll = ({
                   color: "var(--color-brand-accent, #A81010)",
                   fontSize: "1.05em",
                   flexShrink: 0,
-                  fontFamily: headingStyle?.fontFamily || "'Plus Jakarta Sans', var(--font-heading), sans-serif",
+                  fontFamily: headingStyle?.fontFamily || "var(--font-bona-nova), Georgia, serif",
                   fontWeight: headingStyle?.fontWeight || 800,
                   lineHeight: 1.2,
                 }}

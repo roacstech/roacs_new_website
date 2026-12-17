@@ -4,11 +4,15 @@ import { useEffect, useRef } from "react";
 import { Bona_Nova } from "next/font/google";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useLanguage } from "@/lib/i18n";
+import { ABOUT_PAGE_TRANSLATIONS } from "@/lib/translations/aboutPage";
 import "./AboutImageScaleHero.css";
 
 const bonaNova = Bona_Nova({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-bona-nova", display: "swap" });
 
 export function AboutImageScaleHero() {
+  const { locale, isRTL } = useLanguage();
+  const isCopy = ABOUT_PAGE_TRANSLATIONS[locale].imageScale;
   const wrapperRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -17,16 +21,24 @@ export function AboutImageScaleHero() {
     const wrapper = wrapperRef.current;
     const section = sectionRef.current;
     if (!wrapper || !section) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const ctx = gsap.context(() => {
-      const image = section.querySelector<HTMLImageElement>(".image-scale__right img");
-      const imageWrapper = section.querySelector<HTMLElement>(".image-scale__right");
-      const numSpan = section.querySelector<HTMLElement>("h2 span");
-      const heading = section.querySelector<HTMLElement>("h2");
-      const leftCol = section.querySelector<HTMLElement>(".image-scale__left");
-      if (!image || !imageWrapper || !numSpan || !heading || !leftCol) return;
+    const image = section.querySelector<HTMLImageElement>(".image-scale__right img");
+    const imageWrapper = section.querySelector<HTMLElement>(".image-scale__right");
+    const numSpan = section.querySelector<HTMLElement>("h2 span");
+    const heading = section.querySelector<HTMLElement>("h2");
+    const leftCol = section.querySelector<HTMLElement>(".image-scale__left");
+    if (!image || !imageWrapper || !numSpan || !heading || !leftCol) return;
 
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      leftCol.style.opacity = "1";
+      heading.style.color = "#A81010";
+      numSpan.textContent = "100";
+      return;
+    }
+
+    const mm = gsap.matchMedia();
+
+    mm.add("(min-width: 1024px)", () => {
       const boxConfigs = [
         { selector: ".box--one .box-content > *", threshold: 0.25 },
         { selector: ".box--two .box-content > *", threshold: 0.4 },
@@ -47,6 +59,7 @@ export function AboutImageScaleHero() {
       });
 
       const revealed = boxConfigs.map(() => false);
+      numSpan.textContent = "0";
 
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -54,6 +67,7 @@ export function AboutImageScaleHero() {
           start: "top top",
           end: "bottom bottom",
           scrub: 0.4,
+          invalidateOnRefresh: true,
           onUpdate: (self) => {
             boxConfigs.forEach(({ threshold }, i) => {
               const shouldShow = self.progress >= threshold;
@@ -95,7 +109,7 @@ export function AboutImageScaleHero() {
         .to(
           imageWrapper,
           {
-            xPercent: 50,
+            xPercent: isRTL ? -50 : 50,
             duration: 20,
             ease: "none",
             force3D: true,
@@ -105,7 +119,7 @@ export function AboutImageScaleHero() {
         .to(
           image,
           {
-            xPercent: -40,
+            xPercent: isRTL ? 25 : -40,
             duration: 20,
             ease: "none",
             force3D: true,
@@ -115,8 +129,8 @@ export function AboutImageScaleHero() {
         .to(
           image,
           {
-            transformOrigin: "bottom center",
-            scale: 0.9,
+            transformOrigin: isRTL ? "75% bottom" : "bottom center",
+            scale: isRTL ? 0.55 : 0.9,
             duration: 70,
             ease: "none",
             force3D: true,
@@ -130,8 +144,31 @@ export function AboutImageScaleHero() {
         .to(imageWrapper, { opacity: 0, duration: 20, ease: "none" }, 110);
     }, section);
 
-    return () => ctx.revert();
-  }, []);
+    mm.add("(max-width: 1023px)", () => {
+      gsap.set(leftCol, { opacity: 1 });
+      gsap.set(heading, { color: "#A81010" });
+      gsap.set(section.querySelectorAll(".box .box-content > *"), { opacity: 1 });
+      numSpan.textContent = "100";
+
+      gsap.fromTo(
+        numSpan,
+        { textContent: "0" },
+        {
+          textContent: "100",
+          duration: 1.4,
+          ease: "power2.out",
+          snap: { textContent: 1 },
+          scrollTrigger: {
+            trigger: leftCol,
+            start: "top 85%",
+            once: true,
+          },
+        }
+      );
+    }, section);
+
+    return () => mm.revert();
+  }, [isRTL]);
 
   return (
     <div ref={wrapperRef} className={`image-scale__wrapper ${bonaNova.variable}`}>
@@ -139,62 +176,53 @@ export function AboutImageScaleHero() {
       <div className="divider" />
       <div className="box box--one">
         <div className="box-content">
-          <span className="box-kicker">Global Footprint</span>
-          <p className="box-stat">50+ Enterprise Clients</p>
-          <p className="box-desc">Trusted by organizations across India, North America, Europe, and the Middle East.</p>
+          <span className="box-kicker">{isCopy.boxes[0].kicker}</span>
+          <p className="box-stat">{isCopy.boxes[0].stat}</p>
+          <p className="box-desc">{isCopy.boxes[0].desc}</p>
         </div>
       </div>
       <div className="box box--two">
         <div className="box-content">
-          <span className="box-kicker">Reliability</span>
-          <p className="box-stat">99.98% SLA</p>
-          <p className="box-desc">Zero-downtime releases &amp; 24/7 observability.</p>
+          <span className="box-kicker">{isCopy.boxes[1].kicker}</span>
+          <p className="box-stat">{isCopy.boxes[1].stat}</p>
+          <p className="box-desc">{isCopy.boxes[1].desc}</p>
         </div>
       </div>
       <div className="box box--three">
         <div className="box-content">
-          <span className="box-kicker">Cloud &amp; AI</span>
-          <p className="box-stat">120+ Deployments</p>
-          <p className="box-desc">Production-grade cloud platforms and intelligent automation at scale.</p>
+          <span className="box-kicker">{isCopy.boxes[2].kicker}</span>
+          <p className="box-stat">{isCopy.boxes[2].stat}</p>
+          <p className="box-desc">{isCopy.boxes[2].desc}</p>
         </div>
       </div>
       <div className="box box--four">
         <div className="box-content">
-          <span className="box-kicker">Intelligence</span>
-          <p className="box-stat">AI-First Systems</p>
-          <p className="box-desc">Autonomous workflows and LLM orchestration built for production.</p>
+          <span className="box-kicker">{isCopy.boxes[3].kicker}</span>
+          <p className="box-stat">{isCopy.boxes[3].stat}</p>
+          <p className="box-desc">{isCopy.boxes[3].desc}</p>
         </div>
       </div>
       <div className="image-scale__container">
         <div className="image-scale__left">
-          <span className="image-scale__topline">Our clients achieve</span>
+          <span className="image-scale__topline">{isCopy.topline}</span>
           <h2>
             <span>0</span>% <br />
-            on-time delivery
+            {isCopy.headingSuffix}
           </h2>
-          <p>
-            Senior software engineers and cloud architects building resilient platforms,
-            modern infrastructure, and intelligent automation for enterprises worldwide.
-          </p>
+          <p>{isCopy.body}</p>
           <div className="image-scale__highlights">
-            <div>
-              <span className="highlight-label">Focus</span>
-              <span className="highlight-value">Cloud &amp; AI Systems</span>
-            </div>
-            <div>
-              <span className="highlight-label">Delivery</span>
-              <span className="highlight-value">Agile &amp; Transparent</span>
-            </div>
-            <div>
-              <span className="highlight-label">Support</span>
-              <span className="highlight-value">24/7 Enterprise SLA</span>
-            </div>
+            {isCopy.highlights.map((hl) => (
+              <div key={hl.label}>
+                <span className="highlight-label">{hl.label}</span>
+                <span className="highlight-value">{hl.value}</span>
+              </div>
+            ))}
           </div>
         </div>
         <div className="image-scale__right">
           <img
             src="/images/about/about-hero.png"
-            alt="Roacs Corporation engineering"
+            alt={isCopy.imageAlt}
           />
         </div>
       </div>

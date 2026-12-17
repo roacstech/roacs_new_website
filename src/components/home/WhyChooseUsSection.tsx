@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
@@ -134,7 +134,7 @@ export function WhyChooseUsSection() {
           <div
             className="why-eyebrow"
             style={{
-              fontFamily: '"Cormorant Garamond", Georgia, serif',
+              fontFamily: 'var(--font-bona-nova), Georgia, serif',
               fontStyle: "italic",
               fontSize: "1.05rem",
               fontWeight: 400,
@@ -148,7 +148,7 @@ export function WhyChooseUsSection() {
           <h2
             className="why-heading"
             style={{
-              fontFamily: '"Bebas Neue", var(--font-heading), sans-serif',
+              fontFamily: 'var(--font-bona-nova), Georgia, serif',
               fontSize: "clamp(2rem, 3.2vw, 2.85rem)",
               fontWeight: 400,
               lineHeight: 1.04,

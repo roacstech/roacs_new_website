@@ -46,7 +46,7 @@
 }
 
 .cse-hero-title {
-  font-family: var(--font-display), "Space Grotesk", system-ui, sans-serif;
+  font-family: var(--font-bona-nova), Georgia, serif;
   font-size: clamp(2.5rem, 5.4vw, 4.75rem);
   font-weight: 700;
   line-height: 0.98;
@@ -145,7 +145,7 @@
   top: 1.25rem;
   left: 1.25rem;
   z-index: 3;
-  font-family: var(--font-display), "Space Grotesk", system-ui, sans-serif;
+  font-family: var(--font-bona-nova), Georgia, serif;
   font-size: 0.82rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -159,7 +159,7 @@
   transform: translateX(-50%) rotate(-90deg);
   transform-origin: left bottom;
   white-space: nowrap;
-  font-family: var(--font-display), "Space Grotesk", system-ui, sans-serif;
+  font-family: var(--font-bona-nova), Georgia, serif;
   font-size: 0.82rem;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -204,7 +204,7 @@
 }
 
 .cse-panel-title {
-  font-family: var(--font-display), "Space Grotesk", system-ui, sans-serif;
+  font-family: var(--font-bona-nova), Georgia, serif;
   font-size: clamp(1.45rem, 2.6vw, 2.25rem);
   font-weight: 700;
   line-height: 1.1;
@@ -257,7 +257,7 @@
 }
 
 .cse-dossier-title {
-  font-family: var(--font-display), "Space Grotesk", system-ui, sans-serif;
+  font-family: var(--font-bona-nova), Georgia, serif;
   font-size: clamp(1.35rem, 2.2vw, 1.8rem);
   font-weight: 700;
   letter-spacing: -0.025em;
@@ -297,7 +297,7 @@
 }
 
 .cse-row-num {
-  font-family: var(--font-display), "Space Grotesk", system-ui, sans-serif;
+  font-family: var(--font-bona-nova), Georgia, serif;
   font-size: 1.05rem;
   font-weight: 700;
   color: #A81010;
@@ -313,7 +313,7 @@
 }
 
 .cse-row-title {
-  font-family: var(--font-display), "Space Grotesk", system-ui, sans-serif;
+  font-family: var(--font-bona-nova), Georgia, serif;
   font-size: clamp(1.22rem, 1.8vw, 1.55rem);
   font-weight: 700;
   line-height: 1.22;

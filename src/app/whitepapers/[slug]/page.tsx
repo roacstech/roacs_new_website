@@ -1,22 +1,8 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Space_Grotesk, Inter } from "next/font/google";
 import { whitepapersData, getWhitepaperBySlug } from "@/data/whitepapers";
 import { constructMetadata } from "@/lib/metadata";
 import { WhitepaperReader } from "@/components/whitepapers/WhitepaperReader";
-
-const display = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-display",
-  display: "swap",
-});
-const body = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-body",
-  display: "swap",
-});
 
 export function generateStaticParams() {
   return whitepapersData.map((wp) => ({ slug: wp.slug }));
@@ -52,10 +38,7 @@ export default async function WhitepaperDetailPage({
   const nextPaper = whitepapersData[(index + 1) % whitepapersData.length];
 
   return (
-    <main
-      className={`${display.variable} ${body.variable}`}
-      style={{ fontFamily: "var(--font-body), system-ui, sans-serif" }}
-    >
+    <main style={{ fontFamily: "var(--font-bona-nova), Georgia, serif" }}>
       <WhitepaperReader paper={paper} nextPaper={nextPaper} />
     </main>
   );

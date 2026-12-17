@@ -19,40 +19,42 @@ export function HomeSmoothScroll() {
     gsap.registerPlugin(ScrollTrigger);
 
     const lenis = new Lenis({
-      lerp: 0.028,
+      lerp: 0.06,
       wheelMultiplier: 0.55,
       touchMultiplier: 0.9,
       smoothWheel: true,
+      autoResize: true,
       anchors: true,
     });
     lenisRef.current = lenis;
 
     lenis.on("scroll", ScrollTrigger.update);
 
-    const tick = (time: number) => {
-      lenis.raf(time * 1000);
+    let rafId = 0;
+    const raf = (time: number) => {
+      lenis.raf(time);
+      rafId = window.requestAnimationFrame(raf);
     };
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
-
-    const resizeObserver = new ResizeObserver(() => {
-      lenis.resize();
-    });
-    resizeObserver.observe(document.body);
+    rafId = window.requestAnimationFrame(raf);
 
     return () => {
-      resizeObserver.disconnect();
-      gsap.ticker.remove(tick);
+      window.cancelAnimationFrame(rafId);
       lenis.destroy();
       lenisRef.current = null;
     };
   }, []);
 
   useEffect(() => {
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(0, { immediate: true });
-      lenisRef.current.resize();
-    }
+    const lenis = lenisRef.current;
+    if (!lenis) return;
+
+    lenis.scrollTo(0, { immediate: true });
+    const rafId = window.requestAnimationFrame(() => {
+      lenis.resize();
+      ScrollTrigger.refresh();
+    });
+
+    return () => window.cancelAnimationFrame(rafId);
   }, [pathname]);
 
   return null;

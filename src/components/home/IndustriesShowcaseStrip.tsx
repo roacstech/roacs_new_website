@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
@@ -135,7 +135,7 @@ export function IndustriesShowcaseStrip() {
       >
         <span
           style={{
-            fontFamily: '"Playfair Display", Georgia, serif',
+            fontFamily: 'var(--font-bona-nova), Georgia, serif',
             fontStyle: isRTL ? "normal" : "italic",
             fontWeight: 400,
             fontSize: "1.15rem",
@@ -148,7 +148,7 @@ export function IndustriesShowcaseStrip() {
 
         <h2
           style={{
-            fontFamily: '"Bebas Neue", var(--font-heading), sans-serif',
+            fontFamily: 'var(--font-bona-nova), Georgia, serif',
             fontSize: "clamp(1.65rem, 3.2vw, 3rem)",
             fontWeight: 400,
             lineHeight: isRTL ? 1.25 : 1.12,
@@ -267,7 +267,7 @@ export function IndustriesShowcaseStrip() {
                   >
                     <span
                       style={{
-                        fontFamily: '"Bebas Neue", var(--font-heading), sans-serif',
+                        fontFamily: 'var(--font-bona-nova), Georgia, serif',
                         fontSize: isRTL ? "1.15rem" : "1.35rem",
                         letterSpacing: isRTL ? "0" : "0.04em",
                         textTransform: isRTL ? "none" : "uppercase",
@@ -336,7 +336,7 @@ export function IndustriesShowcaseStrip() {
                 >
                   <span
                     style={{
-                      fontFamily: '"Bebas Neue", var(--font-heading), sans-serif',
+                      fontFamily: 'var(--font-bona-nova), Georgia, serif',
                       fontSize: isRTL ? "1.02rem" : "1.15rem",
                       letterSpacing: isRTL ? "0" : "0.04em",
                       textTransform: isRTL ? "none" : "uppercase",

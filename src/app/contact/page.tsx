@@ -284,7 +284,7 @@ export default function ContactPage() {
         }
 
         .roacs-contact-brand {
-          font-family: "Space Grotesk", var(--font-heading), sans-serif;
+          font-family: var(--font-bona-nova), Georgia, serif;
           font-size: clamp(1.75rem, 2.8vw, 2.5rem);
           font-weight: 600;
           letter-spacing: 0.08em;
@@ -301,7 +301,7 @@ export default function ContactPage() {
         }
 
         .roacs-contact-details p {
-          font-family: var(--font-sans), "Inter", sans-serif;
+          font-family: var(--font-bona-nova), Georgia, serif;
           font-size: clamp(1.05rem, 1.3vw, 1.2rem);
           line-height: 1.75;
           color: rgba(255, 255, 255, 0.88);
@@ -311,7 +311,7 @@ export default function ContactPage() {
         .roacs-contact-email {
           display: inline-block;
           margin-top: 1.75rem;
-          font-family: var(--font-sans), "Inter", sans-serif;
+          font-family: var(--font-bona-nova), Georgia, serif;
           font-size: clamp(1.05rem, 1.3vw, 1.2rem);
           color: #c8a27a;
           text-decoration: none;
@@ -323,7 +323,7 @@ export default function ContactPage() {
 
         .roacs-contact-phone {
           margin-top: 1.25rem;
-          font-family: var(--font-sans), "Inter", sans-serif;
+          font-family: var(--font-bona-nova), Georgia, serif;
           font-size: clamp(0.95rem, 1.15vw, 1.08rem);
           color: rgba(255, 255, 255, 0.82);
         }
@@ -373,7 +373,7 @@ export default function ContactPage() {
         }
 
         .roacs-form-title {
-          font-family: "Space Grotesk", var(--font-heading), sans-serif;
+          font-family: var(--font-bona-nova), Georgia, serif;
           font-size: clamp(1.65rem, 2.6vw, 2.15rem);
           font-weight: 600;
           color: #1a1a1a;
@@ -388,7 +388,7 @@ export default function ContactPage() {
         }
 
         .roacs-form-subtitle {
-          font-family: var(--font-sans), "Inter", sans-serif;
+          font-family: var(--font-bona-nova), Georgia, serif;
           font-size: 0.94rem;
           line-height: 1.6;
           color: #475569;
@@ -414,7 +414,7 @@ export default function ContactPage() {
           border: none;
           border-bottom: 1px solid rgba(15, 23, 42, 0.22);
           padding: 0.65rem 0.2rem;
-          font-family: var(--font-sans), "Inter", sans-serif;
+          font-family: var(--font-bona-nova), Georgia, serif;
           font-size: 0.92rem;
           color: #0f172a;
           outline: none;
@@ -441,7 +441,7 @@ export default function ContactPage() {
           background-color: #111318;
           color: #ffffff;
           border: none;
-          font-family: var(--font-sans), "Inter", sans-serif;
+          font-family: var(--font-bona-nova), Georgia, serif;
           font-size: 0.8rem;
           font-weight: 700;
           letter-spacing: 0.14em;

@@ -3,6 +3,8 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
+import { useLanguage } from "@/lib/i18n";
+import { SITE_MISC_TRANSLATIONS } from "@/lib/translations/siteMisc";
 
 interface EditorialLocation {
   id: string;
@@ -46,13 +48,15 @@ const LOCATIONS: EditorialLocation[] = [
 const AOS_EASE = [0.25, 0.46, 0.45, 0.94] as const;
 
 export function OurLocationsEditorial() {
+  const { locale } = useLanguage();
+  const cl = SITE_MISC_TRANSLATIONS[locale].contactLocations;
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const shouldReduceMotion = useReducedMotion();
 
   return (
     <section
       id="our-locations"
-      aria-label="Our Locations"
+      aria-label={cl.ourLocationsTitle}
       className="locations-ed-section"
     >
       <div className="locations-ed-container">
@@ -63,7 +67,7 @@ export function OurLocationsEditorial() {
           transition={{ duration: 0.9, ease: AOS_EASE }}
           className="locations-ed-heading"
         >
-          OUR LOCATIONS
+          {cl.ourLocationsTitle}
         </motion.h2>
 
         <div className="locations-ed-list">
@@ -104,8 +108,12 @@ export function OurLocationsEditorial() {
 
                 {/* City + Superscript Country Label */}
                 <div className="locations-ed-text-wrap">
-                  <span className="locations-ed-city">{loc.city}</span>
-                  <span className="locations-ed-country">{loc.country}</span>
+                  <span className="locations-ed-city">
+                    {cl.countries[loc.id]?.city ?? loc.city}
+                  </span>
+                  <span className="locations-ed-country">
+                    {cl.countries[loc.id]?.country ?? loc.country}
+                  </span>
                 </div>
               </motion.div>
             );

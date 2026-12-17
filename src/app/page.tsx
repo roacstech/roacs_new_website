@@ -56,15 +56,20 @@ export default function HomePage() {
       {/* 6b. Engineering Split-Reveal Section */}
       <EngineeringSplitSection />
 
-      {/* 6c. Global Presence World Map */}
-      <div style={{ position: "relative", zIndex: 6 }}>
+      {/* 6c. Global Presence World Map (scrolls up to open the sticky CTA curtain) */}
+      <div
+        style={{
+          position: "relative",
+          zIndex: 7,
+          backgroundColor: "#FFFFFF",
+          boxShadow: "0 18px 45px rgba(10, 15, 28, 0.08)",
+        }}
+      >
         <GlobalPresenceSection />
       </div>
 
-      {/* 7. Bottom CTA Curtain Banner */}
-      <div style={{ position: "relative", zIndex: 7 }}>
-        <HomeCTACurtain />
-      </div>
+      {/* 7. Bottom CTA Curtain (only image sticky, text scrolls normally, closed by Contact Us) */}
+      <HomeCTACurtain />
     </div>
   );
 }

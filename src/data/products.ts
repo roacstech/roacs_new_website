@@ -62,7 +62,7 @@ export const productsData: ProductItem[] = [
     heroHeadline: "PRIVATE ENTERPRISE RAG & KNOWLEDGE AI",
     heroSubtitle:
       "Turn scattered internal documents, SOPs, and databases into an instant, role-aware AI assistant with full source citations.",
-    heroImage: "/images/case-studies/cs-safety.jpg",
+    heroImage: "/images/services/genai/private-models.jpg",
     accentColor: "#A81010",
     metrics: [
       { label: "Search Time Saved", value: "-74%", detail: "Instant answers across internal docs" },
@@ -83,6 +83,20 @@ export const productsData: ProductItem[] = [
         description:
           "Enforce document-level permissions so employees only query records they are authorized to view.",
         highlights: ["SSO / AD sync", "PII redaction", "Audit query logs"],
+      },
+      {
+        id: "verifiable-citations",
+        title: "Inline Source Citations & Previews",
+        description:
+          "Every synthesized response links directly to exact document paragraphs and page numbers for instant verification.",
+        highlights: ["Page-level deep links", "Hallucination guardrails", "Confidence scoring"],
+      },
+      {
+        id: "private-llm-gateway",
+        title: "Private LLM & VPC Model Gateway",
+        description:
+          "Route prompts across sovereign open-weight or private cloud models with zero external training retention.",
+        highlights: ["Air-gapped GPU ready", "Zero data retention", "Prompt telemetry & quotas"],
       },
     ],
     keyBenefits: [
@@ -156,13 +170,13 @@ export const productsData: ProductItem[] = [
   },
   {
     slug: "accupose",
-    name: "Accupose — AI Yoga & Posture Platform",
-    shortName: "Accupose",
+    name: "Posture AI — Clinical Posture & Alignment",
+    shortName: "Posture AI",
     href: "/products/accupose",
     category: "Wellness & Biomechanics AI",
-    tagline: "AI-guided yoga alignment & clinical posture analytics",
+    tagline: "AI-guided alignment & clinical posture analytics",
     shortDescription:
-      "Real-time computer-vision yoga pose alignment, biomechanical joint angle tracking, guided mobility flows, and longitudinal recovery insights.",
+      "Real-time computer-vision pose alignment, biomechanical joint angle tracking, guided mobility flows, and longitudinal recovery insights.",
     overview:
       "Posture AI combines vision-based skeletal pose estimation with intuitive yoga and physical wellness coaching. Practitioners, yoga studios, and physiotherapy clinics receive instant posture alignment cues, symmetry scoring, and multi-week mobility progress analytics.",
     icon: "activity",
@@ -180,7 +194,7 @@ export const productsData: ProductItem[] = [
     modules: [
       {
         id: "real-time-pose-ai",
-        title: "Real-Time Yoga Pose Alignment AI",
+        title: "Real-Time Pose Alignment AI",
         description:
           "Live camera-based skeletal landmark detection measuring spine, shoulder, hip, and knee angles with gentle corrective cues.",
         highlights: ["Sub-30ms pose detection", "Voice & visual cues", "Privacy-first edge processing"],
@@ -194,9 +208,9 @@ export const productsData: ProductItem[] = [
       },
       {
         id: "guided-yoga-programs",
-        title: "Adaptive Yoga & Recovery Flows",
+        title: "Adaptive Mobility & Recovery Flows",
         description:
-          "Curated beginner-to-advanced asana sequences and posture correction routines tailored to individual flexibility baselines.",
+          "Curated beginner-to-advanced sequences and posture correction routines tailored to individual flexibility baselines.",
         highlights: ["Custom sequence builder", "Restorative & mobility tracks", "Breath pacing cues"],
       },
       {
@@ -208,7 +222,7 @@ export const productsData: ProductItem[] = [
       },
     ],
     keyBenefits: [
-      "Reduces injury risk during solo yoga practice with instant alignment feedback",
+      "Reduces injury risk during solo practice with instant alignment feedback",
       "Turns complex skeletal posture coordinates into clear, actionable visual metrics",
       "Empowers studios and physiotherapy clinics to scale remote guided coaching",
     ],
@@ -271,7 +285,7 @@ export const productsData: ProductItem[] = [
     keyBenefits: [
       "Eliminates manual spreadsheet reconciliations across plants",
       "Prevents production halts with automated safety-stock triggers",
-      "Full GST, tax, and financial audit readiness out of the box",
+      "Full tax and financial audit readiness out of the box",
     ],
     integrations: ["SAP / Tally ERP", "Zebra & Honeywell Scanners", "REST & Webhook APIs"],
     idealFor: ["Manufacturing", "Construction & EPC", "Distribution & Logistics", "Healthcare Supply"],
@@ -414,7 +428,7 @@ export const productsData: ProductItem[] = [
     heroHeadline: "AI DOCUMENT EXTRACTION & INTELLIGENT OCR",
     heroSubtitle:
       "Convert messy PDFs, invoices, bills of lading, and KYC forms into validated, ERP-ready structured data in seconds.",
-    heroImage: "/images/case-studies/cs-safety.jpg",
+    heroImage: "/images/services/rag/multimodal-ingestion.jpg",
     accentColor: "#A81010",
     metrics: [
       { label: "Extraction Accuracy", value: "99.2%", detail: "Layout-aware vision & LLM verification" },
@@ -435,6 +449,20 @@ export const productsData: ProductItem[] = [
         description:
           "Auto-approve high-confidence documents and route edge cases to a side-by-side bounding-box review queue.",
         highlights: ["3-way PO matching", "Bounding-box audit", "Webhook & ERP export"],
+      },
+      {
+        id: "kyc-contract-parsing",
+        title: "KYC Identity & Contract Clause AI",
+        description:
+          "Verify IDs, tax certificates, and commercial contracts with automated expiry, signature, and clause risk flags.",
+        highlights: ["Multi-script ID parsing", "Signature & seal checks", "Clause anomaly flags"],
+      },
+      {
+        id: "duplicate-fraud-shield",
+        title: "Duplicate & Tax Validation Rules",
+        description:
+          "Detect duplicate vendor bills, tax-rate discrepancies, and mismatched purchase totals before payout.",
+        highlights: ["Hash duplicate checks", "Tax & subtotal validation", "Immutable audit trail"],
       },
     ],
     keyBenefits: [
@@ -461,7 +489,7 @@ export const productsData: ProductItem[] = [
     heroHeadline: "AUTONOMOUS AI AGENTS FOR ENTERPRISE OPS",
     heroSubtitle:
       "Move beyond basic chatbots with tool-connected AI agents that execute multi-step workflows across your CRM, ERP, and ticketing tools.",
-    heroImage: "/images/case-studies/cs-safety.jpg",
+    heroImage: "/images/services/genai/mcp-tools.jpg",
     accentColor: "#A81010",
     metrics: [
       { label: "Ticket Auto-Resolution", value: "68%", detail: "Tier-1 support & IT requests" },
@@ -483,6 +511,20 @@ export const productsData: ProductItem[] = [
           "Require human sign-off before high-impact actions like refunds, contract edits, or account changes.",
         highlights: ["Slack / Teams approvals", "Escalation handoff", "Live trace replay"],
       },
+      {
+        id: "multi-agent-routing",
+        title: "Multi-Agent Planner & Memory",
+        description:
+          "Coordinate specialized triage, lookup, and execution agents with scoped session memory and deterministic state.",
+        highlights: ["Task graph routing", "Scoped context memory", "Timeout & loop guards"],
+      },
+      {
+        id: "agent-observability",
+        title: "Eval Suite & Policy Guardrails",
+        description:
+          "Continuously monitor prompt safety, tool accuracy, token cost, and SLA latency across every live agent run.",
+        highlights: ["PII & policy filters", "Cost & token telemetry", "Regression eval runs"],
+      },
     ],
     keyBenefits: [
       "Automates repetitive cross-system tasks without brittle RPA scripts",
@@ -502,13 +544,13 @@ export const productsData: ProductItem[] = [
     shortDescription:
       "Unify ERP, CRM, and IoT telemetry into ML-powered demand forecasts, churn prediction, and natural-language executive dashboards.",
     overview:
-      "Roacs Predictive BI transforms historical operational data into forward-looking decisions. Ask questions in plain English, detect revenue or supply anomalies early, and simulate what-if scenarios in real time.",
+      "Roacs Predictive BI transforms historical operational data into forward-looking decisions. Ask questions in plain language, detect revenue or supply anomalies early, and simulate what-if scenarios in real time.",
     icon: "bar-chart-3",
     badge: "ML Forecasting & BI",
     heroHeadline: "PREDICTIVE ANALYTICS & AI DECISION INTELLIGENCE",
     heroSubtitle:
-      "Forecast demand, spot operational anomalies before they impact margins, and query live KPIs in plain English.",
-    heroImage: "/images/case-studies/cs-safety.jpg",
+      "Forecast demand, spot operational anomalies before they impact margins, and query live KPIs in natural language.",
+    heroImage: "/images/about/ai-cloud-solutions.jpg",
     accentColor: "#A81010",
     metrics: [
       { label: "Forecast Accuracy", value: "94%", detail: "Time-series ML demand models" },
@@ -529,6 +571,20 @@ export const productsData: ProductItem[] = [
         description:
           "Let leadership ask ad-hoc business questions and receive instant, verified charts from governed SQL views.",
         highlights: ["Text-to-SQL guardrails", "Scheduled executive digests", "Slack / Email alerts"],
+      },
+      {
+        id: "anomaly-drift-radar",
+        title: "Automated Margin & Churn Alerts",
+        description:
+          "Continuously scan revenue, defect rates, and customer retention cohorts to surface early warning signals.",
+        highlights: ["Cohort churn scoring", "Root-cause drilldowns", "Threshold alert routing"],
+      },
+      {
+        id: "governed-semantic-layer",
+        title: "Governed Semantic Metrics Layer",
+        description:
+          "Standardize KPI formulas across finance, sales, and operations so every department reports from one source of truth.",
+        highlights: ["Versioned KPI definitions", "Row-level security", "Multi-warehouse sync"],
       },
     ],
     keyBenefits: [

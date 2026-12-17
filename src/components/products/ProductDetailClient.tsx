@@ -24,7 +24,10 @@ import {
 import type { ProductItem } from "@/data/products";
 import { ProductIcon } from "@/components/products/ProductIcon";
 import { ProductsCtaThree } from "@/components/products/ProductsCtaThree";
+import { ProductContactPopup } from "@/components/products/ProductContactPopup";
 import { Button } from "@/components/common/Button";
+import { useLanguage } from "@/lib/i18n";
+import { PRODUCTS_TRANSLATIONS } from "@/lib/translations/productsPage";
 import "@/app/products/[slug]/product-detail.css";
 
 interface ProductDetailClientProps {
@@ -32,16 +35,33 @@ interface ProductDetailClientProps {
   otherProducts: ProductItem[];
 }
 
-const DEPLOY_MODES = [
-  { id: "vpc", label: "Private VPC", latency: "14ms", sla: "99.98%", compliance: "SOC 2 + ISO 27001" },
-  { id: "hybrid", label: "Hybrid Cloud", latency: "19ms", sla: "99.99%", compliance: "Multi-Region Active" },
-  { id: "onprem", label: "Air-Gapped On-Prem", latency: "6ms", sla: "99.99%", compliance: "Zero External Egress" },
-] as const;
-
 export function ProductDetailClient({
   product,
   otherProducts,
 }: ProductDetailClientProps) {
+  const { locale, isRTL } = useLanguage();
+  const pt = PRODUCTS_TRANSLATIONS[locale] || PRODUCTS_TRANSLATIONS.en;
+  const ui = pt.detailUi;
+  const lp = pt.products[product.slug];
+
+  const displayProduct = {
+    ...product,
+    name: lp?.name ?? product.name,
+    shortName: lp?.shortName ?? product.shortName,
+    category: lp?.category ?? product.category,
+    tagline: lp?.tagline ?? product.tagline,
+    shortDescription: lp?.shortDescription ?? product.shortDescription,
+    overview: lp?.overview ?? product.overview,
+    badge: lp?.badge ?? product.badge,
+    heroHeadline: lp?.heroHeadline ?? product.heroHeadline,
+    heroSubtitle: lp?.heroSubtitle ?? product.heroSubtitle,
+    metrics: lp?.metrics ?? product.metrics,
+    modules: lp?.modules ?? product.modules,
+    keyBenefits: lp?.keyBenefits ?? product.keyBenefits,
+    integrations: lp?.integrations ?? product.integrations,
+    idealFor: lp?.idealFor ?? product.idealFor,
+  };
+
   const rootRef = useRef<HTMLDivElement>(null);
   const heroCanvasRef = useRef<HTMLCanvasElement>(null);
   const [activeModIdx, setActiveModIdx] = useState(0);
@@ -52,8 +72,9 @@ export function ProductDetailClient({
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 28 });
 
-  const activeModule = product.modules[activeModIdx] || product.modules[0];
-  const currentDeploy = DEPLOY_MODES.find((d) => d.id === deployMode) || DEPLOY_MODES[0];
+  const activeModule = displayProduct.modules[activeModIdx] || displayProduct.modules[0];
+  const currentDeploy =
+    ui.deployModes.find((d) => d.id === deployMode) || ui.deployModes[0];
 
   const roiStats = useMemo(() => {
     const hoursSaved = Math.round(teamSize * 3.4);
@@ -106,7 +127,12 @@ export function ProductDetailClient({
     const geo = new THREE.BufferGeometry();
     geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
     geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-    const mat = new THREE.PointsMaterial({ size: 0.08, vertexColors: true, transparent: true, opacity: 0.35 });
+    const mat = new THREE.PointsMaterial({
+      size: 0.08,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.35,
+    });
     const pts = new THREE.Points(geo, mat);
     scene.add(pts);
 
@@ -150,7 +176,7 @@ export function ProductDetailClient({
     };
   }, []);
 
-  /* Entrance Choreography (safe fromTo so elements never stick at opacity 0) */
+  /* Entrance Choreography */
   useEffect(() => {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
@@ -172,8 +198,11 @@ export function ProductDetailClient({
     setTilt({ rx: -y * 6, ry: x * 6 });
   };
 
+  const flipRtl = isRTL ? { transform: "scaleX(-1)" } : undefined;
+
   return (
     <div ref={rootRef} className="pd-page">
+      <ProductContactPopup productName={displayProduct.shortName} />
       {/* Top Scroll Progress Line */}
       <motion.div className="pd-progress-bar" style={{ scaleX }} aria-hidden="true" />
 
@@ -184,38 +213,38 @@ export function ProductDetailClient({
         <div className="pd-wrap">
           <div className="pd-hero-grid">
             <div className="pd-hero-left">
-              <nav className="pd-crumb" aria-label="Breadcrumb">
+              <nav className="pd-crumb" aria-label={ui.breadcrumbAria}>
                 <Link href="/products">
-                  <ArrowLeft size={14} />
-                  <span>Products</span>
+                  <ArrowLeft size={14} style={flipRtl} />
+                  <span>{ui.breadcrumbRoot}</span>
                 </Link>
                 <span aria-hidden>/</span>
-                <span className="pd-crumb-cur">{product.shortName}</span>
+                <span className="pd-crumb-cur">{displayProduct.shortName}</span>
               </nav>
 
               <div className="pd-badge">
                 <ProductIcon name={product.icon} size={15} color="#ED1918" />
-                <span>{product.badge}</span>
+                <span>{displayProduct.badge}</span>
               </div>
 
               <h1 className="pd-h1">
                 <span className="pd-mask">
-                  <span className="pd-title-line">{product.shortName}</span>
+                  <span className="pd-title-line">{displayProduct.shortName}</span>
                 </span>
                 <span className="pd-mask">
-                  <span className="pd-title-line pd-h1-sub">{product.category}</span>
+                  <span className="pd-title-line pd-h1-sub">{displayProduct.category}</span>
                 </span>
               </h1>
 
-              <p className="pd-sub">{product.heroSubtitle}</p>
+              <p className="pd-sub">{displayProduct.heroSubtitle}</p>
 
               <div className="pd-actions">
                 <Link href="/contact" className="pd-btn-primary">
-                  <span>Request Live Demo</span>
-                  <ArrowRight size={16} />
+                  <span>{ui.requestDemo}</span>
+                  <ArrowRight size={16} style={flipRtl} />
                 </Link>
                 <a href="#modules" className="pd-btn-secondary">
-                  <span>Explore Architecture</span>
+                  <span>{ui.exploreArchitecture}</span>
                 </a>
               </div>
             </div>
@@ -234,7 +263,7 @@ export function ProductDetailClient({
                 <div className="pd-media-img-wrap">
                   <Image
                     src={product.heroImage}
-                    alt={product.name}
+                    alt={displayProduct.name}
                     fill
                     priority
                     sizes="(max-width: 960px) 100vw, 50vw"
@@ -243,11 +272,11 @@ export function ProductDetailClient({
                   <div className="pd-media-scrim" />
                 </div>
 
-                {/* Floating Executive KPI Card overlapping bottom-left */}
+                {/* Floating Executive KPI Card overlapping bottom-start */}
                 <div className="pd-exec-glance">
-                  <div className="pd-exec-val">{product.metrics[0]?.value}</div>
-                  <div className="pd-exec-lbl">{product.metrics[0]?.label}</div>
-                  <div className="pd-exec-sub">{product.metrics[0]?.detail}</div>
+                  <div className="pd-exec-val">{displayProduct.metrics[0]?.value}</div>
+                  <div className="pd-exec-lbl">{displayProduct.metrics[0]?.label}</div>
+                  <div className="pd-exec-sub">{displayProduct.metrics[0]?.detail}</div>
                 </div>
               </motion.div>
             </div>
@@ -258,13 +287,13 @@ export function ProductDetailClient({
       {/* 2. Sticky Editorial Sub-Nav */}
       <div className="pd-subnav">
         <div className="pd-wrap pd-subnav-in">
-          <strong>{product.shortName}</strong>
-          <nav aria-label="Product sections">
-            <a href="#overview">Overview</a>
-            <a href="#simulator">Architecture Lab</a>
-            <a href="#modules">Core Modules</a>
-            <a href="#capabilities">Outcomes &amp; Stack</a>
-            <a href="#other-platforms">Related Platforms</a>
+          <strong>{displayProduct.shortName}</strong>
+          <nav aria-label={ui.subnavAria}>
+            <a href="#overview">{ui.subnavOverview}</a>
+            <a href="#simulator">{ui.subnavSimulator}</a>
+            <a href="#modules">{ui.subnavModules}</a>
+            <a href="#capabilities">{ui.subnavCapabilities}</a>
+            <a href="#other-platforms">{ui.subnavRelated}</a>
           </nav>
         </div>
       </div>
@@ -280,17 +309,17 @@ export function ProductDetailClient({
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           >
             <div>
-              <div className="pd-label">EXECUTIVE OVERVIEW</div>
-              <h2 className="pd-h2">{product.tagline}</h2>
-              <p className="pd-body">{product.overview}</p>
+              <div className="pd-label">{ui.overviewLabel}</div>
+              <h2 className="pd-h2">{displayProduct.tagline}</h2>
+              <p className="pd-body">{displayProduct.overview}</p>
             </div>
 
-              <div className="pd-kpi-ledger">
-              {product.metrics.map((m, idx) => (
+            <div className="pd-kpi-ledger">
+              {displayProduct.metrics.map((m, idx) => (
                 <motion.div
                   key={m.label}
                   className="pd-kpi-row"
-                  initial={{ opacity: 0, x: 18 }}
+                  initial={{ opacity: 0, x: isRTL ? -18 : 18 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.45, delay: idx * 0.08 }}
@@ -312,12 +341,12 @@ export function ProductDetailClient({
         <div className="pd-wrap">
           <div className="pd-lab-head">
             <div>
-              <div className="pd-label">INTERACTIVE ARCHITECTURE LAB</div>
-              <h2 className="pd-h2">Simulate Deployment &amp; Impact</h2>
+              <div className="pd-label">{ui.labLabel}</div>
+              <h2 className="pd-h2">{ui.labTitle}</h2>
             </div>
 
-            <div className="pd-mode-switch" role="tablist" aria-label="Deployment mode">
-              {DEPLOY_MODES.map((m) => {
+            <div className="pd-mode-switch" role="tablist" aria-label={ui.deployModeAria}>
+              {ui.deployModes.map((m) => {
                 const isSelected = deployMode === m.id;
                 return (
                   <button
@@ -348,41 +377,41 @@ export function ProductDetailClient({
               <div className="pd-topo-nodes">
                 <div className="pd-topo-node">
                   <Database size={18} color="#ED1918" />
-                  <b>Data &amp; Sensors</b>
-                  <span>Encrypted Ingest</span>
+                  <b>{ui.topoIngestTitle}</b>
+                  <span>{ui.topoIngestSub}</span>
                 </div>
                 <div className="pd-topo-wire"><i /></div>
                 <div className="pd-topo-node is-core">
                   <Cpu size={18} color="#FFFFFF" />
-                  <b>{product.shortName}</b>
+                  <b>{displayProduct.shortName}</b>
                   <span>{currentDeploy.label}</span>
                 </div>
                 <div className="pd-topo-wire"><i /></div>
                 <div className="pd-topo-node">
                   <Lock size={18} color="#1E3A8A" />
-                  <b>RBAC &amp; Audit</b>
+                  <b>{ui.topoAuditTitle}</b>
                   <span>{currentDeploy.compliance}</span>
                 </div>
                 <div className="pd-topo-wire"><i /></div>
                 <div className="pd-topo-node">
                   <Globe size={18} color="#0F172A" />
-                  <b>Enterprise API</b>
-                  <span>{currentDeploy.latency} Latency</span>
+                  <b>{ui.topoApiTitle}</b>
+                  <span>{currentDeploy.latency} {ui.topoLatencySuffix}</span>
                 </div>
               </div>
 
               <div className="pd-topo-specs">
                 <div>
                   <Zap size={15} color="#ED1918" />
-                  <span>Target Latency: <strong>{currentDeploy.latency}</strong></span>
+                  <span>{ui.specLatency} <strong>{currentDeploy.latency}</strong></span>
                 </div>
                 <div>
                   <Server size={15} color="#1E3A8A" />
-                  <span>Availability SLA: <strong>{currentDeploy.sla}</strong></span>
+                  <span>{ui.specSla} <strong>{currentDeploy.sla}</strong></span>
                 </div>
                 <div>
                   <ShieldCheck size={15} color="#0F172A" />
-                  <span>Posture: <strong>{currentDeploy.compliance}</strong></span>
+                  <span>{ui.specPosture} <strong>{currentDeploy.compliance}</strong></span>
                 </div>
               </div>
             </div>
@@ -390,8 +419,10 @@ export function ProductDetailClient({
             {/* Live ROI & Efficiency Estimator */}
             <div className="pd-roi-card">
               <div className="pd-roi-top">
-                <span className="pd-roi-tag">EFFICIENCY SIMULATOR</span>
-                <strong>{teamSize.toLocaleString("en-US")} Active Users / Workflows</strong>
+                <span className="pd-roi-tag">{ui.roiTag}</span>
+                <strong>
+                  {teamSize.toLocaleString("en-US")} {ui.roiUsersSuffix}
+                </strong>
               </div>
 
               <input
@@ -401,17 +432,17 @@ export function ProductDetailClient({
                 step={100}
                 value={teamSize}
                 onChange={(e) => setTeamSize(Number(e.target.value))}
-                aria-label="Simulated team or workflow volume"
+                aria-label={ui.roiSliderAria}
                 className="pd-roi-slider"
               />
 
               <div className="pd-roi-results">
                 <div>
-                  <span>Est. Monthly Hours Saved</span>
-                  <b>{roiStats.hoursSaved} hrs</b>
+                  <span>{ui.roiHoursLabel}</span>
+                  <b>{roiStats.hoursSaved} {ui.roiHoursUnit}</b>
                 </div>
                 <div>
-                  <span>Est. Annual Value Gain</span>
+                  <span>{ui.roiGainLabel}</span>
                   <b className="is-red">{roiStats.annualGain}</b>
                 </div>
               </div>
@@ -420,17 +451,17 @@ export function ProductDetailClient({
         </div>
       </section>
 
-      {/* 4. Interactive Module Inspector (Motion.dev + AnimatePresence) */}
+      {/* 4. Interactive Module Inspector */}
       <section id="modules" className="pd-sec pd-sec-alt">
         <div className="pd-wrap">
           <div className="pd-sec-head">
-            <div className="pd-label">MODULAR ARCHITECTURE</div>
-            <h2 className="pd-h2">Core Platform Modules</h2>
+            <div className="pd-label">{ui.modulesLabel}</div>
+            <h2 className="pd-h2">{ui.modulesTitle}</h2>
           </div>
 
           <div className="pd-inspector">
-            <div className="pd-mod-tabs" role="tablist" aria-label="Platform modules">
-              {product.modules.map((mod, idx) => {
+            <div className="pd-mod-tabs" role="tablist" aria-label={ui.modulesTabAria}>
+              {displayProduct.modules.map((mod, idx) => {
                 const isActive = idx === activeModIdx;
                 return (
                   <button
@@ -458,7 +489,7 @@ export function ProductDetailClient({
             <div className="pd-mod-stage">
               <AnimatePresence mode="wait">
                 <motion.div
-                  key={activeModule.id}
+                  key={`${locale}-${activeModule.id}`}
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
@@ -468,11 +499,11 @@ export function ProductDetailClient({
                   <div className="pd-mod-card-top">
                     <span className="pd-mod-chip">
                       <Layers size={14} />
-                      MODULE 0{activeModIdx + 1}
+                      {ui.moduleChipPrefix} 0{activeModIdx + 1}
                     </span>
                     <span className="pd-mod-ready">
                       <ShieldCheck size={15} color="#ED1918" />
-                      Production Ready
+                      {ui.moduleReady}
                     </span>
                   </div>
 
@@ -480,7 +511,7 @@ export function ProductDetailClient({
                   <p>{activeModule.description}</p>
 
                   <div className="pd-mod-highlights">
-                    <h4>Key Capabilities</h4>
+                    <h4>{ui.keyCapabilities}</h4>
                     <ul>
                       {activeModule.highlights.map((hl) => (
                         <li key={hl}>
@@ -511,9 +542,9 @@ export function ProductDetailClient({
               <div className="pd-bento-ico">
                 <Sparkles size={18} color="#ED1918" />
               </div>
-              <h3>Key Business Benefits</h3>
+              <h3>{ui.keyBenefitsTitle}</h3>
               <ul className="pd-check-list">
-                {product.keyBenefits.map((b) => (
+                {displayProduct.keyBenefits.map((b) => (
                   <li key={b}>
                     <CheckCircle2 size={15} color="#ED1918" />
                     <span>{b}</span>
@@ -532,9 +563,9 @@ export function ProductDetailClient({
               <div className="pd-bento-ico">
                 <Cpu size={18} color="#ED1918" />
               </div>
-              <h3>Ecosystem Integrations</h3>
+              <h3>{ui.integrationsTitle}</h3>
               <div className="pd-pill-wrap">
-                {product.integrations.map((intg) => (
+                {displayProduct.integrations.map((intg) => (
                   <span key={intg} className="pd-pill">
                     {intg}
                   </span>
@@ -552,9 +583,9 @@ export function ProductDetailClient({
               <div className="pd-bento-ico">
                 <ShieldCheck size={18} color="#ED1918" />
               </div>
-              <h3>Ideal Deployment Fit</h3>
+              <h3>{ui.idealFitTitle}</h3>
               <ul className="pd-check-list">
-                {product.idealFor.map((item) => (
+                {displayProduct.idealFor.map((item) => (
                   <li key={item}>
                     <CheckCircle2 size={15} color="#ED1918" />
                     <span>{item}</span>
@@ -571,38 +602,41 @@ export function ProductDetailClient({
         <div className="pd-wrap">
           <div className="pd-other-head">
             <div>
-              <div className="pd-label">ROACS ECOSYSTEM</div>
-              <h2 className="pd-h2">Explore Related Platforms</h2>
+              <div className="pd-label">{ui.ecosystemLabel}</div>
+              <h2 className="pd-h2">{ui.relatedTitle}</h2>
             </div>
             <Link href="/products" className="pd-all-link">
-              <span>All Platforms</span>
-              <ArrowRight size={16} />
+              <span>{ui.allPlatforms}</span>
+              <ArrowRight size={16} style={flipRtl} />
             </Link>
           </div>
 
           <div className="pd-other-grid">
-            {otherProducts.map((item) => (
-              <Link key={item.slug} href={item.href} className="pd-other-card">
-                <div className="pd-other-img">
-                  <Image
-                    src={item.heroImage}
-                    alt={item.name}
-                    fill
-                    sizes="(max-width: 900px) 100vw, 33vw"
-                    style={{ objectFit: "cover" }}
-                  />
-                </div>
-                <div className="pd-other-body">
-                  <span className="pd-other-cat">{item.category}</span>
-                  <h3>{item.shortName}</h3>
-                  <p>{item.shortDescription}</p>
-                  <span className="pd-other-go">
-                    <span>Explore Platform</span>
-                    <ArrowUpRight size={15} />
-                  </span>
-                </div>
-              </Link>
-            ))}
+            {otherProducts.map((item) => {
+              const li = pt.products[item.slug];
+              return (
+                <Link key={item.slug} href={item.href} className="pd-other-card">
+                  <div className="pd-other-img">
+                    <Image
+                      src={item.heroImage}
+                      alt={li?.name ?? item.name}
+                      fill
+                      sizes="(max-width: 900px) 100vw, 33vw"
+                      style={{ objectFit: "cover" }}
+                    />
+                  </div>
+                  <div className="pd-other-body">
+                    <span className="pd-other-cat">{li?.category ?? item.category}</span>
+                    <h3>{li?.shortName ?? item.shortName}</h3>
+                    <p>{li?.shortDescription ?? item.shortDescription}</p>
+                    <span className="pd-other-go">
+                      <span>{ui.explorePlatform}</span>
+                      <ArrowUpRight size={15} style={flipRtl} />
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
 
           <ProductsCtaThree>
@@ -612,10 +646,11 @@ export function ProductDetailClient({
                 fontWeight: 800,
                 color: "#FFFFFF",
                 marginBottom: "1rem",
-                lineHeight: 1.2,
+                lineHeight: 1.25,
               }}
             >
-              Ready to deploy {product.shortName}?
+              {ui.ctaTitlePrefix} {displayProduct.shortName}
+              {ui.ctaTitleSuffix}
             </h2>
             <p
               style={{
@@ -626,11 +661,16 @@ export function ProductDetailClient({
                 lineHeight: 1.65,
               }}
             >
-              Schedule a tailored architecture walkthrough with our engineering team to review security, VPC deployment, and custom integrations.
+              {ui.ctaSubtitle}
             </p>
             <div style={{ display: "flex", justifyContent: "center" }}>
-              <Button href="/contact" variant="primary" size="md" icon={<ArrowRight size={18} />}>
-                Schedule Technical Demo
+              <Button
+                href="/contact"
+                variant="primary"
+                size="md"
+                icon={<ArrowRight size={18} style={flipRtl} />}
+              >
+                {ui.ctaButton}
               </Button>
             </div>
           </ProductsCtaThree>

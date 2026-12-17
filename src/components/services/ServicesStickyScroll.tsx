@@ -143,7 +143,7 @@ const servicesList: ServiceDetail[] = [
     overview:
       "Mission-critical industry solutions built to handle complex vertical logic, HIPAA/regulatory requirements, and heavy global concurrency.",
     points: [
-      "AccuPose Health: AI-Powered Computer Vision Posture Coaching",
+      "Posture AI: AI-Powered Computer Vision Posture Coaching",
       "Yazi Travels: Global Flight & Dynamic Hotel Booking Engine",
       "HIPAA-Compliant Encrypted Telehealth Data Storage",
       "Real-Time Itinerary Generation & Multi-Currency Processing",

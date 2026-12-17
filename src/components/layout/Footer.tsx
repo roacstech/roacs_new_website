@@ -202,7 +202,7 @@ function OfficeClock({
       />
 
       <g
-        fontFamily='var(--font-sans), "Inter", sans-serif'
+        fontFamily='var(--font-bona-nova), Georgia, serif'
         fontSize="6.5"
         fontWeight="600"
         fill="rgba(11, 21, 40, 0.38)"
@@ -425,7 +425,7 @@ export function Footer() {
           animation-play-state: paused;
         }
         .footer-marquee-item {
-          font-family: "Space Grotesk", var(--font-heading), sans-serif;
+          font-family: var(--font-bona-nova), Georgia, serif;
           font-size: clamp(0.95rem, 1.5vw, 1.2rem);
           font-weight: 600;
           letter-spacing: 0.08em;
@@ -647,7 +647,7 @@ export function Footer() {
                   style={{
                     fontFamily: isRTL
                       ? '"Noto Sans Arabic", var(--font-sans), sans-serif'
-                      : '"Playfair Display", Georgia, serif',
+                      : 'var(--font-bona-nova), Georgia, serif',
                     fontStyle: isRTL ? "normal" : "italic",
                     fontSize: "clamp(0.95rem, 1.05vw, 1.08rem)",
                     fontWeight: isRTL ? 600 : 500,
@@ -668,7 +668,7 @@ export function Footer() {
               style={{
                 fontFamily: isRTL
                   ? '"Noto Sans Arabic", var(--font-sans), sans-serif'
-                  : 'var(--font-sans), "Inter", sans-serif',
+                  : 'var(--font-bona-nova), Georgia, serif',
                 fontSize: "0.98rem",
                 fontWeight: 700,
                 lineHeight: 1.45,
