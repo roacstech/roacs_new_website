@@ -225,5 +225,36 @@
     "interactionId": "v1_ChdPSTBqYTVpZUNwUzU2OTRQeTlqZDRBMBIXT0kwamE1aWVDcFM1Njk0UHk5amQ0QTA",
     "createdAt": 1797492026390,
     "updatedAt": 1797492025918
+  },
+  {
+    "id": "conv-0427cf41-cee5-455c-a94a-a69f7514f54b",
+    "sessionId": "sess-647ffefd-f5d2-4632-aa91-56617c127118",
+    "title": "hi",
+    "preview": "Hello! Welcome to Roacs Corporation. How can I assist you with our ente...",
+    "messages": [
+      {
+        "id": "welcome",
+        "role": "assistant",
+        "text": "Ask about our platforms, AI solutions, or industries.",
+        "fresh": false
+      },
+      {
+        "id": "u-1797509974093",
+        "role": "user",
+        "text": "hi",
+        "createdAt": 1797509974093,
+        "fresh": false
+      },
+      {
+        "id": "a-1797510068268",
+        "role": "assistant",
+        "text": "Hello! Welcome to Roacs Corporation. How can I assist you with our enterprise software, AI solutions, or cloud engineering services today? \n\nExplore our /services or /products/knowledge-ai, or reach out to us at /contact.",
+        "createdAt": 1797510068268,
+        "fresh": false
+      }
+    ],
+    "interactionId": "v1_ChdzTk1qYTRpaktQbVE2OTRQekpHMW9BdxIXc05NamE0aWpLUG1RNjk0UHpKRzFvQXc",
+    "createdAt": 1797510059942,
+    "updatedAt": 1797510068268
   }
 ]
