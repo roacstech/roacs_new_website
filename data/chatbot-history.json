@@ -1,0 +1,229 @@
+[
+  {
+    "id": "conv-c700a9d1-c056-486b-abb5-360968aed775",
+    "sessionId": "sess-a38f07b7-c5f1-4337-9c9b-8e1f0be3a67b",
+    "title": "What products does Roacs offer?",
+    "preview": "Roacs Corporation offers a suite of enterprise AI, computer vision, and...",
+    "messages": [
+      {
+        "id": "welcome",
+        "role": "assistant",
+        "text": "Hello, I'm Roxy. Ask about our platforms, AI solutions and industries, or book an architecture consultation.",
+        "fresh": false
+      },
+      {
+        "id": "u-1797489154942",
+        "role": "user",
+        "text": "What products does Roacs offer?",
+        "createdAt": 1797489154942,
+        "fresh": false
+      },
+      {
+        "id": "a-1797489218106",
+        "role": "assistant",
+        "text": "Roacs Corporation offers a suite of enterprise AI, computer vision, and operations platforms (see `/products` for the full catalog):\n\n* **Knowledge AI — Enterprise RAG Copilot** (`/products/knowledge-ai`): A private, permission-aware AI copilot over your SOPs, engineering docs, contracts, and internal wikis with verifiable source citations.\n* **AI PPE Detection System** (`/products/ppe-detection`): Real-time computer-vision monitoring across site cameras to detect missing helmets, safety vests, goggles, gloves, and restricted-zone breaches.\n* **Accupose — AI Yoga & Posture Platform** (`/products/accupose`): Real-time computer-vision yoga pose alignment, biomechanical joint angle tracking, guided mobility flows, and longitudinal recovery insights.\n* **Material Management** (`/material-management`): An enterprise inventory and supply chain control tower with multi-warehouse stock control, automated PO approval hierarchies, RFID/barcode gate logistics, and supplier scorecards.\n* **Leave Management System (LMS)** (`/products/lms`): Streamlines employee leave applications, multi-tier manager approvals, accrual rules, holiday calendars, and payroll sync across branches.\n* **Enterprise Asset Management (EAM)** (`/products/asset-management`): Tracks high-value machinery, IT hardware, and fleet assets along with preventive maintenance schedules, AMC/warranty alerts, and automated depreciation.\n* **AI Document & OCR Engine** (`/products/doc-ocr-ai`): Extracts structured line items, tables, signatures, and tax fields from scanned PDFs, invoices, purchase orders, and IDs with human-in-the-loop validation.\n* **AI Agent & Workflow Studio** (`/products/ai-agents`): Orchestrates tool-using AI agents that safely triage tickets, qualify leads, update CRM records, and trigger multi-step business approvals.\n* **Predictive Analytics & BI** (`/products/predictive-bi`): Unifies ERP, CRM, and IoT telemetry into ML-powered demand forecasts, churn prediction, and natural-language executive KPI dashboards.\n\nLet me know if you'd like more details on any of these platforms, or feel free to reach out via `/contact` or email **info@roacs.com** to schedule a live demo.",
+        "createdAt": 1797489218106,
+        "fresh": false,
+        "feedback": "up"
+      }
+    ],
+    "interactionId": "v1_ChdCb0lqYThPQ05zT3o0dDRQNk5MQWdBSRIXQm9JamE4T0NOc096NHQ0UDZOTEFnQUk",
+    "createdAt": 1797489278114,
+    "updatedAt": 1797489218106
+  },
+  {
+    "id": "conv-2916301a-5186-40b6-afe7-212d97429401",
+    "sessionId": "sess-a38f07b7-c5f1-4337-9c9b-8e1f0be3a67b",
+    "title": "What industries do you serve?",
+    "preview": "To share the most relevant use case, could you let me know which indust...",
+    "messages": [
+      {
+        "id": "welcome",
+        "role": "assistant",
+        "text": "Ask about our platforms, AI solutions, or industries.",
+        "fresh": false
+      },
+      {
+        "id": "u-1797489489593",
+        "role": "user",
+        "text": "What industries do you serve?",
+        "createdAt": 1797489489593,
+        "fresh": false
+      },
+      {
+        "id": "a-1797490097027",
+        "role": "assistant",
+        "text": "Roacs Corporation partners with enterprises across a wide range of industries, delivering tailored software engineering, AI, and cloud infrastructure solutions. Our key sectors include:\n\n- **Healthcare & Wellness** (/industries/healthcare-wellness): HIPAA-conscious data pipelines, telemedicine portals, and patient intake automation.\n- **FinTech & Banking** (/industries/fintech-banking): Real-time ledger pipelines, PCI-conscious security, and automated compliance auditing.\n- **eCommerce & Retail** (/industries/ecommerce-retail): High-volume storefronts, omnichannel ERP synchronization, and order/inventory automation.\n- **Global Logistics** (/industries/global-logistics): Supply chain visibility, fleet and route telemetry, and warehouse flow optimization.\n- **E-Governance & Public Sector** (/industries/e-governance-public-sector): Citizen service portals, digital identity and access, and regulatory workflow automation.\n- **Prefab & Smart Housing** (/industries/smart-housing): Modular component tracking, digital spec configurators, and construction pipeline CRMs.\n- **Manufacturing & IoT** (/industries/manufacturing-iot): Predictive maintenance tracking, plant telemetry dashboards, and equipment sensor integration.\n- **Industrial Safety & EHS** (/industries/industrial-safety): AI PPE detection, OSHA compliance governance, and incident reporting portals.\n- **Global Trade** (/industries/global-trade): Cross-border commerce portals, customs and trade documentation, and multi-currency settlement.\n- **AI & Intelligent Systems** (/industries/ai-intelligent-systems): Domain LLM & RAG pipelines, OCR & document intelligence, and computer vision automation.\n- **Travel & Hospitality** (/industries/travel-hospitality): Real-time inventory sync, multi-currency booking flows, and guest experience automation.\n- **Digital Media & Streaming** (/industries/media-streaming): Low-latency streaming, automated audio transcoding, and content syndication pipelines.\n- **Enterprise SaaS** (/industries/enterprise-saas): Multi-tenant data isolation, role-based access governance, and continuous integration & deployment.\n\nYou can explore these sectors in detail on our [Industries Page](/industries). If you would like to discuss a custom solution for your specific industry, please reach out to us at **info@roacs.com** or via our [Contact Page](/contact).",
+        "createdAt": 1797490097027,
+        "fresh": false
+      },
+      {
+        "id": "u-1797490220969",
+        "role": "user",
+        "text": "Can you share a use case for my industry?",
+        "createdAt": 1797490220969,
+        "fresh": false
+      },
+      {
+        "id": "a-1797490259253",
+        "role": "assistant",
+        "text": "To share the most relevant use case, could you let me know which industry you operate in? \n\nFor example, if you are in **Healthcare & Wellness**, we engineer HIPAA-compliant clinical portals, telemedicine workflows, and biomechanical posture analytics tools like *Accupose* (/products/accupose). If you are in **Manufacturing or Industrial Safety**, we deploy real-time computer-vision safety tools like our *AI PPE Detection System* (/products/ppe-detection) and automated *Material Management Control Towers* (/material-management).\n\nFeel free to mention your sector, or explore our full range of solutions across our [Industries Page](/industries) and [Services Page](/services). If you have a specific project in mind, you can also reach out to our engineering team directly at **info@roacs.com** or via our [Contact Page](/contact).",
+        "createdAt": 1797490259253,
+        "fresh": false
+      }
+    ],
+    "interactionId": "v1_ChdyNFVqYThUSEhfcm02OTRQcFBiSWlBMBIWVVlZamEtT1lPX0tuNjk0UDRlNzVHQQ",
+    "createdAt": 1797489525166,
+    "updatedAt": 1797490259253
+  },
+  {
+    "id": "conv-e3a3c095-677d-41fd-8b7e-e8fd08bf7389",
+    "sessionId": "sess-a38f07b7-c5f1-4337-9c9b-8e1f0be3a67b",
+    "title": "What industries do you serve?",
+    "preview": "Vanakkam! Welcome to Roacs Corporation. How can our engineering or AI t...",
+    "messages": [
+      {
+        "id": "welcome",
+        "role": "assistant",
+        "text": "Ask about our platforms, AI solutions, or industries.",
+        "fresh": false
+      },
+      {
+        "id": "u-1797490504866",
+        "role": "user",
+        "text": "What industries do you serve?",
+        "createdAt": 1797490504866,
+        "fresh": false
+      },
+      {
+        "id": "a-1797490545202",
+        "role": "assistant",
+        "text": "Roacs Corporation delivers enterprise software, AI, and cloud solutions across 13 core global industries (/industries).\n\n- Healthcare, FinTech, & Global Logistics\n- eCommerce, Manufacturing, & Industrial Safety\n- E-Governance, Prefab Housing, & Global Trade\n- AI Systems, Travel, Media, & Enterprise SaaS\n\nFor custom industry deployments, visit /contact or email info@roacs.com.",
+        "createdAt": 1797490545202,
+        "fresh": false,
+        "feedback": "up"
+      },
+      {
+        "id": "u-1797490788856",
+        "role": "user",
+        "text": "vanakkam",
+        "createdAt": 1797490788856,
+        "fresh": false
+      },
+      {
+        "id": "a-1797490829635",
+        "role": "assistant",
+        "text": "Vanakkam! Welcome to Roacs Corporation. How can our engineering or AI team assist your business today? \n\nExplore our solutions at /services or connect with us directly at /contact and info@roacs.com.",
+        "createdAt": 1797490829635,
+        "fresh": false
+      }
+    ],
+    "interactionId": "v1_ChdiWWNqYV9TckpaYjU2OTRQNC1iQXFRdxIXaW9namFfaldFTmJLbU5NUC1aclVtUVk",
+    "createdAt": 1797490547520,
+    "updatedAt": 1797490829635
+  },
+  {
+    "id": "conv-dc12e19f-ff32-444a-a600-fd8bc20c58a4",
+    "sessionId": "sess-a38f07b7-c5f1-4337-9c9b-8e1f0be3a67b",
+    "title": "vannakam! epidi irukka",
+    "preview": "¡Saludos! Bienvenido a Roacs Corporation. Somos expertos en ingeniería...",
+    "messages": [
+      {
+        "id": "welcome",
+        "role": "assistant",
+        "text": "Ask about our platforms, AI solutions, or industries.",
+        "fresh": false
+      },
+      {
+        "id": "u-1797490952356",
+        "role": "user",
+        "text": "vannakam! epidi irukka",
+        "createdAt": 1797490952356,
+        "fresh": false
+      },
+      {
+        "id": "a-1797490960882",
+        "role": "assistant",
+        "text": "Vanakkam! Nalla irukken, nandraga kelvikkuriyen. Roacs Corporation-ku ungalai varaverkkiren! \n\nEppadi ungalukku udhavattum? Ingu sila mukkiya pages parungal:\n- /services/ai-solutions\n- /products/knowledge-ai\n- /contact\n\nCustom quote-ku, /contact (or) info@roacs.com-ai thodarbu kollungal.",
+        "createdAt": 1797490960882,
+        "fresh": false
+      },
+      {
+        "id": "u-1797490992440",
+        "role": "user",
+        "text": "வணக்கம்",
+        "createdAt": 1797490992440,
+        "fresh": false
+      },
+      {
+        "id": "a-1797491001194",
+        "role": "assistant",
+        "text": "வணக்கம்! ரோக்ஸ் கார்ப்பரேஷன் (Roacs Corporation) நிறுவனத்திற்கு உங்களை அன்புடன் வரவேற்கிறேன். \n\nநாங்கள் செயற்கை நுண்ணறிவு (AI), கிளவுட் மற்றும் எண்டர்பிரைஸ் மென்பொருள் சேவைகளை வழங்குகிறோம். உங்களுக்கு எப்படி உதவ முடியும்?\n\n- எங்களின் சேவைகளைப் பார்க்க: /services\n- எங்களின் தயாரிப்புகளை அறிய: /products\n- எங்களைத் தொடர்பு கொள்ள: /contact (அல்லது info@roacs.com)",
+        "createdAt": 1797491001194,
+        "fresh": false
+      },
+      {
+        "id": "u-1797491033400",
+        "role": "user",
+        "text": "تحيات",
+        "createdAt": 1797491033400,
+        "fresh": false
+      },
+      {
+        "id": "a-1797491041031",
+        "role": "assistant",
+        "text": "مرحباً! أهلاً بك في شركة Roacs Corporation. نحن نقدم هندسة البرمجيات المتقدمة، وحلول الذكاء الاصطناعي، والبنية التحتية للسحابة. \n\nكيف يمكنني مساعدتك اليوم؟\n- تصفح خدماتنا: /services\n- اكتشف منتجاتنا: /products\n- لتواصل معنا وحجز العروض: /contact أو info@roacs.com",
+        "createdAt": 1797491041031,
+        "fresh": false
+      },
+      {
+        "id": "u-1797491056178",
+        "role": "user",
+        "text": "Saludos",
+        "createdAt": 1797491056178,
+        "fresh": false
+      },
+      {
+        "id": "a-1797491063925",
+        "role": "assistant",
+        "text": "¡Saludos! Bienvenido a Roacs Corporation. Somos expertos en ingeniería de software empresarial, IA y arquitectura en la nube. \n\n¿Cómo podemos ayudarte hoy?\n- Explora nuestras soluciones: /services\n- Conoce nuestros productos: /products\n- Para cotizaciones o demostraciones: /contact o info@roacs.com",
+        "createdAt": 1797491063925,
+        "fresh": false
+      }
+    ],
+    "interactionId": "v1_ChdDNGtqYTUyaEVQR1E2OTRQa29MdW1RdxIXYzRramE1T1BNWS1rNjk0UDN1ZXVvQXc",
+    "createdAt": 1797490961422,
+    "updatedAt": 1797491063925
+  },
+  {
+    "id": "conv-9b320649-d734-4f34-9d1f-c95369051dfc",
+    "sessionId": "sess-a38f07b7-c5f1-4337-9c9b-8e1f0be3a67b",
+    "title": "How can I schedule a demo?",
+    "preview": "You can easily schedule a live demo or request custom pricing by reachi...",
+    "messages": [
+      {
+        "id": "welcome",
+        "role": "assistant",
+        "text": "Ask about our platforms, AI solutions, or industries.",
+        "fresh": false
+      },
+      {
+        "id": "u-1797492021249",
+        "role": "user",
+        "text": "How can I schedule a demo?",
+        "createdAt": 1797492021249,
+        "fresh": false
+      },
+      {
+        "id": "a-1797492025918",
+        "role": "assistant",
+        "text": "You can easily schedule a live demo or request custom pricing by reaching out to our team at [/contact](/contact) or emailing info@roacs.com.",
+        "createdAt": 1797492025918,
+        "fresh": false
+      }
+    ],
+    "interactionId": "v1_ChdPSTBqYTVpZUNwUzU2OTRQeTlqZDRBMBIXT0kwamE1aWVDcFM1Njk0UHk5amQ0QTA",
+    "createdAt": 1797492026390,
+    "updatedAt": 1797492025918
+  }
+]
