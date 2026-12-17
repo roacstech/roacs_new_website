@@ -37,12 +37,12 @@
   --border-dark-subtle: rgba(255, 255, 255, 0.06);
 
   /* Typography */
-  --font-sans: var(--font-bona-nova), Georgia, serif;
-  --font-heading: var(--font-bona-nova), Georgia, serif;
-  --font-editorial: var(--font-bona-nova), Georgia, serif;
-  --font-display: var(--font-bona-nova), Georgia, serif;
-  --font-body: var(--font-bona-nova), Georgia, serif;
-  --f-sans: var(--font-bona-nova), Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", var(--font-bona-nova-base), Georgia, serif;
+  --font-heading: "Plus Jakarta Sans", var(--font-bona-nova-base), Georgia, serif;
+  --font-editorial: "Plus Jakarta Sans", var(--font-bona-nova-base), Georgia, serif;
+  --font-display: "Plus Jakarta Sans", var(--font-bona-nova-base), Georgia, serif;
+  --font-body: "Plus Jakarta Sans", var(--font-bona-nova-base), Georgia, serif;
+  --f-sans: "Plus Jakarta Sans", var(--font-bona-nova-base), Georgia, serif;
 
   /* Spacing Scale */
   --spacing-xs: 0.25rem;
