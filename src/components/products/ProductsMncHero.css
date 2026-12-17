@@ -1,0 +1,172 @@
+.pmh-hero {
+  position: relative;
+  background-color: #FAF9F6;
+  color: #0B1020;
+  overflow: hidden;
+  padding: clamp(4.25rem, 8vw, 7rem) 0;
+  border-bottom: 1px solid rgba(11, 16, 32, 0.1);
+}
+
+.pmh-dot-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(15, 23, 42, 0.14) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: linear-gradient(110deg, #000 15%, transparent 78%);
+  mask-image: linear-gradient(110deg, #000 15%, transparent 78%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.pmh-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.pmh-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(250, 249, 246, 0.94) 0%, rgba(250, 249, 246, 0.72) 48%, rgba(250, 249, 246, 0.05) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.pmh-container {
+  position: relative;
+  z-index: 3;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.pmh-content {
+  max-width: 650px;
+}
+
+.pmh-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #4A5468;
+  margin-bottom: 1.35rem;
+}
+
+.pmh-dot {
+  width: 8px;
+  height: 8px;
+  background: #ED1918;
+  display: inline-block;
+}
+
+.pmh-title {
+  font-family: var(--font-heading), sans-serif;
+  font-size: clamp(2.65rem, 5.2vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  margin: 0 0 1.35rem 0;
+  color: #0B1020;
+}
+
+.pmh-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.05em;
+}
+
+.pmh-line-inner {
+  display: block;
+}
+
+.pmh-accent-line {
+  color: #0B1020;
+}
+
+.pmh-lead {
+  font-size: clamp(1.02rem, 1.25vw, 1.14rem);
+  line-height: 1.65;
+  color: #4A5468;
+  max-width: 50ch;
+  margin: 0 0 2.15rem 0;
+}
+
+.pmh-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-bottom: 2.75rem;
+}
+
+.pmh-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.92rem 1.7rem;
+  background: #ED1918;
+  color: #FFFFFF;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid #ED1918;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.pmh-btn-primary:hover {
+  background: #0B1020;
+  border-color: #0B1020;
+  transform: translateY(-2px);
+}
+
+.pmh-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.92rem 1.7rem;
+  background: #FFFFFF;
+  color: #0B1020;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid rgba(11, 16, 32, 0.22);
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.pmh-btn-secondary:hover {
+  border-color: #0B1020;
+  background: #F1EFE9;
+}
+
+.pmh-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(11, 16, 32, 0.12);
+  font-size: 0.88rem;
+  color: #4A5468;
+}
+
+.pmh-meta-row strong {
+  color: #0B1020;
+  font-weight: 700;
+}
+
+.pmh-meta-row i {
+  width: 4px;
+  height: 4px;
+  background: #ED1918;
+  display: inline-block;
+}
+
+@media (max-width: 920px) {
+  .pmh-scrim {
+    background: linear-gradient(180deg, rgba(250, 249, 246, 0.92) 0%, rgba(250, 249, 246, 0.78) 100%);
+  }
+}
