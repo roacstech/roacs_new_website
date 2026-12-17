@@ -17,7 +17,7 @@ const VALID_LOCALES: Locale[] = ["en", "fr", "es", "ar"];
 const bonaNova = Bona_Nova({
   subsets: ["latin"],
   weight: ["400", "700"],
-  variable: "--font-bona-nova",
+  variable: "--font-bona-nova-base",
   display: "swap",
 });
 
@@ -55,6 +55,10 @@ export default async function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&text=0123456789&display=swap"
           rel="stylesheet"
         />
         <script
