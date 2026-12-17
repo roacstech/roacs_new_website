@@ -7,6 +7,7 @@ import { PreFooterContact } from "@/components/layout/PreFooterContact";
 import { Footer } from "@/components/layout/Footer";
 import { TargetCursor } from "@/components/common/TargetCursor";
 import { CookieConsent } from "@/components/common/CookieConsent";
+import { RoacsChatbot } from "@/components/common/RoacsChatbot";
 import { HomeSmoothScroll } from "@/components/home/HomeSmoothScroll";
 import { LanguageProvider, type Locale } from "@/lib/i18n";
 import { constructMetadata, generateOrganizationSchema } from "@/lib/metadata";
@@ -70,6 +71,7 @@ export default async function RootLayout({
           <PreFooterContact />
           <Footer />
           <CookieConsent />
+          <RoacsChatbot />
         </LanguageProvider>
       </body>
     </html>
