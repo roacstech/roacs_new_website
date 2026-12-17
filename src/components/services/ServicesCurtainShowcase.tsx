@@ -37,7 +37,7 @@ export function ServicesCurtainShowcase() {
             maxWidth: "1280px",
             margin: "0 auto",
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))",
             alignItems: "center",
             gap: "clamp(2.5rem, 5vw, 4.5rem)",
           }}

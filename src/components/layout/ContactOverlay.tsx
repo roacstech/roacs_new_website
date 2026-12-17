@@ -251,7 +251,7 @@ export function ContactOverlay({ isOpen, onClose }: ContactOverlayProps) {
                 padding:
                   "clamp(2rem, 5vh, 4.5rem) clamp(1.75rem, 4.5vw, 4.5rem) clamp(3rem, 6vh, 4.5rem)",
                 display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+                gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))",
                 gap: "clamp(2.5rem, 5vw, 5rem)",
                 alignItems: "start",
               }}

@@ -316,6 +316,7 @@ function EditorialPanel({
   return (
     <div
       ref={ref}
+      className="sd-editorial-row"
       style={{
         position: "relative",
         display: "grid",
@@ -328,6 +329,7 @@ function EditorialPanel({
       {/* Giant Outlined Background Number */}
       <span
         aria-hidden="true"
+        className="sd-editorial-num"
         style={{
           position: "absolute",
           top: "50%",
@@ -349,6 +351,7 @@ function EditorialPanel({
 
       {/* Text Column */}
       <motion.div
+        className="sd-editorial-text"
         style={{
           gridColumn: isEven ? "7 / 13" : "1 / 7",
           gridRow: 1,
@@ -406,7 +409,7 @@ function EditorialPanel({
 
       {/* Framed Image Column with Dotted Offset Shadow */}
       <div
-        className={`sd-panel-thumb ${isEven ? "even" : "odd"}`}
+        className={`sd-editorial-media sd-panel-thumb ${isEven ? "even" : "odd"}`}
         style={{
           gridColumn: isEven ? "1 / 7" : "7 / 13",
           gridRow: 1,
@@ -521,6 +524,15 @@ export function ServiceHeroScrollCurtain({
   thirdGrid?: ReactNode;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth < 960);
+    check();
+    window.addEventListener("resize", check, { passive: true });
+    return () => window.removeEventListener("resize", check);
+  }, []);
+
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end end"],
@@ -541,6 +553,57 @@ export function ServiceHeroScrollCurtain({
   const gridOpacity = useTransform(scrollYProgress, [0.76, 0.83], [0, 1]);
   const gridScale = useTransform(scrollYProgress, [0.76, 0.98], [2.6, 1]);
   const gridY = useTransform(scrollYProgress, [0.76, 0.98], ["0vh", "5vh"]);
+
+  if (isMobile) {
+    return (
+      <div style={{ position: "relative" }}>
+        <div>{hero}</div>
+        {(nextTitle || nextSection) && (
+          <div style={{ padding: "2.5rem 1.25rem" }}>
+            {nextTitle && nextDescription ? (
+              <div style={{ maxWidth: "960px", margin: "0 auto", textAlign: "center" }}>
+                <h2
+                  style={{
+                    fontSize: "clamp(1.75rem, 5vw, 2.3rem)",
+                    fontWeight: 800,
+                    letterSpacing: "-0.025em",
+                    color: "#101D35",
+                    margin: "0 0 1rem",
+                  }}
+                >
+                  {nextTitle}
+                </h2>
+                <p style={{ fontSize: "1rem", lineHeight: 1.65, color: "#4A5568", margin: 0 }}>
+                  {nextDescription}
+                </p>
+              </div>
+            ) : (
+              nextSection
+            )}
+          </div>
+        )}
+        {(thirdTitle || thirdGrid) && (
+          <div style={{ padding: "1.5rem 1.25rem 3rem" }}>
+            {thirdTitle && (
+              <h2
+                style={{
+                  fontSize: "clamp(1.75rem, 5vw, 2.3rem)",
+                  fontWeight: 800,
+                  letterSpacing: "-0.025em",
+                  color: "#101D35",
+                  textAlign: "center",
+                  margin: "0 0 1.5rem",
+                }}
+              >
+                {thirdTitle}
+              </h2>
+            )}
+            {thirdGrid}
+          </div>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div ref={containerRef} style={{ position: "relative", minHeight: "540vh" }}>

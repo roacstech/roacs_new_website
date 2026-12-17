@@ -416,31 +416,34 @@ export function HomeInsightsSection() {
         @media (max-width: 960px) {
           .cap-hero-row,
           .cap-overlap-right {
-            flex-direction: column;
-            min-height: auto;
+            flex-direction: column !important;
+            align-items: center !important;
+            min-height: auto !important;
           }
 
           .cap-hero-image,
           .cap-overlap-image {
-            width: 100%;
-            height: 240px;
-            min-height: 240px;
+            width: 100% !important;
+            height: 220px !important;
+            min-height: 220px !important;
           }
 
           .cap-floating-card--right,
           .cap-floating-card--left {
-            width: 92%;
-            margin: -2.5rem auto 0;
-            margin-inline-start: auto;
-            margin-inline-end: auto;
+            width: calc(100% - 1.5rem) !important;
+            max-width: 100% !important;
+            margin: -2rem auto 0 !important;
+            margin-inline-start: auto !important;
+            margin-inline-end: auto !important;
+            padding: 1.5rem 1.25rem !important;
           }
 
           .cap-overlap-right {
-            flex-direction: column-reverse;
+            flex-direction: column-reverse !important;
           }
 
           .cap-bottom-grid {
-            grid-template-columns: 1fr;
+            grid-template-columns: 1fr !important;
           }
         }
       `}</style>

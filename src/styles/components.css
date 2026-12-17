@@ -357,6 +357,17 @@ p {
   display: flex;
 }
 
+@media (max-width: 639px) {
+  .header-inner-pad {
+    padding: 0 1rem !important;
+  }
+
+  .header-logo-box {
+    width: 112px !important;
+    height: 36px !important;
+  }
+}
+
 /* Section Specific Responsive Layouts */
 @media (min-width: 1024px) {
   .desktop-nav-wrapper {
@@ -407,6 +418,11 @@ p {
 
 .nav-flip > span:first-child {
   color: #18181B;
+}
+
+.header-transparent {
+  background: transparent !important;
+  background-color: transparent !important;
 }
 
 .header-transparent .nav-link,

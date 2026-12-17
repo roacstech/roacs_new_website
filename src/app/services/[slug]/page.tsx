@@ -160,6 +160,15 @@ html[dir="rtl"] .sd-hero h1{letter-spacing:0;line-height:1.25;max-width:none}
 .sd-panel-thumb.odd .sd-panel-thumb-bg{transform:translate(14px,14px)}
 .sd-panel-thumb.even .sd-panel-thumb-bg{transform:translate(-14px,14px)}
 .sd-panel-thumb:hover .sd-panel-thumb-bg{transform:translate(0,0);box-shadow:0 0 0 2px #c8a27a,0 0 0 6px #F6F5F1,0 0 0 8px #101D35}
+@media(max-width:767px){
+  .sd-editorial-row{grid-template-columns:1fr!important;gap:1.5rem!important;padding:1.5rem 0!important}
+  .sd-editorial-media{grid-column:1 / -1!important;grid-row:1!important}
+  .sd-editorial-text{grid-column:1 / -1!important;grid-row:2!important;text-align:left!important;transform:none!important}
+  .sd-editorial-text p{margin:0!important;max-width:100%!important}
+  .sd-editorial-num{font-size:5rem!important;top:auto!important;bottom:.25rem!important;right:0!important;left:auto!important;transform:none!important}
+  .sd-panel-thumb.odd .sd-panel-thumb-bg{transform:translate(8px,8px)}
+  .sd-panel-thumb.even .sd-panel-thumb-bg{transform:translate(-8px,8px)}
+}
 .sd-mosaic-card p{max-height:0;opacity:0;overflow:hidden;margin:0;transition:max-height .35s var(--ease),opacity .3s var(--ease),margin-top .35s var(--ease)}
 .sd-mosaic-card:hover p{max-height:120px;opacity:1;margin-top:.4rem}
 @media(min-width:960px){
