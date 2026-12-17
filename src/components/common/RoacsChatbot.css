@@ -1478,26 +1478,19 @@ html.has-target-cursor .rcb-root textarea,
     max-width: none;
   }
   .rcb-root {
-    right: 16px;
-    bottom: 16px;
+    right: 12px;
+    bottom: 12px;
   }
 
   .rcb-root .rcb-window,
   .rcb-root .rcb-window.is-expanded {
-    position: fixed;
-    inset: 0;
-    width: auto;
-    height: auto;
-    border: 0;
-    border-radius: 0;
-  }
-
-  .rcb-root .rcb-header {
-    padding-top: calc(14px + env(safe-area-inset-top, 0px));
-  }
-
-  .rcb-root .rcb-composer {
-    padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: min(390px, calc(100vw - 24px));
+    height: min(540px, calc(100dvh - 32px));
+    border: 1px solid var(--rcb-line);
+    border-radius: 22px;
   }
 
   .rcb-root .rcb-hide-mobile {

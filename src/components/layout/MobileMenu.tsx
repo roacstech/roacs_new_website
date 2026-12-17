@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { servicesData } from "@/data/services";
 import { productsData } from "@/data/products";
+import { industriesData } from "@/data/industries";
 import { ProductIcon } from "@/components/products/ProductIcon";
 import { useLanguage } from "@/lib/i18n";
 import { UI_TRANSLATIONS } from "@/lib/translations/ui";
@@ -24,6 +25,8 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
   const nm = NAV_MENUS_TRANSLATIONS[locale];
   const [servicesExpanded, setServicesExpanded] = useState(false);
   const [productsExpanded, setProductsExpanded] = useState(false);
+  const [industriesExpanded, setIndustriesExpanded] = useState(false);
+  const [resourcesExpanded, setResourcesExpanded] = useState(false);
 
   useEffect(() => {
     if (isOpen) {
@@ -121,30 +124,52 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
               gap: "0.35rem",
             }}
           >
-            {/* Services Accordion */}
+            {/* Services (What We Do) — Link to /services + Dropdown */}
             <div>
               <div
-                onClick={() => setServicesExpanded(!servicesExpanded)}
                 style={{
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "space-between",
-                  fontSize: "1.02rem",
-                  fontWeight: 600,
-                  color: pathname?.startsWith("/services") ? "#FDCB58" : "#FFFFFF",
-                  padding: "0.75rem 0",
-                  cursor: "pointer",
                   borderBottom: "1px solid rgba(255, 255, 255, 0.07)",
                 }}
               >
-                <span>{t.header.whatWeDo}</span>
-                <ChevronDown
-                  size={16}
+                <Link
+                  href="/services"
+                  onClick={onClose}
                   style={{
-                    transform: servicesExpanded ? "rotate(180deg)" : "rotate(0deg)",
-                    transition: "transform 0.2s",
+                    flex: 1,
+                    fontSize: "1.02rem",
+                    fontWeight: 600,
+                    color: pathname?.startsWith("/services") ? "#FDCB58" : "#FFFFFF",
+                    padding: "0.75rem 0",
+                    textDecoration: "none",
                   }}
-                />
+                >
+                  {t.header.whatWeDo}
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setServicesExpanded((v) => !v)}
+                  aria-label={`Toggle ${t.header.whatWeDo} menu`}
+                  aria-expanded={servicesExpanded}
+                  style={{
+                    display: "grid",
+                    placeItems: "center",
+                    width: "36px",
+                    height: "36px",
+                    color: pathname?.startsWith("/services") ? "#FDCB58" : "#FFFFFF",
+                    cursor: "pointer",
+                  }}
+                >
+                  <ChevronDown
+                    size={16}
+                    style={{
+                      transform: servicesExpanded ? "rotate(180deg)" : "rotate(0deg)",
+                      transition: "transform 0.2s",
+                    }}
+                  />
+                </button>
               </div>
 
               {servicesExpanded && (
@@ -165,7 +190,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                       onClick={onClose}
                       style={{
                         fontSize: "0.9rem",
-                        color: "rgba(226, 232, 240, 0.8)",
+                        color: "rgba(226, 232, 240, 0.85)",
                         padding: "0.35rem 0",
                       }}
                     >
@@ -192,33 +217,58 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
               )}
             </div>
 
-            {/* Products Accordion */}
+            {/* Products — Link to /products + Dropdown */}
             <div>
               <div
-                onClick={() => setProductsExpanded(!productsExpanded)}
                 style={{
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "space-between",
-                  fontSize: "1.02rem",
-                  fontWeight: 600,
-                  color:
-                    pathname?.startsWith("/products") || pathname?.startsWith("/material-management")
-                      ? "#FDCB58"
-                      : "#FFFFFF",
-                  padding: "0.75rem 0",
-                  cursor: "pointer",
                   borderBottom: "1px solid rgba(255, 255, 255, 0.07)",
                 }}
               >
-                <span>{t.header.products}</span>
-                <ChevronDown
-                  size={16}
+                <Link
+                  href="/products"
+                  onClick={onClose}
                   style={{
-                    transform: productsExpanded ? "rotate(180deg)" : "rotate(0deg)",
-                    transition: "transform 0.2s",
+                    flex: 1,
+                    fontSize: "1.02rem",
+                    fontWeight: 600,
+                    color:
+                      pathname?.startsWith("/products") || pathname?.startsWith("/material-management")
+                        ? "#FDCB58"
+                        : "#FFFFFF",
+                    padding: "0.75rem 0",
+                    textDecoration: "none",
                   }}
-                />
+                >
+                  {t.header.products}
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setProductsExpanded((v) => !v)}
+                  aria-label={`Toggle ${t.header.products} menu`}
+                  aria-expanded={productsExpanded}
+                  style={{
+                    display: "grid",
+                    placeItems: "center",
+                    width: "36px",
+                    height: "36px",
+                    color:
+                      pathname?.startsWith("/products") || pathname?.startsWith("/material-management")
+                        ? "#FDCB58"
+                        : "#FFFFFF",
+                    cursor: "pointer",
+                  }}
+                >
+                  <ChevronDown
+                    size={16}
+                    style={{
+                      transform: productsExpanded ? "rotate(180deg)" : "rotate(0deg)",
+                      transition: "transform 0.2s",
+                    }}
+                  />
+                </button>
               </div>
 
               {productsExpanded && (
@@ -272,33 +322,192 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
               )}
             </div>
 
-            <Link
-              href="/industries"
-              onClick={onClose}
-              style={{
-                fontSize: "1.02rem",
-                fontWeight: 600,
-                color: pathname?.startsWith("/industries") ? "#FDCB58" : "#FFFFFF",
-                padding: "0.75rem 0",
-                borderBottom: "1px solid rgba(255, 255, 255, 0.07)",
-              }}
-            >
-              {t.header.industries}
-            </Link>
+            {/* Industries — Link to /industries + Dropdown */}
+            <div>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  borderBottom: "1px solid rgba(255, 255, 255, 0.07)",
+                }}
+              >
+                <Link
+                  href="/industries"
+                  onClick={onClose}
+                  style={{
+                    flex: 1,
+                    fontSize: "1.02rem",
+                    fontWeight: 600,
+                    color: pathname?.startsWith("/industries") ? "#FDCB58" : "#FFFFFF",
+                    padding: "0.75rem 0",
+                    textDecoration: "none",
+                  }}
+                >
+                  {t.header.industries}
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setIndustriesExpanded((v) => !v)}
+                  aria-label={`Toggle ${t.header.industries} menu`}
+                  aria-expanded={industriesExpanded}
+                  style={{
+                    display: "grid",
+                    placeItems: "center",
+                    width: "36px",
+                    height: "36px",
+                    color: pathname?.startsWith("/industries") ? "#FDCB58" : "#FFFFFF",
+                    cursor: "pointer",
+                  }}
+                >
+                  <ChevronDown
+                    size={16}
+                    style={{
+                      transform: industriesExpanded ? "rotate(180deg)" : "rotate(0deg)",
+                      transition: "transform 0.2s",
+                    }}
+                  />
+                </button>
+              </div>
 
-            <Link
-              href="/insights"
-              onClick={onClose}
-              style={{
-                fontSize: "1.02rem",
-                fontWeight: 600,
-                color: pathname?.startsWith("/insights") ? "#FDCB58" : "#FFFFFF",
-                padding: "0.75rem 0",
-                borderBottom: "1px solid rgba(255, 255, 255, 0.07)",
-              }}
-            >
-              {t.header.resources}
-            </Link>
+              {industriesExpanded && (
+                <div
+                  style={{
+                    paddingInlineStart: "1rem",
+                    paddingTop: "0.5rem",
+                    paddingBottom: "0.5rem",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "0.4rem",
+                  }}
+                >
+                  {industriesData.map((ind) => (
+                    <Link
+                      key={ind.id}
+                      href={`/industries/${ind.id}`}
+                      onClick={onClose}
+                      style={{
+                        fontSize: "0.9rem",
+                        color: "rgba(226, 232, 240, 0.85)",
+                        padding: "0.35rem 0",
+                      }}
+                    >
+                      {ind.name}
+                    </Link>
+                  ))}
+                  <Link
+                    href="/industries"
+                    onClick={onClose}
+                    style={{
+                      fontSize: "0.9rem",
+                      fontWeight: 600,
+                      color: "#FDCB58",
+                      paddingTop: "0.35rem",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "0.25rem",
+                    }}
+                  >
+                    <span>All Industries</span>
+                    <ArrowRight size={14} style={flipRtl} />
+                  </Link>
+                </div>
+              )}
+            </div>
+
+            {/* Resources — Link to /insights + Dropdown */}
+            <div>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  borderBottom: "1px solid rgba(255, 255, 255, 0.07)",
+                }}
+              >
+                <Link
+                  href="/insights"
+                  onClick={onClose}
+                  style={{
+                    flex: 1,
+                    fontSize: "1.02rem",
+                    fontWeight: 600,
+                    color:
+                      pathname?.startsWith("/insights") ||
+                      pathname?.startsWith("/blog") ||
+                      pathname?.startsWith("/case-studies") ||
+                      pathname?.startsWith("/whitepapers")
+                        ? "#FDCB58"
+                        : "#FFFFFF",
+                    padding: "0.75rem 0",
+                    textDecoration: "none",
+                  }}
+                >
+                  {t.header.resources}
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setResourcesExpanded((v) => !v)}
+                  aria-label={`Toggle ${t.header.resources} menu`}
+                  aria-expanded={resourcesExpanded}
+                  style={{
+                    display: "grid",
+                    placeItems: "center",
+                    width: "36px",
+                    height: "36px",
+                    color:
+                      pathname?.startsWith("/insights") ||
+                      pathname?.startsWith("/blog") ||
+                      pathname?.startsWith("/case-studies") ||
+                      pathname?.startsWith("/whitepapers")
+                        ? "#FDCB58"
+                        : "#FFFFFF",
+                    cursor: "pointer",
+                  }}
+                >
+                  <ChevronDown
+                    size={16}
+                    style={{
+                      transform: resourcesExpanded ? "rotate(180deg)" : "rotate(0deg)",
+                      transition: "transform 0.2s",
+                    }}
+                  />
+                </button>
+              </div>
+
+              {resourcesExpanded && (
+                <div
+                  style={{
+                    paddingInlineStart: "1rem",
+                    paddingTop: "0.5rem",
+                    paddingBottom: "0.5rem",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "0.4rem",
+                  }}
+                >
+                  {[
+                    { label: "Insights", href: "/insights" },
+                    { label: "Blogs", href: "/blog" },
+                    { label: "Case Studies", href: "/case-studies" },
+                    { label: "Whitepapers", href: "/whitepapers" },
+                  ].map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={onClose}
+                      style={{
+                        fontSize: "0.9rem",
+                        color: "rgba(226, 232, 240, 0.85)",
+                        padding: "0.35rem 0",
+                      }}
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
 
             <Link
               href="/about"
