@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { X } from "lucide-react";
+import { X, ShieldCheck, Lock, BarChart3, Sparkles } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import { SITE_MISC_TRANSLATIONS } from "@/lib/translations/siteMisc";
 
@@ -210,11 +210,17 @@ export function CookieConsent() {
           role="dialog"
           aria-modal="true"
           aria-label={c.modalAria}
+          onClick={() => {
+            setShowCustomize(false);
+            if (readSavedPreferences()) setVisible(false);
+          }}
           style={{
             position: "fixed",
             inset: 0,
             zIndex: 99999,
-            backgroundColor: "rgba(0, 0, 0, 0.7)",
+            backgroundColor: "rgba(10, 17, 30, 0.62)",
+            backdropFilter: "blur(8px)",
+            WebkitBackdropFilter: "blur(8px)",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -222,91 +228,296 @@ export function CookieConsent() {
           }}
         >
           <div
+            onClick={(e) => e.stopPropagation()}
             style={{
               width: "100%",
-              maxWidth: "480px",
-              backgroundColor: "#111622",
-              border: "1px solid rgba(255, 255, 255, 0.14)",
-              borderRadius: "8px",
+              maxWidth: "500px",
+              backgroundColor: "#FFFFFF",
+              border: "1px solid rgba(16, 29, 53, 0.12)",
+              borderTop: "3px solid #A81010",
+              borderRadius: "16px",
               padding: "1.5rem",
-              color: "#FFFFFF",
-              boxShadow: "0 20px 50px rgba(0, 0, 0, 0.55)",
+              color: "#101D35",
+              boxShadow: "0 28px 70px -16px rgba(10, 17, 30, 0.38)",
             }}
           >
+            {/* Modal Header */}
             <div
               style={{
                 display: "flex",
-                alignItems: "center",
+                alignItems: "flex-start",
                 justifyContent: "space-between",
-                marginBottom: "1rem",
+                gap: "1rem",
+                paddingBottom: "1rem",
+                marginBottom: "1.1rem",
+                borderBottom: "1px solid rgba(16, 29, 53, 0.1)",
               }}
             >
-              <h3 style={{ margin: 0, fontSize: "1.1rem", fontWeight: 600 }}>
-                {c.modalTitle}
-              </h3>
+              <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+                <div
+                  style={{
+                    width: "38px",
+                    height: "38px",
+                    borderRadius: "10px",
+                    backgroundColor: "#F6F5F1",
+                    border: "1px solid rgba(16, 29, 53, 0.1)",
+                    display: "grid",
+                    placeItems: "center",
+                    color: "#A81010",
+                    flexShrink: 0,
+                  }}
+                >
+                  <ShieldCheck size={19} />
+                </div>
+                <div>
+                  <h3
+                    style={{
+                      margin: 0,
+                      fontSize: "1.2rem",
+                      fontWeight: 700,
+                      letterSpacing: "-0.02em",
+                      color: "#101D35",
+                    }}
+                  >
+                    {c.modalTitle}
+                  </h3>
+                  <p
+                    style={{
+                      margin: "0.15rem 0 0",
+                      fontSize: "0.82rem",
+                      color: "#4A5568",
+                      lineHeight: 1.4,
+                    }}
+                  >
+                    Manage your privacy and analytics consent settings.
+                  </p>
+                </div>
+              </div>
+
               <button
                 type="button"
-                onClick={() => setShowCustomize(false)}
+                onClick={() => {
+                  setShowCustomize(false);
+                  if (readSavedPreferences()) setVisible(false);
+                }}
                 aria-label={c.closeAria}
                 style={{
-                  background: "transparent",
-                  border: "none",
-                  color: "#A1A1AA",
+                  width: "32px",
+                  height: "32px",
+                  borderRadius: "999px",
+                  background: "#F6F5F1",
+                  border: "1px solid rgba(16, 29, 53, 0.1)",
+                  color: "#4A5568",
+                  display: "grid",
+                  placeItems: "center",
                   cursor: "pointer",
-                  padding: "0.25rem",
+                  flexShrink: 0,
                 }}
               >
-                <X size={18} />
+                <X size={16} />
               </button>
             </div>
 
-            <div style={{ display: "flex", flexDirection: "column", gap: "0.9rem", marginBottom: "1.5rem" }}>
-              <label style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "1rem" }}>
-                <div>
-                  <div style={{ fontSize: "0.9rem", fontWeight: 600 }}>{c.essentialTitle}</div>
-                  <div style={{ fontSize: "0.78rem", color: "#A1A1AA" }}>{c.essentialDesc}</div>
+            {/* Category Cards */}
+            <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem", marginBottom: "1.35rem" }}>
+              {/* Essential */}
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  gap: "1rem",
+                  padding: "0.95rem 1rem",
+                  backgroundColor: "#F6F5F1",
+                  border: "1px solid rgba(16, 29, 53, 0.08)",
+                  borderRadius: "10px",
+                }}
+              >
+                <div style={{ display: "flex", alignItems: "flex-start", gap: "0.7rem" }}>
+                  <Lock size={16} color="#101D35" style={{ marginTop: "3px", flexShrink: 0 }} />
+                  <div>
+                    <div style={{ fontSize: "0.94rem", fontWeight: 700, color: "#101D35" }}>
+                      {c.essentialTitle}
+                    </div>
+                    <div style={{ fontSize: "0.8rem", color: "#4A5568", lineHeight: 1.45, marginTop: "2px" }}>
+                      {c.essentialDesc}
+                    </div>
+                  </div>
                 </div>
-                <input type="checkbox" checked disabled />
-              </label>
+                <span
+                  style={{
+                    flexShrink: 0,
+                    padding: "0.25rem 0.65rem",
+                    borderRadius: "999px",
+                    backgroundColor: "rgba(18, 165, 148, 0.12)",
+                    border: "1px solid rgba(18, 165, 148, 0.3)",
+                    color: "#0F766E",
+                    fontSize: "0.72rem",
+                    fontWeight: 700,
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  Always Active
+                </span>
+              </div>
 
-              <label style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "1rem", cursor: "pointer" }}>
-                <div>
-                  <div style={{ fontSize: "0.9rem", fontWeight: 600 }}>{c.analyticsTitle}</div>
-                  <div style={{ fontSize: "0.78rem", color: "#A1A1AA" }}>{c.analyticsDesc}</div>
+              {/* Analytics */}
+              <div
+                onClick={() => setPrefs((p) => ({ ...p, analytics: !p.analytics }))}
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  gap: "1rem",
+                  padding: "0.95rem 1rem",
+                  backgroundColor: prefs.analytics ? "rgba(16, 29, 53, 0.03)" : "#FFFFFF",
+                  border: prefs.analytics
+                    ? "1px solid rgba(16, 29, 53, 0.28)"
+                    : "1px solid rgba(16, 29, 53, 0.1)",
+                  borderRadius: "10px",
+                  cursor: "pointer",
+                  transition: "border-color 0.2s ease, background-color 0.2s ease",
+                }}
+              >
+                <div style={{ display: "flex", alignItems: "flex-start", gap: "0.7rem" }}>
+                  <BarChart3 size={16} color="#A81010" style={{ marginTop: "3px", flexShrink: 0 }} />
+                  <div>
+                    <div style={{ fontSize: "0.94rem", fontWeight: 700, color: "#101D35" }}>
+                      {c.analyticsTitle}
+                    </div>
+                    <div style={{ fontSize: "0.8rem", color: "#4A5568", lineHeight: 1.45, marginTop: "2px" }}>
+                      {c.analyticsDesc}
+                    </div>
+                  </div>
                 </div>
-                <input
-                  type="checkbox"
-                  name="analytics"
-                  checked={prefs.analytics}
-                  onChange={(e) => setPrefs((p) => ({ ...p, analytics: e.target.checked }))}
-                />
-              </label>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={prefs.analytics}
+                  aria-label={c.analyticsTitle}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setPrefs((p) => ({ ...p, analytics: !p.analytics }));
+                  }}
+                  style={{
+                    position: "relative",
+                    width: "44px",
+                    height: "24px",
+                    borderRadius: "999px",
+                    border: 0,
+                    padding: 0,
+                    backgroundColor: prefs.analytics ? "#101D35" : "#CBD5E1",
+                    cursor: "pointer",
+                    flexShrink: 0,
+                    transition: "background-color 0.2s ease",
+                  }}
+                >
+                  <span
+                    style={{
+                      position: "absolute",
+                      top: "3px",
+                      left: prefs.analytics ? "23px" : "3px",
+                      width: "18px",
+                      height: "18px",
+                      borderRadius: "50%",
+                      backgroundColor: "#FFFFFF",
+                      boxShadow: "0 1px 3px rgba(0, 0, 0, 0.25)",
+                      transition: "left 0.2s ease",
+                    }}
+                  />
+                </button>
+              </div>
 
-              <label style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "1rem", cursor: "pointer" }}>
-                <div>
-                  <div style={{ fontSize: "0.9rem", fontWeight: 600 }}>{c.marketingTitle}</div>
-                  <div style={{ fontSize: "0.78rem", color: "#A1A1AA" }}>{c.marketingDesc}</div>
+              {/* Marketing */}
+              <div
+                onClick={() => setPrefs((p) => ({ ...p, marketing: !p.marketing }))}
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  gap: "1rem",
+                  padding: "0.95rem 1rem",
+                  backgroundColor: prefs.marketing ? "rgba(16, 29, 53, 0.03)" : "#FFFFFF",
+                  border: prefs.marketing
+                    ? "1px solid rgba(16, 29, 53, 0.28)"
+                    : "1px solid rgba(16, 29, 53, 0.1)",
+                  borderRadius: "10px",
+                  cursor: "pointer",
+                  transition: "border-color 0.2s ease, background-color 0.2s ease",
+                }}
+              >
+                <div style={{ display: "flex", alignItems: "flex-start", gap: "0.7rem" }}>
+                  <Sparkles size={16} color="#A81010" style={{ marginTop: "3px", flexShrink: 0 }} />
+                  <div>
+                    <div style={{ fontSize: "0.94rem", fontWeight: 700, color: "#101D35" }}>
+                      {c.marketingTitle}
+                    </div>
+                    <div style={{ fontSize: "0.8rem", color: "#4A5568", lineHeight: 1.45, marginTop: "2px" }}>
+                      {c.marketingDesc}
+                    </div>
+                  </div>
                 </div>
-                <input
-                  type="checkbox"
-                  name="marketing"
-                  checked={prefs.marketing}
-                  onChange={(e) => setPrefs((p) => ({ ...p, marketing: e.target.checked }))}
-                />
-              </label>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={prefs.marketing}
+                  aria-label={c.marketingTitle}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setPrefs((p) => ({ ...p, marketing: !p.marketing }));
+                  }}
+                  style={{
+                    position: "relative",
+                    width: "44px",
+                    height: "24px",
+                    borderRadius: "999px",
+                    border: 0,
+                    padding: 0,
+                    backgroundColor: prefs.marketing ? "#101D35" : "#CBD5E1",
+                    cursor: "pointer",
+                    flexShrink: 0,
+                    transition: "background-color 0.2s ease",
+                  }}
+                >
+                  <span
+                    style={{
+                      position: "absolute",
+                      top: "3px",
+                      left: prefs.marketing ? "23px" : "3px",
+                      width: "18px",
+                      height: "18px",
+                      borderRadius: "50%",
+                      backgroundColor: "#FFFFFF",
+                      boxShadow: "0 1px 3px rgba(0, 0, 0, 0.25)",
+                      transition: "left 0.2s ease",
+                    }}
+                  />
+                </button>
+              </div>
             </div>
 
-            <div style={{ display: "flex", justifyContent: "flex-end", gap: "0.75rem" }}>
+            {/* Footer Actions */}
+            <div
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                justifyContent: "flex-end",
+                gap: "0.65rem",
+                paddingTop: "1rem",
+                borderTop: "1px solid rgba(16, 29, 53, 0.1)",
+              }}
+            >
               <button
                 type="button"
                 onClick={() => savePreferences({ essential: true, analytics: false, marketing: false })}
                 style={{
                   backgroundColor: "transparent",
-                  color: "#E4E4E7",
-                  border: "1px solid rgba(255, 255, 255, 0.25)",
-                  borderRadius: "4px",
-                  padding: "0.55rem 1rem",
-                  fontSize: "0.84rem",
+                  color: "#101D35",
+                  border: "1px solid rgba(16, 29, 53, 0.24)",
+                  borderRadius: "8px",
+                  padding: "0.6rem 1.05rem",
+                  fontSize: "0.85rem",
+                  fontWeight: 700,
                   cursor: "pointer",
                 }}
               >
@@ -319,10 +530,10 @@ export function CookieConsent() {
                   backgroundColor: "#A81010",
                   color: "#FFFFFF",
                   border: "none",
-                  borderRadius: "4px",
-                  padding: "0.55rem 1.15rem",
-                  fontSize: "0.84rem",
-                  fontWeight: 600,
+                  borderRadius: "8px",
+                  padding: "0.6rem 1.25rem",
+                  fontSize: "0.85rem",
+                  fontWeight: 700,
                   cursor: "pointer",
                 }}
               >
