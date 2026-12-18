@@ -15,7 +15,7 @@ interface AnalyticsConsent {
 
 declare global {
   interface Window {
-    dataLayer?: unknown[][];
+    dataLayer?: IArguments[];
     gtag?: (...args: unknown[]) => void;
     __roacsAnalyticsInitialized?: boolean;
     __roacsAnalyticsConsent?: boolean;
@@ -54,10 +54,11 @@ function initializeGoogleAnalytics(consent: AnalyticsConsent) {
   if (!consent.analytics || typeof window === "undefined") return;
 
   if (!window.__roacsAnalyticsInitialized) {
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = (...args: unknown[]) => {
-      window.dataLayer?.push(args);
-    };
+    const dataLayer = (window.dataLayer = window.dataLayer || []);
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    window.gtag = gtag;
     window.gtag("consent", "default", {
       analytics_storage: "denied",
       ad_storage: "denied",
