@@ -21,9 +21,11 @@ export async function generateMetadata({ params }: InsightDetailPageProps) {
   if (!item) return {};
 
   return constructMetadata({
-    title: `${item.title} | Roacs Corporation Engineering`,
+    title: `${item.title} | Engineering Insights`,
     description: item.excerpt,
+    image: item.image,
     path: `/insights/${item.slug}`,
+    type: "article",
   });
 }
 

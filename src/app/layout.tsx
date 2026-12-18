@@ -10,7 +10,11 @@ import { CookieConsent } from "@/components/common/CookieConsent";
 import { RoacsChatbot } from "@/components/common/RoacsChatbot";
 import { HomeSmoothScroll } from "@/components/home/HomeSmoothScroll";
 import { LanguageProvider, type Locale } from "@/lib/i18n";
-import { constructMetadata, generateOrganizationSchema } from "@/lib/metadata";
+import {
+  constructMetadata,
+  generateOrganizationSchema,
+  generateWebSiteSchema,
+} from "@/lib/metadata";
 import { GoogleAnalytics } from "@/components/common/GoogleAnalytics";
 
 const VALID_LOCALES: Locale[] = ["en", "fr", "es", "ar"];
@@ -36,7 +40,7 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const jsonLd = generateOrganizationSchema();
+  const jsonLd = [generateOrganizationSchema(), generateWebSiteSchema()];
   const cookieStore = await cookies();
   const rawLocale = cookieStore.get("roacs_locale")?.value;
   const initialLocale: Locale =

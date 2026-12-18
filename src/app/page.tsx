@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { constructMetadata } from "@/lib/metadata";
 import { Hero } from "@/components/home/Hero";
 import { ModernizeBusinessBanner } from "@/components/home/ModernizeBusinessBanner";
 import { LatestHighlightsSection } from "@/components/home/LatestHighlightsSection";
@@ -12,6 +14,21 @@ import { CaseStudiesSection } from "@/components/home/CaseStudiesSection";
 import { HomeInsightsSection } from "@/components/home/HomeInsightsSection";
 import { HomeCTACurtain } from "@/components/home/HomeCTACurtain";
 import { SectionScrollCurtain } from "@/components/home/SectionScrollCurtain";
+
+export const metadata: Metadata = constructMetadata({
+  description:
+    "Roacs Corporation delivers enterprise AI solutions, custom software development, cloud engineering, and modular operations platforms across India, the US, and globally.",
+  path: "/",
+  keywords: [
+    "Roacs Corporation",
+    "Enterprise AI Solutions",
+    "Custom Software Development",
+    "Cloud Engineering",
+    "IT Consulting",
+    "Material Management ERP",
+    "Knowledge AI",
+  ],
+});
 
 export default function HomePage() {
   return (

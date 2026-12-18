@@ -26,23 +26,34 @@ export function constructMetadata({
   description = siteConfig.description,
   image = siteConfig.ogImage,
   path = "",
+  keywords,
+  type = "website",
+  publishedTime,
   noIndex = false
 }: {
   title?: string;
   description?: string;
   image?: string;
   path?: string;
+  keywords?: string[];
+  type?: "website" | "article";
+  publishedTime?: string;
   noIndex?: boolean;
 } = {}): Metadata {
-  const fullTitle = title 
-    ? `${title} | ${siteConfig.name}` 
+  const fullTitle = title
+    ? `${title} | ${siteConfig.name}`
     : `${siteConfig.name} — IT Consulting & Software Development`;
 
-  const canonicalUrl = `${siteConfig.url}${path.startsWith('/') ? path : `/${path}`}`;
+  const normalizedPath = path ? (path.startsWith("/") ? path : `/${path}`) : "";
+  const canonicalUrl = `${siteConfig.url}${normalizedPath || "/"}`;
+  const absoluteImage = image.startsWith("http")
+    ? image
+    : `${siteConfig.url}${image.startsWith("/") ? image : `/${image}`}`;
 
   return {
     title: fullTitle,
     description,
+    ...(keywords && keywords.length > 0 ? { keywords } : {}),
     metadataBase: new URL(siteConfig.url),
     alternates: {
       canonical: canonicalUrl,
@@ -54,20 +65,21 @@ export function constructMetadata({
       siteName: siteConfig.name,
       images: [
         {
-          url: image,
+          url: absoluteImage,
           width: 1200,
           height: 630,
-          alt: `${siteConfig.name} Corporate Header`,
+          alt: fullTitle,
         },
       ],
-      type: "website",
+      type,
+      ...(type === "article" && publishedTime ? { publishedTime } : {}),
       locale: "en_US",
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: [image],
+      images: [absoluteImage],
     },
     robots: {
       index: !noIndex,
@@ -114,6 +126,7 @@ export function generateOrganizationSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "Corporation",
+    "@id": `${siteConfig.url}/#organization`,
     "name": siteConfig.name,
     "legalName": siteConfig.legalName,
     "url": siteConfig.url,
@@ -146,5 +159,35 @@ export function generateOrganizationSchema() {
     "sameAs": [
       "https://www.linkedin.com/company/roacs"
     ]
+  };
+}
+
+export function generateWebSiteSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${siteConfig.url}/#website`,
+    "url": siteConfig.url,
+    "name": siteConfig.name,
+    "description": siteConfig.description,
+    "publisher": {
+      "@id": `${siteConfig.url}/#organization`,
+    },
+    "inLanguage": ["en", "fr", "es", "ar"],
+  };
+}
+
+export function generateBreadcrumbSchema(
+  items: Array<{ name: string; path: string }>
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": items.map((item, idx) => ({
+      "@type": "ListItem",
+      "position": idx + 1,
+      "name": item.name,
+      "item": `${siteConfig.url}${item.path.startsWith("/") ? item.path : `/${item.path}`}`,
+    })),
   };
 }

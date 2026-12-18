@@ -16,12 +16,16 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = getBlogBySlug(slug);
   if (!post) {
-    return constructMetadata({ title: "Blog Not Found | Roacs Corporation", path: "/blog" });
+    return constructMetadata({ title: "Blog Not Found", path: "/blog", noIndex: true });
   }
   return constructMetadata({
-    title: `${post.title} | Roacs Engineering Blog`,
+    title: `${post.title} | Engineering Blog`,
     description: post.excerpt,
+    image: post.image,
     path: `/blog/${post.slug}`,
+    type: "article",
+    publishedTime: post.date,
+    keywords: post.tags,
   });
 }
 

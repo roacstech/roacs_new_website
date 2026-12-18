@@ -16,11 +16,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const study = getAnonymousCaseStudy(slug);
   if (!study) {
-    return constructMetadata({ title: "Case Study Not Found | Roacs Corporation", path: "/case-studies" });
+    return constructMetadata({ title: "Case Study Not Found", path: "/case-studies", noIndex: true });
   }
   return constructMetadata({
-    title: `${study.title} | Case Studies — Roacs Corporation`,
+    title: `${study.title} | Case Studies`,
     description: study.description,
+    image: study.image,
     path: `/case-studies/${study.slug}`,
   });
 }

@@ -7,6 +7,7 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/api/"],
     },
+    host: "https://roacs.com",
     sitemap: "https://roacs.com/sitemap.xml",
   };
 }

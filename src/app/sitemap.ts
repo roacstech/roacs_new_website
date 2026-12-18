@@ -1,7 +1,11 @@
 import { MetadataRoute } from "next";
 import { servicesData } from "@/data/services";
-import { projectsData } from "@/data/projects";
+import { productsData } from "@/data/products";
+import { industriesData } from "@/data/industries";
+import { ANONYMOUS_CASE_STUDIES } from "@/data/caseStudiesMeta";
 import { insightsData } from "@/data/insights";
+import { blogPostsData } from "@/data/blogs";
+import { whitepapersData } from "@/data/whitepapers";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://roacs.com";
@@ -28,6 +32,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${baseUrl}/products`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/material-management`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/industries`,
       lastModified,
       changeFrequency: "monthly",
@@ -43,6 +59,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/insights`,
       lastModified,
       changeFrequency: "weekly",
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/blog`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/whitepapers`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/faq`,
+      lastModified,
+      changeFrequency: "monthly",
       priority: 0.7,
     },
     {
@@ -63,18 +97,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly",
       priority: 0.5,
     },
-    {
-      url: `${baseUrl}/material-management`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/faq`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
   ];
 
   // Dynamic Service pages
@@ -85,9 +107,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  // Dynamic Project case study pages
-  const projectRoutes: MetadataRoute.Sitemap = projectsData.map((p) => ({
-    url: `${baseUrl}/case-studies/${p.slug}`,
+  // Dynamic Product pages
+  const productRoutes: MetadataRoute.Sitemap = productsData
+    .filter((p) => p.slug !== "material-management")
+    .map((p) => ({
+      url: `${baseUrl}/products/${p.slug}`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    }));
+
+  // Dynamic Industry pages
+  const industryRoutes: MetadataRoute.Sitemap = industriesData.map((ind) => ({
+    url: `${baseUrl}/industries/${ind.id}`,
+    lastModified,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+
+  // Dynamic Case Study pages
+  const caseStudyRoutes: MetadataRoute.Sitemap = ANONYMOUS_CASE_STUDIES.map((cs) => ({
+    url: `${baseUrl}/case-studies/${cs.slug}`,
     lastModified,
     changeFrequency: "monthly",
     priority: 0.7,
@@ -101,5 +141,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...staticRoutes, ...serviceRoutes, ...projectRoutes, ...insightRoutes];
+  // Dynamic Blog pages
+  const blogRoutes: MetadataRoute.Sitemap = blogPostsData.map((b) => ({
+    url: `${baseUrl}/blog/${b.slug}`,
+    lastModified,
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+
+  // Dynamic Whitepaper pages
+  const whitepaperRoutes: MetadataRoute.Sitemap = whitepapersData.map((w) => ({
+    url: `${baseUrl}/whitepapers/${w.slug}`,
+    lastModified,
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+
+  return [
+    ...staticRoutes,
+    ...serviceRoutes,
+    ...productRoutes,
+    ...industryRoutes,
+    ...caseStudyRoutes,
+    ...insightRoutes,
+    ...blogRoutes,
+    ...whitepaperRoutes,
+  ];
 }
