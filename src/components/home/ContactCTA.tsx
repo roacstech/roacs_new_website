@@ -7,6 +7,7 @@ import { Reveal } from "@/components/common/Reveal";
 import { ArrowRight, ArrowLeft, Mail, Phone, X, Send, CheckCircle2, AlertCircle } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import { SITE_MISC_TRANSLATIONS } from "@/lib/translations/siteMisc";
+import { submitContactForm } from "@/lib/contact-form";
 
 export function ContactCTA() {
   const { locale, isRTL } = useLanguage();
@@ -24,8 +25,9 @@ export function ContactCTA() {
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const [isSending, setIsSending] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage("");
 
@@ -40,16 +42,23 @@ export function ContactCTA() {
       return;
     }
 
-    const mailtoSubject = encodeURIComponent(`Project Inquiry from ${formData.name}`);
-    const mailtoBody = encodeURIComponent(
-      `Name: ${formData.name}\n` +
-      `Email: ${formData.email}\n` +
-      `Phone: ${formData.phone || "Not provided"}\n\n` +
-      `Project Scope & Requirements:\n${formData.message}`
-    );
-
-    window.location.href = `mailto:info@roacs.com?subject=${mailtoSubject}&body=${mailtoBody}`;
-    setIsSubmitted(true);
+    setIsSending(true);
+    try {
+      await submitContactForm({
+        ...formData,
+        subject: "Project inquiry",
+        source: "home-cta",
+      });
+      setIsSubmitted(true);
+    } catch (submitError) {
+      setErrorMessage(
+        submitError instanceof Error
+          ? submitError.message
+          : "Unable to send your message. Please try again later."
+      );
+    } finally {
+      setIsSending(false);
+    }
   };
 
   const handleResetAndFlipBack = () => {
@@ -757,6 +766,7 @@ export function ContactCTA() {
 
                           <button
                             type="submit"
+                            disabled={isSending}
                             style={{
                               display: "inline-flex",
                               alignItems: "center",
@@ -773,7 +783,7 @@ export function ContactCTA() {
                               transition: "all 0.2s ease",
                             }}
                           >
-                            <span>Send Message</span>
+                            <span>{isSending ? "Sending..." : "Send Message"}</span>
                             <Send size={16} />
                           </button>
                         </div>

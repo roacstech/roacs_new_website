@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, Send, X } from "lucide-react";
 import { useLanguage, type Locale } from "@/lib/i18n";
+import { submitContactForm } from "@/lib/contact-form";
 
 interface ProductContactPopupProps {
   productName: string;
@@ -112,6 +113,8 @@ export function ProductContactPopup({ productName }: ProductContactPopupProps) {
   const copy = POPUP_COPY[locale] || POPUP_COPY.en;
   const [isOpen, setIsOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState("");
+  const [isSending, setIsSending] = useState(false);
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -147,12 +150,29 @@ export function ProductContactPopup({ productName }: ProductContactPopupProps) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isOpen]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
-    window.setTimeout(() => {
-      setIsOpen(false);
-    }, 1800);
+    setError("");
+    setIsSending(true);
+    try {
+      await submitContactForm({
+        ...form,
+        subject: productName,
+        source: "product-inquiry",
+      });
+      setSubmitted(true);
+      window.setTimeout(() => {
+        setIsOpen(false);
+      }, 1800);
+    } catch (submitError) {
+      setError(
+        submitError instanceof Error
+          ? submitError.message
+          : "Unable to send your message. Please try again later."
+      );
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -216,6 +236,7 @@ export function ProductContactPopup({ productName }: ProductContactPopupProps) {
                 </div>
 
                 <form className="pd-popup-form" onSubmit={handleSubmit}>
+                  {error && <p role="alert">{error}</p>}
                   <div className="pd-popup-row">
                     <div className="pd-popup-field">
                       <label htmlFor="pd-name">{copy.fullName}</label>
@@ -263,6 +284,7 @@ export function ProductContactPopup({ productName }: ProductContactPopupProps) {
                     <textarea
                       id="pd-message"
                       rows={2}
+                      required
                       placeholder={copy.messagePlaceholder(productName)}
                       value={form.message}
                       onChange={(e) =>
@@ -271,8 +293,8 @@ export function ProductContactPopup({ productName }: ProductContactPopupProps) {
                     />
                   </div>
 
-                  <button type="submit" className="pd-popup-submit">
-                    <span>{copy.submit}</span>
+                  <button type="submit" className="pd-popup-submit" disabled={isSending}>
+                    <span>{isSending ? "Sending..." : copy.submit}</span>
                     <Send size={14} />
                   </button>
                 </form>

@@ -7,6 +7,7 @@ import { ContactInteractiveMap } from "@/components/contact/ContactInteractiveMa
 import { CheckCircle2, AlertCircle } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import { CONTACT_PAGE_TRANSLATIONS } from "@/lib/translations/contactPage";
+import { submitContactForm } from "@/lib/contact-form";
 
 const AOS_EASE = [0.25, 0.46, 0.45, 0.94] as const;
 
@@ -25,8 +26,9 @@ export default function ContactPage() {
 
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
+  const [isSending, setIsSending] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
 
@@ -42,21 +44,23 @@ export default function ContactPage() {
     }
 
     const fullName = `${formData.firstName.trim()} ${formData.lastName.trim()}`.trim();
-    const mailtoSubject = encodeURIComponent(
-      formData.company.trim()
-        ? `${t.mailSubjectPrefix} ${fullName} (${formData.company.trim()})`
-        : `${t.mailSubjectPrefix} ${fullName}`
-    );
-    const mailtoBody = encodeURIComponent(
-      `${t.firstName}: ${fullName}\n` +
-        `${t.company}: ${formData.company}\n` +
-        `${t.emailAria}: ${formData.email}\n` +
-        `${t.phone}: ${formData.phone}\n\n` +
-        `${t.messageAria}:\n${formData.message}`
-    );
-
-    window.location.href = `mailto:info@roacs.com?subject=${mailtoSubject}&body=${mailtoBody}`;
-    setSubmitted(true);
+    setIsSending(true);
+    try {
+      await submitContactForm({
+        name: fullName,
+        email: formData.email,
+        company: formData.company,
+        phone: formData.phone,
+        message: formData.message,
+        subject: t.mailSubjectPrefix,
+        source: "contact-page",
+      });
+      setSubmitted(true);
+    } catch {
+      setError(t.errorSubmit);
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -249,8 +253,8 @@ export default function ContactPage() {
                   className="roacs-line-input roacs-line-textarea"
                 />
 
-                <button type="submit" className="roacs-submit-btn">
-                  {t.submitBtn}
+                <button type="submit" className="roacs-submit-btn" disabled={isSending}>
+                  {isSending ? "Sending..." : t.submitBtn}
                 </button>
               </form>
             )}

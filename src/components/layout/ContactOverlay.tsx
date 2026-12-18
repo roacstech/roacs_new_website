@@ -6,6 +6,7 @@ import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, CheckCircle2, AlertCircle, X } from "lucide-react";
 import { GlobalOfficesMap } from "@/components/contact/GlobalOfficesMap";
+import { submitContactForm } from "@/lib/contact-form";
 
 interface ContactOverlayProps {
   isOpen: boolean;
@@ -32,6 +33,7 @@ export function ContactOverlay({ isOpen, onClose }: ContactOverlayProps) {
   });
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
+  const [isSending, setIsSending] = useState(false);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -49,7 +51,7 @@ export function ContactOverlay({ isOpen, onClose }: ContactOverlayProps) {
     };
   }, [isOpen, onClose]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
 
@@ -64,19 +66,23 @@ export function ContactOverlay({ isOpen, onClose }: ContactOverlayProps) {
       return;
     }
 
-    const mailtoSubject = encodeURIComponent(
-      formData.subject.trim() || `Project Inquiry from ${formData.name}`
-    );
-    const mailtoBody = encodeURIComponent(
-      `Name: ${formData.name}\n` +
-        `Email: ${formData.email}\n` +
-        `Phone: ${formData.phone}\n` +
-        `Subject: ${formData.subject}\n\n` +
-        `Message:\n${formData.message}`
-    );
-
-    window.location.href = `mailto:info@roacs.com?subject=${mailtoSubject}&body=${mailtoBody}`;
-    setSubmitted(true);
+    setIsSending(true);
+    try {
+      await submitContactForm({
+        ...formData,
+        subject: formData.subject || "Project inquiry",
+        source: "contact-overlay",
+      });
+      setSubmitted(true);
+    } catch (submitError) {
+      setError(
+        submitError instanceof Error
+          ? submitError.message
+          : "Unable to send your message. Please try again later."
+      );
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -564,6 +570,7 @@ export function ContactOverlay({ isOpen, onClose }: ContactOverlayProps) {
 
                     <button
                       type="submit"
+                      disabled={isSending}
                       style={{
                         marginTop: "0.35rem",
                         display: "inline-flex",
@@ -581,7 +588,7 @@ export function ContactOverlay({ isOpen, onClose }: ContactOverlayProps) {
                         alignSelf: "flex-start",
                       }}
                     >
-                      <span>Start a Conversation</span>
+                      <span>{isSending ? "Sending..." : "Start a Conversation"}</span>
                       <ArrowRight size={16} />
                     </button>
                   </form>

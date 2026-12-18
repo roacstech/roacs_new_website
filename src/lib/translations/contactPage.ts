@@ -18,6 +18,7 @@ export interface ContactPageTranslations {
   submitBtn: string;
   errorRequired: string;
   errorEmail: string;
+  errorSubmit: string;
   successTitle: string;
   successPrefix: string;
   sendAnother: string;
@@ -52,8 +53,9 @@ export const CONTACT_PAGE_TRANSLATIONS: Record<Locale, ContactPageTranslations> 
     submitBtn: "SEND MESSAGE",
     errorRequired: "Please fill in your first name, email, and message.",
     errorEmail: "Please provide a valid email address.",
-    successTitle: "Message Ready",
-    successPrefix: "Your default mail client has been opened with your inquiry for",
+    errorSubmit: "Unable to send your message. Please try again later.",
+    successTitle: "Message Sent",
+    successPrefix: "Your inquiry has been sent to",
     sendAnother: "Send Another",
     mailSubjectPrefix: "Project Inquiry from",
     map: {
@@ -91,8 +93,9 @@ export const CONTACT_PAGE_TRANSLATIONS: Record<Locale, ContactPageTranslations> 
     submitBtn: "ENVOYER LE MESSAGE",
     errorRequired: "Veuillez renseigner votre prénom, votre e-mail et votre message.",
     errorEmail: "Veuillez saisir une adresse e-mail valide.",
-    successTitle: "Message prêt",
-    successPrefix: "Votre client de messagerie a été ouvert avec votre demande pour",
+    errorSubmit: "Impossible d'envoyer votre message. Veuillez réessayer plus tard.",
+    successTitle: "Message envoyé",
+    successPrefix: "Votre demande a été envoyée à",
     sendAnother: "Envoyer un autre",
     mailSubjectPrefix: "Demande de projet de",
     map: {
@@ -130,8 +133,9 @@ export const CONTACT_PAGE_TRANSLATIONS: Record<Locale, ContactPageTranslations> 
     submitBtn: "ENVIAR MENSAJE",
     errorRequired: "Por favor complete su nombre, correo electrónico y mensaje.",
     errorEmail: "Por favor ingrese una dirección de correo válida.",
-    successTitle: "Mensaje listo",
-    successPrefix: "Se ha abierto su cliente de correo con su consulta para",
+    errorSubmit: "No se pudo enviar su mensaje. Inténtelo de nuevo más tarde.",
+    successTitle: "Mensaje enviado",
+    successPrefix: "Su consulta se ha enviado a",
     sendAnother: "Enviar otro",
     mailSubjectPrefix: "Consulta de proyecto de",
     map: {
@@ -169,8 +173,9 @@ export const CONTACT_PAGE_TRANSLATIONS: Record<Locale, ContactPageTranslations> 
     submitBtn: "إرسال الرسالة",
     errorRequired: "يرجى تعبئة الاسم الأول والبريد الإلكتروني والرسالة.",
     errorEmail: "يرجى إدخال عنوان بريد إلكتروني صحيح.",
-    successTitle: "الرسالة جاهزة",
-    successPrefix: "تم فتح تطبيق البريد الإلكتروني الافتراضي برسالتك الموجهة إلى",
+    errorSubmit: "تعذر إرسال رسالتك. يرجى المحاولة مرة أخرى لاحقاً.",
+    successTitle: "تم إرسال الرسالة",
+    successPrefix: "تم إرسال استفسارك إلى",
     sendAnother: "إرسال رسالة أخرى",
     mailSubjectPrefix: "استفسار مشروع من",
     map: {

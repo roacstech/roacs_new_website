@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { CheckCircle2, Send } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import { NAV_FOOTER_TRANSLATIONS } from "@/lib/translations/navFooter";
+import { submitContactForm } from "@/lib/contact-form";
 
 export function PreFooterContact() {
   const pathname = usePathname();
@@ -18,29 +19,29 @@ export function PreFooterContact() {
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState("");
+  const [isSending, setIsSending] = useState(false);
 
   if (pathname === "/contact") {
     return null;
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const trimmedName = formData.name.trim();
-    const subject = encodeURIComponent(
-      formData.company.trim()
-        ? `${t.mailSubjectPrefix} ${trimmedName} (${formData.company.trim()})`
-        : `${t.mailSubjectPrefix} ${trimmedName}`
-    );
-    const body = encodeURIComponent(
-      `${t.namePlaceholder}: ${trimmedName}\n` +
-        `${t.companyPlaceholder}: ${formData.company}\n` +
-        `${t.emailPlaceholder}: ${formData.email}\n` +
-        `${t.phonePlaceholder}: ${formData.phone}\n\n` +
-        `${t.messagePlaceholder}:\n${formData.message}`
-    );
-
-    window.location.href = `mailto:info@roacs.com?subject=${subject}&body=${body}`;
-    setSubmitted(true);
+    setError("");
+    setIsSending(true);
+    try {
+      await submitContactForm({ ...formData, source: "pre-footer" });
+      setSubmitted(true);
+    } catch (submitError) {
+      setError(
+        submitError instanceof Error
+          ? submitError.message
+          : "Unable to send your message. Please try again later."
+      );
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -91,6 +92,7 @@ export function PreFooterContact() {
                   type="button"
                   onClick={() => {
                     setSubmitted(false);
+                    setError("");
                     setFormData({
                       name: "",
                       company: "",
@@ -106,6 +108,7 @@ export function PreFooterContact() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="prefooter-contact-form">
+                {error && <p role="alert">{error}</p>}
                 <div className="prefooter-contact-fields">
                   <input
                     type="text"
@@ -178,8 +181,8 @@ export function PreFooterContact() {
                 />
 
                 <div>
-                  <button type="submit" className="prefooter-contact-submit">
-                    <span>{t.sendButton}</span>
+                  <button type="submit" className="prefooter-contact-submit" disabled={isSending}>
+                    <span>{isSending ? "Sending..." : t.sendButton}</span>
                     <Send size={15} className="prefooter-send-icon" />
                   </button>
                 </div>
