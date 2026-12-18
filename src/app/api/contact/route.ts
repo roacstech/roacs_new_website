@@ -144,7 +144,7 @@ export async function POST(request: Request) {
 
     await transporter.sendMail({
       from: { name: "Roacs Contact Form", address: user },
-      to: "info@roacs.com",
+      to: "roacstech@gmail.com",
       replyTo: email,
       subject: safeSubject ? `${source}: ${safeSubject}` : `${source}: New message`,
       text,
