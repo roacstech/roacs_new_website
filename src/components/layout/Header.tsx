@@ -63,7 +63,7 @@ export function Header() {
   return (
     <>
       <header
-        className={isSeamlessHeroTop && !dropdownOpen ? "header-transparent" : undefined}
+        className={isSeamlessHeroTop && !dropdownOpen ? "site-header header-transparent" : "site-header"}
         style={{
           position: "fixed",
           top: 0,

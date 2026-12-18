@@ -40,6 +40,7 @@ export function LanguageSwitcher({ isLightText = false }: LanguageSwitcherProps)
   return (
     <div ref={ref} style={{ position: "relative" }}>
       <button
+        className="language-switcher-trigger"
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-haspopup="listbox"

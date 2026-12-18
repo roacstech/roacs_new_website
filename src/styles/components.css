@@ -368,6 +368,27 @@ p {
   }
 }
 
+@media (max-width: 1023px) {
+  header.site-header {
+    background-color: #F6F5F1 !important;
+    color: #18181B !important;
+    border-bottom: 1px solid #E2E8F0 !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06) !important;
+    transition: box-shadow 0.24s ease, border-color 0.24s ease !important;
+  }
+
+  .site-header .language-switcher-trigger {
+    border-color: rgba(16, 29, 53, 0.22) !important;
+    color: #101D35 !important;
+  }
+
+  .site-header .mobile-menu-trigger {
+    background-color: #F6F5F1 !important;
+    border: 1px solid #E2E8F0 !important;
+    color: #18181B !important;
+  }
+}
+
 /* Section Specific Responsive Layouts */
 @media (min-width: 1024px) {
   .desktop-nav-wrapper {
