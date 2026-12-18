@@ -6,6 +6,20 @@ import { useEffect, useState } from "react";
 const GA_ID = "G-NHK82VPPPV";
 const STORAGE_KEY = "roacs_cookie_consent";
 
+declare global {
+  interface Window {
+    gtag?: (...args: any[]) => void;
+  }
+}
+
+export function trackGenerateLead(source: string) {
+  if (typeof window === "undefined" || !window.gtag) return;
+
+  window.gtag("event", "generate_lead", {
+    source,
+  });
+}
+
 export function GoogleAnalytics() {
   const [allowed, setAllowed] = useState(false);
 
