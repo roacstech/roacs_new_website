@@ -47,6 +47,7 @@ export function CookieConsent() {
     } catch {
       // Ignore storage errors in private browsing
     }
+    window.dispatchEvent(new Event("roacs-consent-updated"));
     setVisible(false);
     setShowCustomize(false);
   };
