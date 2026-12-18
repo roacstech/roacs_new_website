@@ -1,13 +1,15 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
 import { Container } from "@/components/common/Container";
 import { Reveal } from "@/components/common/Reveal";
 import { ArrowRight, ArrowLeft, Mail, Phone, X, Send, CheckCircle2, AlertCircle } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import { SITE_MISC_TRANSLATIONS } from "@/lib/translations/siteMisc";
-import { submitContactForm } from "@/lib/contact-form";
+import { getContactHoneypot, submitContactForm } from "@/lib/contact-form";
+import { trackGenerateLead } from "@/components/common/GoogleAnalytics";
+import { ContactHoneypot } from "@/components/common/ContactHoneypot";
 
 export function ContactCTA() {
   const { locale, isRTL } = useLanguage();
@@ -26,8 +28,9 @@ export function ContactCTA() {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [isSending, setIsSending] = useState(false);
+  const isSubmittingRef = useRef(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setErrorMessage("");
 
@@ -42,13 +45,17 @@ export function ContactCTA() {
       return;
     }
 
+    if (isSubmittingRef.current) return;
+    isSubmittingRef.current = true;
     setIsSending(true);
     try {
       await submitContactForm({
         ...formData,
         subject: "Project inquiry",
-        source: "home-cta",
+        source: "faq-contact",
+        website: getContactHoneypot(e.currentTarget),
       });
+      trackGenerateLead("faq-contact");
       setIsSubmitted(true);
     } catch (submitError) {
       setErrorMessage(
@@ -57,6 +64,7 @@ export function ContactCTA() {
           : "Unable to send your message. Please try again later."
       );
     } finally {
+      isSubmittingRef.current = false;
       setIsSending(false);
     }
   };
@@ -495,10 +503,10 @@ export function ContactCTA() {
                     >
                       <CheckCircle2 size={44} color="#10B981" style={{ margin: "0 auto 1rem auto" }} />
                       <h4 style={{ fontSize: "1.35rem", fontWeight: 700, color: "#FFFFFF", marginBottom: "0.5rem" }}>
-                        Inquiry Initiated Successfully!
+                        Inquiry Sent Successfully
                       </h4>
                       <p style={{ color: "#94A3B8", fontSize: "0.95rem", maxWidth: "480px", margin: "0 auto 1.5rem auto" }}>
-                        Thank you for reaching out. We have opened your email client to verify and send your message. You can also reach us directly at <strong style={{ color: "#FFFFFF" }}>info@roacs.com</strong>.
+                        Thank you for reaching out. Your message has been sent to Roacs; our team will be in touch shortly. You can also reach us directly at <strong style={{ color: "#FFFFFF" }}>info@roacs.com</strong>.
                       </p>
                       <button
                         type="button"
@@ -524,6 +532,7 @@ export function ContactCTA() {
                   ) : (
                     /* The Actual Form */
                     <form onSubmit={handleSubmit} style={{ textAlign: "left" }}>
+                      <ContactHoneypot />
                       {errorMessage && (
                         <div
                           style={{

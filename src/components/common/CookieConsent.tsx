@@ -13,36 +13,71 @@ interface CookiePreferences {
 }
 
 const STORAGE_KEY = "roacs_cookie_consent";
+export const OPEN_PREFERENCES_EVENT = "roacs-open-cookie-preferences";
+
+const DEFAULT_PREFERENCES: CookiePreferences = {
+  essential: true,
+  analytics: false,
+  marketing: false,
+};
+
+function readSavedPreferences(): CookiePreferences | null {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    const value: unknown = saved ? JSON.parse(saved) : null;
+    if (typeof value !== "object" || value === null) return null;
+
+    const preferences = value as Record<string, unknown>;
+    if (
+      typeof preferences.analytics !== "boolean" ||
+      typeof preferences.marketing !== "boolean"
+    ) {
+      return null;
+    }
+
+    return {
+      essential: true,
+      analytics: preferences.analytics,
+      marketing: preferences.marketing,
+    };
+  } catch {
+    return null;
+  }
+}
 
 export function CookieConsent() {
   const { locale } = useLanguage();
   const c = SITE_MISC_TRANSLATIONS[locale].cookie;
   const [visible, setVisible] = useState(false);
   const [showCustomize, setShowCustomize] = useState(false);
-  const [prefs, setPrefs] = useState<CookiePreferences>({
-    essential: true,
-    analytics: true,
-    marketing: false,
-  });
+  const [prefs, setPrefs] = useState<CookiePreferences>(DEFAULT_PREFERENCES);
 
   useEffect(() => {
-    let shouldShow = false;
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      shouldShow = !saved;
-    } catch {
-      shouldShow = true;
-    }
-    if (!shouldShow) return;
+    if (readSavedPreferences()) return;
     const rafId = window.requestAnimationFrame(() => setVisible(true));
     return () => window.cancelAnimationFrame(rafId);
+  }, []);
+
+  useEffect(() => {
+    const openPreferences = () => {
+      setPrefs(readSavedPreferences() || DEFAULT_PREFERENCES);
+      setVisible(true);
+      setShowCustomize(true);
+    };
+
+    window.addEventListener(OPEN_PREFERENCES_EVENT, openPreferences);
+    return () => window.removeEventListener(OPEN_PREFERENCES_EVENT, openPreferences);
   }, []);
 
   const savePreferences = (nextPrefs: CookiePreferences) => {
     try {
       localStorage.setItem(
         STORAGE_KEY,
-        JSON.stringify({ ...nextPrefs, updatedAt: new Date().toISOString() })
+        JSON.stringify({
+          ...nextPrefs,
+          essential: true,
+          updatedAt: new Date().toISOString(),
+        })
       );
     } catch {
       // Ignore storage errors in private browsing
@@ -132,9 +167,7 @@ export function CookieConsent() {
           >
             <button
               type="button"
-              onClick={() =>
-                savePreferences({ essential: true, analytics: true, marketing: true })
-              }
+              onClick={() => savePreferences({ essential: true, analytics: true, marketing: true })}
               style={{
                 backgroundColor: "#A81010",
                 color: "#FFFFFF",
@@ -243,6 +276,7 @@ export function CookieConsent() {
                 </div>
                 <input
                   type="checkbox"
+                  name="analytics"
                   checked={prefs.analytics}
                   onChange={(e) => setPrefs((p) => ({ ...p, analytics: e.target.checked }))}
                 />
@@ -255,6 +289,7 @@ export function CookieConsent() {
                 </div>
                 <input
                   type="checkbox"
+                  name="marketing"
                   checked={prefs.marketing}
                   onChange={(e) => setPrefs((p) => ({ ...p, marketing: e.target.checked }))}
                 />

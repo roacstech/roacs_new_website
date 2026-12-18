@@ -9,7 +9,7 @@ export interface NavFooterTranslations {
     newsletterPlaceholder: string;
     newsletterConsentPrefix: string;
     newsletterConsentBold: string;
-    newsletterSuccess: string;
+    newsletterUnavailable: string;
     send: string;
     copyrightPrefix: string;
     copyrightSuffix: string;
@@ -46,7 +46,8 @@ export const NAV_FOOTER_TRANSLATIONS: Record<Locale, NavFooterTranslations> = {
       newsletterConsentPrefix:
         "By sending the email, I agree to the processing of my personal data",
       newsletterConsentBold: "in accordance with the Privacy Policy of Roacs*",
-      newsletterSuccess: "Thank you for subscribing to Roacs updates.",
+      newsletterUnavailable:
+        "Newsletter registration is currently unavailable. Please try again later.",
       send: "SEND",
       copyrightPrefix: "Roacs Corporation",
       copyrightSuffix: "All rights reserved",
@@ -62,7 +63,7 @@ export const NAV_FOOTER_TRANSLATIONS: Record<Locale, NavFooterTranslations> = {
       phonePlaceholder: "Phone Number (Optional)",
       messagePlaceholder: "Message",
       sendButton: "Send Message",
-      successTitle: "Message ready in your email client",
+      successTitle: "Message sent successfully",
       successDesc:
         "Thank you for reaching out. Our engineering team will get back to you shortly.",
       sendAnother: "Send Another Message",
@@ -147,7 +148,8 @@ export const NAV_FOOTER_TRANSLATIONS: Record<Locale, NavFooterTranslations> = {
         "En envoyant mon adresse e-mail, j'accepte le traitement de mes données personnelles",
       newsletterConsentBold:
         "conformément à la Politique de confidentialité de Roacs*",
-      newsletterSuccess: "Merci de vous être abonné aux actualités de Roacs.",
+      newsletterUnavailable:
+        "L'inscription à la newsletter est actuellement indisponible. Veuillez réessayer plus tard.",
       send: "ENVOYER",
       copyrightPrefix: "Roacs Corporation",
       copyrightSuffix: "Tous droits réservés",
@@ -163,7 +165,7 @@ export const NAV_FOOTER_TRANSLATIONS: Record<Locale, NavFooterTranslations> = {
       phonePlaceholder: "Téléphone (Optionnel)",
       messagePlaceholder: "Message",
       sendButton: "Envoyer le message",
-      successTitle: "Message prêt dans votre client de messagerie",
+      successTitle: "Message envoyé avec succès",
       successDesc:
         "Merci de nous avoir contactés. Notre équipe d'ingénierie vous répondra très prochainement.",
       sendAnother: "Envoyer un autre message",
@@ -254,7 +256,8 @@ export const NAV_FOOTER_TRANSLATIONS: Record<Locale, NavFooterTranslations> = {
         "Al enviar mi correo electrónico, acepto el tratamiento de mis datos personales",
       newsletterConsentBold:
         "de acuerdo con la Política de Privacidad de Roacs*",
-      newsletterSuccess: "Gracias por suscribirse a las novedades de Roacs.",
+      newsletterUnavailable:
+        "El registro al boletín no está disponible actualmente. Inténtalo de nuevo más tarde.",
       send: "ENVIAR",
       copyrightPrefix: "Roacs Corporation",
       copyrightSuffix: "Todos los derechos reservados",
@@ -270,7 +273,7 @@ export const NAV_FOOTER_TRANSLATIONS: Record<Locale, NavFooterTranslations> = {
       phonePlaceholder: "Teléfono (Opcional)",
       messagePlaceholder: "Mensaje",
       sendButton: "Enviar Mensaje",
-      successTitle: "Mensaje listo en su cliente de correo",
+      successTitle: "Mensaje enviado correctamente",
       successDesc:
         "Gracias por contactarnos. Nuestro equipo de ingeniería le responderá en breve.",
       sendAnother: "Enviar otro mensaje",
@@ -359,7 +362,8 @@ export const NAV_FOOTER_TRANSLATIONS: Record<Locale, NavFooterTranslations> = {
       newsletterConsentPrefix:
         "بإرسال البريد الإلكتروني، أوافق على معالجة بياناتي الشخصية",
       newsletterConsentBold: "وفقاً لسياسة الخصوصية الخاصة بشركة Roacs*",
-      newsletterSuccess: "شكراً لاشتراكك في نشرة تحديثات Roacs.",
+      newsletterUnavailable:
+        "التسجيل في النشرة الإخبارية غير متاح حالياً. يرجى المحاولة لاحقاً.",
       send: "إرسال",
       copyrightPrefix: "Roacs Corporation",
       copyrightSuffix: "جميع الحقوق محفوظة",
@@ -375,7 +379,7 @@ export const NAV_FOOTER_TRANSLATIONS: Record<Locale, NavFooterTranslations> = {
       phonePlaceholder: "رقم الهاتف (اختياري)",
       messagePlaceholder: "الرسالة",
       sendButton: "إرسال الرسالة",
-      successTitle: "الرسالة جاهزة في تطبيق البريد الخاص بك",
+      successTitle: "تم إرسال الرسالة بنجاح",
       successDesc:
         "شكراً لتواصلك معنا. سيتواصل معك فريق الهندسة لدينا في أقرب وقت.",
       sendAnother: "إرسال رسالة أخرى",

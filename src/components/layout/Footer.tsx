@@ -5,8 +5,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/common/Container";
+import { OPEN_PREFERENCES_EVENT } from "@/components/common/CookieConsent";
 import { useLanguage } from "@/lib/i18n";
 import { NAV_FOOTER_TRANSLATIONS } from "@/lib/translations/navFooter";
+import { SITE_MISC_TRANSLATIONS } from "@/lib/translations/siteMisc";
 
 const FOOTER_OFFICES: {
   code: string;
@@ -257,10 +259,11 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
   const { locale, isRTL } = useLanguage();
   const t = NAV_FOOTER_TRANSLATIONS[locale].footer;
+  const cookieCopy = SITE_MISC_TRANSLATIONS[locale].cookie;
   const marqueeText = MARQUEE_TEXT[locale];
   const [email, setEmail] = useState("");
   const [agreed, setAgreed] = useState(false);
-  const [subscribed, setSubscribed] = useState(false);
+  const [newsletterUnavailable, setNewsletterUnavailable] = useState(false);
   const [now, setNow] = useState<Date | null>(null);
 
   useEffect(() => {
@@ -272,8 +275,7 @@ export function Footer() {
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.trim() || !agreed) return;
-    setSubscribed(true);
-    setEmail("");
+    setNewsletterUnavailable(true);
   };
 
   return (
@@ -550,6 +552,22 @@ export function Footer() {
               >
                 {t.termsOfService}
               </Link>
+              <button
+                type="button"
+                onClick={() =>
+                  window.dispatchEvent(new Event(OPEN_PREFERENCES_EVENT))
+                }
+                style={{
+                  padding: 0,
+                  border: 0,
+                  background: "transparent",
+                  color: "#52525B",
+                  font: "inherit",
+                  cursor: "pointer",
+                }}
+              >
+                {cookieCopy.customise}
+              </button>
             </div>
 
             {/* Social Icons (hover colors active, links disabled for now) */}
@@ -679,7 +697,7 @@ export function Footer() {
               {t.newsletterHeading}
             </h4>
 
-            {subscribed ? (
+            {newsletterUnavailable ? (
               <div
                 style={{
                   padding: "0.95rem 1.15rem",
@@ -689,7 +707,7 @@ export function Footer() {
                   color: "#18181B",
                 }}
               >
-                {t.newsletterSuccess}
+                {t.newsletterUnavailable}
               </div>
             ) : (
               <form

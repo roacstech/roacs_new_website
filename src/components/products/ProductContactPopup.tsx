@@ -1,10 +1,12 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, Send, X } from "lucide-react";
 import { useLanguage, type Locale } from "@/lib/i18n";
-import { submitContactForm } from "@/lib/contact-form";
+import { getContactHoneypot, submitContactForm } from "@/lib/contact-form";
+import { trackGenerateLead } from "@/components/common/GoogleAnalytics";
+import { ContactHoneypot } from "@/components/common/ContactHoneypot";
 
 interface ProductContactPopupProps {
   productName: string;
@@ -115,6 +117,7 @@ export function ProductContactPopup({ productName }: ProductContactPopupProps) {
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
   const [isSending, setIsSending] = useState(false);
+  const isSubmittingRef = useRef(false);
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -150,16 +153,20 @@ export function ProductContactPopup({ productName }: ProductContactPopupProps) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isOpen]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError("");
+    if (isSubmittingRef.current) return;
+    isSubmittingRef.current = true;
     setIsSending(true);
     try {
       await submitContactForm({
         ...form,
         subject: productName,
         source: "product-inquiry",
+        website: getContactHoneypot(e.currentTarget),
       });
+      trackGenerateLead("product-inquiry");
       setSubmitted(true);
       window.setTimeout(() => {
         setIsOpen(false);
@@ -171,6 +178,7 @@ export function ProductContactPopup({ productName }: ProductContactPopupProps) {
           : "Unable to send your message. Please try again later."
       );
     } finally {
+      isSubmittingRef.current = false;
       setIsSending(false);
     }
   };
@@ -236,6 +244,7 @@ export function ProductContactPopup({ productName }: ProductContactPopupProps) {
                 </div>
 
                 <form className="pd-popup-form" onSubmit={handleSubmit}>
+                  <ContactHoneypot />
                   {error && <p role="alert">{error}</p>}
                   <div className="pd-popup-row">
                     <div className="pd-popup-field">

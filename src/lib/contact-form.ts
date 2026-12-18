@@ -2,7 +2,7 @@ export type ContactFormSource =
   | "contact-page"
   | "contact-overlay"
   | "pre-footer"
-  | "home-cta"
+  | "faq-contact"
   | "product-inquiry";
 
 export interface ContactFormSubmission {
@@ -13,6 +13,21 @@ export interface ContactFormSubmission {
   company?: string;
   phone?: string;
   subject?: string;
+  website?: string;
+}
+
+interface ContactFormApiResponse {
+  success?: boolean;
+  error?: string;
+}
+
+function isContactFormApiResponse(value: unknown): value is ContactFormApiResponse {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+export function getContactHoneypot(form: HTMLFormElement): string {
+  const value = new FormData(form).get("website");
+  return typeof value === "string" ? value : "";
 }
 
 export async function submitContactForm(submission: ContactFormSubmission) {
@@ -21,9 +36,26 @@ export async function submitContactForm(submission: ContactFormSubmission) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(submission),
   });
-  const result = (await response.json()) as { error?: string };
+  let result: ContactFormApiResponse | null = null;
+
+  try {
+    const body: unknown = await response.json();
+    if (isContactFormApiResponse(body)) {
+      result = body;
+    }
+  } catch {
+    // The endpoint may return a non-JSON error during a server failure.
+  }
 
   if (!response.ok) {
-    throw new Error(result.error || "Unable to send your message. Please try again.");
+    throw new Error(
+      result?.error || "Unable to send your message. Please try again."
+    );
+  }
+
+  if (result?.success !== true) {
+    throw new Error(
+      result?.error || "Unable to confirm delivery. Please try again."
+    );
   }
 }

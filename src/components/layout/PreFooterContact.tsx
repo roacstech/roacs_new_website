@@ -1,11 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { CheckCircle2, Send } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import { NAV_FOOTER_TRANSLATIONS } from "@/lib/translations/navFooter";
-import { submitContactForm } from "@/lib/contact-form";
+import { getContactHoneypot, submitContactForm } from "@/lib/contact-form";
+import { trackGenerateLead } from "@/components/common/GoogleAnalytics";
+import { ContactHoneypot } from "@/components/common/ContactHoneypot";
 
 export function PreFooterContact() {
   const pathname = usePathname();
@@ -21,17 +23,25 @@ export function PreFooterContact() {
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
   const [isSending, setIsSending] = useState(false);
+  const isSubmittingRef = useRef(false);
 
   if (pathname === "/contact") {
     return null;
   }
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError("");
+    if (isSubmittingRef.current) return;
+    isSubmittingRef.current = true;
     setIsSending(true);
     try {
-      await submitContactForm({ ...formData, source: "pre-footer" });
+      await submitContactForm({
+        ...formData,
+        source: "pre-footer",
+        website: getContactHoneypot(e.currentTarget),
+      });
+      trackGenerateLead("pre-footer");
       setSubmitted(true);
     } catch (submitError) {
       setError(
@@ -40,6 +50,7 @@ export function PreFooterContact() {
           : "Unable to send your message. Please try again later."
       );
     } finally {
+      isSubmittingRef.current = false;
       setIsSending(false);
     }
   };
@@ -108,6 +119,7 @@ export function PreFooterContact() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="prefooter-contact-form">
+                <ContactHoneypot />
                 {error && <p role="alert">{error}</p>}
                 <div className="prefooter-contact-fields">
                   <input

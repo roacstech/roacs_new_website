@@ -1,14 +1,15 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { HomeSmoothScroll } from "@/components/home/HomeSmoothScroll";
 import { ContactInteractiveMap } from "@/components/contact/ContactInteractiveMap";
 import { CheckCircle2, AlertCircle } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import { CONTACT_PAGE_TRANSLATIONS } from "@/lib/translations/contactPage";
-import { submitContactForm } from "@/lib/contact-form";
+import { getContactHoneypot, submitContactForm } from "@/lib/contact-form";
 import { trackGenerateLead } from "@/components/common/GoogleAnalytics";
+import { ContactHoneypot } from "@/components/common/ContactHoneypot";
 
 const AOS_EASE = [0.25, 0.46, 0.45, 0.94] as const;
 
@@ -28,8 +29,9 @@ export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
   const [isSending, setIsSending] = useState(false);
+  const isSubmittingRef = useRef(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError("");
 
@@ -50,6 +52,8 @@ export default function ContactPage() {
 
     const fullName =
       `${formData.firstName.trim()} ${formData.lastName.trim()}`.trim();
+    if (isSubmittingRef.current) return;
+    isSubmittingRef.current = true;
     setIsSending(true);
     try {
       await submitContactForm({
@@ -60,13 +64,14 @@ export default function ContactPage() {
         message: formData.message,
         subject: t.mailSubjectPrefix,
         source: "contact-page",
+        website: getContactHoneypot(e.currentTarget),
       });
       trackGenerateLead("contact-page");
       setSubmitted(true);
-      
     } catch {
       setError(t.errorSubmit);
     } finally {
+      isSubmittingRef.current = false;
       setIsSending(false);
     }
   };
@@ -257,6 +262,7 @@ export default function ContactPage() {
                 className="roacs-line-form"
                 noValidate
               >
+                <ContactHoneypot />
                 {error && (
                   <div className="roacs-form-error" role="alert">
                     <AlertCircle size={16} />

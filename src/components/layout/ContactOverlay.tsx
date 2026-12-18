@@ -1,12 +1,14 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, CheckCircle2, AlertCircle, X } from "lucide-react";
 import { GlobalOfficesMap } from "@/components/contact/GlobalOfficesMap";
-import { submitContactForm } from "@/lib/contact-form";
+import { getContactHoneypot, submitContactForm } from "@/lib/contact-form";
+import { trackGenerateLead } from "@/components/common/GoogleAnalytics";
+import { ContactHoneypot } from "@/components/common/ContactHoneypot";
 
 interface ContactOverlayProps {
   isOpen: boolean;
@@ -34,6 +36,7 @@ export function ContactOverlay({ isOpen, onClose }: ContactOverlayProps) {
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
   const [isSending, setIsSending] = useState(false);
+  const isSubmittingRef = useRef(false);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -51,7 +54,7 @@ export function ContactOverlay({ isOpen, onClose }: ContactOverlayProps) {
     };
   }, [isOpen, onClose]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError("");
 
@@ -66,13 +69,17 @@ export function ContactOverlay({ isOpen, onClose }: ContactOverlayProps) {
       return;
     }
 
+    if (isSubmittingRef.current) return;
+    isSubmittingRef.current = true;
     setIsSending(true);
     try {
       await submitContactForm({
         ...formData,
         subject: formData.subject || "Project inquiry",
         source: "contact-overlay",
+        website: getContactHoneypot(e.currentTarget),
       });
+      trackGenerateLead("contact-overlay");
       setSubmitted(true);
     } catch (submitError) {
       setError(
@@ -81,6 +88,7 @@ export function ContactOverlay({ isOpen, onClose }: ContactOverlayProps) {
           : "Unable to send your message. Please try again later."
       );
     } finally {
+      isSubmittingRef.current = false;
       setIsSending(false);
     }
   };
@@ -430,8 +438,7 @@ export function ContactOverlay({ isOpen, onClose }: ContactOverlayProps) {
                         marginBottom: "1.5rem",
                       }}
                     >
-                      Your email client has been opened to send your message to{" "}
-                      <strong>info@roacs.com</strong>.
+                      Your message has been sent to <strong>info@roacs.com</strong>.
                     </p>
                     <button
                       type="button"
@@ -465,6 +472,7 @@ export function ContactOverlay({ isOpen, onClose }: ContactOverlayProps) {
                     style={{ display: "flex", flexDirection: "column", gap: "1.15rem" }}
                     noValidate
                   >
+                    <ContactHoneypot />
                     {error && (
                       <div
                         style={{

@@ -69,7 +69,7 @@ export const SITE_MISC_TRANSLATIONS: Record<Locale, SiteMiscTranslation> = {
       bodyPrefix:
         "We use cookies to enable website functionality, understand the performance of our site, and serve more relevant content to you. For more information, please review our",
       policyLink: "Privacy Policy and Cookies Policy",
-      accept: "Accept Cookies",
+      accept: "Accept All",
       customise: "Customise Cookies",
       modalAria: "Customise Cookie Preferences",
       modalTitle: "Cookie Preferences",
@@ -160,8 +160,8 @@ export const SITE_MISC_TRANSLATIONS: Record<Locale, SiteMiscTranslation> = {
       phoneLabel: "Phone (Optional)",
       messageLabel: "Project Scope & Requirements",
       submitBtn: "Send Inquiry",
-      successTitle: "Inquiry Prepared",
-      successDesc: "Your email client has opened with your message to info@roacs.com.",
+      successTitle: "Inquiry Sent",
+      successDesc: "Your message has been sent to Roacs. Our team will be in touch shortly.",
     },
   },
 
@@ -172,7 +172,7 @@ export const SITE_MISC_TRANSLATIONS: Record<Locale, SiteMiscTranslation> = {
       bodyPrefix:
         "Nous utilisons des cookies pour assurer le bon fonctionnement du site, mesurer les performances et vous proposer des contenus pertinents. Pour en savoir plus, consultez notre",
       policyLink: "Politique de confidentialité et des cookies",
-      accept: "Accepter les cookies",
+      accept: "Tout accepter",
       customise: "Personnaliser",
       modalAria: "Personnaliser les préférences de cookies",
       modalTitle: "Préférences de cookies",
@@ -263,8 +263,8 @@ export const SITE_MISC_TRANSLATIONS: Record<Locale, SiteMiscTranslation> = {
       phoneLabel: "Téléphone (optionnel)",
       messageLabel: "Périmètre & besoins du projet",
       submitBtn: "Envoyer la demande",
-      successTitle: "Demande préparée",
-      successDesc: "Votre messagerie s'est ouverte avec votre message vers info@roacs.com.",
+      successTitle: "Demande envoyée",
+      successDesc: "Votre message a été envoyé à Roacs. Notre équipe vous contactera prochainement.",
     },
   },
 
@@ -275,7 +275,7 @@ export const SITE_MISC_TRANSLATIONS: Record<Locale, SiteMiscTranslation> = {
       bodyPrefix:
         "Usamos cookies para habilitar funciones esenciales, medir el rendimiento del sitio y ofrecerte contenido relevante. Para más detalles, revisa nuestra",
       policyLink: "Política de Privacidad y Cookies",
-      accept: "Aceptar cookies",
+      accept: "Aceptar todo",
       customise: "Personalizar",
       modalAria: "Personalizar preferencias de cookies",
       modalTitle: "Preferencias de cookies",
@@ -366,8 +366,8 @@ export const SITE_MISC_TRANSLATIONS: Record<Locale, SiteMiscTranslation> = {
       phoneLabel: "Teléfono (opcional)",
       messageLabel: "Alcance y requisitos del proyecto",
       submitBtn: "Enviar consulta",
-      successTitle: "Consulta preparada",
-      successDesc: "Se ha abierto tu cliente de correo con tu mensaje a info@roacs.com.",
+      successTitle: "Consulta enviada",
+      successDesc: "Tu mensaje se ha enviado a Roacs. Nuestro equipo se pondrá en contacto contigo pronto.",
     },
   },
 
@@ -469,8 +469,8 @@ export const SITE_MISC_TRANSLATIONS: Record<Locale, SiteMiscTranslation> = {
       phoneLabel: "الهاتف (اختياري)",
       messageLabel: "نطاق المشروع والمتطلبات",
       submitBtn: "إرسال الاستفسار",
-      successTitle: "تم تجهيز الاستفسار",
-      successDesc: "تم فتح تطبيق البريد الإلكتروني مع رسالتك إلى info@roacs.com.",
+      successTitle: "تم إرسال الاستفسار",
+      successDesc: "تم إرسال رسالتك إلى روكس. سيتواصل معك فريقنا قريباً.",
     },
   },
 };
