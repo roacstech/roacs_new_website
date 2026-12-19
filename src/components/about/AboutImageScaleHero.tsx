@@ -221,7 +221,7 @@ export function AboutImageScaleHero() {
         </div>
         <div className="image-scale__right">
           <img
-            src="/images/about/about-hero.png"
+            src="/images/about/about-hero.webp"
             alt={isCopy.imageAlt}
           />
         </div>

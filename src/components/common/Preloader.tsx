@@ -1,79 +1,136 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { RoacsLoadingAnimation } from "./RoacsLoadingAnimation";
+import { useLayoutEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { Loader } from "@/components/ui/loader";
+
+const MAX_IMAGE_WAIT_MS = 1000;
+const IMAGE_SETTLE_MS = 75;
 
 export function Preloader() {
-  const [loading, setLoading] = useState(true);
-  const [hidden, setHidden] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const pathname = usePathname();
+  const [readyPath, setReadyPath] = useState<string | null>(null);
+  const loading = pathname === null || readyPath !== pathname;
 
-  useEffect(() => {
-    setMounted(true);
+  useLayoutEffect(() => {
+    if (pathname === null) return;
 
-    // Lock body scrolling while loading so footer cannot peek or scroll into view
+    const currentPath = pathname;
+    let cancelled = false;
+    let finished = false;
+    const controller = new AbortController();
     const originalOverflow = document.body.style.overflow;
+    const seenSources = new WeakMap<HTMLImageElement, string>();
+    let timeoutId = 0;
+
     document.body.style.overflow = "hidden";
 
-    // Initial display duration
-    const fadeTimer = setTimeout(() => {
-      setLoading(false);
-      document.body.style.overflow = originalOverflow || "";
-    }, 1800);
+    const isInViewport = (image: HTMLImageElement) => {
+      const bounds = image.getBoundingClientRect();
+      return (
+        bounds.bottom >= 0 &&
+        bounds.right >= 0 &&
+        bounds.top <= window.innerHeight &&
+        bounds.left <= window.innerWidth
+      );
+    };
 
-    // Smoothly remove from DOM after fade completes
-    const hideTimer = setTimeout(() => {
-      setHidden(true);
-    }, 2500);
+    const finishPreload = () => {
+      if (cancelled || finished) return;
+      finished = true;
+      window.clearTimeout(timeoutId);
+      document.body.style.overflow = originalOverflow;
+      setReadyPath(currentPath);
+    };
+
+    const waitForImage = (image: HTMLImageElement) =>
+      new Promise<void>((resolve) => {
+        let settled = false;
+        const finish = () => {
+          if (settled) return;
+          settled = true;
+          image.removeEventListener("load", finish);
+          image.removeEventListener("error", finish);
+          controller.signal.removeEventListener("abort", finish);
+          resolve();
+        };
+
+        if (image.complete) {
+          finish();
+          return;
+        }
+
+        image.addEventListener("load", finish, { once: true });
+        image.addEventListener("error", finish, { once: true });
+        controller.signal.addEventListener("abort", finish, { once: true });
+
+        if (image.complete) finish();
+      });
+
+    const waitForPageImages = async () => {
+      while (!controller.signal.aborted) {
+        const newImages = Array.from(document.images).filter((image) => {
+          if (!isInViewport(image)) return false;
+
+          const source = `${image.src}|${image.srcset}`;
+          if (seenSources.get(image) === source) return false;
+          seenSources.set(image, source);
+          return true;
+        });
+
+        if (newImages.length > 0) {
+          await Promise.all(newImages.map(waitForImage));
+          continue;
+        }
+
+        await new Promise((resolve) =>
+          window.setTimeout(resolve, IMAGE_SETTLE_MS),
+        );
+        if (
+          Array.from(document.images).every((image) => {
+            if (!isInViewport(image)) return true;
+            return seenSources.get(image) === `${image.src}|${image.srcset}`;
+          })
+        ) {
+          break;
+        }
+      }
+
+      finishPreload();
+    };
+
+    timeoutId = window.setTimeout(() => {
+      controller.abort();
+      finishPreload();
+    }, MAX_IMAGE_WAIT_MS);
+
+    void waitForPageImages();
 
     return () => {
-      clearTimeout(fadeTimer);
-      clearTimeout(hideTimer);
-      document.body.style.overflow = originalOverflow || "";
+      cancelled = true;
+      window.clearTimeout(timeoutId);
+      controller.abort();
+      document.body.style.overflow = originalOverflow;
     };
-  }, []);
+  }, [pathname]);
 
-  if (!mounted || hidden) return null;
+  if (!loading) return null;
 
   return (
     <div
+      role="status"
+      aria-label="Loading"
       style={{
         position: "fixed",
         inset: 0,
-        width: "100vw",
-        height: "100vh",
-        zIndex: 9999, // Below Header (zIndex 100000) so only navbar shows
-        backgroundColor: "#FFFFFF",
+        zIndex: 2147483647,
+        backgroundColor: "#F6F5F1",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        paddingTop: "72px",
-        overflow: "hidden",
-        opacity: loading ? 1 : 0,
-        pointerEvents: loading ? "all" : "none",
-        transition:
-          "opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)",
-        transform: loading ? "scale(1)" : "scale(1.02)",
       }}
-      aria-hidden={!loading}
     >
-      {/* Subtle light red ambient vignette glow */}
-      <div
-        style={{
-          position: "absolute",
-          width: "550px",
-          height: "380px",
-          background:
-            "radial-gradient(ellipse at center, rgba(229, 26, 26, 0.05) 0%, rgba(255, 255, 255, 0) 70%)",
-          filter: "blur(40px)",
-          pointerEvents: "none",
-        }}
-      />
-
-      <div style={{ position: "relative", zIndex: 2, textAlign: "center" }}>
-        {/* Authentic Roacs Logo 4-Stage Loading Animation */}
-        <RoacsLoadingAnimation size="lg" />
-      </div>
+      <Loader size={28} style={{ color: "#A81010" }} />
     </div>
   );
 }
