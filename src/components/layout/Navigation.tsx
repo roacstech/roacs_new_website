@@ -63,7 +63,7 @@ const SERVICE_MEGA_COLUMNS: MegaMenuColumn[] = [
   {
     title: "Strategy & Consultation",
     items: [
-      { label: "Strategic IT Consultancy", href: "/services/it-consultancy" },
+      { label: "Strategic IT Consultancy", href: "/services/IT-consultancy" },
       { label: "Technology Architecture Review", href: "/services/technology-architecture-review" },
       { label: "Digital Transformation Roadmap", href: "/services/digital-transformation-roadmap" },
       { label: "Startup & MVP Consulting", href: "/services/startup-mvp-consulting" },

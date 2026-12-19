@@ -68,7 +68,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/it-consultancy.html",
-        destination: "/services/it-consultancy",
+        destination: "/services/IT-consultancy",
         permanent: true,
       },
       {

@@ -9,7 +9,7 @@ import { useLanguage } from "@/lib/i18n";
 import { SERVICES_PAGE_TRANSLATIONS } from "@/lib/translations/servicesPage";
 
 const SERVICE_META = [
-  { id: "strategy", number: "01", href: "/services/it-consultancy" },
+  { id: "strategy", number: "01", href: "/services/IT-consultancy" },
   { id: "design", number: "02", href: "/services/ui-ux-design" },
   { id: "engineering", number: "03", href: "/services/web-development" },
   { id: "cloud", number: "04", href: "/services/cloud-devops" },

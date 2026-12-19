@@ -26,7 +26,7 @@ function makeOverride(
 }
 
 export const SERVICE_DETAILS_STRATEGY: Record<string, Record<Locale, ServiceDetailOverride>> = {
-  "it-consultancy": {
+  "IT-consultancy": {
     en: makeOverride(
       "Strategic IT Consultancy",
       "Architecture audits, transformation roadmaps, and fractional CTO guidance.",

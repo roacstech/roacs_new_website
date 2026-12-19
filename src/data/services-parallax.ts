@@ -41,7 +41,7 @@ export const servicesParallaxProducts: ParallaxProduct[] = [
   // Row 2: Advisory, Architecture & Flagship Platforms (Items 6 to 10)
   {
     title: "IT Consultancy",
-    link: "/services/it-consultancy",
+    link: "/services/IT-consultancy",
     thumbnail: "/images/services/it-strategy-consultancy.jpg",
     category: "Advisory & Strategy",
   },

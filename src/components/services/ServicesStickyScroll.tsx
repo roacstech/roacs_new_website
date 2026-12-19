@@ -103,7 +103,7 @@ const servicesList: ServiceDetail[] = [
       "Legacy Code Modernization & Monolith-to-Microservices Migration",
       "Engineering Team Enablement & CI/CD Process Mentorship",
     ],
-    link: "/services/it-consultancy",
+    link: "/services/IT-consultancy",
     image: "/images/services/it-strategy-consultancy.jpg",
   },
   {

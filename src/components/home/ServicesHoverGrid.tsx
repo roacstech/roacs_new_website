@@ -13,7 +13,7 @@ const SERVICES_META = [
   { id: "ai-solutions", href: "/services/ai-solutions", image: "/images/about/ai-cloud-solutions.jpg" },
   { id: "cloud-devops", href: "/services/cloud-devops", image: "/images/about/cloud-infrastructure.jpg" },
   { id: "ui-ux-design", href: "/services/ui-ux-design", image: "/images/industries/ind-saas.jpg" },
-  { id: "it-consultancy", href: "/services/it-consultancy", image: "/images/services/it-strategy-consultancy.jpg" },
+  { id: "it-consultancy", href: "/services/IT-consultancy", image: "/images/services/it-strategy-consultancy.jpg" },
   { id: "material-management", href: "/material-management", image: "/images/case-studies/cs-logistics.jpg" },
 ];
 

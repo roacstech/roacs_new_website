@@ -856,7 +856,7 @@ export const servicesData: ServiceItem[] = [
   },
   {
     id: "it-consultancy",
-    slug: "it-consultancy",
+    slug: "IT-consultancy",
     title: "Strategic IT Consultancy",
     shortDescription: "AI governance, portfolio build-vs-buy decisions, tech debt prioritization, and Cloud+ FinOps.",
     fullDescription: "Strategic IT leadership has shifted from slide decks and speculative pilots to measurable operational control. We partner with founders, CTOs, and business leaders to govern production AI safely, prioritize technical debt blocking real growth, make disciplined build-vs-buy sourcing decisions, and rein in sprawling cloud, SaaS, and AI inference costs.",
