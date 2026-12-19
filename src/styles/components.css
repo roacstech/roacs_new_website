@@ -6500,3 +6500,19 @@ html[dir="rtl"] .modernize-heading {
 .cs-all-link:hover svg {
   transform: translateX(5px);
 }
+
+@keyframes roacs-loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: roacs-loader-spin 1s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin {
+    animation: none;
+  }
+}
