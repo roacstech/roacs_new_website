@@ -102,6 +102,9 @@ export function WhyChooseUsSection() {
           .why-choose-grid {
             grid-template-columns: 0.8fr 1.2fr;
           }
+          .why-choose-cards {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
           .why-quote-icon {
             display: inline-flex;
           }
@@ -118,6 +121,11 @@ export function WhyChooseUsSection() {
           }
           @media (max-width: 1024px) {
             .why-choose-grid {
+              grid-template-columns: 1fr;
+            }
+          }
+          @media (max-width: 640px) {
+            .why-choose-cards {
               grid-template-columns: 1fr;
             }
           }
@@ -283,9 +291,9 @@ export function WhyChooseUsSection() {
 
         {/* End Column: 2x2 Cards with 900ms Reveal + Slow Zoom-Out Hover */}
         <div
+          className="why-choose-cards"
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
             gap: "1.25rem",
           }}
         >
