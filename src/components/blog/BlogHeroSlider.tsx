@@ -15,13 +15,13 @@ interface BlogSlide {
 }
 
 const SLIDE_IMAGES = [
-  "/images/blog/hero/01-applied-ai.png",
-  "/images/blog/hero/02-edge-vision.png",
-  "/images/blog/hero/03-cloud-native.png",
-  "/images/blog/hero/04-custom-saas.png",
-  "/images/blog/hero/05-web-security.png",
-  "/images/blog/hero/06-e-governance.png",
-  "/images/blog/hero/07-smart-logistics.png",
+  "/images/blog/hero/01-applied-ai.webp",
+  "/images/blog/hero/02-edge-vision.webp",
+  "/images/blog/hero/03-cloud-native.webp",
+  "/images/blog/hero/04-custom-saas.webp",
+  "/images/blog/hero/05-web-security.webp",
+  "/images/blog/hero/06-e-governance.webp",
+  "/images/blog/hero/07-smart-logistics.webp",
 ];
 
 const ALL_ARTICLES_LABEL: Record<"en" | "fr" | "es" | "ar", string> = {

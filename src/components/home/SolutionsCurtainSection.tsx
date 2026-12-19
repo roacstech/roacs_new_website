@@ -45,7 +45,7 @@ export function SolutionsStickyBg() {
       }}
     >
       <Image
-        src="/images/home/building.png"
+        src="/images/home/building.webp"
         alt=""
         fill
         sizes="100vw"
