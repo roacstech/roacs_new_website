@@ -6285,7 +6285,6 @@ html[dir="rtl"] .modernize-heading {
   color: #101d35;
   padding: clamp(3.5rem, 6vw, 5rem) 0;
   border-top: 1px solid rgba(16, 29, 53, 0.08);
-  box-shadow: 0 -16px 44px rgba(10, 15, 28, 0.14);
 }
 
 .prefooter-contact-glow {
@@ -6508,11 +6507,20 @@ html[dir="rtl"] .modernize-heading {
 }
 
 .animate-spin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.animate-spin > svg {
+  display: block;
+  transform-box: fill-box;
+  transform-origin: center;
   animation: roacs-loader-spin 1s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-spin {
+  .animate-spin > svg {
     animation: none;
   }
 }

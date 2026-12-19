@@ -16,6 +16,7 @@ import {
   generateWebSiteSchema,
 } from "@/lib/metadata";
 import { GoogleAnalytics } from "@/components/common/GoogleAnalytics";
+import { Preloader } from "@/components/common/Preloader";
 
 const VALID_LOCALES: Locale[] = ["en", "fr", "es", "ar"];
 
@@ -80,6 +81,7 @@ export default async function RootLayout({
           <Footer />
           <CookieConsent />
           <RoacsChatbot />
+          <Preloader />
         </LanguageProvider>
       </body>
     </html>

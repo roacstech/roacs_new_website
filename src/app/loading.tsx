@@ -9,7 +9,7 @@ export default function Loading() {
         position: "fixed",
         inset: 0,
         zIndex: 2147483647,
-        backgroundColor: "#FAF9F6",
+        backgroundColor: "#F6F5F1",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",

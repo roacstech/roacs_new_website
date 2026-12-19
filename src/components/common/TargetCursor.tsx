@@ -34,7 +34,7 @@ export function TargetCursor() {
     let rafId = 0;
     let visible = false;
     let pressed = false;
-    let hoveredTarget: HTMLElement | null = null;
+    let hoveredTarget: Element | null = null;
 
     const mouse = { x: -100, y: -100 };
     const reticle = {
@@ -56,7 +56,7 @@ export function TargetCursor() {
       mouse.x = e.clientX;
       mouse.y = e.clientY;
 
-      const el = e.target as HTMLElement | null;
+      const el = e.target instanceof Element ? e.target : null;
       if (el?.closest(TEXT_INPUT_SELECTOR)) {
         setVisibility(false);
         return;
@@ -68,7 +68,7 @@ export function TargetCursor() {
       }
       setVisibility(true);
 
-      const target = el?.closest(TARGET_SELECTOR) as HTMLElement | null;
+      const target = el?.closest(TARGET_SELECTOR) ?? null;
       if (target !== hoveredTarget) {
         hoveredTarget = target;
         reticleEl.dataset.locked = target ? "true" : "false";
@@ -89,6 +89,19 @@ export function TargetCursor() {
       hoveredTarget = null;
       reticleEl.dataset.locked = "false";
       setVisibility(false);
+      document.documentElement.classList.remove("has-target-cursor");
+    };
+
+    const onDocumentEnter = (e: MouseEvent) => {
+      document.documentElement.classList.add("has-target-cursor");
+      onMouseMove(e);
+    };
+
+    const onWindowFocus = () => {
+      if (document.documentElement.matches(":hover")) {
+        document.documentElement.classList.add("has-target-cursor");
+        setVisibility(true);
+      }
     };
 
     const render = () => {
@@ -128,7 +141,9 @@ export function TargetCursor() {
     window.addEventListener("mousedown", onMouseDown, { passive: true });
     window.addEventListener("mouseup", onMouseUp, { passive: true });
     document.addEventListener("mouseleave", onMouseLeave);
+    document.addEventListener("mouseenter", onDocumentEnter);
     window.addEventListener("blur", onMouseLeave);
+    window.addEventListener("focus", onWindowFocus);
 
     rafId = requestAnimationFrame(render);
 
@@ -138,7 +153,9 @@ export function TargetCursor() {
       window.removeEventListener("mousedown", onMouseDown);
       window.removeEventListener("mouseup", onMouseUp);
       document.removeEventListener("mouseleave", onMouseLeave);
+      document.removeEventListener("mouseenter", onDocumentEnter);
       window.removeEventListener("blur", onMouseLeave);
+      window.removeEventListener("focus", onWindowFocus);
       cancelAnimationFrame(rafId);
     };
   }, []);
