@@ -6,6 +6,7 @@ import { CustomEase } from "gsap/CustomEase";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import { BLOGS_PAGE_TRANSLATIONS } from "@/lib/translations/blogsPage";
+import type { DbBlogPost } from "@/lib/content/blogs";
 import "./BlogHeroSlider.css";
 
 interface BlogSlide {
@@ -31,14 +32,24 @@ const ALL_ARTICLES_LABEL: Record<"en" | "fr" | "es" | "ar", string> = {
   ar: "جميع المقالات ↓",
 };
 
-export function BlogHeroSlider() {
+export function BlogHeroSlider({ posts }: { posts?: DbBlogPost[] }) {
   const { locale } = useLanguage();
-  const BLOG_SLIDES: BlogSlide[] = BLOGS_PAGE_TRANSLATIONS[locale].heroSlides.map(
-    (s, idx) => ({
-      ...s,
-      image: SLIDE_IMAGES[idx],
-    })
-  );
+  const BLOG_SLIDES: BlogSlide[] =
+    posts !== undefined
+      ? posts.slice(0, 5).map((p) => {
+          const tr = p.translations?.[locale] ?? p.translations?.en;
+          return {
+            title: tr?.category || p.category || tr?.title || p.title,
+            description: tr?.subtitle || p.subtitle || tr?.title || p.title,
+            image: p.image,
+          };
+        })
+      : BLOGS_PAGE_TRANSLATIONS[locale].heroSlides
+          .slice(0, 5)
+          .map((s, idx) => ({
+            ...s,
+            image: SLIDE_IMAGES[idx],
+          }));
   const slidesRef = useRef<BlogSlide[]>(BLOG_SLIDES);
   slidesRef.current = BLOG_SLIDES;
   const sliderRef = useRef<HTMLElement>(null);
@@ -315,6 +326,7 @@ export function BlogHeroSlider() {
   }, [animateSlide]);
 
   const first = BLOG_SLIDES[0];
+  if (!first) return null;
 
   return (
     <div className="bhs-sticky-wrap">

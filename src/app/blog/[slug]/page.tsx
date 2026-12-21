@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { blogPostsData, getBlogBySlug } from "@/data/blogs";
+import { getPublishedBlogBySlug } from "@/lib/content/blogs";
 import { JsonLd } from "@/components/common/JsonLd";
 import {
   constructMetadata,
@@ -9,9 +9,7 @@ import {
 } from "@/lib/metadata";
 import { BlogArticleView } from "@/components/blog/BlogArticleView";
 
-export function generateStaticParams() {
-  return blogPostsData.map((post) => ({ slug: post.slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
@@ -19,9 +17,13 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = getBlogBySlug(slug);
+  const { post } = await getPublishedBlogBySlug(slug);
   if (!post) {
-    return constructMetadata({ title: "Blog Not Found", path: "/blog", noIndex: true });
+    return constructMetadata({
+      title: "Blog Not Found",
+      path: "/blog",
+      noIndex: true,
+    });
   }
   return constructMetadata({
     title: `${post.title} | Engineering Blog`,
@@ -40,12 +42,8 @@ export default async function BlogDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const index = blogPostsData.findIndex((p) => p.slug === slug);
-  if (index === -1) notFound();
-
-  const post = blogPostsData[index];
-  const prevPost = blogPostsData[(index - 1 + blogPostsData.length) % blogPostsData.length];
-  const nextPost = blogPostsData[(index + 1) % blogPostsData.length];
+  const { post, prevPost, nextPost } = await getPublishedBlogBySlug(slug);
+  if (!post || !prevPost || !nextPost) notFound();
 
   const jsonLd = [
     generateArticleSchema({

@@ -1,25 +1,52 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Search } from "lucide-react";
 import { blogPostsData } from "@/data/blogs";
+import type { DbBlogPost } from "@/lib/content/blogs";
 import { useLanguage } from "@/lib/i18n";
 import { BLOGS_PAGE_TRANSLATIONS } from "@/lib/translations/blogsPage";
 import "./BlogBentoMagazine.css";
 
-export function BlogBentoMagazine() {
+export function BlogBentoMagazine({ posts }: { posts?: DbBlogPost[] }) {
   const sectionRef = useRef<HTMLElement>(null);
+  const [showAll, setShowAll] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
   const { locale, isRTL } = useLanguage();
   const t = BLOGS_PAGE_TRANSLATIONS[locale].magazine;
   const postMeta = BLOGS_PAGE_TRANSLATIONS[locale].posts;
-  const localizedPosts = blogPostsData.map((p) => ({
-    ...p,
-    ...(postMeta[p.slug] ?? {}),
-  }));
-  const [featured, ...rest] = localizedPosts;
+  const sourcePosts = posts !== undefined ? posts : blogPostsData;
+  const localizedPosts = sourcePosts.map((p) => {
+    const dbTr = "translations" in p ? (p as DbBlogPost).translations?.[locale] : undefined;
+    if (dbTr) {
+      return {
+        ...p,
+        category: dbTr.category || p.category,
+        title: dbTr.title || p.title,
+        excerpt: dbTr.excerpt || p.excerpt,
+        readTime: dbTr.readTime || p.readTime,
+        date: dbTr.date || p.date,
+      };
+    }
+    return {
+      ...p,
+      ...(postMeta[p.slug] ?? {}),
+    };
+  });
+  const q = searchQuery.trim().toLowerCase();
+  const filteredPosts = q
+    ? localizedPosts.filter(
+        (p) =>
+          p.title.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          p.excerpt.toLowerCase().includes(q)
+      )
+    : localizedPosts;
+  const [featured, ...rest] = filteredPosts;
+  const visibleRest = q || showAll ? rest : rest.slice(0, 6);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -216,15 +243,63 @@ export function BlogBentoMagazine() {
               </h2>
             </div>
           </div>
-          <p className="bbm-count">{localizedPosts.length} {t.articlesLabel}</p>
+          <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+            {!q && rest.length > 6 ? (
+              <button
+                type="button"
+                onClick={() => setShowAll((prev) => !prev)}
+                style={{
+                  background: "#101d35",
+                  color: "#ffffff",
+                  border: "none",
+                  padding: "9px 16px",
+                  fontSize: "0.78rem",
+                  fontWeight: 600,
+                  letterSpacing: "0.06em",
+                  textTransform: "uppercase",
+                  cursor: "pointer",
+                }}
+              >
+                {showAll ? "Show Less" : "All Blogs"}
+              </button>
+            ) : null}
+            <div style={{ position: "relative", display: "flex", alignItems: "center" }}>
+              <Search
+                size={15}
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  left: 11,
+                  color: "#64748b",
+                  pointerEvents: "none",
+                }}
+              />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search blogs..."
+                aria-label="Search blogs"
+                style={{
+                  padding: "8px 12px 8px 34px",
+                  border: "1px solid #cbd5e1",
+                  background: "#ffffff",
+                  color: "#101d35",
+                  fontSize: "0.85rem",
+                  width: 220,
+                  outline: "none",
+                }}
+              />
+            </div>
+          </div>
           <span className="bbm-head-rule" aria-hidden="true" />
         </header>
 
         {featured && (
-          <Link href={`/blog/${featured.slug}`} className="bbm-featured">
-            <div className="bbm-feat-media">
+          <article className="bbm-featured">
+            <Link href={`/blog/${featured.slug}`} className="bbm-feat-media">
               <img src={featured.image} alt={featured.title} />
-            </div>
+            </Link>
 
             <div className="bbm-feat-copy">
               <div className="bbm-feat-meta">
@@ -235,49 +310,63 @@ export function BlogBentoMagazine() {
                 <span>{featured.readTime}</span>
               </div>
 
-              <h3 className="bbm-feat-title">{featured.title}</h3>
+              <h3 className="bbm-feat-title">
+                <Link
+                  href={`/blog/${featured.slug}`}
+                  style={{ color: "inherit", textDecoration: "none" }}
+                >
+                  {featured.title}
+                </Link>
+              </h3>
               <p className="bbm-feat-excerpt">{featured.excerpt}</p>
 
-              <span className="bbm-read-link">
+              <Link href={`/blog/${featured.slug}`} className="bbm-read-link">
                 <span>{t.readArticle}</span>
                 <ArrowUpRight
                   size={16}
                   aria-hidden="true"
                   style={isRTL ? { transform: "scaleX(-1)" } : undefined}
                 />
-              </span>
+              </Link>
             </div>
-          </Link>
+          </article>
         )}
 
         <div className="bbm-grid">
-          {rest.map((post) => (
-            <Link key={post.id} href={`/blog/${post.slug}`} className="bbm-card">
-              <div className="bbm-card-media">
+          {visibleRest.map((post) => (
+            <article key={post.id} className="bbm-card">
+              <Link href={`/blog/${post.slug}`} className="bbm-card-media">
                 <img src={post.image} alt={post.title} loading="lazy" />
-              </div>
+              </Link>
 
               <div className="bbm-card-meta">
                 <span className="bbm-cat">{post.category}</span>
                 <span>{post.date}</span>
               </div>
 
-              <h3 className="bbm-card-title">{post.title}</h3>
+              <h3 className="bbm-card-title">
+                <Link
+                  href={`/blog/${post.slug}`}
+                  style={{ color: "inherit", textDecoration: "none" }}
+                >
+                  {post.title}
+                </Link>
+              </h3>
               <p className="bbm-card-excerpt">{post.excerpt}</p>
 
               <div className="bbm-card-foot">
                 <span className="bbm-card-rule" aria-hidden="true" />
-                <span className="bbm-read-link">
+                <Link href={`/blog/${post.slug}`} className="bbm-read-link">
                   <span>{t.readArticle}</span>
                   <ArrowUpRight
                     size={15}
                     aria-hidden="true"
                     style={isRTL ? { transform: "scaleX(-1)" } : undefined}
                   />
-                </span>
+                </Link>
                 <span className="bbm-readtime">{post.readTime}</span>
               </div>
-            </Link>
+            </article>
           ))}
         </div>
       </div>

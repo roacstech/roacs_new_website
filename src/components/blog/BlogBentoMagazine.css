@@ -134,6 +134,10 @@
   line-height: 1.68;
   color: #475569;
   margin: 0 0 1.75rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .bbm-read-link {
@@ -208,6 +212,10 @@
   color: #0b1528;
   margin: 0 0 0.6rem;
   transition: color 0.25s ease;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .bbm-card:hover .bbm-card-title {

@@ -1,0 +1,209 @@
+import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
+import { query } from "@/lib/db";
+import { getAdminSession } from "@/lib/admin/auth";
+import type { ContentLocale, ContentStatus } from "@/lib/content/types";
+
+export const runtime = "nodejs";
+
+const VALID_STATUSES = new Set<ContentStatus>(["DRAFT", "PUBLISHED", "ARCHIVED"]);
+const VALID_LOCALES = new Set<ContentLocale>(["en", "fr", "es", "ar"]);
+
+export async function GET(
+  _req: Request,
+  context: { params: Promise<{ id: string }> }
+) {
+  const session = await getAdminSession();
+  if (!session) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  try {
+    const { id } = await context.params;
+    const itemRes = await query(
+      `SELECT * FROM content_items WHERE id = $1 LIMIT 1`,
+      [id]
+    );
+
+    if (itemRes.rows.length === 0) {
+      return NextResponse.json({ error: "Not found" }, { status: 404 });
+    }
+
+    const trRes = await query(
+      `SELECT locale, title, subtitle, excerpt, body
+       FROM content_translations
+       WHERE content_id = $1
+       ORDER BY locale`,
+      [id]
+    );
+
+    return NextResponse.json({
+      item: itemRes.rows[0],
+      translations: trRes.rows,
+    });
+  } catch (err) {
+    console.error("GET /api/admin/content/[id] error:", err);
+    return NextResponse.json(
+      { error: "Failed to load content item" },
+      { status: 500 }
+    );
+  }
+}
+
+interface UpdateContentPayload {
+  slug?: string;
+  status?: ContentStatus;
+  category?: string;
+  tags?: string[];
+  author?: string;
+  author_role?: string;
+  read_time?: string;
+  cover_image_key?: string | null;
+  banner_image_key?: string | null;
+  pdf_file_key?: string | null;
+  metadata?: Record<string, unknown>;
+  published_at?: string | null;
+  translations?: {
+    locale: ContentLocale;
+    title: string;
+    subtitle?: string;
+    excerpt?: string;
+    body?: Record<string, unknown>;
+  }[];
+}
+
+export async function PUT(
+  req: Request,
+  context: { params: Promise<{ id: string }> }
+) {
+  const session = await getAdminSession();
+  if (!session) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  try {
+    const { id } = await context.params;
+    const payload = (await req.json()) as UpdateContentPayload;
+
+    const status = payload.status ?? "DRAFT";
+    if (!VALID_STATUSES.has(status)) {
+      return NextResponse.json({ error: "Invalid status" }, { status: 400 });
+    }
+
+    const slug = payload.slug?.trim().toLowerCase().replace(/\s+/g, "-") ?? "";
+    if (!slug) {
+      return NextResponse.json({ error: "Slug is required" }, { status: 400 });
+    }
+
+    const updated = await query(
+      `UPDATE content_items SET
+        slug = $1,
+        status = $2,
+        category = $3,
+        tags = $4,
+        author = $5,
+        author_role = $6,
+        read_time = $7,
+        cover_image_key = $8,
+        banner_image_key = $9,
+        pdf_file_key = $10,
+        metadata = $11::jsonb,
+        published_at = COALESCE($12, CASE WHEN $2 = 'PUBLISHED' THEN COALESCE(published_at, NOW()) ELSE published_at END),
+        updated_at = NOW()
+      WHERE id = $13
+      RETURNING id`,
+      [
+        slug,
+        status,
+        payload.category?.trim() ?? "",
+        Array.isArray(payload.tags) ? payload.tags : [],
+        payload.author?.trim() || "Roacs Team",
+        payload.author_role?.trim() ?? "",
+        payload.read_time?.trim() ?? "",
+        payload.cover_image_key || null,
+        payload.banner_image_key || null,
+        payload.pdf_file_key || null,
+        JSON.stringify(payload.metadata ?? {}),
+        payload.published_at || null,
+        id,
+      ]
+    );
+
+    if (updated.rows.length === 0) {
+      return NextResponse.json({ error: "Not found" }, { status: 404 });
+    }
+
+    if (Array.isArray(payload.translations)) {
+      for (const tr of payload.translations) {
+        if (!tr || !VALID_LOCALES.has(tr.locale) || !tr.title?.trim()) continue;
+        await query(
+          `INSERT INTO content_translations (
+            content_id, locale, title, subtitle, excerpt, body, updated_at
+          ) VALUES ($1, $2, $3, $4, $5, $6::jsonb, NOW())
+          ON CONFLICT (content_id, locale) DO UPDATE SET
+            title = EXCLUDED.title,
+            subtitle = EXCLUDED.subtitle,
+            excerpt = EXCLUDED.excerpt,
+            body = EXCLUDED.body,
+            updated_at = NOW()`,
+          [
+            id,
+            tr.locale,
+            tr.title.trim(),
+            tr.subtitle?.trim() ?? "",
+            tr.excerpt?.trim() ?? "",
+            JSON.stringify(tr.body ?? {}),
+          ]
+        );
+      }
+    }
+
+    revalidatePath("/blog");
+    revalidatePath(`/blog/${slug}`);
+    return NextResponse.json({ ok: true, id });
+  } catch (err) {
+    const pgErr = err as { code?: string };
+    if (pgErr.code === "23505") {
+      return NextResponse.json(
+        { error: "Another item already uses this slug." },
+        { status: 409 }
+      );
+    }
+    console.error("PUT /api/admin/content/[id] error:", err);
+    return NextResponse.json(
+      { error: "Failed to update content item" },
+      { status: 500 }
+    );
+  }
+}
+
+export async function DELETE(
+  _req: Request,
+  context: { params: Promise<{ id: string }> }
+) {
+  const session = await getAdminSession();
+  if (!session) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  try {
+    const { id } = await context.params;
+    const deleted = await query(
+      `DELETE FROM content_items WHERE id = $1 RETURNING id`,
+      [id]
+    );
+
+    if (deleted.rows.length === 0) {
+      return NextResponse.json({ error: "Not found" }, { status: 404 });
+    }
+
+    revalidatePath("/blog");
+    return NextResponse.json({ ok: true, id });
+  } catch (err) {
+    console.error("DELETE /api/admin/content/[id] error:", err);
+    return NextResponse.json(
+      { error: "Failed to delete content item" },
+      { status: 500 }
+    );
+  }
+}
