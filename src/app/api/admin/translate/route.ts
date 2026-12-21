@@ -63,63 +63,6 @@ function normalizeSectionToHtml(sec: RawSection): string {
   return parts.join("");
 }
 
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-
-async function freeTranslateText(
-  text: string,
-  target: TargetLocale
-): Promise<string> {
-  if (!text.trim()) return text;
-
-  try {
-    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=${target}&dt=t&q=${encodeURIComponent(text)}`;
-    const res = await fetch(url);
-    if (res.ok) {
-      const data = (await res.json()) as unknown[];
-      const segments = Array.isArray(data[0]) ? (data[0] as unknown[][]) : [];
-      const out = segments.map((s) => String(s[0] ?? "")).join("");
-      if (out.trim()) return out;
-    }
-  } catch {
-    // fall through to MyMemory
-  }
-
-  const mmUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text.slice(0, 480))}&langpair=en|${target}`;
-  const mmRes = await fetch(mmUrl);
-  if (!mmRes.ok) throw new Error(`Translate HTTP ${mmRes.status}`);
-  const mmData = (await mmRes.json()) as {
-    responseData?: { translatedText?: string };
-  };
-  return mmData.responseData?.translatedText || text;
-}
-
-async function safeTranslate(text: string, target: TargetLocale): Promise<string> {
-  try {
-    const out = await freeTranslateText(text, target);
-    await sleep(120);
-    return out;
-  } catch {
-    return text;
-  }
-}
-
-async function translateHtmlPreservingTags(
-  html: string,
-  target: TargetLocale
-): Promise<string> {
-  if (!html.trim()) return html;
-  const parts = html.split(/(<[^>]+>)/g);
-  const out: string[] = [];
-  for (const part of parts) {
-    if (!part || part.startsWith("<") || !part.trim()) {
-      out.push(part);
-    } else {
-      out.push(await safeTranslate(part, target));
-    }
-  }
-  return out.join("");
-}
-
 function normalizeBodyForTranslation(rawBody?: TranslateRequest["body"]) {
   const keyTakeaways = Array.isArray(rawBody?.keyTakeaways)
     ? rawBody.keyTakeaways.map((k) => String(k ?? "")).filter((k) => k.trim())
@@ -145,46 +88,203 @@ function normalizeBodyForTranslation(rawBody?: TranslateRequest["body"]) {
   return { keyTakeaways, sections };
 }
 
-async function fallbackTranslatePayload(
+/**
+ * Translates an array of strings in a SINGLE batched request so the VPS IP
+ * never gets rate-limited by firing 20 separate HTTP calls.
+ */
+async function batchTranslateStrings(
+  strings: string[],
+  target: TargetLocale
+): Promise<string[]> {
+  if (strings.length === 0) return [];
+
+  // Use a numeric marker unlikely to be altered by translators
+  const SEP = "\n[[[9911]]]\n";
+  const joined = strings.join(SEP);
+
+  // Provider 1: Google Translate single batched request
+  try {
+    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=${target}&dt=t&q=${encodeURIComponent(joined)}`;
+    const res = await fetch(url, {
+      headers: {
+        "User-Agent":
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+      },
+    });
+    if (res.ok) {
+      const data = (await res.json()) as unknown[];
+      const segments = Array.isArray(data[0]) ? (data[0] as unknown[][]) : [];
+      const combined = segments.map((s) => String(s[0] ?? "")).join("");
+      const split = combined.split(/\s*\[\[\[\s*9911\s*\]\]\]\s*/);
+      if (split.length === strings.length) {
+        return split.map((s, i) => (strings[i].trim() ? s.trim() : ""));
+      }
+    }
+  } catch (err) {
+    console.warn("Google batch translate failed:", err);
+  }
+
+  // Provider 2: Google Translate via POST (handles longer articles too)
+  try {
+    const body = new URLSearchParams({
+      client: "gtx",
+      sl: "en",
+      tl: target,
+      dt: "t",
+      q: joined,
+    });
+    const res = await fetch("https://translate.googleapis.com/translate_a/single", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+        "User-Agent":
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+      },
+      body: body.toString(),
+    });
+    if (res.ok) {
+      const data = (await res.json()) as unknown[];
+      const segments = Array.isArray(data[0]) ? (data[0] as unknown[][]) : [];
+      const combined = segments.map((s) => String(s[0] ?? "")).join("");
+      const split = combined.split(/\s*\[\[\[\s*9911\s*\]\]\]\s*/);
+      if (split.length === strings.length) {
+        return split.map((s, i) => (strings[i].trim() ? s.trim() : ""));
+      }
+    }
+  } catch (err) {
+    console.warn("Google POST batch translate failed:", err);
+  }
+
+  // Provider 3: Lingva public API (one item at a time only for short list, throws if unavailable)
+  const out: string[] = [];
+  for (const item of strings) {
+    if (!item.trim()) {
+      out.push("");
+      continue;
+    }
+    const res = await fetch(
+      `https://lingva.ml/api/v1/en/${target}/${encodeURIComponent(item)}`
+    );
+    if (!res.ok) {
+      throw new Error(`Translation providers unavailable (${res.status})`);
+    }
+    const data = (await res.json()) as { translation?: string };
+    if (!data.translation) {
+      throw new Error("Empty translation from Lingva");
+    }
+    out.push(data.translation);
+  }
+  return out;
+}
+
+function extractTextAndRebuildHtml(
+  html: string
+): { texts: string[]; rebuild: (translated: string[]) => string } {
+  const parts = html.split(/(<[^>]+>)/g);
+  const texts: string[] = [];
+  const slots: { isTag: boolean; value: string; textIdx?: number }[] = [];
+
+  for (const part of parts) {
+    if (!part) continue;
+    if (part.startsWith("<") || !part.trim()) {
+      slots.push({ isTag: true, value: part });
+    } else {
+      const textIdx = texts.length;
+      texts.push(part);
+      slots.push({ isTag: false, value: part, textIdx });
+    }
+  }
+
+  return {
+    texts,
+    rebuild: (translated: string[]) =>
+      slots
+        .map((s) => (s.isTag ? s.value : translated[s.textIdx!] ?? s.value))
+        .join(""),
+  };
+}
+
+async function translatePayloadSafely(
   payload: TranslateRequest,
   normalizedBody: ReturnType<typeof normalizeBodyForTranslation>,
   target: TargetLocale
 ) {
-  const title = await safeTranslate(payload.title ?? "", target);
-  const subtitle = await safeTranslate(payload.subtitle ?? "", target);
-  const excerpt = await safeTranslate(payload.excerpt ?? "", target);
+  // Flatten EVERY string across the entire blog into ONE batch!
+  const allStrings: string[] = [];
+  const pushStr = (s: string) => {
+    const idx = allStrings.length;
+    allStrings.push(s);
+    return idx;
+  };
 
-  const keyTakeaways: string[] = [];
-  for (const k of normalizedBody.keyTakeaways) {
-    keyTakeaways.push(await safeTranslate(k, target));
+  const titleIdx = pushStr(payload.title ?? "");
+  const subtitleIdx = pushStr(payload.subtitle ?? "");
+  const excerptIdx = pushStr(payload.excerpt ?? "");
+
+  const takeawayIndices = normalizedBody.keyTakeaways.map((k) => pushStr(k));
+
+  const sectionPlans = normalizedBody.sections.map((sec) => {
+    const headingIdx = pushStr(sec.heading);
+    const htmlPlan = sec.html ? extractTextAndRebuildHtml(sec.html) : null;
+    const htmlIndices = htmlPlan
+      ? htmlPlan.texts.map((t) => pushStr(t))
+      : [];
+    const codeLabelIdx = sec.codeSnippet
+      ? pushStr(sec.codeSnippet.label)
+      : null;
+
+    return {
+      sec,
+      headingIdx,
+      htmlPlan,
+      htmlIndices,
+      codeLabelIdx,
+    };
+  });
+
+  const translatedAll = await batchTranslateStrings(allStrings, target);
+
+  // Verify the title actually changed away from English (prevents silent English overwrite!)
+  const newTitle = translatedAll[titleIdx] ?? "";
+  if (
+    payload.title &&
+    payload.title.trim().length > 4 &&
+    newTitle.trim().toLowerCase() === payload.title.trim().toLowerCase()
+  ) {
+    throw new Error("Translator returned unchanged English text");
   }
 
-  const sections = [];
-  for (const sec of normalizedBody.sections) {
-    const heading = await safeTranslate(sec.heading, target);
-    const html = sec.html
-      ? await translateHtmlPreservingTags(sec.html, target)
-      : "";
-    const codeSnippet = sec.codeSnippet
-      ? {
-          label: await safeTranslate(sec.codeSnippet.label, target),
-          code: sec.codeSnippet.code,
-        }
-      : undefined;
+  const keyTakeaways = takeawayIndices.map((idx) => translatedAll[idx] ?? "");
 
-    sections.push({
+  const sections = sectionPlans.map((plan) => {
+    const heading = translatedAll[plan.headingIdx] ?? "";
+    const html =
+      plan.htmlPlan && plan.htmlIndices.length > 0
+        ? plan.htmlPlan.rebuild(
+            plan.htmlIndices.map((idx) => translatedAll[idx] ?? "")
+          )
+        : "";
+    const codeSnippet =
+      plan.sec.codeSnippet && plan.codeLabelIdx !== null
+        ? {
+            label: translatedAll[plan.codeLabelIdx] ?? plan.sec.codeSnippet.label,
+            code: plan.sec.codeSnippet.code,
+          }
+        : undefined;
+
+    return {
       heading,
-      ...(sec.image ? { image: sec.image } : {}),
+      ...(plan.sec.image ? { image: plan.sec.image } : {}),
       ...(html ? { html } : {}),
       ...(codeSnippet ? { codeSnippet } : {}),
       paragraphs: [] as string[],
-    });
-  }
+    };
+  });
 
   return {
-    title,
-    subtitle,
-    excerpt,
+    title: newTitle,
+    subtitle: translatedAll[subtitleIdx] ?? "",
+    excerpt: translatedAll[excerptIdx] ?? "",
     body: { keyTakeaways, sections },
   };
 }
@@ -255,28 +355,28 @@ ${JSON.stringify({
           Array.isArray(returnedSections) &&
           returnedSections.length === normalizedBody.sections.length;
 
-        if (parsed.title && countMatches) {
+        const actuallyTranslated =
+          parsed.title &&
+          parsed.title.trim().toLowerCase() !== payload.title.trim().toLowerCase();
+
+        if (actuallyTranslated && countMatches) {
           return NextResponse.json({ ok: true, translation: parsed });
         }
-        console.warn(
-          "Gemini section count mismatch, falling back to exact sequential translator."
-        );
       } catch (geminiErr) {
-        console.warn("Gemini translate failed, using free fallback:", geminiErr);
+        console.warn("Gemini translate failed, using batched fallback:", geminiErr);
       }
     }
 
-    const fallback = await fallbackTranslatePayload(
-      payload,
-      normalizedBody,
-      target
-    );
-    return NextResponse.json({ ok: true, translation: fallback });
+    const result = await translatePayloadSafely(payload, normalizedBody, target);
+    return NextResponse.json({ ok: true, translation: result });
   } catch (err) {
     console.error("POST /api/admin/translate error:", err);
     return NextResponse.json(
-      { error: "Translation failed — you can still enter translations manually." },
-      { status: 500 }
+      {
+        error:
+          "Translation service is temporarily busy — your existing text was NOT changed. Please wait a few seconds or edit manually.",
+      },
+      { status: 503 }
     );
   }
 }
