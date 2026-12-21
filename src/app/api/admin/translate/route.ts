@@ -74,11 +74,19 @@ async function fallbackTranslatePayload(
   payload: TranslateRequest,
   target: TargetLocale
 ) {
-  const [title, subtitle, excerpt] = await Promise.all([
-    freeTranslateText(payload.title ?? "", target),
-    freeTranslateText(payload.subtitle ?? "", target),
-    freeTranslateText(payload.excerpt ?? "", target),
-  ]);
+  const safeTranslate = async (text: string) => {
+    try {
+      const out = await freeTranslateText(text, target);
+      await sleep(120);
+      return out;
+    } catch {
+      return text;
+    }
+  };
+
+  const title = await safeTranslate(payload.title ?? "");
+  const subtitle = await safeTranslate(payload.subtitle ?? "");
+  const excerpt = await safeTranslate(payload.excerpt ?? "");
 
   const rawBody = (payload.body ?? {}) as {
     keyTakeaways?: unknown[];
@@ -90,28 +98,40 @@ async function fallbackTranslatePayload(
     }[];
   };
 
-  const keyTakeaways = Array.isArray(rawBody.keyTakeaways)
-    ? await Promise.all(
-        rawBody.keyTakeaways.map((k) => freeTranslateText(String(k ?? ""), target))
-      )
-    : [];
+  const keyTakeaways: string[] = [];
+  if (Array.isArray(rawBody.keyTakeaways)) {
+    for (const k of rawBody.keyTakeaways) {
+      keyTakeaways.push(await safeTranslate(String(k ?? "")));
+    }
+  }
 
-  const sections = Array.isArray(rawBody.sections)
-    ? await Promise.all(
-        rawBody.sections.map(async (sec) => ({
-          heading: await freeTranslateText(String(sec.heading ?? ""), target),
-          ...(sec.image ? { image: sec.image } : {}),
-          ...(sec.html
-            ? { html: await translateHtmlPreservingTags(sec.html, target) }
-            : {}),
-          paragraphs: Array.isArray(sec.paragraphs)
-            ? await Promise.all(
-                sec.paragraphs.map((p) => freeTranslateText(String(p), target))
-              )
-            : [],
-        }))
-      )
-    : [];
+  const sections: {
+    heading: string;
+    image?: string;
+    html?: string;
+    paragraphs: string[];
+  }[] = [];
+
+  if (Array.isArray(rawBody.sections)) {
+    for (const sec of rawBody.sections) {
+      const heading = await safeTranslate(String(sec.heading ?? ""));
+      const html = sec.html
+        ? await translateHtmlPreservingTags(sec.html, target)
+        : undefined;
+      const paragraphs: string[] = [];
+      if (Array.isArray(sec.paragraphs)) {
+        for (const p of sec.paragraphs) {
+          paragraphs.push(await safeTranslate(String(p)));
+        }
+      }
+      sections.push({
+        heading,
+        ...(sec.image ? { image: sec.image } : {}),
+        ...(html ? { html } : {}),
+        paragraphs,
+      });
+    }
+  }
 
   return {
     title,
