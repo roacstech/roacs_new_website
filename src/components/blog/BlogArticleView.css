@@ -201,7 +201,7 @@
 
 .bav-list li {
   position: relative;
-  padding-left: 1.4rem;
+  padding-inline-start: 1.4rem;
   font-size: 0.98rem;
   line-height: 1.65;
   color: #334155;
@@ -210,7 +210,7 @@
 .bav-list li::before {
   content: "";
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   top: 0.62rem;
   width: 7px;
   height: 7px;
