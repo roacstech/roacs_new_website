@@ -12,13 +12,58 @@ const LANG_NAMES: Record<TargetLocale, string> = {
   ar: "Arabic",
 };
 
+interface RawSection {
+  heading?: string;
+  image?: string;
+  html?: string;
+  paragraphs?: string[];
+  bullets?: string[];
+  callout?: string;
+  codeSnippet?: { label?: string; code?: string };
+}
+
 interface TranslateRequest {
   targetLocale?: TargetLocale;
   title?: string;
   subtitle?: string;
   excerpt?: string;
-  body?: Record<string, unknown>;
+  body?: {
+    keyTakeaways?: unknown[];
+    sections?: RawSection[];
+  };
 }
+
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function normalizeSectionToHtml(sec: RawSection): string {
+  if (sec.html && sec.html.trim()) return sec.html;
+  const parts: string[] = [];
+  if (Array.isArray(sec.paragraphs)) {
+    for (const p of sec.paragraphs) {
+      const t = String(p ?? "").trim();
+      if (t) parts.push(`<p>${escapeHtml(t)}</p>`);
+    }
+  }
+  if (Array.isArray(sec.bullets) && sec.bullets.length > 0) {
+    const items = sec.bullets
+      .map((b) => String(b ?? "").trim())
+      .filter(Boolean)
+      .map((b) => `<li>${escapeHtml(b)}</li>`)
+      .join("");
+    if (items) parts.push(`<ul>${items}</ul>`);
+  }
+  if (sec.callout && sec.callout.trim()) {
+    parts.push(`<blockquote>${escapeHtml(sec.callout.trim())}</blockquote>`);
+  }
+  return parts.join("");
+}
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 async function freeTranslateText(
   text: string,
@@ -26,7 +71,6 @@ async function freeTranslateText(
 ): Promise<string> {
   if (!text.trim()) return text;
 
-  // 1. Try Google Translate free endpoint
   try {
     const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=${target}&dt=t&q=${encodeURIComponent(text)}`;
     const res = await fetch(url);
@@ -40,7 +84,6 @@ async function freeTranslateText(
     // fall through to MyMemory
   }
 
-  // 2. Backup: MyMemory free translation API
   const mmUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text.slice(0, 480))}&langpair=en|${target}`;
   const mmRes = await fetch(mmUrl);
   if (!mmRes.ok) throw new Error(`Translate HTTP ${mmRes.status}`);
@@ -50,7 +93,15 @@ async function freeTranslateText(
   return mmData.responseData?.translatedText || text;
 }
 
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+async function safeTranslate(text: string, target: TargetLocale): Promise<string> {
+  try {
+    const out = await freeTranslateText(text, target);
+    await sleep(120);
+    return out;
+  } catch {
+    return text;
+  }
+}
 
 async function translateHtmlPreservingTags(
   html: string,
@@ -63,74 +114,71 @@ async function translateHtmlPreservingTags(
     if (!part || part.startsWith("<") || !part.trim()) {
       out.push(part);
     } else {
-      out.push(await freeTranslateText(part, target));
-      await sleep(80);
+      out.push(await safeTranslate(part, target));
     }
   }
   return out.join("");
 }
 
+function normalizeBodyForTranslation(rawBody?: TranslateRequest["body"]) {
+  const keyTakeaways = Array.isArray(rawBody?.keyTakeaways)
+    ? rawBody.keyTakeaways.map((k) => String(k ?? "")).filter((k) => k.trim())
+    : [];
+
+  const sections = Array.isArray(rawBody?.sections)
+    ? rawBody.sections.map((sec) => ({
+        heading: String(sec.heading ?? ""),
+        ...(sec.image ? { image: sec.image } : {}),
+        html: normalizeSectionToHtml(sec),
+        ...(sec.codeSnippet?.code
+          ? {
+              codeSnippet: {
+                label: String(sec.codeSnippet.label ?? "Code"),
+                code: String(sec.codeSnippet.code),
+              },
+            }
+          : {}),
+        paragraphs: [] as string[],
+      }))
+    : [];
+
+  return { keyTakeaways, sections };
+}
+
 async function fallbackTranslatePayload(
   payload: TranslateRequest,
+  normalizedBody: ReturnType<typeof normalizeBodyForTranslation>,
   target: TargetLocale
 ) {
-  const safeTranslate = async (text: string) => {
-    try {
-      const out = await freeTranslateText(text, target);
-      await sleep(120);
-      return out;
-    } catch {
-      return text;
-    }
-  };
-
-  const title = await safeTranslate(payload.title ?? "");
-  const subtitle = await safeTranslate(payload.subtitle ?? "");
-  const excerpt = await safeTranslate(payload.excerpt ?? "");
-
-  const rawBody = (payload.body ?? {}) as {
-    keyTakeaways?: unknown[];
-    sections?: {
-      heading?: string;
-      image?: string;
-      html?: string;
-      paragraphs?: string[];
-    }[];
-  };
+  const title = await safeTranslate(payload.title ?? "", target);
+  const subtitle = await safeTranslate(payload.subtitle ?? "", target);
+  const excerpt = await safeTranslate(payload.excerpt ?? "", target);
 
   const keyTakeaways: string[] = [];
-  if (Array.isArray(rawBody.keyTakeaways)) {
-    for (const k of rawBody.keyTakeaways) {
-      keyTakeaways.push(await safeTranslate(String(k ?? "")));
-    }
+  for (const k of normalizedBody.keyTakeaways) {
+    keyTakeaways.push(await safeTranslate(k, target));
   }
 
-  const sections: {
-    heading: string;
-    image?: string;
-    html?: string;
-    paragraphs: string[];
-  }[] = [];
-
-  if (Array.isArray(rawBody.sections)) {
-    for (const sec of rawBody.sections) {
-      const heading = await safeTranslate(String(sec.heading ?? ""));
-      const html = sec.html
-        ? await translateHtmlPreservingTags(sec.html, target)
-        : undefined;
-      const paragraphs: string[] = [];
-      if (Array.isArray(sec.paragraphs)) {
-        for (const p of sec.paragraphs) {
-          paragraphs.push(await safeTranslate(String(p)));
+  const sections = [];
+  for (const sec of normalizedBody.sections) {
+    const heading = await safeTranslate(sec.heading, target);
+    const html = sec.html
+      ? await translateHtmlPreservingTags(sec.html, target)
+      : "";
+    const codeSnippet = sec.codeSnippet
+      ? {
+          label: await safeTranslate(sec.codeSnippet.label, target),
+          code: sec.codeSnippet.code,
         }
-      }
-      sections.push({
-        heading,
-        ...(sec.image ? { image: sec.image } : {}),
-        ...(html ? { html } : {}),
-        paragraphs,
-      });
-    }
+      : undefined;
+
+    sections.push({
+      heading,
+      ...(sec.image ? { image: sec.image } : {}),
+      ...(html ? { html } : {}),
+      ...(codeSnippet ? { codeSnippet } : {}),
+      paragraphs: [] as string[],
+    });
   }
 
   return {
@@ -165,6 +213,7 @@ export async function POST(req: Request) {
       );
     }
 
+    const normalizedBody = normalizeBodyForTranslation(payload.body);
     const apiKey = process.env.GEMINI_API_KEY?.trim();
 
     if (apiKey) {
@@ -172,16 +221,17 @@ export async function POST(req: Request) {
         const ai = new GoogleGenAI({ apiKey });
         const prompt = `Translate the following English JSON into ${LANG_NAMES[target]} ("${target}").
 Rules:
-1. Return ONLY valid JSON: { "title": string, "subtitle": string, "excerpt": string, "body": object }.
-2. Never translate brand names like ROACS or Roacs.
-3. Preserve all HTML tags and keep any "image" or "codeSnippet.code" values unchanged.
+1. Return ONLY valid JSON: { "title": string, "subtitle": string, "excerpt": string, "body": { "keyTakeaways": string[], "sections": [...] } }.
+2. Keep the EXACT same number of items in "keyTakeaways" (${normalizedBody.keyTakeaways.length}) and "sections" (${normalizedBody.sections.length}). Never merge or omit sections.
+3. Never translate brand names like ROACS or Roacs.
+4. Preserve all HTML tags in "html" and keep any "image" or "codeSnippet.code" values unchanged.
 
 Input:
 ${JSON.stringify({
   title: payload.title ?? "",
   subtitle: payload.subtitle ?? "",
   excerpt: payload.excerpt ?? "",
-  body: payload.body ?? {},
+  body: normalizedBody,
 })}`;
 
         const response = await ai.models.generateContent({
@@ -194,19 +244,33 @@ ${JSON.stringify({
           title?: string;
           subtitle?: string;
           excerpt?: string;
-          body?: Record<string, unknown>;
+          body?: {
+            keyTakeaways?: unknown[];
+            sections?: unknown[];
+          };
         };
 
-        if (parsed.title) {
+        const returnedSections = parsed.body?.sections;
+        const countMatches =
+          Array.isArray(returnedSections) &&
+          returnedSections.length === normalizedBody.sections.length;
+
+        if (parsed.title && countMatches) {
           return NextResponse.json({ ok: true, translation: parsed });
         }
+        console.warn(
+          "Gemini section count mismatch, falling back to exact sequential translator."
+        );
       } catch (geminiErr) {
         console.warn("Gemini translate failed, using free fallback:", geminiErr);
       }
     }
 
-    // Automatic free fallback when Gemini is unavailable
-    const fallback = await fallbackTranslatePayload(payload, target);
+    const fallback = await fallbackTranslatePayload(
+      payload,
+      normalizedBody,
+      target
+    );
     return NextResponse.json({ ok: true, translation: fallback });
   } catch (err) {
     console.error("POST /api/admin/translate error:", err);

@@ -8,6 +8,7 @@ export interface BlogSectionDraft {
   heading: string;
   image: string;
   html: string;
+  codeSnippet?: { label: string; code: string };
 }
 
 export interface BlogBodyDraft {
@@ -22,11 +23,26 @@ function escapeHtml(text: string): string {
     .replace(/>/g, "&gt;");
 }
 
-function paragraphsToHtml(paragraphs: unknown): string {
-  if (!Array.isArray(paragraphs)) return "";
-  return paragraphs
-    .map((p) => `<p>${escapeHtml(String(p))}</p>`)
-    .join("");
+function paragraphsToHtml(s: Record<string, unknown>): string {
+  const parts: string[] = [];
+  if (Array.isArray(s.paragraphs)) {
+    for (const p of s.paragraphs) {
+      const txt = String(p ?? "").trim();
+      if (txt) parts.push(`<p>${escapeHtml(txt)}</p>`);
+    }
+  }
+  if (Array.isArray(s.bullets) && s.bullets.length > 0) {
+    const items = s.bullets
+      .map((b) => String(b ?? "").trim())
+      .filter(Boolean)
+      .map((b) => `<li>${escapeHtml(b)}</li>`)
+      .join("");
+    if (items) parts.push(`<ul>${items}</ul>`);
+  }
+  if (s.callout && String(s.callout).trim()) {
+    parts.push(`<blockquote>${escapeHtml(String(s.callout).trim())}</blockquote>`);
+  }
+  return parts.join("");
 }
 
 function getPreviewUrl(key: string): string {
@@ -52,11 +68,22 @@ export function parseBlogBodyJson(jsonText: string): BlogBodyDraft {
             const s = sec as Record<string, unknown>;
             const html = s.html
               ? String(s.html)
-              : paragraphsToHtml(s.paragraphs);
+              : paragraphsToHtml(s);
+            const cs = s.codeSnippet as
+              | { label?: unknown; code?: unknown }
+              | undefined;
             return {
               heading: String(s.heading ?? ""),
               image: String(s.image ?? ""),
               html,
+              ...(cs && String(cs.code ?? "").trim()
+                ? {
+                    codeSnippet: {
+                      label: String(cs.label ?? "Code"),
+                      code: String(cs.code ?? ""),
+                    },
+                  }
+                : {}),
             };
           })
         : [{ heading: "", image: "", html: "" }];
@@ -80,6 +107,7 @@ export function serializeBlogBodyDraft(draft: BlogBodyDraft): string {
     heading: sec.heading,
     ...(sec.image.trim() ? { image: sec.image.trim() } : {}),
     ...(sec.html.trim() ? { html: sec.html } : {}),
+    ...(sec.codeSnippet ? { codeSnippet: sec.codeSnippet } : {}),
     paragraphs: [],
   }));
 
@@ -87,10 +115,12 @@ export function serializeBlogBodyDraft(draft: BlogBodyDraft): string {
 }
 
 export function BlogBodyBuilder({
+  locale,
   jsonText,
   dir,
   onChangeJson,
 }: {
+  locale: string;
   jsonText: string;
   dir: "ltr" | "rtl";
   onChangeJson: (nextJson: string) => void;
@@ -272,6 +302,7 @@ export function BlogBodyBuilder({
             <div className="roacs-admin-field">
               <label className="roacs-admin-label">Text</label>
               <RichTextEditor
+                key={`${locale}-${idx}`}
                 value={sec.html}
                 dir={dir}
                 placeholder="Write section content..."

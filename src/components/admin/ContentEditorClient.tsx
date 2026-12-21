@@ -196,8 +196,17 @@ export function ContentEditorClient({
         },
       }));
 
+      const trBody = (tr.body ?? {}) as {
+        sections?: unknown[];
+        keyTakeaways?: unknown[];
+      };
+      const secCount = Array.isArray(trBody.sections) ? trBody.sections.length : 0;
+      const tkCount = Array.isArray(trBody.keyTakeaways)
+        ? trBody.keyTakeaways.length
+        : 0;
+
       setSavedMessage(
-        `Translated to ${targetLocale.toUpperCase()}! Review and click Save Blog when ready.`
+        `Translated to ${targetLocale.toUpperCase()} (${secCount} sections, ${tkCount} takeaways)! Review and click Save Blog when ready.`
       );
     } catch {
       setError("Network error while translating. You can still translate manually.");
@@ -1042,6 +1051,7 @@ export function ContentEditorClient({
               </div>
 
               <BlogBodyBuilder
+                locale={activeLocale}
                 jsonText={currentTr.bodyText}
                 dir={currentDir}
                 onChangeJson={(nextJson) => updateTrField("bodyText", nextJson)}
