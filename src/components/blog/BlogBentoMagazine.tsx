@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight, Search } from "lucide-react";
@@ -12,6 +13,7 @@ import { BLOGS_PAGE_TRANSLATIONS } from "@/lib/translations/blogsPage";
 import "./BlogBentoMagazine.css";
 
 export function BlogBentoMagazine({ posts }: { posts?: DbBlogPost[] }) {
+  const router = useRouter();
   const sectionRef = useRef<HTMLElement>(null);
   const [showAll, setShowAll] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -310,13 +312,12 @@ export function BlogBentoMagazine({ posts }: { posts?: DbBlogPost[] }) {
                 <span>{featured.readTime}</span>
               </div>
 
-              <h3 className="bbm-feat-title">
-                <Link
-                  href={`/blog/${featured.slug}`}
-                  style={{ color: "inherit", textDecoration: "none" }}
-                >
-                  {featured.title}
-                </Link>
+              <h3
+                className="bbm-feat-title"
+                onClick={() => router.push(`/blog/${featured.slug}`)}
+                style={{ cursor: "pointer" }}
+              >
+                {featured.title}
               </h3>
               <p className="bbm-feat-excerpt">{featured.excerpt}</p>
 
@@ -344,13 +345,12 @@ export function BlogBentoMagazine({ posts }: { posts?: DbBlogPost[] }) {
                 <span>{post.date}</span>
               </div>
 
-              <h3 className="bbm-card-title">
-                <Link
-                  href={`/blog/${post.slug}`}
-                  style={{ color: "inherit", textDecoration: "none" }}
-                >
-                  {post.title}
-                </Link>
+              <h3
+                className="bbm-card-title"
+                onClick={() => router.push(`/blog/${post.slug}`)}
+                style={{ cursor: "pointer" }}
+              >
+                {post.title}
               </h3>
               <p className="bbm-card-excerpt">{post.excerpt}</p>
 

@@ -92,10 +92,6 @@ export function BlogArticleView({ post, prevPost, nextPost }: BlogArticleViewPro
 
   return (
     <article ref={articleRef} className="bav-page">
-      <div className="bav-progress" aria-hidden="true">
-        <div ref={progressRef} className="bav-progress-bar" />
-      </div>
-
       <div className="bav-wrap">
         <header className="bav-header">
           <Link href="/blog#all-articles" className="bav-back">
