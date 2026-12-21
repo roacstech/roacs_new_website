@@ -254,7 +254,7 @@ export function RoacsLoadingAnimation({
       {/* Layer 4: Yellow Chevron (Stage 2 Nudge & Illumination) */}
       <img
         src="/logos/anim_yellow_pure.png"
-        alt=""
+        alt="Roacs logo yellow chevron accent"
         style={{
           position: "absolute",
           top: 0,
@@ -271,7 +271,7 @@ export function RoacsLoadingAnimation({
       {/* Layer 5: Green Chevron (Stage 3 Nudge & Emerald Illumination) */}
       <img
         src="/logos/anim_green_pure.png"
-        alt=""
+        alt="Roacs logo green chevron accent"
         style={{
           position: "absolute",
           top: 0,

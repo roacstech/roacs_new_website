@@ -5,7 +5,13 @@ import Link from "next/link";
 import Image from "next/image";
 import { Container } from "@/components/common/Container";
 import { servicesData } from "@/data/services";
-import { constructMetadata } from "@/lib/metadata";
+import { JsonLd } from "@/components/common/JsonLd";
+import {
+  constructMetadata,
+  generateBreadcrumbSchema,
+  generateFaqSchema,
+  generateServiceSchema,
+} from "@/lib/metadata";
 import type { Locale } from "@/lib/i18n";
 import {
   SERVICE_DETAIL_COMMON,
@@ -509,8 +515,25 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
           img: mosaicImages[idx % mosaicImages.length],
         }));
 
+  const serviceJsonLd = [
+    generateServiceSchema({
+      name: service.title,
+      description: service.fullDescription,
+      path: `/services/${service.slug}`,
+      image: service.image,
+      features: service.features,
+    }),
+    generateFaqSchema(faqs.map((f) => ({ question: f.q, answer: f.a }))),
+    generateBreadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Services", path: "/services" },
+      { name: service.title, path: `/services/${service.slug}` },
+    ]),
+  ];
+
   return (
     <div className="sd">
+      <JsonLd data={serviceJsonLd} />
       <style>{css}</style>
 
       <ServiceHeroScrollCurtain

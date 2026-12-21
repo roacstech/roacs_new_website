@@ -357,7 +357,7 @@ export function WhyChooseUsSection() {
                   >
                     <Image
                       src={card.image}
-                      alt=""
+                      alt={card.title}
                       fill
                       sizes="(max-width: 768px) 100vw, 25vw"
                       style={{ objectFit: "cover" }}

@@ -1,7 +1,12 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ANONYMOUS_CASE_STUDIES, getAnonymousCaseStudy } from "@/data/caseStudiesMeta";
-import { constructMetadata } from "@/lib/metadata";
+import { JsonLd } from "@/components/common/JsonLd";
+import {
+  constructMetadata,
+  generateArticleSchema,
+  generateBreadcrumbSchema,
+} from "@/lib/metadata";
 import { CaseStudyDetailView } from "@/components/projects/CaseStudyDetailView";
 
 export function generateStaticParams() {
@@ -40,8 +45,26 @@ export default async function CaseStudyDetailPage({
     ANONYMOUS_CASE_STUDIES[(index - 1 + ANONYMOUS_CASE_STUDIES.length) % ANONYMOUS_CASE_STUDIES.length];
   const nextStudy = ANONYMOUS_CASE_STUDIES[(index + 1) % ANONYMOUS_CASE_STUDIES.length];
 
+  const jsonLd = [
+    generateArticleSchema({
+      type: "Article",
+      headline: study.title,
+      description: study.description,
+      path: `/case-studies/${study.slug}`,
+      image: study.image,
+      articleSection: study.industry,
+      keywords: study.tags,
+    }),
+    generateBreadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Case Studies", path: "/case-studies" },
+      { name: study.title, path: `/case-studies/${study.slug}` },
+    ]),
+  ];
+
   return (
     <main style={{ fontFamily: "var(--font-bona-nova), Georgia, serif" }}>
+      <JsonLd data={jsonLd} />
       <CaseStudyDetailView study={study} prevStudy={prevStudy} nextStudy={nextStudy} />
     </main>
   );

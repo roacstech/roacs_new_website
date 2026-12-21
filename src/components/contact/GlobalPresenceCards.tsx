@@ -141,7 +141,7 @@ export function GlobalPresenceCards() {
               <div className="presence-card-bg" aria-hidden="true">
                 <Image
                   src={office.image}
-                  alt=""
+                  alt={`Roacs ${office.country} office landmark`}
                   fill
                   quality={90}
                   sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 320px"

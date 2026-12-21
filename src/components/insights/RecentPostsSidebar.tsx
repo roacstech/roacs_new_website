@@ -245,7 +245,7 @@ export function RecentPostsSidebar({
                       <span className="rs-post-date">{loc?.publishedDate ?? post.publishedDate}</span>
                     </span>
                     <span className="rs-thumb">
-                      <Image src={post.image || "/images/blog/blog-1.jpg"} alt="" fill sizes="64px" />
+                      <Image src={post.image || "/images/blog/blog-1.jpg"} alt={loc?.title ?? post.title} fill sizes="64px" />
                     </span>
                   </Link>
                 </li>

@@ -4,7 +4,13 @@ import { ServicesEditorialDial } from "@/components/home/ServicesEditorialDial";
 import { ServicesHoverGrid } from "@/components/home/ServicesHoverGrid";
 import { CoreTechnologiesSection } from "@/components/home/CoreTechnologiesSection";
 import { ServicesFaq } from "@/components/services/ServicesFaq";
-import { constructMetadata } from "@/lib/metadata";
+import { JsonLd } from "@/components/common/JsonLd";
+import { servicesData } from "@/data/services";
+import {
+  constructMetadata,
+  generateBreadcrumbSchema,
+  generateItemListSchema,
+} from "@/lib/metadata";
 
 export const metadata: Metadata = constructMetadata({
   title: "IT Services & Digital Engineering | Roacs Corporation",
@@ -13,8 +19,23 @@ export const metadata: Metadata = constructMetadata({
 });
 
 export default function ServicesPage() {
+  const jsonLd = [
+    generateItemListSchema({
+      name: "Roacs Corporation IT Services",
+      items: servicesData.map((s) => ({
+        name: s.title,
+        path: `/services/${s.slug}`,
+      })),
+    }),
+    generateBreadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Services", path: "/services" },
+    ]),
+  ];
+
   return (
     <div style={{ overflowX: "clip" }}>
+      <JsonLd data={jsonLd} />
       {/* Dark Navy Curtain Hero + Elevated White Services Section */}
       <ServicesCurtainShowcase />
 

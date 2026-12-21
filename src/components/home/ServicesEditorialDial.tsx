@@ -55,7 +55,7 @@ export function ServicesEditorialDial({
             <div className="edial-reveal-motion">
               <Image
                 src={CURTAIN_REVEAL_IMAGE}
-                alt=""
+                alt="Roacs engineering integrity and architecture showcase"
                 fill
                 sizes="100vw"
                 style={{ objectFit: "cover", objectPosition: "center" }}

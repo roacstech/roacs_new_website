@@ -33,7 +33,7 @@ export function ModernizeBusinessBanner() {
         >
           <Image
             src="/images/home/ai.png"
-            alt=""
+            alt="AI and digital transformation abstract visual"
             fill
             sizes="100vw"
             className="modernize-bg-img"

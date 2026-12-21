@@ -1,6 +1,11 @@
 import { notFound } from "next/navigation";
 import { insightsData } from "@/data/insights";
-import { constructMetadata } from "@/lib/metadata";
+import { JsonLd } from "@/components/common/JsonLd";
+import {
+  constructMetadata,
+  generateArticleSchema,
+  generateBreadcrumbSchema,
+} from "@/lib/metadata";
 import { ArticleDetailView } from "@/components/insights/ArticleDetailView";
 
 interface InsightDetailPageProps {
@@ -49,11 +54,34 @@ export default async function InsightDetailPage({ params }: InsightDetailPagePro
     count,
   }));
 
+  const jsonLd = [
+    generateArticleSchema({
+      type: "TechArticle",
+      headline: item.title,
+      description: item.excerpt,
+      path: `/insights/${item.slug}`,
+      image: item.image,
+      datePublished: item.publishedDate,
+      authorName: item.author,
+      authorRole: item.authorRole,
+      keywords: item.tags,
+      articleSection: item.category,
+    }),
+    generateBreadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Insights", path: "/insights" },
+      { name: item.title, path: `/insights/${item.slug}` },
+    ]),
+  ];
+
   return (
-    <ArticleDetailView
-      item={item}
-      recentPosts={insightsData}
-      categories={categories}
-    />
+    <>
+      <JsonLd data={jsonLd} />
+      <ArticleDetailView
+        item={item}
+        recentPosts={insightsData}
+        categories={categories}
+      />
+    </>
   );
 }

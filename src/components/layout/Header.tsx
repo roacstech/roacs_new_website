@@ -302,7 +302,7 @@ export function Header() {
               >
                 <Image
                   src="/logos/roacs-logo.png"
-                  alt=""
+                  alt="Roacs Corporation logo"
                   fill
                   unoptimized
                   priority

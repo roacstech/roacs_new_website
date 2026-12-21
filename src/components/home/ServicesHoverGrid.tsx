@@ -124,7 +124,7 @@ export function ServicesHoverGrid() {
             >
               <Image
                 src={service.image}
-                alt=""
+                alt={service.title}
                 fill
                 sizes="100vw"
                 style={{ objectFit: "cover" }}
@@ -169,7 +169,7 @@ export function ServicesHoverGrid() {
               >
                 <Image
                   src={service.image}
-                  alt=""
+                  alt={service.title}
                   fill
                   sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 25vw"
                   style={{ objectFit: "cover" }}

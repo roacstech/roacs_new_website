@@ -224,7 +224,7 @@ export function BlogEditorialIndex() {
               <div className="bei-main">
                 <img
                   src={post.image}
-                  alt=""
+                  alt={post.title}
                   className="bei-mobile-thumb"
                   loading="lazy"
                 />
@@ -257,7 +257,7 @@ export function BlogEditorialIndex() {
           <img
             key={post.id}
             src={post.image}
-            alt=""
+            alt={post.title}
             className={hoveredId === post.id ? "is-active" : undefined}
           />
         ))}

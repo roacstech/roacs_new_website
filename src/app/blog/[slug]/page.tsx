@@ -1,7 +1,12 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { blogPostsData, getBlogBySlug } from "@/data/blogs";
-import { constructMetadata } from "@/lib/metadata";
+import { JsonLd } from "@/components/common/JsonLd";
+import {
+  constructMetadata,
+  generateArticleSchema,
+  generateBreadcrumbSchema,
+} from "@/lib/metadata";
 import { BlogArticleView } from "@/components/blog/BlogArticleView";
 
 export function generateStaticParams() {
@@ -42,8 +47,29 @@ export default async function BlogDetailPage({
   const prevPost = blogPostsData[(index - 1 + blogPostsData.length) % blogPostsData.length];
   const nextPost = blogPostsData[(index + 1) % blogPostsData.length];
 
+  const jsonLd = [
+    generateArticleSchema({
+      type: "BlogPosting",
+      headline: post.title,
+      description: post.excerpt,
+      path: `/blog/${post.slug}`,
+      image: post.image,
+      datePublished: post.date,
+      authorName: post.author,
+      authorRole: post.authorRole,
+      keywords: post.tags,
+      articleSection: post.category,
+    }),
+    generateBreadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Blog", path: "/blog" },
+      { name: post.title, path: `/blog/${post.slug}` },
+    ]),
+  ];
+
   return (
     <main style={{ fontFamily: "var(--font-bona-nova), Georgia, serif" }}>
+      <JsonLd data={jsonLd} />
       <BlogArticleView post={post} prevPost={prevPost} nextPost={nextPost} />
     </main>
   );

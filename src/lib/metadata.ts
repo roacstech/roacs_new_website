@@ -132,6 +132,20 @@ export function generateOrganizationSchema() {
     "url": siteConfig.url,
     "logo": `${siteConfig.url}/logos/roacs-logo.png`,
     "description": siteConfig.description,
+    "email": siteConfig.contact.email,
+    "areaServed": ["IN", "US", "GB", "AE", "EU"],
+    "knowsAbout": [
+      "Custom Software Development",
+      "Enterprise Web Application Development",
+      "Mobile App Development",
+      "Applied AI & Enterprise RAG Systems",
+      "Cloud Infrastructure & DevOps",
+      "UI/UX Design & Design Systems",
+      "Strategic IT Consultancy",
+      "Material & Inventory Management Software",
+      "Digital Transformation",
+      "API & Microservices Architecture"
+    ],
     "address": {
       "@type": "PostalAddress",
       "streetAddress": siteConfig.contact.address.streetAddress,
@@ -188,6 +202,186 @@ export function generateBreadcrumbSchema(
       "position": idx + 1,
       "name": item.name,
       "item": `${siteConfig.url}${item.path.startsWith("/") ? item.path : `/${item.path}`}`,
+    })),
+  };
+}
+
+export function generateFaqSchema(
+  items: Array<{ question: string; answer: string }>
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": items.map((item) => ({
+      "@type": "Question",
+      "name": item.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": item.answer,
+      },
+    })),
+  };
+}
+
+export function generateServiceSchema({
+  name,
+  description,
+  path,
+  image,
+  features = [],
+}: {
+  name: string;
+  description: string;
+  path: string;
+  image?: string;
+  features?: string[];
+}) {
+  const url = `${siteConfig.url}${path.startsWith("/") ? path : `/${path}`}`;
+  const absoluteImage = image
+    ? image.startsWith("http")
+      ? image
+      : `${siteConfig.url}${image.startsWith("/") ? image : `/${image}`}`
+    : siteConfig.ogImage;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": name,
+    "description": description,
+    "url": url,
+    "image": absoluteImage,
+    "provider": {
+      "@id": `${siteConfig.url}/#organization`,
+    },
+    "areaServed": ["IN", "US", "GB", "AE", "EU"],
+    ...(features.length > 0
+      ? {
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": `${name} Capabilities`,
+            "itemListElement": features.map((f) => ({
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": f,
+              },
+            })),
+          },
+        }
+      : {}),
+  };
+}
+
+export function generateSoftwareApplicationSchema({
+  name,
+  description,
+  path,
+  category = "BusinessApplication",
+  image,
+  features = [],
+}: {
+  name: string;
+  description: string;
+  path: string;
+  category?: string;
+  image?: string;
+  features?: string[];
+}) {
+  const url = `${siteConfig.url}${path.startsWith("/") ? path : `/${path}`}`;
+  const absoluteImage = image
+    ? image.startsWith("http")
+      ? image
+      : `${siteConfig.url}${image.startsWith("/") ? image : `/${image}`}`
+    : siteConfig.ogImage;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": name,
+    "description": description,
+    "url": url,
+    "image": absoluteImage,
+    "applicationCategory": category,
+    "operatingSystem": "Web, Cloud",
+    "publisher": {
+      "@id": `${siteConfig.url}/#organization`,
+    },
+    ...(features.length > 0 ? { "featureList": features } : {}),
+  };
+}
+
+export function generateArticleSchema({
+  type = "Article",
+  headline,
+  description,
+  path,
+  image,
+  datePublished,
+  authorName = "Roacs Team",
+  authorRole,
+  keywords,
+  articleSection,
+}: {
+  type?: "Article" | "BlogPosting" | "TechArticle";
+  headline: string;
+  description: string;
+  path: string;
+  image?: string;
+  datePublished?: string;
+  authorName?: string;
+  authorRole?: string;
+  keywords?: string[];
+  articleSection?: string;
+}) {
+  const url = `${siteConfig.url}${path.startsWith("/") ? path : `/${path}`}`;
+  const absoluteImage = image
+    ? image.startsWith("http")
+      ? image
+      : `${siteConfig.url}${image.startsWith("/") ? image : `/${image}`}`
+    : siteConfig.ogImage;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": type,
+    "headline": headline,
+    "description": description,
+    "url": url,
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": url,
+    },
+    "image": absoluteImage,
+    ...(datePublished ? { "datePublished": datePublished } : {}),
+    ...(articleSection ? { "articleSection": articleSection } : {}),
+    ...(keywords && keywords.length > 0 ? { "keywords": keywords.join(", ") } : {}),
+    "author": {
+      "@type": "Person",
+      "name": authorName,
+      ...(authorRole ? { "jobTitle": authorRole } : {}),
+    },
+    "publisher": {
+      "@id": `${siteConfig.url}/#organization`,
+    },
+  };
+}
+
+export function generateItemListSchema({
+  name,
+  items,
+}: {
+  name: string;
+  items: Array<{ name: string; path: string }>;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": name,
+    "numberOfItems": items.length,
+    "itemListElement": items.map((item, idx) => ({
+      "@type": "ListItem",
+      "position": idx + 1,
+      "name": item.name,
+      "url": `${siteConfig.url}${item.path.startsWith("/") ? item.path : `/${item.path}`}`,
     })),
   };
 }

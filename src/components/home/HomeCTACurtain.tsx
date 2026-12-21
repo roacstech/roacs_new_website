@@ -61,7 +61,7 @@ export function HomeCTACurtain() {
       >
         <Image
           src="/images/home/cta-handshake-v2.jpg"
-          alt=""
+          alt="Enterprise technology partnership handshake"
           fill
           sizes="100vw"
           style={{ objectFit: "cover", objectPosition: "center center" }}

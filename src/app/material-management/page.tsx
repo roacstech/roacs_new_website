@@ -1,5 +1,10 @@
 import { Metadata } from "next";
-import { constructMetadata } from "@/lib/metadata";
+import { JsonLd } from "@/components/common/JsonLd";
+import {
+  constructMetadata,
+  generateBreadcrumbSchema,
+  generateSoftwareApplicationSchema,
+} from "@/lib/metadata";
 import { MaterialManagementClient } from "@/components/material-management/MaterialManagementClient";
 
 export const metadata: Metadata = constructMetadata({
@@ -10,5 +15,25 @@ export const metadata: Metadata = constructMetadata({
 });
 
 export default function MaterialManagementPage() {
-  return <MaterialManagementClient />;
+  const jsonLd = [
+    generateSoftwareApplicationSchema({
+      name: "Material Management Software Platform",
+      description:
+        "Enterprise material management and inventory control software engineered by Roacs. Streamline multi-warehouse inventory, procurement flows, and supplier logistics.",
+      path: "/material-management",
+      category: "BusinessApplication",
+    }),
+    generateBreadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Products", path: "/products" },
+      { name: "Material Management", path: "/material-management" },
+    ]),
+  ];
+
+  return (
+    <>
+      <JsonLd data={jsonLd} />
+      <MaterialManagementClient />
+    </>
+  );
 }

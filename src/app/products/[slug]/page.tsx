@@ -1,7 +1,12 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { productsData, getProductBySlug } from "@/data/products";
-import { constructMetadata } from "@/lib/metadata";
+import { JsonLd } from "@/components/common/JsonLd";
+import {
+  constructMetadata,
+  generateBreadcrumbSchema,
+  generateSoftwareApplicationSchema,
+} from "@/lib/metadata";
 import { ProductDetailClient } from "@/components/products/ProductDetailClient";
 
 interface ProductDetailPageProps {
@@ -40,6 +45,26 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
   }
 
   const otherProducts = productsData.filter((p) => p.slug !== product.slug).slice(0, 3);
+  const jsonLd = [
+    generateSoftwareApplicationSchema({
+      name: product.name,
+      description: product.overview || product.shortDescription,
+      path: `/products/${product.slug}`,
+      category: product.category,
+      image: product.heroImage,
+      features: product.keyBenefits,
+    }),
+    generateBreadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Products", path: "/products" },
+      { name: product.name, path: `/products/${product.slug}` },
+    ]),
+  ];
 
-  return <ProductDetailClient product={product} otherProducts={otherProducts} />;
+  return (
+    <>
+      <JsonLd data={jsonLd} />
+      <ProductDetailClient product={product} otherProducts={otherProducts} />
+    </>
+  );
 }

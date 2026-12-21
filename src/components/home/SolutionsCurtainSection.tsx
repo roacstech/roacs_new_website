@@ -46,7 +46,7 @@ export function SolutionsStickyBg() {
     >
       <Image
         src="/images/home/building.webp"
-        alt=""
+        alt="Modern enterprise architecture background"
         fill
         sizes="100vw"
         style={{ objectFit: "cover", objectPosition: "center" }}

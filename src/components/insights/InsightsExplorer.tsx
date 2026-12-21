@@ -167,7 +167,7 @@ export function InsightsExplorer({ items, topics }: { items: InsightItem[]; topi
                     <div className="in-media in-media-card">
                       <Image
                         src={item.image}
-                        alt=""
+                        alt={item.title}
                         fill
                         sizes={
                           view === "list"

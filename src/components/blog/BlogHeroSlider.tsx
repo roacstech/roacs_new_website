@@ -323,7 +323,7 @@ export function BlogHeroSlider() {
       <div ref={bgLayerRef} style={{ position: "absolute", inset: 0 }}>
         <div className="bhs-slide">
           <div className="bhs-slide-bg-img">
-            <img src={first.image} alt="" />
+            <img src={first.image} alt={`${first.title} background`} />
           </div>
         </div>
       </div>

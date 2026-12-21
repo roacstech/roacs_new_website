@@ -209,7 +209,7 @@ export function ArticleDetailView({ item, recentPosts, categories }: ArticleDeta
           <div className="ad-hero-media">
             <Image
               src={item.heroImage || details.detailImage}
-              alt=""
+              alt={item.title}
               fill
               priority
               sizes="(max-width: 1440px) 100vw, 1440px"
@@ -255,7 +255,7 @@ export function ArticleDetailView({ item, recentPosts, categories }: ArticleDeta
                   {sIdx === 0 && (
                     <figure className="ad-figure">
                       <div className="ad-figure-media">
-                        <Image src={details.detailImage} alt="" fill sizes="(max-width: 1024px) 100vw, 760px" className="ad-img" />
+                        <Image src={details.detailImage} alt={details.imageCaption || item.title} fill sizes="(max-width: 1024px) 100vw, 760px" className="ad-img" />
                       </div>
                       <figcaption>{details.imageCaption}</figcaption>
                     </figure>
@@ -307,7 +307,7 @@ export function ArticleDetailView({ item, recentPosts, categories }: ArticleDeta
               return (
                 <article className="ad-next">
                   <div className="ad-next-media">
-                    <Image src={nextPost.image || "/images/blog/blog-1.jpg"} alt="" fill sizes="(max-width: 700px) 100vw, 280px" className="ad-img" />
+                    <Image src={nextPost.image || "/images/blog/blog-1.jpg"} alt={locNext?.title ?? nextPost.title} fill sizes="(max-width: 700px) 100vw, 280px" className="ad-img" />
                   </div>
                   <div className="ad-next-body">
                     <p className="ad-next-label">{t.detail.upNext}</p>

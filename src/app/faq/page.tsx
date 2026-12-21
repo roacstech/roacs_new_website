@@ -1,6 +1,12 @@
 import { Metadata } from "next";
 import { FaqPageClient } from "@/components/home/FaqPageClient";
-import { constructMetadata } from "@/lib/metadata";
+import { JsonLd } from "@/components/common/JsonLd";
+import {
+  constructMetadata,
+  generateBreadcrumbSchema,
+  generateFaqSchema,
+} from "@/lib/metadata";
+import { SITE_MISC_TRANSLATIONS } from "@/lib/translations/siteMisc";
 
 export const metadata: Metadata = constructMetadata({
   title: "Frequently Asked Questions | Roacs Corporation",
@@ -9,5 +15,19 @@ export const metadata: Metadata = constructMetadata({
 });
 
 export default function FaqPage() {
-  return <FaqPageClient />;
+  const faqItems = SITE_MISC_TRANSLATIONS.en.faqPage.items;
+  const jsonLd = [
+    generateFaqSchema(faqItems),
+    generateBreadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "FAQ", path: "/faq" },
+    ]),
+  ];
+
+  return (
+    <>
+      <JsonLd data={jsonLd} />
+      <FaqPageClient />
+    </>
+  );
 }
