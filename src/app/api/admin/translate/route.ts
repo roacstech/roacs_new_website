@@ -92,47 +92,21 @@ function normalizeBodyForTranslation(rawBody?: TranslateRequest["body"]) {
  * Translates an array of strings in a SINGLE batched request so the VPS IP
  * never gets rate-limited by firing 20 separate HTTP calls.
  */
-async function batchTranslateStrings(
-  strings: string[],
+async function translateSingleText(
+  text: string,
   target: TargetLocale
-): Promise<string[]> {
-  if (strings.length === 0) return [];
+): Promise<string> {
+  if (!text.trim()) return "";
 
-  // Use a numeric marker unlikely to be altered by translators
-  const SEP = "\n[[[9911]]]\n";
-  const joined = strings.join(SEP);
+  const body = new URLSearchParams({
+    client: "gtx",
+    sl: "en",
+    tl: target,
+    dt: "t",
+    q: text,
+  });
 
-  // Provider 1: Google Translate single batched request
   try {
-    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=${target}&dt=t&q=${encodeURIComponent(joined)}`;
-    const res = await fetch(url, {
-      headers: {
-        "User-Agent":
-          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-      },
-    });
-    if (res.ok) {
-      const data = (await res.json()) as unknown[];
-      const segments = Array.isArray(data[0]) ? (data[0] as unknown[][]) : [];
-      const combined = segments.map((s) => String(s[0] ?? "")).join("");
-      const split = combined.split(/\s*\[\[\[\s*9911\s*\]\]\]\s*/);
-      if (split.length === strings.length) {
-        return split.map((s, i) => (strings[i].trim() ? s.trim() : ""));
-      }
-    }
-  } catch (err) {
-    console.warn("Google batch translate failed:", err);
-  }
-
-  // Provider 2: Google Translate via POST (handles longer articles too)
-  try {
-    const body = new URLSearchParams({
-      client: "gtx",
-      sl: "en",
-      tl: target,
-      dt: "t",
-      q: joined,
-    });
     const res = await fetch("https://translate.googleapis.com/translate_a/single", {
       method: "POST",
       headers: {
@@ -145,36 +119,115 @@ async function batchTranslateStrings(
     if (res.ok) {
       const data = (await res.json()) as unknown[];
       const segments = Array.isArray(data[0]) ? (data[0] as unknown[][]) : [];
-      const combined = segments.map((s) => String(s[0] ?? "")).join("");
-      const split = combined.split(/\s*\[\[\[\s*9911\s*\]\]\]\s*/);
-      if (split.length === strings.length) {
-        return split.map((s, i) => (strings[i].trim() ? s.trim() : ""));
-      }
+      const out = segments.map((s) => String(s[0] ?? "")).join("");
+      if (out.trim()) return out;
     }
-  } catch (err) {
-    console.warn("Google POST batch translate failed:", err);
+  } catch {
+    // fall through
   }
 
-  // Provider 3: Lingva public API (one item at a time only for short list, throws if unavailable)
-  const out: string[] = [];
-  for (const item of strings) {
-    if (!item.trim()) {
-      out.push("");
-      continue;
-    }
-    const res = await fetch(
-      `https://lingva.ml/api/v1/en/${target}/${encodeURIComponent(item)}`
-    );
-    if (!res.ok) {
-      throw new Error(`Translation providers unavailable (${res.status})`);
-    }
-    const data = (await res.json()) as { translation?: string };
-    if (!data.translation) {
-      throw new Error("Empty translation from Lingva");
-    }
-    out.push(data.translation);
+  const mmRes = await fetch(
+    `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text.slice(0, 480))}&langpair=en|${target}`
+  );
+  if (!mmRes.ok) throw new Error(`Translate HTTP ${mmRes.status}`);
+  const mmData = (await mmRes.json()) as {
+    responseStatus?: number;
+    responseData?: { translatedText?: string };
+  };
+  if (mmData.responseStatus && mmData.responseStatus !== 200) {
+    throw new Error(`MyMemory HTTP ${mmData.responseStatus}`);
   }
-  return out;
+  const translated = mmData.responseData?.translatedText;
+  if (!translated) throw new Error("Empty translation");
+  return translated;
+}
+
+/**
+ * Translates an array of strings cleanly: skips empty items, chunks into ~1200-char
+ * POST batches with alphanumeric separator XQZ9911, and falls back per-chunk if needed.
+ */
+async function batchTranslateStrings(
+  strings: string[],
+  target: TargetLocale
+): Promise<string[]> {
+  if (strings.length === 0) return [];
+
+  const result = new Array<string>(strings.length).fill("");
+  const nonEmpty: { idx: number; text: string }[] = [];
+  for (let i = 0; i < strings.length; i++) {
+    if (strings[i].trim()) {
+      nonEmpty.push({ idx: i, text: strings[i].trim() });
+    }
+  }
+  if (nonEmpty.length === 0) return result;
+
+  // Group into chunks under ~1200 chars
+  const chunks: typeof nonEmpty[] = [];
+  let current: typeof nonEmpty = [];
+  let currentLen = 0;
+  for (const item of nonEmpty) {
+    if (current.length > 0 && currentLen + item.text.length > 1200) {
+      chunks.push(current);
+      current = [];
+      currentLen = 0;
+    }
+    current.push(item);
+    currentLen += item.text.length + 12;
+  }
+  if (current.length > 0) chunks.push(current);
+
+  const SEP = "\nXQZ9911\n";
+
+  for (const chunk of chunks) {
+    const joined = chunk.map((c) => c.text).join(SEP);
+    let translatedChunk: string[] | null = null;
+
+    try {
+      const body = new URLSearchParams({
+        client: "gtx",
+        sl: "en",
+        tl: target,
+        dt: "t",
+        q: joined,
+      });
+      const res = await fetch(
+        "https://translate.googleapis.com/translate_a/single",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+            "User-Agent":
+              "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+          },
+          body: body.toString(),
+        }
+      );
+      if (res.ok) {
+        const data = (await res.json()) as unknown[];
+        const segments = Array.isArray(data[0]) ? (data[0] as unknown[][]) : [];
+        const combined = segments.map((s) => String(s[0] ?? "")).join("");
+        const split = combined.split(/\s*XQZ9911\s*/i);
+        if (split.length === chunk.length) {
+          translatedChunk = split.map((s) => s.trim());
+        }
+      }
+    } catch (err) {
+      console.warn("Google batch chunk failed:", err);
+    }
+
+    if (!translatedChunk) {
+      translatedChunk = [];
+      for (const item of chunk) {
+        translatedChunk.push(await translateSingleText(item.text, target));
+      }
+    }
+
+    for (let j = 0; j < chunk.length; j++) {
+      result[chunk[j].idx] = translatedChunk[j];
+    }
+  }
+
+  return result;
 }
 
 function extractTextAndRebuildHtml(

@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, ChevronDown, Languages, Loader2, Save, Upload } from "lucide-react";
+import { ArrowLeft, ChevronDown, Languages, Loader2, Save, Upload, X } from "lucide-react";
 import { BlogBodyBuilder } from "@/components/admin/BlogBodyBuilder";
 import type {
   ContentLocale,
@@ -115,6 +115,15 @@ export function ContentEditorClient({
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [savedMessage, setSavedMessage] = useState("");
+
+  useEffect(() => {
+    if (!savedMessage && !error) return;
+    const timer = setTimeout(() => {
+      setSavedMessage("");
+      setError("");
+    }, 5000);
+    return () => clearTimeout(timer);
+  }, [savedMessage, error]);
 
   const currentTr = translations[activeLocale];
   const currentDir =
@@ -396,14 +405,25 @@ export function ContentEditorClient({
           className="roacs-admin-alert roacs-admin-alert-error"
           style={{
             position: "fixed",
-            top: 20,
+            bottom: 24,
             right: 24,
             zIndex: 60,
             maxWidth: 420,
-            boxShadow: "0 10px 28px rgba(16, 29, 53, 0.14)",
+            display: "flex",
+            alignItems: "flex-start",
+            gap: 10,
+            boxShadow: "0 12px 32px rgba(16, 29, 53, 0.16)",
           }}
         >
-          {error}
+          <span style={{ flex: 1 }}>{error}</span>
+          <button
+            type="button"
+            onClick={() => setError("")}
+            aria-label="Close alert"
+            style={{ background: "none", border: "none", cursor: "pointer", color: "inherit", padding: 2 }}
+          >
+            <X style={{ width: 14, height: 14 }} />
+          </button>
         </div>
       ) : null}
 
@@ -412,14 +432,25 @@ export function ContentEditorClient({
           className="roacs-admin-alert roacs-admin-alert-success"
           style={{
             position: "fixed",
-            top: 20,
+            bottom: 24,
             right: 24,
             zIndex: 60,
             maxWidth: 420,
-            boxShadow: "0 10px 28px rgba(16, 29, 53, 0.14)",
+            display: "flex",
+            alignItems: "flex-start",
+            gap: 10,
+            boxShadow: "0 12px 32px rgba(16, 29, 53, 0.16)",
           }}
         >
-          {savedMessage}
+          <span style={{ flex: 1 }}>{savedMessage}</span>
+          <button
+            type="button"
+            onClick={() => setSavedMessage("")}
+            aria-label="Close alert"
+            style={{ background: "none", border: "none", cursor: "pointer", color: "inherit", padding: 2 }}
+          >
+            <X style={{ width: 14, height: 14 }} />
+          </button>
         </div>
       ) : null}
 
