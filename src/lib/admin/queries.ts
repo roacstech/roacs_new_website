@@ -23,7 +23,7 @@ export async function listAdminContent(
     LEFT JOIN content_translations en_tr
       ON en_tr.content_id = ci.id AND en_tr.locale = 'en'
     ${where}
-    ORDER BY ci.updated_at DESC`,
+    ORDER BY COALESCE(ci.published_at, ci.created_at) DESC, ci.created_at DESC`,
     params
   );
 

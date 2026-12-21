@@ -167,7 +167,7 @@ export async function getPublishedBlogs(): Promise<DbBlogPost[]> {
         ) AS translations
       FROM content_items ci
       WHERE ci.type = 'BLOG' AND ci.status = 'PUBLISHED'
-      ORDER BY ci.published_at DESC NULLS LAST, ci.created_at DESC`
+      ORDER BY COALESCE(ci.published_at, ci.created_at) DESC, ci.created_at DESC`
     );
 
     if (res.rows.length === 0) {
