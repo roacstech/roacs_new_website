@@ -34,6 +34,7 @@ export function RichTextEditor({
   useEffect(() => {
     const el = editorRef.current;
     if (!el) return;
+    if (document.activeElement === el) return;
     if (el.innerHTML !== value) {
       el.innerHTML = value || "";
     }

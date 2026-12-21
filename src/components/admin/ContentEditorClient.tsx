@@ -394,7 +394,14 @@ export function ContentEditorClient({
       {error ? (
         <div
           className="roacs-admin-alert roacs-admin-alert-error"
-          style={{ marginBottom: 16 }}
+          style={{
+            position: "fixed",
+            top: 20,
+            right: 24,
+            zIndex: 60,
+            maxWidth: 420,
+            boxShadow: "0 10px 28px rgba(16, 29, 53, 0.14)",
+          }}
         >
           {error}
         </div>
@@ -403,7 +410,14 @@ export function ContentEditorClient({
       {savedMessage ? (
         <div
           className="roacs-admin-alert roacs-admin-alert-success"
-          style={{ marginBottom: 16 }}
+          style={{
+            position: "fixed",
+            top: 20,
+            right: 24,
+            zIndex: 60,
+            maxWidth: 420,
+            boxShadow: "0 10px 28px rgba(16, 29, 53, 0.14)",
+          }}
         >
           {savedMessage}
         </div>
@@ -486,6 +500,7 @@ export function ContentEditorClient({
                       disabled={translating || !translations.en.title.trim()}
                       onClick={() => handleAutoTranslate(activeLocale)}
                       className="roacs-admin-btn roacs-admin-btn-secondary roacs-admin-btn-sm"
+                      style={{ minWidth: 180 }}
                     >
                       {translating ? (
                         <Loader2
@@ -496,7 +511,7 @@ export function ContentEditorClient({
                         <Languages style={{ width: 14, height: 14 }} />
                       )}
                       {translating
-                        ? `Translating to ${activeLocale.toUpperCase()}...`
+                        ? `Translating...`
                         : `Auto-Translate to ${activeLocale.toUpperCase()}`}
                     </button>
                   ) : null}
@@ -937,6 +952,7 @@ export function ContentEditorClient({
                 disabled={translating || !translations.en.title.trim()}
                 onClick={() => handleAutoTranslate(activeLocale)}
                 className="roacs-admin-btn roacs-admin-btn-secondary roacs-admin-btn-sm"
+                style={{ minWidth: 180 }}
               >
                 {translating ? (
                   <Loader2
@@ -947,7 +963,7 @@ export function ContentEditorClient({
                   <Languages style={{ width: 14, height: 14 }} />
                 )}
                 {translating
-                  ? `Translating to ${activeLocale.toUpperCase()}...`
+                  ? `Translating...`
                   : `Auto-Translate to ${activeLocale.toUpperCase()}`}
               </button>
             ) : null}
