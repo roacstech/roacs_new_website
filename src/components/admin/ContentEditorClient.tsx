@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, ChevronDown, Languages, Loader2, Save, Upload, X } from "lucide-react";
 import { BlogBodyBuilder } from "@/components/admin/BlogBodyBuilder";
+import { browserTranslateBlog } from "@/lib/admin/clientTranslate";
 import type {
   ContentLocale,
   ContentStatus,
@@ -185,15 +186,28 @@ export function ContentEditorClient({
         };
       };
 
-      if (!res.ok || !data.translation) {
-        setError(
-          data.error ??
-            "Auto-translate failed. You can still enter translations manually."
-        );
-        return;
+      let translated = data.translation;
+
+      // If server providers were busy (503), seamlessly use browser-side translation backup
+      if (!res.ok || !translated) {
+        try {
+          translated = await browserTranslateBlog({
+            targetLocale,
+            title: translations.en.title,
+            subtitle: translations.en.subtitle,
+            excerpt: translations.en.excerpt,
+            body: enBody,
+          });
+        } catch {
+          setError(
+            data.error ??
+              "Auto-translate failed. You can still enter translations manually."
+          );
+          return;
+        }
       }
 
-      const tr = data.translation;
+      const tr = translated;
       setTranslations((prev) => ({
         ...prev,
         [targetLocale]: {

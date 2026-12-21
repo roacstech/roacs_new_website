@@ -6,6 +6,8 @@ export const runtime = "nodejs";
 
 type TargetLocale = "fr" | "es" | "ar";
 
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
 const LANG_NAMES: Record<TargetLocale, string> = {
   fr: "French",
   es: "Spanish",
@@ -387,33 +389,44 @@ ${JSON.stringify({
   body: normalizedBody,
 })}`;
 
-        const response = await ai.models.generateContent({
-          model: "gemini-3.5-flash-lite",
-          contents: prompt,
-          config: { responseMimeType: "application/json" },
-        });
+        for (let attempt = 0; attempt < 2; attempt++) {
+          try {
+            const response = await ai.models.generateContent({
+              model: "gemini-3.5-flash-lite",
+              contents: prompt,
+              config: { responseMimeType: "application/json" },
+            });
 
-        const parsed = JSON.parse(response.text?.trim() ?? "{}") as {
-          title?: string;
-          subtitle?: string;
-          excerpt?: string;
-          body?: {
-            keyTakeaways?: unknown[];
-            sections?: unknown[];
-          };
-        };
+            const parsed = JSON.parse(response.text?.trim() ?? "{}") as {
+              title?: string;
+              subtitle?: string;
+              excerpt?: string;
+              body?: {
+                keyTakeaways?: unknown[];
+                sections?: unknown[];
+              };
+            };
 
-        const returnedSections = parsed.body?.sections;
-        const countMatches =
-          Array.isArray(returnedSections) &&
-          returnedSections.length === normalizedBody.sections.length;
+            const returnedSections = parsed.body?.sections;
+            const countMatches =
+              Array.isArray(returnedSections) &&
+              returnedSections.length === normalizedBody.sections.length;
 
-        const actuallyTranslated =
-          parsed.title &&
-          parsed.title.trim().toLowerCase() !== payload.title.trim().toLowerCase();
+            const actuallyTranslated =
+              parsed.title &&
+              parsed.title.trim().toLowerCase() !== payload.title.trim().toLowerCase();
 
-        if (actuallyTranslated && countMatches) {
-          return NextResponse.json({ ok: true, translation: parsed });
+            if (actuallyTranslated && countMatches) {
+              return NextResponse.json({ ok: true, translation: parsed });
+            }
+            break;
+          } catch (attemptErr) {
+            if (attempt === 0) {
+              await sleep(600);
+              continue;
+            }
+            throw attemptErr;
+          }
         }
       } catch (geminiErr) {
         console.warn("Gemini translate failed, using batched fallback:", geminiErr);
