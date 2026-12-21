@@ -470,19 +470,41 @@ export function ContentEditorClient({
                 <h2 className="roacs-admin-panel-title" style={{ margin: 0 }}>
                   Card &amp; Hero Setup
                 </h2>
-                <div className="roacs-admin-tabs">
-                  {LOCALES.map((loc) => (
+                <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+                  {activeLocale !== "en" ? (
                     <button
-                      key={loc.code}
                       type="button"
-                      onClick={() => setActiveLocale(loc.code)}
-                      className={`roacs-admin-tab ${
-                        activeLocale === loc.code ? "active" : ""
-                      }`}
+                      disabled={translating || !translations.en.title.trim()}
+                      onClick={() => handleAutoTranslate(activeLocale)}
+                      className="roacs-admin-btn roacs-admin-btn-secondary roacs-admin-btn-sm"
                     >
-                      {loc.label}
+                      {translating ? (
+                        <Loader2
+                          className="roacs-admin-spin"
+                          style={{ width: 14, height: 14 }}
+                        />
+                      ) : (
+                        <Languages style={{ width: 14, height: 14 }} />
+                      )}
+                      {translating
+                        ? `Translating to ${activeLocale.toUpperCase()}...`
+                        : `Auto-Translate to ${activeLocale.toUpperCase()}`}
                     </button>
-                  ))}
+                  ) : null}
+                  <div className="roacs-admin-tabs">
+                    {LOCALES.map((loc) => (
+                      <button
+                        key={loc.code}
+                        type="button"
+                        onClick={() => setActiveLocale(loc.code)}
+                        className={`roacs-admin-tab ${
+                          activeLocale === loc.code ? "active" : ""
+                        }`}
+                      >
+                        {loc.label}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </div>
 

@@ -25,29 +25,49 @@ async function freeTranslateText(
   target: TargetLocale
 ): Promise<string> {
   if (!text.trim()) return text;
-  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=${target}&dt=t&q=${encodeURIComponent(text)}`;
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`Translate HTTP ${res.status}`);
-  const data = (await res.json()) as unknown[];
-  const segments = Array.isArray(data[0]) ? (data[0] as unknown[][]) : [];
-  return segments.map((s) => String(s[0] ?? "")).join("");
+
+  // 1. Try Google Translate free endpoint
+  try {
+    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=${target}&dt=t&q=${encodeURIComponent(text)}`;
+    const res = await fetch(url);
+    if (res.ok) {
+      const data = (await res.json()) as unknown[];
+      const segments = Array.isArray(data[0]) ? (data[0] as unknown[][]) : [];
+      const out = segments.map((s) => String(s[0] ?? "")).join("");
+      if (out.trim()) return out;
+    }
+  } catch {
+    // fall through to MyMemory
+  }
+
+  // 2. Backup: MyMemory free translation API
+  const mmUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text.slice(0, 480))}&langpair=en|${target}`;
+  const mmRes = await fetch(mmUrl);
+  if (!mmRes.ok) throw new Error(`Translate HTTP ${mmRes.status}`);
+  const mmData = (await mmRes.json()) as {
+    responseData?: { translatedText?: string };
+  };
+  return mmData.responseData?.translatedText || text;
 }
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 async function translateHtmlPreservingTags(
   html: string,
   target: TargetLocale
 ): Promise<string> {
   if (!html.trim()) return html;
-  // Split into tags vs text chunks so HTML formatting stays intact
   const parts = html.split(/(<[^>]+>)/g);
-  const translated = await Promise.all(
-    parts.map(async (part) => {
-      if (!part || part.startsWith("<")) return part;
-      if (!part.trim()) return part;
-      return freeTranslateText(part, target);
-    })
-  );
-  return translated.join("");
+  const out: string[] = [];
+  for (const part of parts) {
+    if (!part || part.startsWith("<") || !part.trim()) {
+      out.push(part);
+    } else {
+      out.push(await freeTranslateText(part, target));
+      await sleep(80);
+    }
+  }
+  return out.join("");
 }
 
 async function fallbackTranslatePayload(
