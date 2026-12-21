@@ -2,13 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Bona_Nova } from "next/font/google";
 import { cookies } from "next/headers";
 import "@/app/globals.css";
-import { Header } from "@/components/layout/Header";
-import { PreFooterContact } from "@/components/layout/PreFooterContact";
-import { Footer } from "@/components/layout/Footer";
-import { TargetCursor } from "@/components/common/TargetCursor";
-import { CookieConsent } from "@/components/common/CookieConsent";
-import { RoacsChatbot } from "@/components/common/RoacsChatbot";
-import { HomeSmoothScroll } from "@/components/home/HomeSmoothScroll";
+import { SiteChrome } from "@/components/layout/SiteChrome";
 import { LanguageProvider, type Locale } from "@/lib/i18n";
 import {
   constructMetadata,
@@ -16,7 +10,6 @@ import {
   generateWebSiteSchema,
 } from "@/lib/metadata";
 import { GoogleAnalytics } from "@/components/common/GoogleAnalytics";
-import { Preloader } from "@/components/common/Preloader";
 
 const VALID_LOCALES: Locale[] = ["en", "fr", "es", "ar"];
 
@@ -71,17 +64,7 @@ export default async function RootLayout({
       <body className="antialiased">
         <LanguageProvider initialLocale={initialLocale}>
           <GoogleAnalytics />
-          <HomeSmoothScroll />
-          <TargetCursor />
-          <Header />
-          <div style={{ minHeight: "calc(100vh - 70px)", position: "relative" }}>
-            <main style={{ display: "contents" }}>{children}</main>
-            <PreFooterContact />
-          </div>
-          <Footer />
-          <CookieConsent />
-          <RoacsChatbot />
-          <Preloader />
+          <SiteChrome>{children}</SiteChrome>
         </LanguageProvider>
       </body>
     </html>

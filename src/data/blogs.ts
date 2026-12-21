@@ -1,5 +1,7 @@
 export interface BlogSection {
   heading: string;
+  image?: string;
+  html?: string;
   paragraphs: string[];
   bullets?: string[];
   codeSnippet?: {

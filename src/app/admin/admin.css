@@ -1,0 +1,651 @@
+/* =====================================================================
+   ROACS Admin Panel — Light Theme matching existing brand variables
+   Colors: Navy #101D35 | Crimson #A81010 | Base #FFFFFF | Subtle #F3F5F7
+   ===================================================================== */
+
+.roacs-admin-login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--color-bg-subtle, #f3f5f7);
+  color: var(--color-text-primary, #101d35);
+}
+
+.roacs-admin-login-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--color-white, #ffffff);
+  border: 1px solid var(--border-light, #e2e8f0);
+  padding: 40px 36px;
+  box-shadow: 0 12px 32px rgba(16, 29, 53, 0.06);
+}
+
+.roacs-admin-login-brand {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.roacs-admin-login-logo {
+  height: 36px;
+  width: auto;
+  margin: 0 auto 18px;
+  display: block;
+}
+
+.roacs-admin-login-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-primary-navy, #101d35);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.roacs-admin-login-subtitle {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--color-text-muted, #64748b);
+  line-height: 1.5;
+}
+
+.roacs-admin-form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.roacs-admin-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.roacs-admin-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-secondary, #475569);
+}
+
+.roacs-admin-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.roacs-admin-input-icon {
+  position: absolute;
+  left: 12px;
+  width: 16px;
+  height: 16px;
+  color: var(--color-text-light, #94a3b8);
+  pointer-events: none;
+}
+
+.roacs-admin-input,
+.roacs-admin-select,
+.roacs-admin-textarea {
+  width: 100%;
+  background: var(--color-white, #ffffff);
+  border: 1px solid var(--border-light, #e2e8f0);
+  color: var(--color-text-primary, #101d35);
+  padding: 10px 12px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+  box-sizing: border-box;
+}
+
+.roacs-admin-input.with-icon {
+  padding-left: 38px;
+}
+
+.roacs-admin-input:focus,
+.roacs-admin-select:focus,
+.roacs-admin-textarea:focus {
+  border-color: var(--color-primary-navy, #101d35);
+  box-shadow: 0 0 0 2px rgba(16, 29, 53, 0.08);
+}
+
+.roacs-admin-input:disabled,
+.roacs-admin-select:disabled {
+  background: var(--color-bg-subtle, #f3f5f7);
+  color: var(--color-text-muted, #64748b);
+  cursor: not-allowed;
+}
+
+.roacs-admin-textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.roacs-admin-textarea.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12.5px;
+  background: #f8fafc;
+}
+
+/* Buttons */
+.roacs-admin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 150ms ease;
+  white-space: nowrap;
+}
+
+.roacs-admin-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.roacs-admin-btn-primary {
+  background: var(--color-primary-navy, #101d35);
+  color: #ffffff;
+}
+
+.roacs-admin-btn-primary:hover:not(:disabled) {
+  background: var(--color-brand-accent, #a81010);
+}
+
+.roacs-admin-btn-secondary {
+  background: #ffffff;
+  color: var(--color-primary-navy, #101d35);
+  border-color: var(--border-light, #e2e8f0);
+}
+
+.roacs-admin-btn-secondary:hover:not(:disabled) {
+  border-color: var(--color-primary-navy, #101d35);
+  background: var(--color-bg-subtle, #f3f5f7);
+}
+
+.roacs-admin-btn-danger {
+  background: #ffffff;
+  color: var(--color-brand-accent, #a81010);
+  border-color: rgba(168, 16, 16, 0.28);
+}
+
+.roacs-admin-btn-danger:hover:not(:disabled) {
+  background: rgba(168, 16, 16, 0.08);
+  border-color: var(--color-brand-accent, #a81010);
+}
+
+.roacs-admin-btn-sm {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+.roacs-admin-btn-full {
+  width: 100%;
+  padding: 12px 18px;
+}
+
+/* Alerts */
+.roacs-admin-alert {
+  padding: 10px 14px;
+  font-size: 13px;
+  border: 1px solid;
+}
+
+.roacs-admin-alert-error {
+  background: rgba(168, 16, 16, 0.06);
+  border-color: rgba(168, 16, 16, 0.25);
+  color: #8c0d0d;
+}
+
+.roacs-admin-alert-success {
+  background: rgba(22, 163, 74, 0.08);
+  border-color: rgba(22, 163, 74, 0.25);
+  color: #166534;
+}
+
+/* Dashboard Shell */
+.roacs-admin-shell {
+  display: flex;
+  min-height: 100vh;
+  background: var(--color-bg-subtle, #f3f5f7);
+  color: var(--color-text-primary, #101d35);
+}
+
+.roacs-admin-sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background: #ffffff;
+  border-right: 1px solid var(--border-light, #e2e8f0);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.roacs-admin-sidebar-brand {
+  padding: 22px 20px;
+  border-bottom: 1px solid var(--border-light, #e2e8f0);
+}
+
+.roacs-admin-sidebar-logo {
+  height: 28px;
+  width: auto;
+  display: block;
+}
+
+.roacs-admin-sidebar-tag {
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted, #64748b);
+}
+
+.roacs-admin-sidebar-action {
+  padding: 16px 16px 4px;
+}
+
+.roacs-admin-nav {
+  flex: 1;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.roacs-admin-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-secondary, #475569);
+  text-decoration: none;
+  border-left: 3px solid transparent;
+  transition: all 150ms ease;
+}
+
+.roacs-admin-nav-link:hover {
+  background: var(--color-bg-subtle, #f3f5f7);
+  color: var(--color-primary-navy, #101d35);
+}
+
+.roacs-admin-nav-link.active {
+  background: var(--color-brand-accent-subtle, rgba(168, 16, 16, 0.08));
+  color: var(--color-brand-accent, #a81010);
+  border-left-color: var(--color-brand-accent, #a81010);
+  font-weight: 600;
+}
+
+.roacs-admin-sidebar-footer {
+  border-top: 1px solid var(--border-light, #e2e8f0);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.roacs-admin-user-box {
+  background: var(--color-bg-subtle, #f3f5f7);
+  padding: 10px 12px;
+  border: 1px solid var(--border-light, #e2e8f0);
+}
+
+.roacs-admin-user-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-primary-navy, #101d35);
+}
+
+.roacs-admin-user-email {
+  font-size: 11px;
+  color: var(--color-text-muted, #64748b);
+  word-break: break-all;
+}
+
+.roacs-admin-main {
+  flex: 1;
+  min-width: 0;
+  padding: 32px;
+  overflow-x: hidden;
+}
+
+/* Headings & Sections */
+.roacs-admin-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.roacs-admin-page-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--color-primary-navy, #101d35);
+  margin: 0;
+  letter-spacing: -0.015em;
+}
+
+.roacs-admin-page-subtitle {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--color-text-muted, #64748b);
+}
+
+/* KPI Cards */
+.roacs-admin-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.roacs-admin-kpi-card {
+  background: #ffffff;
+  border: 1px solid var(--border-light, #e2e8f0);
+  padding: 20px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.roacs-admin-kpi-card:hover {
+  border-color: var(--color-primary-navy, #101d35);
+  box-shadow: 0 6px 18px rgba(16, 29, 53, 0.06);
+}
+
+.roacs-admin-kpi-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted, #64748b);
+}
+
+.roacs-admin-kpi-value {
+  margin-top: 6px;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--color-primary-navy, #101d35);
+}
+
+.roacs-admin-kpi-icon {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg-subtle, #f3f5f7);
+  color: var(--color-primary-navy, #101d35);
+}
+
+/* Table */
+.roacs-admin-search-bar {
+  max-width: 380px;
+  margin-bottom: 16px;
+}
+
+.roacs-admin-card {
+  background: #ffffff;
+  border: 1px solid var(--border-light, #e2e8f0);
+}
+
+.roacs-admin-table-wrap {
+  overflow-x: auto;
+}
+
+.roacs-admin-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.roacs-admin-table th {
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted, #64748b);
+  border-bottom: 1px solid var(--border-light, #e2e8f0);
+  background: #f8fafc;
+}
+
+.roacs-admin-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-light, #e2e8f0);
+  vertical-align: middle;
+}
+
+.roacs-admin-table tr:last-child td {
+  border-bottom: none;
+}
+
+.roacs-admin-table tr:hover td {
+  background: #f8fafc;
+}
+
+.roacs-admin-item-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.roacs-admin-thumb {
+  width: 56px;
+  height: 40px;
+  object-fit: cover;
+  background: var(--color-bg-subtle, #f3f5f7);
+  border: 1px solid var(--border-light, #e2e8f0);
+  flex-shrink: 0;
+}
+
+.roacs-admin-thumb-empty {
+  width: 56px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg-subtle, #f3f5f7);
+  border: 1px solid var(--border-light, #e2e8f0);
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--color-text-light, #94a3b8);
+  flex-shrink: 0;
+}
+
+.roacs-admin-item-title {
+  font-weight: 600;
+  color: var(--color-primary-navy, #101d35);
+  max-width: 380px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.roacs-admin-item-slug {
+  font-size: 12px;
+  color: var(--color-text-muted, #64748b);
+  max-width: 380px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Badges */
+.roacs-admin-badge {
+  display: inline-block;
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border: 1px solid;
+}
+
+.roacs-admin-badge-published {
+  background: rgba(22, 163, 74, 0.08);
+  color: #166534;
+  border-color: rgba(22, 163, 74, 0.25);
+}
+
+.roacs-admin-badge-draft {
+  background: rgba(217, 119, 6, 0.08);
+  color: #92400e;
+  border-color: rgba(217, 119, 6, 0.25);
+}
+
+.roacs-admin-badge-archived {
+  background: var(--color-bg-subtle, #f3f5f7);
+  color: var(--color-text-muted, #64748b);
+  border-color: var(--border-light, #e2e8f0);
+}
+
+.roacs-admin-lang-pills {
+  display: flex;
+  gap: 4px;
+}
+
+.roacs-admin-lang-pill {
+  padding: 2px 6px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: var(--color-bg-subtle, #f3f5f7);
+  color: var(--color-text-light, #94a3b8);
+  border: 1px solid var(--border-light, #e2e8f0);
+}
+
+.roacs-admin-lang-pill.has {
+  background: rgba(16, 29, 53, 0.08);
+  color: var(--color-primary-navy, #101d35);
+  border-color: rgba(16, 29, 53, 0.2);
+}
+
+.roacs-admin-actions {
+  display: inline-flex;
+  gap: 8px;
+}
+
+/* Editor layout */
+.roacs-admin-panel {
+  background: #ffffff;
+  border: 1px solid var(--border-light, #e2e8f0);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.roacs-admin-panel-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted, #64748b);
+  margin: 0 0 18px;
+}
+
+.roacs-admin-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.roacs-admin-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.roacs-admin-upload-box {
+  background: var(--color-bg-subtle, #f3f5f7);
+  border: 1px solid var(--border-light, #e2e8f0);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.roacs-admin-upload-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.roacs-admin-upload-preview {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border: 1px solid var(--border-light, #e2e8f0);
+  background: #ffffff;
+}
+
+/* Language Tabs */
+.roacs-admin-tabs {
+  display: inline-flex;
+  border: 1px solid var(--border-light, #e2e8f0);
+  background: var(--color-bg-subtle, #f3f5f7);
+}
+
+.roacs-admin-tab {
+  border: none;
+  background: transparent;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-secondary, #475569);
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.roacs-admin-tab.active {
+  background: var(--color-primary-navy, #101d35);
+  color: #ffffff;
+}
+
+@media (max-width: 900px) {
+  .roacs-admin-shell {
+    flex-direction: column;
+  }
+  .roacs-admin-sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--border-light, #e2e8f0);
+  }
+  .roacs-admin-grid-3,
+  .roacs-admin-grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .roacs-admin-main {
+    padding: 20px;
+  }
+}
+
+.roacs-admin-spin {
+  animation: roacsAdminSpin 1s linear infinite;
+}
+
+@keyframes roacsAdminSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

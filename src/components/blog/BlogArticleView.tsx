@@ -5,16 +5,17 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import type { BlogPost } from "@/data/blogs";
+import type { BlogPost, BlogSection } from "@/data/blogs";
+import type { DbBlogPost } from "@/lib/content/blogs";
 import { useLanguage } from "@/lib/i18n";
 import { BLOGS_PAGE_TRANSLATIONS } from "@/lib/translations/blogsPage";
 import { BLOG_ARTICLES_BODY } from "@/lib/translations/blogArticlesBody";
 import "./BlogArticleView.css";
 
 interface BlogArticleViewProps {
-  post: BlogPost;
-  prevPost: BlogPost;
-  nextPost: BlogPost;
+  post: BlogPost | DbBlogPost;
+  prevPost: BlogPost | DbBlogPost;
+  nextPost: BlogPost | DbBlogPost;
 }
 
 export function BlogArticleView({ post, prevPost, nextPost }: BlogArticleViewProps) {
@@ -23,17 +24,41 @@ export function BlogArticleView({ post, prevPost, nextPost }: BlogArticleViewPro
   const { locale, isRTL } = useLanguage();
   const t = BLOGS_PAGE_TRANSLATIONS[locale].articleView;
   const postMeta = BLOGS_PAGE_TRANSLATIONS[locale].posts;
-  const localizedPost = { ...post, ...(postMeta[post.slug] ?? {}) };
-  const localizedPrev = { ...prevPost, ...(postMeta[prevPost.slug] ?? {}) };
-  const localizedNext = { ...nextPost, ...(postMeta[nextPost.slug] ?? {}) };
+  const dbPostTr = "translations" in post ? post.translations?.[locale] : undefined;
+  const dbPrevTr = "translations" in prevPost ? prevPost.translations?.[locale] : undefined;
+  const dbNextTr = "translations" in nextPost ? nextPost.translations?.[locale] : undefined;
+
+  const localizedPost = dbPostTr
+    ? {
+        ...post,
+        category: dbPostTr.category || post.category,
+        title: dbPostTr.title || post.title,
+        excerpt: dbPostTr.excerpt || post.excerpt,
+        readTime: dbPostTr.readTime || post.readTime,
+        date: dbPostTr.date || post.date,
+      }
+    : { ...post, ...(postMeta[post.slug] ?? {}) };
+  const localizedPrev = dbPrevTr
+    ? { ...prevPost, title: dbPrevTr.title || prevPost.title }
+    : { ...prevPost, ...(postMeta[prevPost.slug] ?? {}) };
+  const localizedNext = dbNextTr
+    ? { ...nextPost, title: dbNextTr.title || nextPost.title }
+    : { ...nextPost, ...(postMeta[nextPost.slug] ?? {}) };
+
   const bodyOverride = locale === "en" ? undefined : BLOG_ARTICLES_BODY[post.slug]?.[locale];
-  const localizedSections = bodyOverride
-    ? bodyOverride.sections.map((sec, idx) => ({
-        ...sec,
-        codeSnippet: post.sections[idx]?.codeSnippet,
-      }))
-    : post.sections;
-  const localizedTakeaways = bodyOverride?.keyTakeaways ?? post.keyTakeaways;
+  const localizedSections: BlogSection[] =
+    dbPostTr && dbPostTr.sections.length > 0
+      ? dbPostTr.sections
+      : bodyOverride
+        ? bodyOverride.sections.map((sec, idx) => ({
+            ...sec,
+            codeSnippet: post.sections[idx]?.codeSnippet,
+          }))
+        : post.sections;
+  const localizedTakeaways =
+    dbPostTr && dbPostTr.keyTakeaways.length > 0
+      ? dbPostTr.keyTakeaways
+      : (bodyOverride?.keyTakeaways ?? post.keyTakeaways);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -115,15 +140,39 @@ export function BlogArticleView({ post, prevPost, nextPost }: BlogArticleViewPro
 
         <div className="bav-body-grid">
           <div className="bav-content">
-            {localizedSections.map((section) => (
-              <section key={section.heading} className="bav-section">
-                <h2 className="bav-h2">{section.heading}</h2>
+            {localizedSections.map((section, secIdx) => (
+              <section key={section.heading || secIdx} className="bav-section">
+                {section.heading ? (
+                  <h2 className="bav-h2">{section.heading}</h2>
+                ) : null}
 
-                {section.paragraphs.map((paragraph, i) => (
-                  <p key={i} className="bav-p">
-                    {paragraph}
-                  </p>
-                ))}
+                {section.image ? (
+                  <div style={{ margin: "16px 0 20px" }}>
+                    <img
+                      src={section.image}
+                      alt={section.heading || "Article section"}
+                      style={{
+                        width: "100%",
+                        height: "auto",
+                        display: "block",
+                        border: "1px solid rgba(16, 29, 53, 0.1)",
+                      }}
+                    />
+                  </div>
+                ) : null}
+
+                {section.html ? (
+                  <div
+                    className="bav-p"
+                    dangerouslySetInnerHTML={{ __html: section.html }}
+                  />
+                ) : (
+                  section.paragraphs.map((paragraph, i) => (
+                    <p key={i} className="bav-p">
+                      {paragraph}
+                    </p>
+                  ))
+                )}
 
                 {section.bullets && (
                   <ul className="bav-list">
