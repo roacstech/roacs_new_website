@@ -6,8 +6,6 @@ export const runtime = "nodejs";
 
 type TargetLocale = "fr" | "es" | "ar";
 
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-
 const LANG_NAMES: Record<TargetLocale, string> = {
   fr: "French",
   es: "Spanish",
@@ -17,7 +15,6 @@ const LANG_NAMES: Record<TargetLocale, string> = {
 const TRANSLATE_MODELS = [
   "gemini-4-hydrogen",
   "gemini-3.8-flash",
-  "gemini-3.5-flash-lite",
 ] as const;
 
 const BRAND_REGEX = /\b(ROACS|Roacs|roacs)\b/g;
@@ -100,26 +97,22 @@ async function generateJsonWithGemini(
 ): Promise<Record<string, unknown>> {
   let lastErr: unknown;
   for (const model of TRANSLATE_MODELS) {
-    for (let attempt = 0; attempt < 2; attempt++) {
-      try {
-        const response = await ai.models.generateContent({
-          model,
-          contents: prompt,
-          config: {
-            responseMimeType: "application/json",
-            ...(model.includes("3.8")
-              ? { thinkingConfig: { thinkingBudget: 0 } }
-              : {}),
-          },
-        });
-        const text = response.text?.trim() ?? "{}";
-        return JSON.parse(text) as Record<string, unknown>;
-      } catch (err) {
-        lastErr = err;
-        const status = (err as { status?: number })?.status;
-        if (status === 404) break;
-        if (attempt === 0) await sleep(400);
-      }
+    try {
+      const response = await ai.models.generateContent({
+        model,
+        contents: prompt,
+        config: {
+          abortSignal: AbortSignal.timeout(15000),
+          responseMimeType: "application/json",
+          ...(model.includes("3.8")
+            ? { thinkingConfig: { thinkingBudget: 0 } }
+            : {}),
+        },
+      });
+      const text = response.text?.trim() ?? "{}";
+      return JSON.parse(text) as Record<string, unknown>;
+    } catch (err) {
+      lastErr = err;
     }
   }
   throw lastErr ?? new Error("All Gemini translation models failed");
@@ -236,6 +229,7 @@ async function translateSingleText(
           "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
       },
       body: body.toString(),
+      signal: AbortSignal.timeout(8000),
     });
     if (res.ok) {
       const data = (await res.json()) as unknown[];
@@ -248,7 +242,8 @@ async function translateSingleText(
   }
 
   const mmRes = await fetch(
-    `https://api.mymemory.translated.net/get?q=${encodeURIComponent(masked.slice(0, 480))}&langpair=en|${target}`
+    `https://api.mymemory.translated.net/get?q=${encodeURIComponent(masked.slice(0, 480))}&langpair=en|${target}`,
+    { signal: AbortSignal.timeout(8000) }
   );
   if (!mmRes.ok) throw new Error(`Translate HTTP ${mmRes.status}`);
   const mmData = (await mmRes.json()) as {
@@ -322,6 +317,7 @@ async function batchTranslateStrings(
               "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
           },
           body: body.toString(),
+          signal: AbortSignal.timeout(8000),
         }
       );
       if (res.ok) {
@@ -485,16 +481,19 @@ ${JSON.stringify(missing)}`;
     }
   }
 
-  for (const k of Object.keys(missing) as (typeof keys)[number][]) {
-    try {
-      const retried = await translateSingleFieldWithRetry(missing[k]!, target);
-      if (retried.trim()) {
-        result[k] = retried.trim();
+  const remainingKeys = Object.keys(missing) as (typeof keys)[number][];
+  await Promise.all(
+    remainingKeys.map(async (k) => {
+      try {
+        const retried = await translateSingleFieldWithRetry(missing[k]!, target);
+        if (retried.trim()) {
+          result[k] = retried.trim();
+        }
+      } catch {
+        // keep existing value if single retry fails
       }
-    } catch {
-      // keep existing value if single retry fails
-    }
-  }
+    })
+  );
 
   return result;
 }

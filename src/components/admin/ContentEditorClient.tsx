@@ -194,44 +194,58 @@ export function ContentEditorClient({
       const enAuthorRole = translations.en.authorRole ?? authorRole;
       const enTags = parseTagsCsv(translations.en.tagsInput ?? tagsInput);
 
-      const res = await fetch("/api/admin/translate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          targetLocale,
-          title: translations.en.title,
-          subtitle: translations.en.subtitle,
-          excerpt: translations.en.excerpt,
-          category: enCategory,
-          displayDate: enDisplayDate,
-          readTime: enReadTime,
-          author: enAuthor,
-          authorRole: enAuthorRole,
-          tags: enTags,
-          body: enBody,
-        }),
-      });
+      let translated: {
+        title?: string;
+        subtitle?: string;
+        excerpt?: string;
+        category?: string;
+        displayDate?: string;
+        readTime?: string;
+        author?: string;
+        authorRole?: string;
+        tags?: string[];
+        body?: Record<string, unknown>;
+      } | undefined;
+      let serverError: string | undefined;
 
-      const data = (await res.json()) as {
-        error?: string;
-        translation?: {
-          title?: string;
-          subtitle?: string;
-          excerpt?: string;
-          category?: string;
-          displayDate?: string;
-          readTime?: string;
-          author?: string;
-          authorRole?: string;
-          tags?: string[];
-          body?: Record<string, unknown>;
+      const controller = new AbortController();
+      const timeoutId = window.setTimeout(() => controller.abort(), 25000);
+      try {
+        const res = await fetch("/api/admin/translate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal: controller.signal,
+          body: JSON.stringify({
+            targetLocale,
+            title: translations.en.title,
+            subtitle: translations.en.subtitle,
+            excerpt: translations.en.excerpt,
+            category: enCategory,
+            displayDate: enDisplayDate,
+            readTime: enReadTime,
+            author: enAuthor,
+            authorRole: enAuthorRole,
+            tags: enTags,
+            body: enBody,
+          }),
+        });
+
+        const data = (await res.json()) as {
+          error?: string;
+          translation?: typeof translated;
         };
-      };
+        serverError = data.error;
+        if (res.ok && data.translation) {
+          translated = data.translation;
+        }
+      } catch {
+        // Server timed out or unreachable — fall back cleanly to browser translation
+      } finally {
+        window.clearTimeout(timeoutId);
+      }
 
-      let translated = data.translation;
-
-      // If server providers were busy (503), seamlessly use browser-side translation backup
-      if (!res.ok || !translated) {
+      // If server providers were busy or timed out, seamlessly use browser-side translation backup
+      if (!translated) {
         try {
           translated = await browserTranslateBlog({
             targetLocale,
@@ -248,7 +262,7 @@ export function ContentEditorClient({
           });
         } catch {
           setError(
-            data.error ??
+            serverError ??
               "Auto-translate failed. You can still enter translations manually."
           );
           return;
@@ -723,9 +737,7 @@ export function ContentEditorClient({
                 <div dir={currentDir} className="roacs-admin-form-stack">
                   <div className="roacs-admin-grid-3">
                     <div className="roacs-admin-field">
-                      <label className="roacs-admin-label">
-                        Category {activeLocale === "en" ? "*" : `(${activeLocale.toUpperCase()})`}
-                      </label>
+                      <label className="roacs-admin-label">Category *</label>
                       <input
                         type="text"
                         required={activeLocale === "en"}
@@ -736,9 +748,7 @@ export function ContentEditorClient({
                       />
                     </div>
                     <div className="roacs-admin-field">
-                      <label className="roacs-admin-label">
-                        Date {activeLocale === "en" ? "*" : `(${activeLocale.toUpperCase()})`}
-                      </label>
+                      <label className="roacs-admin-label">Date *</label>
                       <input
                         type="text"
                         required={activeLocale === "en"}
@@ -749,9 +759,7 @@ export function ContentEditorClient({
                       />
                     </div>
                     <div className="roacs-admin-field">
-                      <label className="roacs-admin-label">
-                        Read Time {activeLocale === "en" ? "*" : `(${activeLocale.toUpperCase()})`}
-                      </label>
+                      <label className="roacs-admin-label">Read Time *</label>
                       <input
                         type="text"
                         required={activeLocale === "en"}
@@ -764,9 +772,7 @@ export function ContentEditorClient({
                   </div>
 
                   <div className="roacs-admin-field">
-                    <label className="roacs-admin-label">
-                      Main Heading {activeLocale === "en" ? "*" : "(Optional)"}
-                    </label>
+                    <label className="roacs-admin-label">Main Heading *</label>
                     <input
                       type="text"
                       required={activeLocale === "en"}
@@ -791,9 +797,7 @@ export function ContentEditorClient({
                   </div>
 
                   <div className="roacs-admin-field">
-                    <label className="roacs-admin-label">
-                      Summary {activeLocale === "en" ? "*" : "(Optional)"}
-                    </label>
+                    <label className="roacs-admin-label">Summary *</label>
                     <textarea
                       rows={4}
                       required={activeLocale === "en"}
@@ -809,9 +813,7 @@ export function ContentEditorClient({
               {/* Hero Subtitle & URL Slug on the same line */}
               <div className="roacs-admin-grid-2" style={{ marginTop: 20 }}>
                 <div className="roacs-admin-field" dir={currentDir}>
-                  <label className="roacs-admin-label">
-                    Hero Subtitle {activeLocale === "en" ? "*" : "(Optional)"}
-                  </label>
+                  <label className="roacs-admin-label">Hero Subtitle *</label>
                   <input
                     type="text"
                     required={activeLocale === "en"}
@@ -1125,9 +1127,7 @@ export function ContentEditorClient({
           {type !== "BLOG" ? (
             <>
               <div className="roacs-admin-field">
-                <label className="roacs-admin-label">
-                  Title {activeLocale === "en" ? "*" : "(Optional)"}
-                </label>
+                <label className="roacs-admin-label">Title *</label>
                 <input
                   type="text"
                   value={currentTr.title}
@@ -1184,14 +1184,12 @@ export function ContentEditorClient({
                       color: "#64748b",
                     }}
                   >
-                    Attribution &amp; Tags ({activeLocale.toUpperCase()})
+                    Attribution &amp; Tags
                   </span>
                 </div>
                 <div className="roacs-admin-grid-3">
                   <div className="roacs-admin-field">
-                    <label className="roacs-admin-label">
-                      Author {activeLocale === "en" ? "*" : `(${activeLocale.toUpperCase()})`}
-                    </label>
+                    <label className="roacs-admin-label">Author *</label>
                     <input
                       type="text"
                       value={currentTr.author ?? ""}
@@ -1201,9 +1199,7 @@ export function ContentEditorClient({
                     />
                   </div>
                   <div className="roacs-admin-field">
-                    <label className="roacs-admin-label">
-                      Author Role {activeLocale === "en" ? "*" : `(${activeLocale.toUpperCase()})`}
-                    </label>
+                    <label className="roacs-admin-label">Author Role *</label>
                     <input
                       type="text"
                       value={currentTr.authorRole ?? ""}
