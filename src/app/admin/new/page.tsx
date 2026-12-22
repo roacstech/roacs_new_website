@@ -58,6 +58,11 @@ export default async function AdminNewContentPage({
   const type: ContentType = rawType && VALID_TYPES.has(rawType) ? rawType : "BLOG";
   const defaultBody = getDefaultBody(type);
 
+  const defaultDate = new Date().toLocaleDateString("en-US", {
+    month: "short",
+    year: "numeric",
+  });
+
   const initial: EditorInitialData = {
     type,
     slug: "",
@@ -72,10 +77,58 @@ export default async function AdminNewContentPage({
     pdf_file_key: "",
     metadataText: "{}",
     translations: {
-      en: { locale: "en", title: "", subtitle: "", excerpt: "", bodyText: defaultBody },
-      fr: { locale: "fr", title: "", subtitle: "", excerpt: "", bodyText: "{}" },
-      es: { locale: "es", title: "", subtitle: "", excerpt: "", bodyText: "{}" },
-      ar: { locale: "ar", title: "", subtitle: "", excerpt: "", bodyText: "{}" },
+      en: {
+        locale: "en",
+        title: "",
+        subtitle: "",
+        excerpt: "",
+        category: "",
+        displayDate: defaultDate,
+        readTime: "5 min read",
+        author: "Roacs Team",
+        authorRole: "",
+        tagsInput: "",
+        bodyText: defaultBody,
+      },
+      fr: {
+        locale: "fr",
+        title: "",
+        subtitle: "",
+        excerpt: "",
+        category: "",
+        displayDate: "",
+        readTime: "",
+        author: "",
+        authorRole: "",
+        tagsInput: "",
+        bodyText: "{}",
+      },
+      es: {
+        locale: "es",
+        title: "",
+        subtitle: "",
+        excerpt: "",
+        category: "",
+        displayDate: "",
+        readTime: "",
+        author: "",
+        authorRole: "",
+        tagsInput: "",
+        bodyText: "{}",
+      },
+      ar: {
+        locale: "ar",
+        title: "",
+        subtitle: "",
+        excerpt: "",
+        category: "",
+        displayDate: "",
+        readTime: "",
+        author: "",
+        authorRole: "",
+        tagsInput: "",
+        bodyText: "{}",
+      },
     },
   };
 

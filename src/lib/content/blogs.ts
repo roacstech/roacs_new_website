@@ -1,6 +1,6 @@
 import { query } from "@/lib/db";
 import { getMediaPublicUrl } from "@/lib/storage";
-import { blogPostsData, type BlogPost, type BlogSection } from "@/data/blogs";
+import type { BlogPost, BlogSection } from "@/data/blogs";
 import type { ContentLocale } from "@/lib/content/types";
 
 export interface LocalizedBlogFields {
@@ -10,6 +10,9 @@ export interface LocalizedBlogFields {
   excerpt: string;
   readTime: string;
   date: string;
+  author: string;
+  authorRole: string;
+  tags: string[];
   keyTakeaways: string[];
   sections: BlogSection[];
 }
@@ -38,6 +41,9 @@ interface BlogDbRow {
       category?: string;
       readTime?: string;
       displayDate?: string;
+      author?: string;
+      authorRole?: string;
+      tags?: string[];
       keyTakeaways?: string[];
       sections?: BlogSection[];
     } | null;
@@ -96,16 +102,31 @@ function mapRowToDbBlogPost(row: BlogDbRow, idx: number): DbBlogPost {
 
   for (const tr of row.translations ?? []) {
     const body = tr.body ?? {};
+    const resolvedCategory = body.category?.trim() || row.category;
+    const resolvedSubtitle = tr.subtitle?.trim() || "";
+    const resolvedReadTime = body.readTime?.trim() || row.read_time;
+    const resolvedDate =
+      body.displayDate?.trim() ||
+      formatDisplayDate(row.published_at, String(meta.displayDate ?? ""));
+    const resolvedAuthor = body.author?.trim() || row.author;
+    const resolvedAuthorRole = body.authorRole?.trim() || row.author_role;
+    const resolvedTags =
+      Array.isArray(body.tags) && body.tags.length > 0
+        ? body.tags.map((t) => String(t).trim()).filter(Boolean)
+        : Array.isArray(row.tags)
+          ? row.tags
+          : [];
+
     trMap[tr.locale] = {
-      category: body.category || row.category,
-      title: tr.title,
-      subtitle: tr.subtitle || "",
+      category: resolvedCategory,
+      title: tr.title || row.slug,
+      subtitle: resolvedSubtitle,
       excerpt: tr.excerpt || "",
-      readTime: body.readTime || row.read_time,
-      date: formatDisplayDate(
-        row.published_at,
-        body.displayDate || String(meta.displayDate ?? "")
-      ),
+      readTime: resolvedReadTime,
+      date: resolvedDate,
+      author: resolvedAuthor,
+      authorRole: resolvedAuthorRole,
+      tags: resolvedTags,
       keyTakeaways: Array.isArray(body.keyTakeaways)
         ? body.keyTakeaways.map((k) => String(k)).filter(Boolean)
         : [],
@@ -129,18 +150,14 @@ function mapRowToDbBlogPost(row: BlogDbRow, idx: number): DbBlogPost {
     excerpt: en?.excerpt || "",
     readTime: en?.readTime || row.read_time,
     date: displayDate,
-    author: row.author,
-    authorRole: row.author_role,
-    image: getMediaPublicUrl(row.cover_image_key) || "/images/blog/hero/01-applied-ai.webp",
-    tags: Array.isArray(row.tags) ? row.tags : [],
+    author: en?.author || row.author,
+    authorRole: en?.authorRole || row.author_role,
+    image: getMediaPublicUrl(row.cover_image_key),
+    tags: en?.tags ?? (Array.isArray(row.tags) ? row.tags : []),
     keyTakeaways: en?.keyTakeaways ?? [],
     sections: en?.sections ?? [],
     translations: trMap,
   };
-}
-
-function fallbackBlogs(): DbBlogPost[] {
-  return blogPostsData.map((p) => ({ ...p, translations: {} }));
 }
 
 export async function getPublishedBlogs(): Promise<DbBlogPost[]> {
@@ -170,14 +187,10 @@ export async function getPublishedBlogs(): Promise<DbBlogPost[]> {
       ORDER BY COALESCE(ci.published_at, ci.created_at) DESC, ci.created_at DESC`
     );
 
-    if (res.rows.length === 0) {
-      return [];
-    }
-
     return res.rows.map((row, idx) => mapRowToDbBlogPost(row, idx));
   } catch (err) {
-    console.error("Failed to fetch blogs from DB, using static fallback:", err);
-    return fallbackBlogs();
+    console.error("Failed to fetch blogs from DB:", err);
+    return [];
   }
 }
 

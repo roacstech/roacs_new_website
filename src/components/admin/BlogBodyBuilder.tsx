@@ -302,7 +302,7 @@ export function BlogBodyBuilder({
             <div className="roacs-admin-field">
               <label className="roacs-admin-label">Text</label>
               <RichTextEditor
-                key={idx}
+                key={`${locale}-${idx}`}
                 value={sec.html}
                 dir={dir}
                 placeholder="Write section content..."

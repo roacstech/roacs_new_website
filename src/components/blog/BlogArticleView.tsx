@@ -5,17 +5,16 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import type { BlogPost, BlogSection } from "@/data/blogs";
+import type { BlogSection } from "@/data/blogs";
 import type { DbBlogPost } from "@/lib/content/blogs";
 import { useLanguage } from "@/lib/i18n";
 import { BLOGS_PAGE_TRANSLATIONS } from "@/lib/translations/blogsPage";
-import { BLOG_ARTICLES_BODY } from "@/lib/translations/blogArticlesBody";
 import "./BlogArticleView.css";
 
 interface BlogArticleViewProps {
-  post: BlogPost | DbBlogPost;
-  prevPost: BlogPost | DbBlogPost;
-  nextPost: BlogPost | DbBlogPost;
+  post: DbBlogPost;
+  prevPost: DbBlogPost;
+  nextPost: DbBlogPost;
 }
 
 export function BlogArticleView({ post, prevPost, nextPost }: BlogArticleViewProps) {
@@ -23,42 +22,30 @@ export function BlogArticleView({ post, prevPost, nextPost }: BlogArticleViewPro
   const articleRef = useRef<HTMLElement>(null);
   const { locale, isRTL } = useLanguage();
   const t = BLOGS_PAGE_TRANSLATIONS[locale].articleView;
-  const postMeta = BLOGS_PAGE_TRANSLATIONS[locale].posts;
-  const dbPostTr = "translations" in post ? post.translations?.[locale] : undefined;
-  const dbPrevTr = "translations" in prevPost ? prevPost.translations?.[locale] : undefined;
-  const dbNextTr = "translations" in nextPost ? nextPost.translations?.[locale] : undefined;
+  const dbPostTr = post.translations?.[locale] ?? post.translations?.en;
+  const dbPrevTr = prevPost.translations?.[locale] ?? prevPost.translations?.en;
+  const dbNextTr = nextPost.translations?.[locale] ?? nextPost.translations?.en;
 
-  const localizedPost = dbPostTr
-    ? {
-        ...post,
-        category: dbPostTr.category || post.category,
-        title: dbPostTr.title || post.title,
-        excerpt: dbPostTr.excerpt || post.excerpt,
-        readTime: dbPostTr.readTime || post.readTime,
-        date: dbPostTr.date || post.date,
-      }
-    : { ...post, ...(postMeta[post.slug] ?? {}) };
-  const localizedPrev = dbPrevTr
-    ? { ...prevPost, title: dbPrevTr.title || prevPost.title }
-    : { ...prevPost, ...(postMeta[prevPost.slug] ?? {}) };
-  const localizedNext = dbNextTr
-    ? { ...nextPost, title: dbNextTr.title || nextPost.title }
-    : { ...nextPost, ...(postMeta[nextPost.slug] ?? {}) };
+  const localizedPost = {
+    ...post,
+    category: dbPostTr?.category || post.category,
+    title: dbPostTr?.title || post.title,
+    excerpt: dbPostTr?.excerpt || post.excerpt,
+    readTime: dbPostTr?.readTime || post.readTime,
+    date: dbPostTr?.date || post.date,
+    author: dbPostTr?.author || post.author,
+    authorRole: dbPostTr?.authorRole || post.authorRole,
+    tags: dbPostTr?.tags && dbPostTr.tags.length > 0 ? dbPostTr.tags : post.tags,
+  };
+  const localizedPrev = { ...prevPost, title: dbPrevTr?.title || prevPost.title };
+  const localizedNext = { ...nextPost, title: dbNextTr?.title || nextPost.title };
 
-  const bodyOverride = locale === "en" ? undefined : BLOG_ARTICLES_BODY[post.slug]?.[locale];
   const localizedSections: BlogSection[] =
-    dbPostTr && dbPostTr.sections.length > 0
-      ? dbPostTr.sections
-      : bodyOverride
-        ? bodyOverride.sections.map((sec, idx) => ({
-            ...sec,
-            codeSnippet: post.sections[idx]?.codeSnippet,
-          }))
-        : post.sections;
+    dbPostTr && dbPostTr.sections.length > 0 ? dbPostTr.sections : post.sections;
   const localizedTakeaways =
     dbPostTr && dbPostTr.keyTakeaways.length > 0
       ? dbPostTr.keyTakeaways
-      : (bodyOverride?.keyTakeaways ?? post.keyTakeaways);
+      : post.keyTakeaways;
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -116,12 +103,12 @@ export function BlogArticleView({ post, prevPost, nextPost }: BlogArticleViewPro
 
           <div className="bav-author-row bav-reveal">
             <div>
-              <p className="bav-author-name">{post.author}</p>
-              <p className="bav-author-role">{post.authorRole}</p>
+              <p className="bav-author-name">{localizedPost.author}</p>
+              <p className="bav-author-role">{localizedPost.authorRole}</p>
             </div>
 
             <div className="bav-tags">
-              {post.tags.map((tag) => (
+              {localizedPost.tags.map((tag) => (
                 <span key={tag} className="bav-tag" dir="ltr" style={{ unicodeBidi: "isolate" }}>
                   #{tag}
                 </span>
@@ -131,7 +118,7 @@ export function BlogArticleView({ post, prevPost, nextPost }: BlogArticleViewPro
         </header>
 
         <div className="bav-hero-media bav-reveal">
-          <img src={post.image} alt={post.title} />
+          <img src={post.image} alt={localizedPost.title} />
         </div>
 
         <div className="bav-body-grid">
@@ -211,7 +198,7 @@ export function BlogArticleView({ post, prevPost, nextPost }: BlogArticleViewPro
           </aside>
         </div>
 
-        <nav className="bav-nav" aria-label="More blog articles">
+        <nav className="bav-nav" aria-label={t.moreArticlesAriaLabel}>
           <Link href={`/blog/${prevPost.slug}`} className="bav-nav-link">
             <span className="bav-nav-label">
               <ArrowLeft

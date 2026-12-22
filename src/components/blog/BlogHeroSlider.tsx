@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 import gsap from "gsap";
 import { CustomEase } from "gsap/CustomEase";
 import { ChevronDown, ChevronUp } from "lucide-react";
@@ -15,43 +15,22 @@ interface BlogSlide {
   image: string;
 }
 
-const SLIDE_IMAGES = [
-  "/images/blog/hero/01-applied-ai.webp",
-  "/images/blog/hero/02-edge-vision.webp",
-  "/images/blog/hero/03-cloud-native.webp",
-  "/images/blog/hero/04-custom-saas.webp",
-  "/images/blog/hero/05-web-security.webp",
-  "/images/blog/hero/06-e-governance.webp",
-  "/images/blog/hero/07-smart-logistics.webp",
-];
-
-const ALL_ARTICLES_LABEL: Record<"en" | "fr" | "es" | "ar", string> = {
-  en: "All Articles ↓",
-  fr: "Tous les articles ↓",
-  es: "Todos los artículos ↓",
-  ar: "جميع المقالات ↓",
-};
-
-export function BlogHeroSlider({ posts }: { posts?: DbBlogPost[] }) {
+export function BlogHeroSlider({ posts }: { posts: DbBlogPost[] }) {
   const { locale } = useLanguage();
-  const BLOG_SLIDES: BlogSlide[] =
-    posts !== undefined
-      ? posts.slice(0, 5).map((p) => {
-          const tr = p.translations?.[locale] ?? p.translations?.en;
-          return {
-            title: tr?.category || p.category || tr?.title || p.title,
-            description: tr?.subtitle || p.subtitle || tr?.title || p.title,
-            image: p.image,
-          };
-        })
-      : BLOGS_PAGE_TRANSLATIONS[locale].heroSlides
-          .slice(0, 5)
-          .map((s, idx) => ({
-            ...s,
-            image: SLIDE_IMAGES[idx],
-          }));
+  const heroT = BLOGS_PAGE_TRANSLATIONS[locale].heroSlider;
+  const BLOG_SLIDES = useMemo<BlogSlide[]>(
+    () =>
+      posts.slice(0, 5).map((p) => {
+        const tr = p.translations?.[locale] ?? p.translations?.en;
+        return {
+          title: tr?.category || p.category || tr?.title || p.title,
+          description: tr?.subtitle || p.subtitle || tr?.title || p.title,
+          image: p.image,
+        };
+      }),
+    [locale, posts]
+  );
   const slidesRef = useRef<BlogSlide[]>(BLOG_SLIDES);
-  slidesRef.current = BLOG_SLIDES;
   const sliderRef = useRef<HTMLElement>(null);
   const bgLayerRef = useRef<HTMLDivElement>(null);
   const mainImgRef = useRef<HTMLDivElement>(null);
@@ -323,14 +302,35 @@ export function BlogHeroSlider({ posts }: { posts?: DbBlogPost[] }) {
       el.removeEventListener("touchend", onTouchEnd);
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [animateSlide]);
+  }, [animateSlide, BLOG_SLIDES]);
+
+  // Sync active DOM slide text whenever locale or posts change (even after GSAP slide transitions)
+  useEffect(() => {
+    slidesRef.current = BLOG_SLIDES;
+    const activeSlide = BLOG_SLIDES[stateRef.current.currentSlide - 1];
+    if (!activeSlide) return;
+
+    const titles = titleRef.current?.querySelectorAll("h1");
+    const activeTitle = titles?.[titles.length - 1];
+    if (activeTitle) activeTitle.textContent = activeSlide.title;
+
+    const descs = descRef.current?.querySelectorAll("p");
+    const activeDesc = descs?.[descs.length - 1];
+    if (activeDesc) activeDesc.textContent = activeSlide.description;
+
+    const mainImgs = mainImgRef.current?.querySelectorAll("img");
+    const activeMainImg = mainImgs?.[mainImgs.length - 1];
+    if (activeMainImg) {
+      activeMainImg.alt = `${activeSlide.title} — ${activeSlide.description}`;
+    }
+  }, [BLOG_SLIDES]);
 
   const first = BLOG_SLIDES[0];
   if (!first) return null;
 
   return (
     <div className="bhs-sticky-wrap">
-      <section ref={sliderRef} className="bhs-slider" aria-label="Featured Blog Topics">
+      <section ref={sliderRef} className="bhs-slider" aria-label={heroT.sectionAriaLabel}>
       {/* Background image wipe stack */}
       <div ref={bgLayerRef} style={{ position: "absolute", inset: 0 }}>
         <div className="bhs-slide">
@@ -364,7 +364,7 @@ export function BlogHeroSlider({ posts }: { posts?: DbBlogPost[] }) {
           className="bhs-footer-label"
           style={{ textDecoration: "none" }}
         >
-          {ALL_ARTICLES_LABEL[locale]}
+          {heroT.allArticlesLabel}
         </a>
 
         <div className="bhs-footer-right">
@@ -373,7 +373,7 @@ export function BlogHeroSlider({ posts }: { posts?: DbBlogPost[] }) {
               type="button"
               className="bhs-arrow-btn"
               onClick={() => animateSlide("up")}
-              aria-label="Previous slide"
+              aria-label={heroT.prevSlideLabel}
             >
               <ChevronUp size={16} />
             </button>
@@ -381,7 +381,7 @@ export function BlogHeroSlider({ posts }: { posts?: DbBlogPost[] }) {
               type="button"
               className="bhs-arrow-btn"
               onClick={() => animateSlide("down")}
-              aria-label="Next slide"
+              aria-label={heroT.nextSlideLabel}
             >
               <ChevronDown size={16} />
             </button>

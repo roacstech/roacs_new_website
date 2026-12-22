@@ -5,8 +5,6 @@ import { blogPostsData } from "../src/data/blogs";
 import { insightsData } from "../src/data/insights";
 import { ANONYMOUS_CASE_STUDIES } from "../src/data/caseStudiesMeta";
 import { whitepapersData } from "../src/data/whitepapers";
-import { BLOGS_PAGE_TRANSLATIONS } from "../src/lib/translations/blogsPage";
-import { BLOG_ARTICLES_BODY } from "../src/lib/translations/blogArticlesBody";
 import { INSIGHTS_PAGE_TRANSLATIONS } from "../src/lib/translations/insightsPage";
 import { INSIGHT_ARTICLES_BODY } from "../src/lib/translations/insightArticlesBody";
 import { CASE_STUDIES_TRANSLATIONS } from "../src/lib/translations/caseStudiesPage";
@@ -219,22 +217,21 @@ async function main() {
       stats.blogs++;
 
       for (const locale of LOCALES) {
-        const meta = BLOGS_PAGE_TRANSLATIONS[locale]?.posts?.[post.slug];
-        const locBody =
-          locale === "en" ? undefined : BLOG_ARTICLES_BODY[post.slug]?.[locale];
-
         await upsertTranslation(client, {
           contentId,
           locale,
-          title: meta?.title ?? post.title,
+          title: post.title,
           subtitle: post.subtitle,
-          excerpt: meta?.excerpt ?? post.excerpt,
+          excerpt: post.excerpt,
           body: {
-            category: meta?.category ?? post.category,
-            readTime: meta?.readTime ?? post.readTime,
-            displayDate: meta?.date ?? post.date,
-            keyTakeaways: locBody?.keyTakeaways ?? post.keyTakeaways,
-            sections: locBody?.sections ?? post.sections,
+            category: post.category,
+            readTime: post.readTime,
+            displayDate: post.date,
+            author: post.author,
+            authorRole: post.authorRole,
+            tags: post.tags ?? [],
+            keyTakeaways: post.keyTakeaways,
+            sections: post.sections,
           },
         });
         stats.translations++;

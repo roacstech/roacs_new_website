@@ -46,13 +46,63 @@ export default async function AdminEditContentPage({
     byLocale.set(row.locale, row);
   }
 
+  const defaultDisplayDate = (() => {
+    const metaDate = (item.metadata as Record<string, unknown> | null)?.displayDate;
+    if (metaDate && String(metaDate).trim()) return String(metaDate).trim();
+    return new Date().toLocaleDateString("en-US", {
+      month: "short",
+      year: "numeric",
+    });
+  })();
+
   const buildTr = (locale: ContentLocale) => {
     const row = byLocale.get(locale);
+    const body = (row?.body ?? {}) as Record<string, unknown>;
+    const bodyTags = Array.isArray(body.tags)
+      ? body.tags.map((t) => String(t)).filter(Boolean)
+      : [];
+
     return {
       locale,
       title: row?.title ?? "",
       subtitle: row?.subtitle ?? "",
       excerpt: row?.excerpt ?? "",
+      category:
+        typeof body.category === "string" && body.category.trim()
+          ? body.category
+          : locale === "en"
+            ? item.category
+            : "",
+      displayDate:
+        typeof body.displayDate === "string" && body.displayDate.trim()
+          ? body.displayDate
+          : locale === "en"
+            ? defaultDisplayDate
+            : "",
+      readTime:
+        typeof body.readTime === "string" && body.readTime.trim()
+          ? body.readTime
+          : locale === "en"
+            ? item.read_time
+            : "",
+      author:
+        typeof body.author === "string" && body.author.trim()
+          ? body.author
+          : locale === "en"
+            ? item.author
+            : "",
+      authorRole:
+        typeof body.authorRole === "string" && body.authorRole.trim()
+          ? body.authorRole
+          : locale === "en"
+            ? item.author_role
+            : "",
+      tagsInput:
+        bodyTags.length > 0
+          ? bodyTags.join(", ")
+          : locale === "en"
+            ? (item.tags ?? []).join(", ")
+            : "",
       bodyText: JSON.stringify(row?.body ?? {}, null, 2),
     };
   };

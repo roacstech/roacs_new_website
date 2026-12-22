@@ -6,36 +6,27 @@ import { useRouter } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight, Search } from "lucide-react";
-import { blogPostsData } from "@/data/blogs";
 import type { DbBlogPost } from "@/lib/content/blogs";
 import { useLanguage } from "@/lib/i18n";
 import { BLOGS_PAGE_TRANSLATIONS } from "@/lib/translations/blogsPage";
 import "./BlogBentoMagazine.css";
 
-export function BlogBentoMagazine({ posts }: { posts?: DbBlogPost[] }) {
+export function BlogBentoMagazine({ posts }: { posts: DbBlogPost[] }) {
   const router = useRouter();
   const sectionRef = useRef<HTMLElement>(null);
   const [showAll, setShowAll] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const { locale, isRTL } = useLanguage();
   const t = BLOGS_PAGE_TRANSLATIONS[locale].magazine;
-  const postMeta = BLOGS_PAGE_TRANSLATIONS[locale].posts;
-  const sourcePosts = posts !== undefined ? posts : blogPostsData;
-  const localizedPosts = sourcePosts.map((p) => {
-    const dbTr = "translations" in p ? (p as DbBlogPost).translations?.[locale] : undefined;
-    if (dbTr) {
-      return {
-        ...p,
-        category: dbTr.category || p.category,
-        title: dbTr.title || p.title,
-        excerpt: dbTr.excerpt || p.excerpt,
-        readTime: dbTr.readTime || p.readTime,
-        date: dbTr.date || p.date,
-      };
-    }
+  const localizedPosts = posts.map((p) => {
+    const dbTr = p.translations?.[locale] ?? p.translations?.en;
     return {
       ...p,
-      ...(postMeta[p.slug] ?? {}),
+      category: dbTr?.category || p.category,
+      title: dbTr?.title || p.title,
+      excerpt: dbTr?.excerpt || p.excerpt,
+      readTime: dbTr?.readTime || p.readTime,
+      date: dbTr?.date || p.date,
     };
   });
   const q = searchQuery.trim().toLowerCase();
@@ -262,7 +253,7 @@ export function BlogBentoMagazine({ posts }: { posts?: DbBlogPost[] }) {
                   cursor: "pointer",
                 }}
               >
-                {showAll ? "Show Less" : "All Blogs"}
+                {showAll ? t.showLessLabel : t.allBlogsLabel}
               </button>
             ) : null}
             <div style={{ position: "relative", display: "flex", alignItems: "center" }}>
@@ -271,7 +262,7 @@ export function BlogBentoMagazine({ posts }: { posts?: DbBlogPost[] }) {
                 aria-hidden="true"
                 style={{
                   position: "absolute",
-                  left: 11,
+                  ...(isRTL ? { right: 11 } : { left: 11 }),
                   color: "#64748b",
                   pointerEvents: "none",
                 }}
@@ -280,10 +271,10 @@ export function BlogBentoMagazine({ posts }: { posts?: DbBlogPost[] }) {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search blogs..."
-                aria-label="Search blogs"
+                placeholder={t.searchPlaceholder}
+                aria-label={t.searchAriaLabel}
                 style={{
-                  padding: "8px 12px 8px 34px",
+                  padding: isRTL ? "8px 34px 8px 12px" : "8px 12px 8px 34px",
                   border: "1px solid #cbd5e1",
                   background: "#ffffff",
                   color: "#101d35",
@@ -296,6 +287,19 @@ export function BlogBentoMagazine({ posts }: { posts?: DbBlogPost[] }) {
           </div>
           <span className="bbm-head-rule" aria-hidden="true" />
         </header>
+
+        {!featured ? (
+          <p
+            style={{
+              padding: "48px 0",
+              textAlign: "center",
+              color: "#64748b",
+              fontSize: "1rem",
+            }}
+          >
+            {t.noResultsLabel}
+          </p>
+        ) : null}
 
         {featured && (
           <article className="bbm-featured">

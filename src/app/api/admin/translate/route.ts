@@ -29,6 +29,12 @@ interface TranslateRequest {
   title?: string;
   subtitle?: string;
   excerpt?: string;
+  category?: string;
+  displayDate?: string;
+  readTime?: string;
+  author?: string;
+  authorRole?: string;
+  tags?: string[];
   body?: {
     keyTakeaways?: unknown[];
     sections?: RawSection[];
@@ -275,6 +281,15 @@ async function translatePayloadSafely(
   const titleIdx = pushStr(payload.title ?? "");
   const subtitleIdx = pushStr(payload.subtitle ?? "");
   const excerptIdx = pushStr(payload.excerpt ?? "");
+  const categoryIdx = pushStr(payload.category ?? "");
+  const displayDateIdx = pushStr(payload.displayDate ?? "");
+  const readTimeIdx = pushStr(payload.readTime ?? "");
+  const authorIdx = pushStr(payload.author ?? "");
+  const authorRoleIdx = pushStr(payload.authorRole ?? "");
+  const rawTags = Array.isArray(payload.tags)
+    ? payload.tags.map((t) => String(t ?? "").trim()).filter(Boolean)
+    : [];
+  const tagIndices = rawTags.map((t) => pushStr(t));
 
   const takeawayIndices = normalizedBody.keyTakeaways.map((k) => pushStr(k));
 
@@ -340,6 +355,12 @@ async function translatePayloadSafely(
     title: newTitle,
     subtitle: translatedAll[subtitleIdx] ?? "",
     excerpt: translatedAll[excerptIdx] ?? "",
+    category: translatedAll[categoryIdx] ?? payload.category ?? "",
+    displayDate: translatedAll[displayDateIdx] ?? payload.displayDate ?? "",
+    readTime: translatedAll[readTimeIdx] ?? payload.readTime ?? "",
+    author: translatedAll[authorIdx] ?? payload.author ?? "",
+    authorRole: translatedAll[authorRoleIdx] ?? payload.authorRole ?? "",
+    tags: tagIndices.map((idx, i) => translatedAll[idx] || rawTags[i]),
     body: { keyTakeaways, sections },
   };
 }
@@ -376,13 +397,20 @@ export async function POST(req: Request) {
         const ai = new GoogleGenAI({ apiKey });
         const prompt = `Translate the following English JSON into ${LANG_NAMES[target]} ("${target}").
 Rules:
-1. Return ONLY valid JSON: { "title": string, "subtitle": string, "excerpt": string, "body": { "keyTakeaways": string[], "sections": [...] } }.
-2. Keep the EXACT same number of items in "keyTakeaways" (${normalizedBody.keyTakeaways.length}) and "sections" (${normalizedBody.sections.length}). Never merge or omit sections.
-3. Never translate brand names like ROACS or Roacs.
-4. Preserve all HTML tags in "html" and keep any "image" or "codeSnippet.code" values unchanged.
+1. Return ONLY valid JSON: { "category": string, "displayDate": string, "readTime": string, "author": string, "authorRole": string, "tags": string[], "title": string, "subtitle": string, "excerpt": string, "body": { "keyTakeaways": string[], "sections": [...] } }.
+2. Keep the EXACT same number of items in "tags" (${Array.isArray(payload.tags) ? payload.tags.length : 0}), "keyTakeaways" (${normalizedBody.keyTakeaways.length}), and "sections" (${normalizedBody.sections.length}). Never merge or omit sections.
+3. Never translate brand names like ROACS or Roacs, personal names, or technical acronyms (RAG, RBAC, LLM, CI/CD, OWASP, API, RTSP, IoT, SQL, SaaS, pgvector, AI).
+4. Translate "category", "displayDate" (e.g. month abbreviation), "readTime" (e.g. "7 min read"), "authorRole", "title", "subtitle", "excerpt", and all section headings/HTML/takeaways naturally.
+5. Preserve all HTML tags in "html" and keep any "image" or "codeSnippet.code" values unchanged.
 
 Input:
 ${JSON.stringify({
+  category: payload.category ?? "",
+  displayDate: payload.displayDate ?? "",
+  readTime: payload.readTime ?? "",
+  author: payload.author ?? "",
+  authorRole: payload.authorRole ?? "",
+  tags: Array.isArray(payload.tags) ? payload.tags : [],
   title: payload.title ?? "",
   subtitle: payload.subtitle ?? "",
   excerpt: payload.excerpt ?? "",
@@ -398,6 +426,12 @@ ${JSON.stringify({
             });
 
             const parsed = JSON.parse(response.text?.trim() ?? "{}") as {
+              category?: string;
+              displayDate?: string;
+              readTime?: string;
+              author?: string;
+              authorRole?: string;
+              tags?: string[];
               title?: string;
               subtitle?: string;
               excerpt?: string;

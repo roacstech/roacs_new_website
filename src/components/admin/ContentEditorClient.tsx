@@ -45,7 +45,20 @@ interface TranslationDraft {
   title: string;
   subtitle: string;
   excerpt: string;
+  category?: string;
+  displayDate?: string;
+  readTime?: string;
+  author?: string;
+  authorRole?: string;
+  tagsInput?: string;
   bodyText: string;
+}
+
+function parseTagsCsv(raw: string): string[] {
+  return raw
+    .split(",")
+    .map((t) => t.trim())
+    .filter(Boolean);
 }
 
 export interface EditorInitialData {
@@ -89,7 +102,7 @@ export function ContentEditorClient({
   const [author, setAuthor] = useState(initial.author);
   const [authorRole, setAuthorRole] = useState(initial.author_role);
   const [readTime, setReadTime] = useState(initial.read_time);
-  const [displayDate, setDisplayDate] = useState<string>(() => {
+  const [displayDate] = useState<string>(() => {
     try {
       const m = JSON.parse(initial.metadataText || "{}") as Record<string, unknown>;
       if (m.displayDate) return String(m.displayDate);
@@ -131,7 +144,17 @@ export function ContentEditorClient({
     LOCALES.find((l) => l.code === activeLocale)?.dir ?? "ltr";
 
   function updateTrField(
-    field: "title" | "subtitle" | "excerpt" | "bodyText",
+    field:
+      | "title"
+      | "subtitle"
+      | "excerpt"
+      | "category"
+      | "displayDate"
+      | "readTime"
+      | "author"
+      | "authorRole"
+      | "tagsInput"
+      | "bodyText",
     value: string
   ) {
     setTranslations((prev) => ({
@@ -164,6 +187,13 @@ export function ContentEditorClient({
         enBody = {};
       }
 
+      const enCategory = translations.en.category ?? category;
+      const enDisplayDate = translations.en.displayDate ?? displayDate;
+      const enReadTime = translations.en.readTime ?? readTime;
+      const enAuthor = translations.en.author ?? author;
+      const enAuthorRole = translations.en.authorRole ?? authorRole;
+      const enTags = parseTagsCsv(translations.en.tagsInput ?? tagsInput);
+
       const res = await fetch("/api/admin/translate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -172,6 +202,12 @@ export function ContentEditorClient({
           title: translations.en.title,
           subtitle: translations.en.subtitle,
           excerpt: translations.en.excerpt,
+          category: enCategory,
+          displayDate: enDisplayDate,
+          readTime: enReadTime,
+          author: enAuthor,
+          authorRole: enAuthorRole,
+          tags: enTags,
           body: enBody,
         }),
       });
@@ -182,6 +218,12 @@ export function ContentEditorClient({
           title?: string;
           subtitle?: string;
           excerpt?: string;
+          category?: string;
+          displayDate?: string;
+          readTime?: string;
+          author?: string;
+          authorRole?: string;
+          tags?: string[];
           body?: Record<string, unknown>;
         };
       };
@@ -196,6 +238,12 @@ export function ContentEditorClient({
             title: translations.en.title,
             subtitle: translations.en.subtitle,
             excerpt: translations.en.excerpt,
+            category: enCategory,
+            displayDate: enDisplayDate,
+            readTime: enReadTime,
+            author: enAuthor,
+            authorRole: enAuthorRole,
+            tags: enTags,
             body: enBody,
           });
         } catch {
@@ -208,6 +256,10 @@ export function ContentEditorClient({
       }
 
       const tr = translated;
+      const translatedTags = Array.isArray(tr.tags)
+        ? tr.tags.map((t) => String(t).trim()).filter(Boolean)
+        : enTags;
+
       setTranslations((prev) => ({
         ...prev,
         [targetLocale]: {
@@ -215,6 +267,12 @@ export function ContentEditorClient({
           title: tr.title ?? prev[targetLocale].title,
           subtitle: tr.subtitle ?? prev[targetLocale].subtitle,
           excerpt: tr.excerpt ?? prev[targetLocale].excerpt,
+          category: tr.category || enCategory,
+          displayDate: tr.displayDate || enDisplayDate,
+          readTime: tr.readTime || enReadTime,
+          author: tr.author || enAuthor,
+          authorRole: tr.authorRole || enAuthorRole,
+          tagsInput: translatedTags.join(", "),
           bodyText: JSON.stringify(tr.body ?? {}, null, 2),
         },
       }));
@@ -287,8 +345,9 @@ export function ContentEditorClient({
       return;
     }
 
-    if (type === "BLOG" && displayDate.trim()) {
-      parsedMetadata.displayDate = displayDate.trim();
+    const enDisplayDate = (translations.en.displayDate ?? displayDate).trim();
+    if (type === "BLOG" && enDisplayDate) {
+      parsedMetadata.displayDate = enDisplayDate;
     }
 
     const formattedTranslations: {
@@ -313,6 +372,24 @@ export function ContentEditorClient({
         );
         return;
       }
+      if (type === "BLOG") {
+        const locCategory = (tr.category ?? "").trim();
+        const locDate = (tr.displayDate ?? "").trim();
+        const locReadTime = (tr.readTime ?? "").trim();
+        const locAuthor = (tr.author ?? "").trim();
+        const locAuthorRole = (tr.authorRole ?? "").trim();
+        const locTags = parseTagsCsv(tr.tagsInput ?? "");
+
+        parsedBody = {
+          ...parsedBody,
+          ...(locCategory ? { category: locCategory } : {}),
+          ...(locDate ? { displayDate: locDate } : {}),
+          ...(locReadTime ? { readTime: locReadTime } : {}),
+          ...(locAuthor ? { author: locAuthor } : {}),
+          ...(locAuthorRole ? { authorRole: locAuthorRole } : {}),
+          ...(locTags.length > 0 ? { tags: locTags } : {}),
+        };
+      }
       formattedTranslations.push({
         locale: loc.code,
         title: tr.title.trim(),
@@ -328,20 +405,23 @@ export function ContentEditorClient({
       return;
     }
 
+    const enCategory = (translations.en.category ?? category).trim();
+    const enTags = parseTagsCsv(translations.en.tagsInput ?? tagsInput);
+    const enAuthor = (translations.en.author ?? author).trim() || "Roacs Team";
+    const enAuthorRole = (translations.en.authorRole ?? authorRole).trim();
+    const enReadTime = (translations.en.readTime ?? readTime).trim();
+
     setSaving(true);
     try {
       const payload = {
         type,
         slug: slug.trim().toLowerCase().replace(/\s+/g, "-"),
         status,
-        category: category.trim(),
-        tags: tagsInput
-          .split(",")
-          .map((t) => t.trim())
-          .filter(Boolean),
-        author: author.trim() || "Roacs Team",
-        author_role: authorRole.trim(),
-        read_time: readTime.trim(),
+        category: type === "BLOG" ? enCategory : category.trim(),
+        tags: type === "BLOG" ? enTags : parseTagsCsv(tagsInput),
+        author: type === "BLOG" ? enAuthor : author.trim() || "Roacs Team",
+        author_role: type === "BLOG" ? enAuthorRole : authorRole.trim(),
+        read_time: type === "BLOG" ? enReadTime : readTime.trim(),
         cover_image_key: coverImageKey.trim() || null,
         banner_image_key: coverImageKey.trim() || null,
         pdf_file_key: pdfFileKey.trim() || null,
@@ -491,9 +571,9 @@ export function ContentEditorClient({
             disabled={
               !(
                 coverImageKey.trim() &&
-                category.trim() &&
-                displayDate.trim() &&
-                readTime.trim() &&
+                (translations.en.category ?? category).trim() &&
+                (translations.en.displayDate ?? displayDate).trim() &&
+                (translations.en.readTime ?? readTime).trim() &&
                 translations.en.title.trim() &&
                 translations.en.excerpt.trim() &&
                 translations.en.subtitle.trim() &&
@@ -514,9 +594,9 @@ export function ContentEditorClient({
         (() => {
           const isStep1Complete = Boolean(
             coverImageKey.trim() &&
-              category.trim() &&
-              displayDate.trim() &&
-              readTime.trim() &&
+              (translations.en.category ?? category).trim() &&
+              (translations.en.displayDate ?? displayDate).trim() &&
+              (translations.en.readTime ?? readTime).trim() &&
               translations.en.title.trim() &&
               translations.en.excerpt.trim() &&
               translations.en.subtitle.trim() &&
@@ -645,35 +725,41 @@ export function ContentEditorClient({
                 <div dir={currentDir} className="roacs-admin-form-stack">
                   <div className="roacs-admin-grid-3">
                     <div className="roacs-admin-field">
-                      <label className="roacs-admin-label">Category *</label>
+                      <label className="roacs-admin-label">
+                        Category {activeLocale === "en" ? "*" : `(${activeLocale.toUpperCase()})`}
+                      </label>
                       <input
                         type="text"
-                        required
-                        value={category}
-                        onChange={(e) => setCategory(e.target.value)}
-                        placeholder="Applied AI"
+                        required={activeLocale === "en"}
+                        value={currentTr.category ?? ""}
+                        onChange={(e) => updateTrField("category", e.target.value)}
+                        placeholder={translations.en.category || "Applied AI"}
                         className="roacs-admin-input"
                       />
                     </div>
                     <div className="roacs-admin-field">
-                      <label className="roacs-admin-label">Date *</label>
+                      <label className="roacs-admin-label">
+                        Date {activeLocale === "en" ? "*" : `(${activeLocale.toUpperCase()})`}
+                      </label>
                       <input
                         type="text"
-                        required
-                        value={displayDate}
-                        onChange={(e) => setDisplayDate(e.target.value)}
-                        placeholder="Dec 2026"
+                        required={activeLocale === "en"}
+                        value={currentTr.displayDate ?? ""}
+                        onChange={(e) => updateTrField("displayDate", e.target.value)}
+                        placeholder={translations.en.displayDate || "Dec 2026"}
                         className="roacs-admin-input"
                       />
                     </div>
                     <div className="roacs-admin-field">
-                      <label className="roacs-admin-label">Read Time *</label>
+                      <label className="roacs-admin-label">
+                        Read Time {activeLocale === "en" ? "*" : `(${activeLocale.toUpperCase()})`}
+                      </label>
                       <input
                         type="text"
-                        required
-                        value={readTime}
-                        onChange={(e) => setReadTime(e.target.value)}
-                        placeholder="7 min read"
+                        required={activeLocale === "en"}
+                        value={currentTr.readTime ?? ""}
+                        onChange={(e) => updateTrField("readTime", e.target.value)}
+                        placeholder={translations.en.readTime || "7 min read"}
                         className="roacs-admin-input"
                       />
                     </div>
@@ -1071,28 +1157,54 @@ export function ContentEditorClient({
               <div
                 style={{
                   border: "1px solid #e2e8f0",
-                  background: "#f8fafc",
-                  padding: 16,
+                  background: "#faf9f6",
+                  padding: "14px 16px 16px",
                 }}
               >
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    marginBottom: 12,
+                  }}
+                >
+                  <span
+                    style={{
+                      fontSize: 11,
+                      fontWeight: 700,
+                      letterSpacing: "0.08em",
+                      textTransform: "uppercase",
+                      color: "#64748b",
+                    }}
+                  >
+                    Attribution &amp; Tags ({activeLocale.toUpperCase()})
+                  </span>
+                </div>
                 <div className="roacs-admin-grid-3">
                   <div className="roacs-admin-field">
-                    <label className="roacs-admin-label">Author</label>
+                    <label className="roacs-admin-label">
+                      Author {activeLocale === "en" ? "*" : `(${activeLocale.toUpperCase()})`}
+                    </label>
                     <input
                       type="text"
-                      value={author}
-                      onChange={(e) => setAuthor(e.target.value)}
-                      placeholder="Roacs Team"
+                      value={currentTr.author ?? ""}
+                      onChange={(e) => updateTrField("author", e.target.value)}
+                      placeholder={translations.en.author || "Roacs Team"}
                       className="roacs-admin-input"
                     />
                   </div>
                   <div className="roacs-admin-field">
-                    <label className="roacs-admin-label">Author Role</label>
+                    <label className="roacs-admin-label">
+                      Author Role {activeLocale === "en" ? "*" : `(${activeLocale.toUpperCase()})`}
+                    </label>
                     <input
                       type="text"
-                      value={authorRole}
-                      onChange={(e) => setAuthorRole(e.target.value)}
-                      placeholder="Applied AI & Systems Engineering"
+                      value={currentTr.authorRole ?? ""}
+                      onChange={(e) => updateTrField("authorRole", e.target.value)}
+                      placeholder={
+                        translations.en.authorRole || "Applied AI & Systems Engineering"
+                      }
                       className="roacs-admin-input"
                     />
                   </div>
@@ -1102,9 +1214,9 @@ export function ContentEditorClient({
                     </label>
                     <input
                       type="text"
-                      value={tagsInput}
-                      onChange={(e) => setTagsInput(e.target.value)}
-                      placeholder="RAG, Private LLM, RBAC"
+                      value={currentTr.tagsInput ?? ""}
+                      onChange={(e) => updateTrField("tagsInput", e.target.value)}
+                      placeholder={translations.en.tagsInput || "RAG, Private LLM, RBAC"}
                       className="roacs-admin-input"
                     />
                   </div>
@@ -1179,9 +1291,9 @@ export function ContentEditorClient({
                   // ignore
                 }
                 const isStep2Complete = Boolean(
-                  author.trim() &&
-                    authorRole.trim() &&
-                    tagsInput.trim() &&
+                  (translations.en.author ?? author).trim() &&
+                    (translations.en.authorRole ?? authorRole).trim() &&
+                    (translations.en.tagsInput ?? tagsInput).trim() &&
                     hasSection &&
                     hasTakeaway
                 );

@@ -87,6 +87,12 @@ export async function browserTranslateBlog(params: {
   title: string;
   subtitle: string;
   excerpt: string;
+  category?: string;
+  displayDate?: string;
+  readTime?: string;
+  author?: string;
+  authorRole?: string;
+  tags?: string[];
   body: { keyTakeaways?: unknown[]; sections?: RawSection[] };
 }) {
   const { targetLocale } = params;
@@ -100,6 +106,15 @@ export async function browserTranslateBlog(params: {
   const titleIdx = pushStr(params.title ?? "");
   const subtitleIdx = pushStr(params.subtitle ?? "");
   const excerptIdx = pushStr(params.excerpt ?? "");
+  const categoryIdx = pushStr(params.category ?? "");
+  const displayDateIdx = pushStr(params.displayDate ?? "");
+  const readTimeIdx = pushStr(params.readTime ?? "");
+  const authorIdx = pushStr(params.author ?? "");
+  const authorRoleIdx = pushStr(params.authorRole ?? "");
+  const rawTags = Array.isArray(params.tags)
+    ? params.tags.map((t) => String(t ?? "").trim()).filter(Boolean)
+    : [];
+  const tagIndices = rawTags.map((t) => pushStr(t));
 
   const rawTakeaways = Array.isArray(params.body?.keyTakeaways)
     ? params.body.keyTakeaways.map((k) => String(k ?? "")).filter((k) => k.trim())
@@ -175,6 +190,12 @@ export async function browserTranslateBlog(params: {
     title: result[titleIdx] || params.title,
     subtitle: result[subtitleIdx] || params.subtitle,
     excerpt: result[excerptIdx] || params.excerpt,
+    category: result[categoryIdx] || params.category || "",
+    displayDate: result[displayDateIdx] || params.displayDate || "",
+    readTime: result[readTimeIdx] || params.readTime || "",
+    author: result[authorIdx] || params.author || "",
+    authorRole: result[authorRoleIdx] || params.authorRole || "",
+    tags: tagIndices.map((idx, i) => result[idx] || rawTags[i]),
     body: {
       keyTakeaways: takeawayIndices.map((idx) => result[idx] ?? ""),
       sections: sectionPlans.map((plan) => ({
