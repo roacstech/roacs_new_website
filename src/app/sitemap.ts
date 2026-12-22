@@ -1,4 +1,5 @@
 import { MetadataRoute } from "next";
+import { query } from "@/lib/db";
 import { servicesData } from "@/data/services";
 import { productsData } from "@/data/products";
 import { industriesData } from "@/data/industries";
@@ -7,7 +8,9 @@ import { insightsData } from "@/data/insights";
 import { blogPostsData } from "@/data/blogs";
 import { whitepapersData } from "@/data/whitepapers";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const dynamic = "force-dynamic";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://roacs.com";
   const lastModified = new Date();
 
@@ -141,13 +144,38 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  // Dynamic Blog pages
-  const blogRoutes: MetadataRoute.Sitemap = blogPostsData.map((b) => ({
-    url: `${baseUrl}/blog/${b.slug}`,
-    lastModified,
-    changeFrequency: "monthly",
-    priority: 0.6,
-  }));
+  // Dynamic Blog pages from PostgreSQL (falls back to static list if DB unavailable)
+  let blogRoutes: MetadataRoute.Sitemap = [];
+  try {
+    const dbRes = await query<{ slug: string; last_mod: string | null }>(
+      `SELECT slug, COALESCE(updated_at, published_at, created_at)::text AS last_mod
+       FROM content_items
+       WHERE type = 'BLOG' AND status = 'PUBLISHED'
+       ORDER BY COALESCE(published_at, created_at) DESC`
+    );
+    blogRoutes = dbRes.rows.map((row) => ({
+      url: `${baseUrl}/blog/${row.slug}`,
+      lastModified: row.last_mod ? new Date(row.last_mod) : lastModified,
+      changeFrequency: "weekly",
+      priority: 0.7,
+    }));
+  } catch {
+    blogRoutes = blogPostsData.map((b) => ({
+      url: `${baseUrl}/blog/${b.slug}`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    }));
+  }
+
+  if (blogRoutes.length === 0) {
+    blogRoutes = blogPostsData.map((b) => ({
+      url: `${baseUrl}/blog/${b.slug}`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    }));
+  }
 
   // Dynamic Whitepaper pages
   const whitepaperRoutes: MetadataRoute.Sitemap = whitepapersData.map((w) => ({

@@ -4,13 +4,16 @@ import { productsData } from "@/data/products";
 import { industriesData } from "@/data/industries";
 import { ANONYMOUS_CASE_STUDIES } from "@/data/caseStudiesMeta";
 import { blogPostsData } from "@/data/blogs";
+import { getPublishedBlogs } from "@/lib/content/blogs";
 import { insightsData } from "@/data/insights";
 import { whitepapersData } from "@/data/whitepapers";
 
-export const dynamic = "force-static";
+export const dynamic = "force-dynamic";
 
-export function GET() {
+export async function GET() {
   const base = siteConfig.url;
+  const dbBlogs = await getPublishedBlogs();
+  const blogs = dbBlogs.length > 0 ? dbBlogs : blogPostsData;
 
   const lines: string[] = [
     `# ${siteConfig.name}`,
@@ -51,7 +54,7 @@ export function GET() {
     ),
     "",
     "## Blog & Technical Guides",
-    ...blogPostsData.map(
+    ...blogs.map(
       (b) => `- [${b.title}](${base}/blog/${b.slug}): ${b.excerpt}`
     ),
     "",

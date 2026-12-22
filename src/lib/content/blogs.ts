@@ -18,6 +18,8 @@ export interface LocalizedBlogFields {
 }
 
 export interface DbBlogPost extends BlogPost {
+  publishedAtIso?: string;
+  updatedAtIso?: string;
   translations: Partial<Record<ContentLocale, LocalizedBlogFields>>;
 }
 
@@ -32,6 +34,7 @@ interface BlogDbRow {
   cover_image_key: string | null;
   metadata: Record<string, unknown> | null;
   published_at: string | null;
+  updated_at: string | null;
   translations: {
     locale: ContentLocale;
     title: string;
@@ -156,6 +159,8 @@ function mapRowToDbBlogPost(row: BlogDbRow, idx: number): DbBlogPost {
     tags: en?.tags ?? (Array.isArray(row.tags) ? row.tags : []),
     keyTakeaways: en?.keyTakeaways ?? [],
     sections: en?.sections ?? [],
+    publishedAtIso: row.published_at ?? undefined,
+    updatedAtIso: row.updated_at ?? undefined,
     translations: trMap,
   };
 }
@@ -165,7 +170,9 @@ export async function getPublishedBlogs(): Promise<DbBlogPost[]> {
     const res = await query<BlogDbRow>(
       `SELECT
         ci.id, ci.slug, ci.category, ci.tags, ci.author, ci.author_role,
-        ci.read_time, ci.cover_image_key, ci.metadata, ci.published_at::text AS published_at,
+        ci.read_time, ci.cover_image_key, ci.metadata,
+        ci.published_at::text AS published_at,
+        ci.updated_at::text AS updated_at,
         COALESCE(
           (
             SELECT json_agg(

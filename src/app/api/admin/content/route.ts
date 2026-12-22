@@ -179,6 +179,7 @@ export async function POST(req: Request) {
 
     revalidatePath("/blog");
     revalidatePath(`/blog/${slug}`);
+    revalidatePath("/sitemap.xml");
     return NextResponse.json({ ok: true, id: contentId }, { status: 201 });
   } catch (err) {
     const pgErr = err as { code?: string; message?: string };

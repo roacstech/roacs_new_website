@@ -4,15 +4,18 @@ import { productsData } from "@/data/products";
 import { industriesData } from "@/data/industries";
 import { ANONYMOUS_CASE_STUDIES } from "@/data/caseStudiesMeta";
 import { blogPostsData } from "@/data/blogs";
+import { getPublishedBlogs } from "@/lib/content/blogs";
 import { insightsData } from "@/data/insights";
 import { whitepapersData } from "@/data/whitepapers";
 import { SITE_MISC_TRANSLATIONS } from "@/lib/translations/siteMisc";
 
-export const dynamic = "force-static";
+export const dynamic = "force-dynamic";
 
-export function GET() {
+export async function GET() {
   const base = siteConfig.url;
   const faqItems = SITE_MISC_TRANSLATIONS.en.faqPage.items;
+  const dbBlogs = await getPublishedBlogs();
+  const blogs = dbBlogs.length > 0 ? dbBlogs : blogPostsData;
 
   const lines: string[] = [
     `# ${siteConfig.name} — Full Knowledge Base`,
@@ -91,7 +94,7 @@ export function GET() {
     "",
     "## Technical Blog Posts",
     "",
-    ...blogPostsData.flatMap((b) => [
+    ...blogs.flatMap((b) => [
       `### ${b.title}`,
       `URL: ${base}/blog/${b.slug}`,
       `Category: ${b.category} | Published: ${b.date} | Author: ${b.author}`,

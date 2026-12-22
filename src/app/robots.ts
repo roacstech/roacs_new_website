@@ -19,13 +19,13 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: "/",
-        disallow: ["/api/"],
+        allow: ["/", "/api/media/"],
+        disallow: ["/admin/", "/api/admin/", "/api/chat/", "/api/contact/"],
       },
       ...AI_CRAWLERS.map((userAgent) => ({
         userAgent,
-        allow: ["/", "/llms.txt", "/llms-full.txt"],
-        disallow: ["/api/"],
+        allow: ["/", "/api/media/", "/llms.txt", "/llms-full.txt"],
+        disallow: ["/admin/", "/api/admin/", "/api/chat/", "/api/contact/"],
       })),
     ],
     host: "https://roacs.com",

@@ -317,6 +317,7 @@ export function generateArticleSchema({
   path,
   image,
   datePublished,
+  dateModified,
   authorName = "Roacs Team",
   authorRole,
   keywords,
@@ -328,6 +329,7 @@ export function generateArticleSchema({
   path: string;
   image?: string;
   datePublished?: string;
+  dateModified?: string;
   authorName?: string;
   authorRole?: string;
   keywords?: string[];
@@ -352,6 +354,7 @@ export function generateArticleSchema({
     },
     "image": absoluteImage,
     ...(datePublished ? { "datePublished": datePublished } : {}),
+    ...(dateModified ? { "dateModified": dateModified } : {}),
     ...(articleSection ? { "articleSection": articleSection } : {}),
     ...(keywords && keywords.length > 0 ? { "keywords": keywords.join(", ") } : {}),
     "author": {

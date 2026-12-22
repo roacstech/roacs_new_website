@@ -160,6 +160,7 @@ export async function PUT(
 
     revalidatePath("/blog");
     revalidatePath(`/blog/${slug}`);
+    revalidatePath("/sitemap.xml");
     return NextResponse.json({ ok: true, id });
   } catch (err) {
     const pgErr = err as { code?: string };
@@ -198,6 +199,7 @@ export async function DELETE(
     }
 
     revalidatePath("/blog");
+    revalidatePath("/sitemap.xml");
     return NextResponse.json({ ok: true, id });
   } catch (err) {
     console.error("DELETE /api/admin/content/[id] error:", err);

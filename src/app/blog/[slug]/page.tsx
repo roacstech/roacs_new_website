@@ -31,7 +31,7 @@ export async function generateMetadata({
     image: post.image,
     path: `/blog/${post.slug}`,
     type: "article",
-    publishedTime: post.date,
+    publishedTime: post.publishedAtIso ?? post.date,
     keywords: post.tags,
   });
 }
@@ -52,7 +52,8 @@ export default async function BlogDetailPage({
       description: post.excerpt,
       path: `/blog/${post.slug}`,
       image: post.image,
-      datePublished: post.date,
+      datePublished: post.publishedAtIso ?? post.date,
+      dateModified: post.updatedAtIso,
       authorName: post.author,
       authorRole: post.authorRole,
       keywords: post.tags,
