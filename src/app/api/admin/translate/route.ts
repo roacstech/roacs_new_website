@@ -265,6 +265,125 @@ function extractTextAndRebuildHtml(
   };
 }
 
+function needsTranslationRetry(
+  original: string | undefined,
+  translated: string | undefined,
+  target: TargetLocale
+): boolean {
+  const orig = (original ?? "").trim();
+  if (!orig || !/[a-zA-Z]/.test(orig)) return false;
+
+  const out = (translated ?? "").trim();
+  if (!out) return true;
+
+  if (target === "ar") {
+    // Arabic translations of English words/phrases must contain Arabic script
+    return !/[\u0600-\u06FF]/.test(out);
+  }
+
+  return orig.length > 3 && out.toLowerCase() === orig.toLowerCase();
+}
+
+function expandAcronymsForRetry(text: string): string {
+  return text.replace(/\bAI\b/g, "Artificial Intelligence");
+}
+
+async function translateSingleFieldWithRetry(
+  text: string,
+  target: TargetLocale
+): Promise<string> {
+  const first = await translateSingleText(text, target);
+  if (!needsTranslationRetry(text, first, target)) return first;
+
+  const expanded = expandAcronymsForRetry(text);
+  if (expanded !== text) {
+    const second = await translateSingleText(expanded, target);
+    if (!needsTranslationRetry(expanded, second, target)) return second;
+  }
+  return first;
+}
+
+async function ensureMetadataTranslated(
+  fields: {
+    category: string;
+    displayDate: string;
+    readTime: string;
+    subtitle: string;
+    authorRole: string;
+    title: string;
+    excerpt: string;
+  },
+  originals: {
+    category?: string;
+    displayDate?: string;
+    readTime?: string;
+    subtitle?: string;
+    authorRole?: string;
+    title?: string;
+    excerpt?: string;
+  },
+  target: TargetLocale,
+  ai?: GoogleGenAI
+) {
+  const keys = [
+    "category",
+    "displayDate",
+    "readTime",
+    "subtitle",
+    "authorRole",
+    "title",
+    "excerpt",
+  ] as const;
+
+  const missing: Partial<Record<(typeof keys)[number], string>> = {};
+  for (const k of keys) {
+    if (needsTranslationRetry(originals[k], fields[k], target)) {
+      missing[k] = originals[k]!.trim();
+    }
+  }
+
+  if (Object.keys(missing).length === 0) return fields;
+
+  const result = { ...fields };
+
+  if (ai) {
+    try {
+      const fixPrompt = `Translate every JSON value into natural ${LANG_NAMES[target]} ("${target}").
+Do NOT leave any value in English. For example, in Arabic translate "Applied AI" as "الذكاء الاصطناعي التطبيقي", "Edge Vision" as "الرؤية على الحافة", "Dec 2026" as "ديسمبر 2026", "7 min read" as "7 دقائق قراءة".
+Return ONLY valid JSON with the exact same keys:
+${JSON.stringify(missing)}`;
+
+      const resp = await ai.models.generateContent({
+        model: "gemini-3.5-flash-lite",
+        contents: fixPrompt,
+        config: { responseMimeType: "application/json" },
+      });
+      const fixed = JSON.parse(resp.text?.trim() ?? "{}") as Record<string, string>;
+      for (const k of Object.keys(missing) as (typeof keys)[number][]) {
+        if (fixed[k] && !needsTranslationRetry(missing[k], fixed[k], target)) {
+          result[k] = fixed[k].trim();
+          delete missing[k];
+        }
+      }
+    } catch {
+      // fall through to single-text retry
+    }
+  }
+
+  for (const k of Object.keys(missing) as (typeof keys)[number][]) {
+    try {
+      const retried = await translateSingleFieldWithRetry(missing[k]!, target);
+      if (retried.trim()) {
+        result[k] = retried.trim();
+      }
+    } catch {
+      // keep existing value if single retry fails
+    }
+  }
+
+  return result;
+}
+
 async function translatePayloadSafely(
   payload: TranslateRequest,
   normalizedBody: ReturnType<typeof normalizeBodyForTranslation>,
@@ -351,15 +470,29 @@ async function translatePayloadSafely(
     };
   });
 
+  const repaired = await ensureMetadataTranslated(
+    {
+      title: newTitle,
+      subtitle: translatedAll[subtitleIdx] ?? "",
+      excerpt: translatedAll[excerptIdx] ?? "",
+      category: translatedAll[categoryIdx] ?? payload.category ?? "",
+      displayDate: translatedAll[displayDateIdx] ?? payload.displayDate ?? "",
+      readTime: translatedAll[readTimeIdx] ?? payload.readTime ?? "",
+      authorRole: translatedAll[authorRoleIdx] ?? payload.authorRole ?? "",
+    },
+    payload,
+    target
+  );
+
   return {
-    title: newTitle,
-    subtitle: translatedAll[subtitleIdx] ?? "",
-    excerpt: translatedAll[excerptIdx] ?? "",
-    category: translatedAll[categoryIdx] ?? payload.category ?? "",
-    displayDate: translatedAll[displayDateIdx] ?? payload.displayDate ?? "",
-    readTime: translatedAll[readTimeIdx] ?? payload.readTime ?? "",
+    title: repaired.title,
+    subtitle: repaired.subtitle,
+    excerpt: repaired.excerpt,
+    category: repaired.category,
+    displayDate: repaired.displayDate,
+    readTime: repaired.readTime,
     author: translatedAll[authorIdx] ?? payload.author ?? "",
-    authorRole: translatedAll[authorRoleIdx] ?? payload.authorRole ?? "",
+    authorRole: repaired.authorRole,
     tags: tagIndices.map((idx, i) => translatedAll[idx] || rawTags[i]),
     body: { keyTakeaways, sections },
   };
@@ -399,8 +532,8 @@ export async function POST(req: Request) {
 Rules:
 1. Return ONLY valid JSON: { "category": string, "displayDate": string, "readTime": string, "author": string, "authorRole": string, "tags": string[], "title": string, "subtitle": string, "excerpt": string, "body": { "keyTakeaways": string[], "sections": [...] } }.
 2. Keep the EXACT same number of items in "tags" (${Array.isArray(payload.tags) ? payload.tags.length : 0}), "keyTakeaways" (${normalizedBody.keyTakeaways.length}), and "sections" (${normalizedBody.sections.length}). Never merge or omit sections.
-3. Never translate brand names like ROACS or Roacs, personal names, or technical acronyms (RAG, RBAC, LLM, CI/CD, OWASP, API, RTSP, IoT, SQL, SaaS, pgvector, AI).
-4. Translate "category", "displayDate" (e.g. month abbreviation), "readTime" (e.g. "7 min read"), "authorRole", "title", "subtitle", "excerpt", and all section headings/HTML/takeaways naturally.
+3. ALWAYS translate "category", "displayDate" (e.g. month name), "readTime" (e.g. "7 min read"), "authorRole", "title", "subtitle", "excerpt", and all section headings/HTML/takeaways completely into ${LANG_NAMES[target]} (for example, in Arabic translate "Applied AI" as "الذكاء الاصطناعي التطبيقي", never leave "category" or "authorRole" in English).
+4. Never translate brand names like ROACS or Roacs, personal names, or standalone technical tags/acronyms inside "tags" (like RAG, RBAC, pgvector).
 5. Preserve all HTML tags in "html" and keep any "image" or "codeSnippet.code" values unchanged.
 
 Input:
@@ -451,7 +584,27 @@ ${JSON.stringify({
               parsed.title.trim().toLowerCase() !== payload.title.trim().toLowerCase();
 
             if (actuallyTranslated && countMatches) {
-              return NextResponse.json({ ok: true, translation: parsed });
+              const repaired = await ensureMetadataTranslated(
+                {
+                  category: parsed.category ?? "",
+                  displayDate: parsed.displayDate ?? "",
+                  readTime: parsed.readTime ?? "",
+                  subtitle: parsed.subtitle ?? "",
+                  authorRole: parsed.authorRole ?? "",
+                  title: parsed.title ?? "",
+                  excerpt: parsed.excerpt ?? "",
+                },
+                payload,
+                target,
+                ai
+              );
+              return NextResponse.json({
+                ok: true,
+                translation: {
+                  ...parsed,
+                  ...repaired,
+                },
+              });
             }
             break;
           } catch (attemptErr) {

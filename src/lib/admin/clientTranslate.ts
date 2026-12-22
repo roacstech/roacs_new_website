@@ -78,6 +78,43 @@ async function googleBrowserTranslateOne(
   return segments.map((s) => String(s[0] ?? "")).join("");
 }
 
+function needsBrowserRetry(
+  original: string | undefined,
+  translated: string | undefined,
+  target: TargetLocale
+): boolean {
+  const orig = (original ?? "").trim();
+  if (!orig || !/[a-zA-Z]/.test(orig)) return false;
+  const out = (translated ?? "").trim();
+  if (!out) return true;
+  if (target === "ar") return !/[\u0600-\u06FF]/.test(out);
+  return orig.length > 3 && out.toLowerCase() === orig.toLowerCase();
+}
+
+async function retryBrowserField(
+  original: string | undefined,
+  translated: string | undefined,
+  target: TargetLocale
+): Promise<string> {
+  const fallback = (translated ?? "").trim() || (original ?? "").trim();
+  if (!needsBrowserRetry(original, translated, target)) return fallback;
+
+  const orig = (original ?? "").trim();
+  try {
+    const first = await googleBrowserTranslateOne(orig, target);
+    if (!needsBrowserRetry(orig, first, target)) return first.trim();
+
+    const expanded = orig.replace(/\bAI\b/g, "Artificial Intelligence");
+    if (expanded !== orig) {
+      const second = await googleBrowserTranslateOne(expanded, target);
+      if (!needsBrowserRetry(expanded, second, target)) return second.trim();
+    }
+    return first.trim() || fallback;
+  } catch {
+    return fallback;
+  }
+}
+
 /**
  * Browser-side fallback translation (uses visitor's browser IP instead of VPS IP,
  * avoiding datacenter IP blocks if Gemini is temporarily overloaded).
@@ -186,15 +223,33 @@ export async function browserTranslateBlog(params: {
     }
   }
 
+  const [
+    fixedTitle,
+    fixedSubtitle,
+    fixedExcerpt,
+    fixedCategory,
+    fixedDate,
+    fixedReadTime,
+    fixedAuthorRole,
+  ] = await Promise.all([
+    retryBrowserField(params.title, result[titleIdx], targetLocale),
+    retryBrowserField(params.subtitle, result[subtitleIdx], targetLocale),
+    retryBrowserField(params.excerpt, result[excerptIdx], targetLocale),
+    retryBrowserField(params.category, result[categoryIdx], targetLocale),
+    retryBrowserField(params.displayDate, result[displayDateIdx], targetLocale),
+    retryBrowserField(params.readTime, result[readTimeIdx], targetLocale),
+    retryBrowserField(params.authorRole, result[authorRoleIdx], targetLocale),
+  ]);
+
   return {
-    title: result[titleIdx] || params.title,
-    subtitle: result[subtitleIdx] || params.subtitle,
-    excerpt: result[excerptIdx] || params.excerpt,
-    category: result[categoryIdx] || params.category || "",
-    displayDate: result[displayDateIdx] || params.displayDate || "",
-    readTime: result[readTimeIdx] || params.readTime || "",
+    title: fixedTitle,
+    subtitle: fixedSubtitle,
+    excerpt: fixedExcerpt,
+    category: fixedCategory,
+    displayDate: fixedDate,
+    readTime: fixedReadTime,
     author: result[authorIdx] || params.author || "",
-    authorRole: result[authorRoleIdx] || params.authorRole || "",
+    authorRole: fixedAuthorRole,
     tags: tagIndices.map((idx, i) => result[idx] || rawTags[i]),
     body: {
       keyTakeaways: takeawayIndices.map((idx) => result[idx] ?? ""),
