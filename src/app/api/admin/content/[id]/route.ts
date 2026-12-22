@@ -108,7 +108,7 @@ export async function PUT(
         banner_image_key = $9,
         pdf_file_key = $10,
         metadata = $11::jsonb,
-        published_at = COALESCE($12, CASE WHEN $2 = 'PUBLISHED' THEN COALESCE(published_at, NOW()) ELSE published_at END),
+        published_at = COALESCE($12, CASE WHEN $2 = 'PUBLISHED' AND status <> 'PUBLISHED' THEN NOW() WHEN $2 = 'PUBLISHED' THEN COALESCE(published_at, NOW()) ELSE published_at END),
         updated_at = NOW()
       WHERE id = $13
       RETURNING id`,

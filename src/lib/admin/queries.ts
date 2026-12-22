@@ -12,7 +12,8 @@ export async function listAdminContent(
   const result = await query<AdminContentRow>(
     `SELECT
       ci.id, ci.type, ci.slug, ci.status, ci.category,
-      ci.cover_image_key, ci.updated_at::text AS updated_at,
+      ci.cover_image_key, ci.published_at::text AS published_at,
+      ci.updated_at::text AS updated_at,
       COALESCE(en_tr.title, ci.slug) AS title,
       (
         SELECT COALESCE(array_agg(ct.locale ORDER BY ct.locale), '{}')

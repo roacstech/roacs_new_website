@@ -194,15 +194,7 @@ export function BlogBodyBuilder({
   }
 
   return (
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "minmax(0, 1.85fr) minmax(260px, 1fr)",
-        gap: 24,
-        alignItems: "start",
-        marginTop: 8,
-      }}
-    >
+    <div className="roacs-admin-body-split">
       {/* LEFT: Heading -> Image -> Rich Text */}
       <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
         {draft.sections.map((sec, idx) => (

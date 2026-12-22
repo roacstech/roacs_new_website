@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Pencil, Plus, Search, Trash2 } from "lucide-react";
@@ -14,8 +14,75 @@ export interface AdminContentRow {
   category: string;
   title: string;
   cover_image_key: string | null;
+  published_at: string | null;
   updated_at: string;
   locales: string[];
+}
+
+const emptySubscribe = () => () => {};
+
+function useIsClient() {
+  return useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+}
+
+function PublishedDateCell({
+  updatedIso,
+  publishedIso,
+}: {
+  updatedIso: string | null;
+  publishedIso: string | null;
+}) {
+  const isClient = useIsClient();
+  const primaryIso = updatedIso || publishedIso;
+  if (!primaryIso) {
+    return <span className="roacs-admin-date-empty">—</span>;
+  }
+
+  const parsed = new Date(primaryIso);
+  if (Number.isNaN(parsed.getTime())) {
+    return <span className="roacs-admin-date-empty">—</span>;
+  }
+
+  if (!isClient) {
+    return (
+      <div className="roacs-admin-date-cell">
+        <span className="roacs-admin-date-top">&nbsp;</span>
+        <span className="roacs-admin-date-time">&nbsp;</span>
+      </div>
+    );
+  }
+
+  const formatDate = (d: Date) =>
+    d.toLocaleDateString("en-GB", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    });
+  const formatTime = (d: Date) =>
+    d.toLocaleTimeString("en-US", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
+    });
+
+  const dateStr = formatDate(parsed);
+  const timeStr = formatTime(parsed);
+  const pubDate = publishedIso ? new Date(publishedIso) : null;
+  const tooltip =
+    pubDate && !Number.isNaN(pubDate.getTime())
+      ? `Updated: ${dateStr} ${timeStr} | Published: ${formatDate(pubDate)} ${formatTime(pubDate)}`
+      : `Updated: ${dateStr} ${timeStr}`;
+
+  return (
+    <div className="roacs-admin-date-cell" title={tooltip}>
+      <span className="roacs-admin-date-top">{dateStr}</span>
+      <span className="roacs-admin-date-time">{timeStr}</span>
+    </div>
+  );
 }
 
 function getPreviewUrl(key: string | null): string {
@@ -126,10 +193,19 @@ export function ContentListClient({
       <div className="roacs-admin-card">
         <div className="roacs-admin-table-wrap">
           <table className="roacs-admin-table">
+            <colgroup>
+              <col className="roacs-col-item" />
+              <col className="roacs-col-category" />
+              <col className="roacs-col-published" />
+              <col className="roacs-col-status" />
+              <col className="roacs-col-languages" />
+              <col className="roacs-col-actions" />
+            </colgroup>
             <thead>
               <tr>
                 <th>Item</th>
                 <th>Category</th>
+                <th>Last Updated</th>
                 <th>Status</th>
                 <th>Languages</th>
                 <th style={{ textAlign: "right" }}>Actions</th>
@@ -139,7 +215,7 @@ export function ContentListClient({
               {filtered.length === 0 ? (
                 <tr>
                   <td
-                    colSpan={5}
+                    colSpan={6}
                     style={{
                       textAlign: "center",
                       padding: "40px 16px",
@@ -154,7 +230,7 @@ export function ContentListClient({
                   const imgUrl = getPreviewUrl(item.cover_image_key);
                   return (
                     <tr key={item.id}>
-                      <td>
+                      <td className="roacs-td-item" data-label="Item">
                         <div className="roacs-admin-item-cell">
                           {imgUrl ? (
                             // eslint-disable-next-line @next/next/no-img-element
@@ -166,23 +242,37 @@ export function ContentListClient({
                           ) : (
                             <div className="roacs-admin-thumb-empty">NO IMG</div>
                           )}
-                          <div>
-                            <div className="roacs-admin-item-title">
+                          <div className="roacs-admin-item-text">
+                            <div
+                              className="roacs-admin-item-title"
+                              title={item.title}
+                            >
                               {item.title}
                             </div>
-                            <div className="roacs-admin-item-slug">
+                            <div
+                              className="roacs-admin-item-slug"
+                              title={`/${item.slug}`}
+                            >
                               /{item.slug}
                             </div>
                           </div>
                         </div>
                       </td>
-                      <td>{item.category || "—"}</td>
-                      <td>
+                      <td className="roacs-admin-category-cell" data-label="Category">
+                        <span>{item.category || "—"}</span>
+                      </td>
+                      <td data-label="Last Updated">
+                        <PublishedDateCell
+                          updatedIso={item.updated_at}
+                          publishedIso={item.published_at}
+                        />
+                      </td>
+                      <td data-label="Status">
                         <span className={BADGE_CLASS[item.status]}>
                           {item.status}
                         </span>
                       </td>
-                      <td>
+                      <td data-label="Languages">
                         <div className="roacs-admin-lang-pills">
                           {(["en", "fr", "es", "ar"] as const).map((loc) => (
                             <span
@@ -196,7 +286,7 @@ export function ContentListClient({
                           ))}
                         </div>
                       </td>
-                      <td style={{ textAlign: "right" }}>
+                      <td className="roacs-td-actions" data-label="Actions" style={{ textAlign: "right" }}>
                         <div className="roacs-admin-actions">
                           <Link
                             href={`/admin/edit/${item.id}`}

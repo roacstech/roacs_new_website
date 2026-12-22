@@ -619,27 +619,35 @@ export function ContentEditorClient({
                   Card &amp; Hero Setup
                 </h2>
                 <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-                  {activeLocale !== "en" ? (
-                    <button
-                      type="button"
-                      disabled={translating || !translations.en.title.trim()}
-                      onClick={() => handleAutoTranslate(activeLocale)}
-                      className="roacs-admin-btn roacs-admin-btn-secondary roacs-admin-btn-sm"
-                      style={{ minWidth: 180 }}
-                    >
-                      {translating ? (
-                        <Loader2
-                          className="roacs-admin-spin"
-                          style={{ width: 14, height: 14 }}
-                        />
-                      ) : (
-                        <Languages style={{ width: 14, height: 14 }} />
-                      )}
-                      {translating
-                        ? `Translating...`
-                        : `Auto-Translate to ${activeLocale.toUpperCase()}`}
-                    </button>
-                  ) : null}
+                  <button
+                    type="button"
+                    disabled={activeLocale === "en" || translating || !translations.en.title.trim()}
+                    aria-hidden={activeLocale === "en"}
+                    tabIndex={activeLocale === "en" ? -1 : 0}
+                    onClick={() => {
+                      if (activeLocale !== "en") handleAutoTranslate(activeLocale);
+                    }}
+                    className={`roacs-admin-btn roacs-admin-btn-secondary roacs-admin-btn-sm ${
+                      activeLocale === "en" ? "roacs-admin-translate-hidden" : ""
+                    }`}
+                    style={{
+                      minWidth: 184,
+                      visibility: activeLocale !== "en" ? "visible" : "hidden",
+                      pointerEvents: activeLocale !== "en" ? "auto" : "none",
+                    }}
+                  >
+                    {translating ? (
+                      <Loader2
+                        className="roacs-admin-spin"
+                        style={{ width: 14, height: 14 }}
+                      />
+                    ) : (
+                      <Languages style={{ width: 14, height: 14 }} />
+                    )}
+                    {translating
+                      ? `Translating...`
+                      : `Auto-Translate to ${(activeLocale === "en" ? "ES" : activeLocale).toUpperCase()}`}
+                  </button>
                   <div className="roacs-admin-tabs">
                     {LOCALES.map((loc) => (
                       <button
@@ -658,17 +666,7 @@ export function ContentEditorClient({
               </div>
 
               {/* Left: Cover Image | Right: Category / Date / Read Time + Heading + Summary */}
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "minmax(280px, 1.05fr) minmax(300px, 1fr)",
-                  gap: 24,
-                  alignItems: "start",
-                  border: "1px solid #e2e8f0",
-                  background: "#faf9f6",
-                  padding: 20,
-                }}
-              >
+              <div className="roacs-admin-editor-split">
                 <div className="roacs-admin-upload-box" style={{ background: "#ffffff" }}>
                   <div className="roacs-admin-upload-top">
                     <span className="roacs-admin-label">Cover Image *</span>
@@ -1077,27 +1075,35 @@ export function ContentEditorClient({
             {type === "BLOG" ? "Article Content" : "Content Translations"}
           </h2>
           <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-            {activeLocale !== "en" ? (
-              <button
-                type="button"
-                disabled={translating || !translations.en.title.trim()}
-                onClick={() => handleAutoTranslate(activeLocale)}
-                className="roacs-admin-btn roacs-admin-btn-secondary roacs-admin-btn-sm"
-                style={{ minWidth: 180 }}
-              >
-                {translating ? (
-                  <Loader2
-                    className="roacs-admin-spin"
-                    style={{ width: 14, height: 14 }}
-                  />
-                ) : (
-                  <Languages style={{ width: 14, height: 14 }} />
-                )}
-                {translating
-                  ? `Translating...`
-                  : `Auto-Translate to ${activeLocale.toUpperCase()}`}
-              </button>
-            ) : null}
+            <button
+              type="button"
+              disabled={activeLocale === "en" || translating || !translations.en.title.trim()}
+              aria-hidden={activeLocale === "en"}
+              tabIndex={activeLocale === "en" ? -1 : 0}
+              onClick={() => {
+                if (activeLocale !== "en") handleAutoTranslate(activeLocale);
+              }}
+              className={`roacs-admin-btn roacs-admin-btn-secondary roacs-admin-btn-sm ${
+                activeLocale === "en" ? "roacs-admin-translate-hidden" : ""
+              }`}
+              style={{
+                minWidth: 184,
+                visibility: activeLocale !== "en" ? "visible" : "hidden",
+                pointerEvents: activeLocale !== "en" ? "auto" : "none",
+              }}
+            >
+              {translating ? (
+                <Loader2
+                  className="roacs-admin-spin"
+                  style={{ width: 14, height: 14 }}
+                />
+              ) : (
+                <Languages style={{ width: 14, height: 14 }} />
+              )}
+              {translating
+                ? `Translating...`
+                : `Auto-Translate to ${(activeLocale === "en" ? "ES" : activeLocale).toUpperCase()}`}
+            </button>
             <div className="roacs-admin-tabs">
               {LOCALES.map((loc) => (
                 <button
