@@ -65,17 +65,43 @@ function extractTextAndRebuildHtml(html: string) {
   };
 }
 
+const BRAND_REGEX = /\b(ROACS|Roacs|roacs)\b/g;
+const ARABIC_ROACS_REGEX = /روكس/g;
+
+function protectBrandNames(text: string): { masked: string; tokens: string[] } {
+  const tokens: string[] = [];
+  const masked = text.replace(BRAND_REGEX, (match) => {
+    const idx = tokens.length;
+    tokens.push(match);
+    return `ZXROACS${idx}XZ`;
+  });
+  return { masked, tokens };
+}
+
+function restoreBrandNames(text: string, tokens: string[]): string {
+  return text
+    .replace(/ZXROACS(\d+)XZ/gi, (_m, idxStr) => {
+      const idx = Number(idxStr);
+      return tokens[idx] ?? "Roacs";
+    })
+    .replace(ARABIC_ROACS_REGEX, "Roacs");
+}
+
 async function googleBrowserTranslateOne(
   text: string,
   target: TargetLocale
 ): Promise<string> {
   if (!text.trim()) return "";
-  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=${target}&dt=t&q=${encodeURIComponent(text)}`;
+  const { masked, tokens } = protectBrandNames(text);
+  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=${target}&dt=t&q=${encodeURIComponent(masked)}`;
   const res = await fetch(url);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const data = (await res.json()) as unknown[];
   const segments = Array.isArray(data[0]) ? (data[0] as unknown[][]) : [];
-  return segments.map((s) => String(s[0] ?? "")).join("");
+  return restoreBrandNames(
+    segments.map((s) => String(s[0] ?? "")).join(""),
+    tokens
+  );
 }
 
 function needsBrowserRetry(
@@ -151,7 +177,6 @@ export async function browserTranslateBlog(params: {
   const rawTags = Array.isArray(params.tags)
     ? params.tags.map((t) => String(t ?? "").trim()).filter(Boolean)
     : [];
-  const tagIndices = rawTags.map((t) => pushStr(t));
 
   const rawTakeaways = Array.isArray(params.body?.keyTakeaways)
     ? params.body.keyTakeaways.map((k) => String(k ?? "")).filter((k) => k.trim())
@@ -248,9 +273,9 @@ export async function browserTranslateBlog(params: {
     category: fixedCategory,
     displayDate: fixedDate,
     readTime: fixedReadTime,
-    author: result[authorIdx] || params.author || "",
+    author: (result[authorIdx] || params.author || "").replace(ARABIC_ROACS_REGEX, "Roacs"),
     authorRole: fixedAuthorRole,
-    tags: tagIndices.map((idx, i) => result[idx] || rawTags[i]),
+    tags: rawTags,
     body: {
       keyTakeaways: takeawayIndices.map((idx) => result[idx] ?? ""),
       sections: sectionPlans.map((plan) => ({

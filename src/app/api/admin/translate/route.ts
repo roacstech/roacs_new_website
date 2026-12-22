@@ -14,6 +14,117 @@ const LANG_NAMES: Record<TargetLocale, string> = {
   ar: "Arabic",
 };
 
+const TRANSLATE_MODELS = [
+  "gemini-4-hydrogen",
+  "gemini-3.8-flash",
+  "gemini-3.5-flash-lite",
+] as const;
+
+const BRAND_REGEX = /\b(ROACS|Roacs|roacs)\b/g;
+const ARABIC_ROACS_REGEX = /روكس/g;
+
+function protectBrandNames(text: string): { masked: string; tokens: string[] } {
+  const tokens: string[] = [];
+  const masked = text.replace(BRAND_REGEX, (match) => {
+    const idx = tokens.length;
+    tokens.push(match);
+    return `ZXROACS${idx}XZ`;
+  });
+  return { masked, tokens };
+}
+
+function restoreBrandNames(text: string, tokens: string[]): string {
+  let out = text.replace(/ZXROACS(\d+)XZ/gi, (_m, idxStr) => {
+    const idx = Number(idxStr);
+    return tokens[idx] ?? "Roacs";
+  });
+  out = out.replace(ARABIC_ROACS_REGEX, "Roacs");
+  return out;
+}
+
+function fixBrandInText(text: string): string {
+  return text.replace(ARABIC_ROACS_REGEX, "Roacs");
+}
+
+function fixBrandDeep(obj: {
+  category?: string;
+  displayDate?: string;
+  readTime?: string;
+  author?: string;
+  authorRole?: string;
+  title?: string;
+  subtitle?: string;
+  excerpt?: string;
+  body?: { keyTakeaways?: unknown[]; sections?: unknown[] };
+}) {
+  return {
+    ...obj,
+    ...(obj.category ? { category: fixBrandInText(obj.category) } : {}),
+    ...(obj.displayDate ? { displayDate: fixBrandInText(obj.displayDate) } : {}),
+    ...(obj.readTime ? { readTime: fixBrandInText(obj.readTime) } : {}),
+    ...(obj.author ? { author: fixBrandInText(obj.author) } : {}),
+    ...(obj.authorRole ? { authorRole: fixBrandInText(obj.authorRole) } : {}),
+    ...(obj.title ? { title: fixBrandInText(obj.title) } : {}),
+    ...(obj.subtitle ? { subtitle: fixBrandInText(obj.subtitle) } : {}),
+    ...(obj.excerpt ? { excerpt: fixBrandInText(obj.excerpt) } : {}),
+    body: {
+      keyTakeaways: Array.isArray(obj.body?.keyTakeaways)
+        ? obj.body!.keyTakeaways.map((k) => fixBrandInText(String(k ?? "")))
+        : [],
+      sections: Array.isArray(obj.body?.sections)
+        ? obj.body!.sections.map((raw) => {
+            const s = raw as Record<string, unknown>;
+            const cs = s.codeSnippet as { label?: unknown; code?: unknown } | undefined;
+            return {
+              ...s,
+              heading: fixBrandInText(String(s.heading ?? "")),
+              ...(s.html ? { html: fixBrandInText(String(s.html)) } : {}),
+              ...(cs && cs.code
+                ? {
+                    codeSnippet: {
+                      label: fixBrandInText(String(cs.label ?? "Code")),
+                      code: String(cs.code),
+                    },
+                  }
+                : {}),
+            };
+          })
+        : [],
+    },
+  };
+}
+
+async function generateJsonWithGemini(
+  ai: GoogleGenAI,
+  prompt: string
+): Promise<Record<string, unknown>> {
+  let lastErr: unknown;
+  for (const model of TRANSLATE_MODELS) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const response = await ai.models.generateContent({
+          model,
+          contents: prompt,
+          config: {
+            responseMimeType: "application/json",
+            ...(model.includes("3.8")
+              ? { thinkingConfig: { thinkingBudget: 0 } }
+              : {}),
+          },
+        });
+        const text = response.text?.trim() ?? "{}";
+        return JSON.parse(text) as Record<string, unknown>;
+      } catch (err) {
+        lastErr = err;
+        const status = (err as { status?: number })?.status;
+        if (status === 404) break;
+        if (attempt === 0) await sleep(400);
+      }
+    }
+  }
+  throw lastErr ?? new Error("All Gemini translation models failed");
+}
+
 interface RawSection {
   heading?: string;
   image?: string;
@@ -106,12 +217,14 @@ async function translateSingleText(
 ): Promise<string> {
   if (!text.trim()) return "";
 
+  const { masked, tokens } = protectBrandNames(text);
+
   const body = new URLSearchParams({
     client: "gtx",
     sl: "en",
     tl: target,
     dt: "t",
-    q: text,
+    q: masked,
   });
 
   try {
@@ -128,14 +241,14 @@ async function translateSingleText(
       const data = (await res.json()) as unknown[];
       const segments = Array.isArray(data[0]) ? (data[0] as unknown[][]) : [];
       const out = segments.map((s) => String(s[0] ?? "")).join("");
-      if (out.trim()) return out;
+      if (out.trim()) return restoreBrandNames(out, tokens);
     }
   } catch {
     // fall through
   }
 
   const mmRes = await fetch(
-    `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text.slice(0, 480))}&langpair=en|${target}`
+    `https://api.mymemory.translated.net/get?q=${encodeURIComponent(masked.slice(0, 480))}&langpair=en|${target}`
   );
   if (!mmRes.ok) throw new Error(`Translate HTTP ${mmRes.status}`);
   const mmData = (await mmRes.json()) as {
@@ -147,7 +260,7 @@ async function translateSingleText(
   }
   const translated = mmData.responseData?.translatedText;
   if (!translated) throw new Error("Empty translation");
-  return translated;
+  return restoreBrandNames(translated, tokens);
 }
 
 /**
@@ -187,7 +300,8 @@ async function batchTranslateStrings(
   const SEP = "\nXQZ9911\n";
 
   for (const chunk of chunks) {
-    const joined = chunk.map((c) => c.text).join(SEP);
+    const protectedItems = chunk.map((c) => protectBrandNames(c.text));
+    const joined = protectedItems.map((p) => p.masked).join(SEP);
     let translatedChunk: string[] | null = null;
 
     try {
@@ -216,7 +330,9 @@ async function batchTranslateStrings(
         const combined = segments.map((s) => String(s[0] ?? "")).join("");
         const split = combined.split(/\s*XQZ9911\s*/i);
         if (split.length === chunk.length) {
-          translatedChunk = split.map((s) => s.trim());
+          translatedChunk = split.map((s, idx) =>
+            restoreBrandNames(s.trim(), protectedItems[idx].tokens)
+          );
         }
       }
     } catch (err) {
@@ -350,18 +466,17 @@ async function ensureMetadataTranslated(
     try {
       const fixPrompt = `Translate every JSON value into natural ${LANG_NAMES[target]} ("${target}").
 Do NOT leave any value in English. For example, in Arabic translate "Applied AI" as "الذكاء الاصطناعي التطبيقي", "Edge Vision" as "الرؤية على الحافة", "Dec 2026" as "ديسمبر 2026", "7 min read" as "7 دقائق قراءة".
+CRITICAL: NEVER translate or transliterate "ROACS" or "Roacs" (never write "روكس" or "Rox"); keep "ROACS"/"Roacs" in exact Latin characters.
 Return ONLY valid JSON with the exact same keys:
 ${JSON.stringify(missing)}`;
 
-      const resp = await ai.models.generateContent({
-        model: "gemini-3.5-flash-lite",
-        contents: fixPrompt,
-        config: { responseMimeType: "application/json" },
-      });
-      const fixed = JSON.parse(resp.text?.trim() ?? "{}") as Record<string, string>;
+      const fixed = (await generateJsonWithGemini(ai, fixPrompt)) as Record<
+        string,
+        string
+      >;
       for (const k of Object.keys(missing) as (typeof keys)[number][]) {
         if (fixed[k] && !needsTranslationRetry(missing[k], fixed[k], target)) {
-          result[k] = fixed[k].trim();
+          result[k] = fixBrandInText(fixed[k].trim());
           delete missing[k];
         }
       }
@@ -408,7 +523,6 @@ async function translatePayloadSafely(
   const rawTags = Array.isArray(payload.tags)
     ? payload.tags.map((t) => String(t ?? "").trim()).filter(Boolean)
     : [];
-  const tagIndices = rawTags.map((t) => pushStr(t));
 
   const takeawayIndices = normalizedBody.keyTakeaways.map((k) => pushStr(k));
 
@@ -485,15 +599,15 @@ async function translatePayloadSafely(
   );
 
   return {
-    title: repaired.title,
-    subtitle: repaired.subtitle,
-    excerpt: repaired.excerpt,
-    category: repaired.category,
-    displayDate: repaired.displayDate,
-    readTime: repaired.readTime,
-    author: translatedAll[authorIdx] ?? payload.author ?? "",
-    authorRole: repaired.authorRole,
-    tags: tagIndices.map((idx, i) => translatedAll[idx] || rawTags[i]),
+    title: fixBrandInText(repaired.title),
+    subtitle: fixBrandInText(repaired.subtitle),
+    excerpt: fixBrandInText(repaired.excerpt),
+    category: fixBrandInText(repaired.category),
+    displayDate: fixBrandInText(repaired.displayDate),
+    readTime: fixBrandInText(repaired.readTime),
+    author: fixBrandInText(translatedAll[authorIdx] ?? payload.author ?? ""),
+    authorRole: fixBrandInText(repaired.authorRole),
+    tags: rawTags,
     body: { keyTakeaways, sections },
   };
 }
@@ -525,15 +639,19 @@ export async function POST(req: Request) {
     const normalizedBody = normalizeBodyForTranslation(payload.body);
     const apiKey = process.env.GEMINI_API_KEY?.trim();
 
+    const rawTags = Array.isArray(payload.tags)
+      ? payload.tags.map((t) => String(t ?? "").trim()).filter(Boolean)
+      : [];
+
     if (apiKey) {
       try {
         const ai = new GoogleGenAI({ apiKey });
         const prompt = `Translate the following English JSON into ${LANG_NAMES[target]} ("${target}").
 Rules:
-1. Return ONLY valid JSON: { "category": string, "displayDate": string, "readTime": string, "author": string, "authorRole": string, "tags": string[], "title": string, "subtitle": string, "excerpt": string, "body": { "keyTakeaways": string[], "sections": [...] } }.
-2. Keep the EXACT same number of items in "tags" (${Array.isArray(payload.tags) ? payload.tags.length : 0}), "keyTakeaways" (${normalizedBody.keyTakeaways.length}), and "sections" (${normalizedBody.sections.length}). Never merge or omit sections.
-3. ALWAYS translate "category", "displayDate" (e.g. month name), "readTime" (e.g. "7 min read"), "authorRole", "title", "subtitle", "excerpt", and all section headings/HTML/takeaways completely into ${LANG_NAMES[target]} (for example, in Arabic translate "Applied AI" as "الذكاء الاصطناعي التطبيقي", never leave "category" or "authorRole" in English).
-4. Never translate brand names like ROACS or Roacs, personal names, or standalone technical tags/acronyms inside "tags" (like RAG, RBAC, pgvector).
+1. Return ONLY valid JSON: { "category": string, "displayDate": string, "readTime": string, "author": string, "authorRole": string, "title": string, "subtitle": string, "excerpt": string, "body": { "keyTakeaways": string[], "sections": [...] } }.
+2. Keep the EXACT same number of items in "keyTakeaways" (${normalizedBody.keyTakeaways.length}) and "sections" (${normalizedBody.sections.length}). Never merge or omit sections.
+3. CRITICAL COMPANY NAME RULE: "ROACS" / "Roacs" is our company name. NEVER translate, transliterate (NEVER write "روكس" or "Rox"), or change its spelling in ANY language—always keep "ROACS" or "Roacs" in exact Latin letters everywhere (for example in Arabic: "ممارسة Roacs للذكاء الاصطناعي").
+4. ALWAYS translate "category", "displayDate" (month name), "readTime" (e.g. "7 min read"), "authorRole", "title", "subtitle", "excerpt", and all section headings, HTML content, code snippet labels, and key takeaways completely and naturally into ${LANG_NAMES[target]}. For "author", translate descriptive practice/team words (like "Practice", "Team") while keeping "Roacs" / "ROACS" and personal names unchanged.
 5. Preserve all HTML tags in "html" and keep any "image" or "codeSnippet.code" values unchanged.
 
 Input:
@@ -543,77 +661,62 @@ ${JSON.stringify({
   readTime: payload.readTime ?? "",
   author: payload.author ?? "",
   authorRole: payload.authorRole ?? "",
-  tags: Array.isArray(payload.tags) ? payload.tags : [],
   title: payload.title ?? "",
   subtitle: payload.subtitle ?? "",
   excerpt: payload.excerpt ?? "",
   body: normalizedBody,
 })}`;
 
-        for (let attempt = 0; attempt < 2; attempt++) {
-          try {
-            const response = await ai.models.generateContent({
-              model: "gemini-3.5-flash-lite",
-              contents: prompt,
-              config: { responseMimeType: "application/json" },
-            });
+        const parsed = (await generateJsonWithGemini(ai, prompt)) as {
+          category?: string;
+          displayDate?: string;
+          readTime?: string;
+          author?: string;
+          authorRole?: string;
+          title?: string;
+          subtitle?: string;
+          excerpt?: string;
+          body?: {
+            keyTakeaways?: unknown[];
+            sections?: unknown[];
+          };
+        };
 
-            const parsed = JSON.parse(response.text?.trim() ?? "{}") as {
-              category?: string;
-              displayDate?: string;
-              readTime?: string;
-              author?: string;
-              authorRole?: string;
-              tags?: string[];
-              title?: string;
-              subtitle?: string;
-              excerpt?: string;
-              body?: {
-                keyTakeaways?: unknown[];
-                sections?: unknown[];
-              };
-            };
+        const returnedSections = parsed.body?.sections;
+        const countMatches =
+          Array.isArray(returnedSections) &&
+          returnedSections.length === normalizedBody.sections.length;
 
-            const returnedSections = parsed.body?.sections;
-            const countMatches =
-              Array.isArray(returnedSections) &&
-              returnedSections.length === normalizedBody.sections.length;
+        const actuallyTranslated =
+          parsed.title &&
+          parsed.title.trim().toLowerCase() !== payload.title.trim().toLowerCase();
 
-            const actuallyTranslated =
-              parsed.title &&
-              parsed.title.trim().toLowerCase() !== payload.title.trim().toLowerCase();
-
-            if (actuallyTranslated && countMatches) {
-              const repaired = await ensureMetadataTranslated(
-                {
-                  category: parsed.category ?? "",
-                  displayDate: parsed.displayDate ?? "",
-                  readTime: parsed.readTime ?? "",
-                  subtitle: parsed.subtitle ?? "",
-                  authorRole: parsed.authorRole ?? "",
-                  title: parsed.title ?? "",
-                  excerpt: parsed.excerpt ?? "",
-                },
-                payload,
-                target,
-                ai
-              );
-              return NextResponse.json({
-                ok: true,
-                translation: {
-                  ...parsed,
-                  ...repaired,
-                },
-              });
-            }
-            break;
-          } catch (attemptErr) {
-            if (attempt === 0) {
-              await sleep(600);
-              continue;
-            }
-            throw attemptErr;
-          }
+        if (actuallyTranslated && countMatches) {
+          const repaired = await ensureMetadataTranslated(
+            {
+              category: parsed.category ?? "",
+              displayDate: parsed.displayDate ?? "",
+              readTime: parsed.readTime ?? "",
+              subtitle: parsed.subtitle ?? "",
+              authorRole: parsed.authorRole ?? "",
+              title: parsed.title ?? "",
+              excerpt: parsed.excerpt ?? "",
+            },
+            payload,
+            target,
+            ai
+          );
+          const cleaned = fixBrandDeep({
+            ...parsed,
+            ...repaired,
+          });
+          return NextResponse.json({
+            ok: true,
+            translation: {
+              ...cleaned,
+              tags: rawTags,
+            },
+          });
         }
       } catch (geminiErr) {
         console.warn("Gemini translate failed, using batched fallback:", geminiErr);
