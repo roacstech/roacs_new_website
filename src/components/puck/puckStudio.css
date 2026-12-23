@@ -685,6 +685,19 @@ html:not([dir="rtl"]) .roacs-puck-studio .bav-page :where(pre, code) {
 }
 
 /* Bottom-right Auto-Closing Notification Toast */
+@keyframes roacsSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.roacs-puck-studio .animate-spin {
+  animation: roacsSpin 0.8s linear infinite;
+}
+
 @keyframes roacsToastIn {
   from {
     opacity: 0;

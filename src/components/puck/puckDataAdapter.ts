@@ -113,7 +113,7 @@ export function createSplitHeroPuckData(
           id: "h-split-1",
           text: "Architecture Overview",
           level: "h2",
-          align: "left",
+          align: "start",
           color: "navy",
           spacing: "compact",
         },
@@ -124,7 +124,7 @@ export function createSplitHeroPuckData(
           id: "p-split-1",
           content:
             "<p>Click any text or card directly on the canvas to edit inline, or drag additional blocks from the left panel to expand your story.</p>",
-          align: "left",
+          align: "start",
           tone: "body",
           maxWidth: "full",
           spacing: "normal",
@@ -179,7 +179,7 @@ export function createMinimalPuckData(
           id: "p-minimal-1",
           content:
             "<p>Software teams often mistake visual complexity for capability. The systems that endure for years are the ones built around clear boundaries and quiet defaults.</p>",
-          align: "left",
+          align: "start",
           tone: "lead",
           maxWidth: "full",
           spacing: "normal",
@@ -202,7 +202,7 @@ export function createMinimalPuckData(
           id: "h-minimal-1",
           text: "Three Principles for Quiet Architecture",
           level: "h2",
-          align: "left",
+          align: "start",
           color: "navy",
           spacing: "compact",
         },
@@ -286,7 +286,7 @@ export function createStarterPuckData(
           id: "h-starter-1",
           text: "1. Permission-First Retrieval Architecture",
           level: "h2",
-          align: "left",
+          align: "start",
           color: "navy",
           spacing: "compact",
         },
@@ -297,7 +297,7 @@ export function createStarterPuckData(
           id: "p-starter-1",
           content:
             "<p>Most enterprise copilots break trust not because the language model hallucinates, but because retrieval ignores tenant and department permissions. In a Roacs reference deployment, every chunk carries immutable ACL metadata synced at ingestion time.</p>",
-          align: "left",
+          align: "start",
           tone: "body",
           maxWidth: "full",
           spacing: "normal",
@@ -320,7 +320,7 @@ export function createStarterPuckData(
                 id: "col-h-left",
                 text: "Recommended: SQL Pre-Filtering",
                 level: "h3",
-                align: "left",
+                align: "start",
                 color: "navy",
                 spacing: "compact",
               },
@@ -331,7 +331,7 @@ export function createStarterPuckData(
                 id: "col-p-left",
                 content:
                   "<p>Filter rows in PostgreSQL <strong>before</strong> top-k cosine similarity runs, ensuring full recall for authorized groups with sub-50ms latency.</p>",
-                align: "left",
+                align: "start",
                 tone: "body",
                 maxWidth: "full",
                 spacing: "compact",
@@ -793,7 +793,9 @@ function flattenSlotContentToBlocks(
               ? "center"
               : props.align === "right"
                 ? "right"
-                : "left",
+                : props.align === "left"
+                  ? "left"
+                  : undefined,
           items: btns,
           ...sizeFields(props),
         });
@@ -1100,7 +1102,7 @@ export function roacsBodyToPuckData(
             id,
             heading: asStr(b.heading),
             headingLevel: b.headingLevel === "h3" ? "h3" : "h2",
-            align: "left",
+            align: "start",
             image: asStr(b.image),
             body: asStr(b.html),
             codeLabel: asStr(cs?.label),
@@ -1117,7 +1119,7 @@ export function roacsBodyToPuckData(
             alt: asStr(b.caption),
             caption: asStr(b.caption),
             width: b.width === "wide" ? "wide" : "contained",
-            align: "left",
+            align: "start",
             borderRadius: "none",
             linkHref: asStr(b.linkHref),
             spacing: "normal",
@@ -1131,6 +1133,7 @@ export function roacsBodyToPuckData(
             heading: asStr(b.heading),
             image: asStr(b.image),
             imagePosition: b.imagePosition === "right" ? "right" : "left",
+            ...(typeof b.mediaWidth === "number" ? { mediaWidth: b.mediaWidth } : {}),
             imageRadius: "none",
             verticalAlign: "center",
             body: asStr(b.html),
@@ -1143,10 +1146,13 @@ export function roacsBodyToPuckData(
           props: {
             id,
             heading: asStr(b.heading),
-            ratio: "1fr 1fr",
-            gap: "32px",
+            ratio: asStr(b.ratio, "50fr 50fr"),
+            gap: asStr(b.gap, "32px"),
             verticalAlign: "start",
-            boxStyle: "bordered",
+            boxStyle:
+              b.boxStyle === "plain" || b.boxStyle === "tinted"
+                ? b.boxStyle
+                : "bordered",
             spacing: "normal",
             leftColumn: [
               {
@@ -1154,7 +1160,7 @@ export function roacsBodyToPuckData(
                 props: {
                   id: uid("col-l"),
                   content: asStr(b.leftHtml),
-                  align: "left",
+                  align: "start",
                   tone: "body",
                   maxWidth: "full",
                   spacing: "compact",
@@ -1167,7 +1173,7 @@ export function roacsBodyToPuckData(
                 props: {
                   id: uid("col-r"),
                   content: asStr(b.rightHtml),
-                  align: "left",
+                  align: "start",
                   tone: "body",
                   maxWidth: "full",
                   spacing: "compact",
@@ -1295,7 +1301,14 @@ export function roacsBodyToPuckData(
           type: "ButtonGroupBlock",
           props: {
             id,
-            align: b.align === "center" ? "center" : "left",
+            align:
+              b.align === "center"
+                ? "center"
+                : b.align === "right"
+                  ? "right"
+                  : b.align === "left"
+                    ? "left"
+                    : "start",
             items: Array.isArray(b.items) ? b.items : [],
             spacing: "normal",
           },

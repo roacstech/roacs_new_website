@@ -1208,7 +1208,7 @@ export function PuckTestEditorClient({
                 ) : (
                   <Languages size={12} />
                 )}
-                <span>Translate</span>
+                <span>{translating ? "Translating..." : "Translate"}</span>
               </button>
             ) : null}
 
@@ -1271,7 +1271,7 @@ export function PuckTestEditorClient({
               ) : (
                 <Save size={12} />
               )}
-              <span>Save Draft</span>
+              <span>{saving ? "Saving..." : "Save Draft"}</span>
             </button>
 
             <button
@@ -1285,7 +1285,13 @@ export function PuckTestEditorClient({
               ) : (
                 <Globe size={12} />
               )}
-              <span>{itemStatus === "PUBLISHED" ? "Update" : "Publish"}</span>
+              <span>
+                {saving
+                  ? "Publishing..."
+                  : itemStatus === "PUBLISHED"
+                    ? "Update"
+                    : "Publish"}
+              </span>
             </button>
           </div>
         </div>

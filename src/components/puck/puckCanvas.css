@@ -5,7 +5,48 @@
 }
 
 .bav-page[dir="rtl"] {
-  font-family: "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
+  font-family: "Noto Sans Arabic", "Inter", system-ui, -apple-system, sans-serif;
+  letter-spacing: 0 !important;
+}
+
+.bav-page[dir="rtl"] .bav-h2,
+.bav-page[dir="rtl"] .bav-h3,
+.bav-page[dir="rtl"] .bav-title,
+.bav-page[dir="rtl"] .bav-p,
+.bav-page[dir="rtl"] .bav-excerpt,
+.bav-page[dir="rtl"] .ProseMirror,
+.bav-page[dir="rtl"] .bav-cta-title,
+.bav-page[dir="rtl"] .bav-sb-cta-title,
+.bav-page[dir="rtl"] .bav-nav-title {
+  font-family: "Noto Sans Arabic", "Inter", system-ui, -apple-system, sans-serif;
+  letter-spacing: 0 !important;
+}
+
+.bav-page[dir="rtl"] .bav-p ul,
+.bav-page[dir="rtl"] .bav-p ol,
+.bav-page[dir="rtl"] .ProseMirror ul,
+.bav-page[dir="rtl"] .ProseMirror ol {
+  padding-inline-start: 1.65em;
+  padding-inline-end: 0;
+  list-style-position: outside;
+}
+
+.bav-page[dir="rtl"] .bav-p li,
+.bav-page[dir="rtl"] .ProseMirror li {
+  text-align: start;
+}
+
+@keyframes roacsSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: roacsSpin 0.8s linear infinite;
 }
 
 .bav-puck-two-col-wrap {
@@ -172,6 +213,42 @@
 
 /* Seamless on-canvas inline editable inputs inside Tables, Lists, Stats, FAQs, etc. */
 .roacs-canvas-inline-input,
+.roacs-canvas-inline-input.is-on-dark,
+.roacs-canvas-inline-textarea.is-on-dark {
+  color: #ffffff;
+}
+
+.roacs-canvas-inline-input.is-on-dark:hover,
+.roacs-canvas-inline-textarea.is-on-dark:hover {
+  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.roacs-canvas-inline-input.is-on-dark:focus,
+.roacs-canvas-inline-textarea.is-on-dark:focus {
+  border-style: solid;
+  border-color: rgba(255, 255, 255, 0.68);
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.roacs-btn-inline-input {
+  text-align: center;
+  margin: 0;
+  padding: 1px 4px;
+  color: #101d35;
+}
+
+.roacs-btn-inline-input.is-on-dark {
+  color: #ffffff;
+}
+
+.roacs-btn-inline-input.is-on-dark:focus {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.65);
+}
+
 .roacs-canvas-inline-textarea {
   width: 100%;
   background: transparent;
@@ -200,6 +277,42 @@
   border-color: #101d35;
   background: #ffffff;
   color: #101d35;
+}
+
+.roacs-canvas-inline-input.is-on-dark,
+.roacs-canvas-inline-textarea.is-on-dark {
+  color: #ffffff;
+}
+
+.roacs-canvas-inline-input.is-on-dark:hover,
+.roacs-canvas-inline-textarea.is-on-dark:hover {
+  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.roacs-canvas-inline-input.is-on-dark:focus,
+.roacs-canvas-inline-textarea.is-on-dark:focus {
+  border-style: solid;
+  border-color: rgba(255, 255, 255, 0.68);
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.roacs-btn-inline-input {
+  text-align: center;
+  margin: 0;
+  padding: 1px 4px;
+  color: #101d35;
+}
+
+.roacs-btn-inline-input.is-on-dark {
+  color: #ffffff;
+}
+
+.roacs-btn-inline-input.is-on-dark:focus {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.65);
 }
 
 .roacs-canvas-inline-textarea {
@@ -344,7 +457,7 @@ html:not([dir="rtl"]) [class*="DraggableComponent-actions_"] :where(span, button
   position: absolute;
   top: 4px;
   bottom: 4px;
-  right: -7px;
+  inset-inline-end: -7px;
   width: 14px;
   cursor: ew-resize;
   z-index: 22;
@@ -353,6 +466,11 @@ html:not([dir="rtl"]) [class*="DraggableComponent-actions_"] :where(span, button
   justify-content: center;
   opacity: 0;
   transition: opacity 120ms ease;
+}
+
+.roacs-resizable-box.is-align-end > .roacs-resize-edge-right {
+  inset-inline-end: auto;
+  inset-inline-start: -7px;
 }
 
 .roacs-resizable-box.is-editing:hover > .roacs-resize-edge-right,
@@ -372,7 +490,7 @@ html:not([dir="rtl"]) [class*="DraggableComponent-actions_"] :where(span, button
 
 .roacs-resize-corner-br {
   position: absolute;
-  right: -5px;
+  inset-inline-end: -5px;
   bottom: -5px;
   width: 16px;
   height: 16px;
@@ -385,6 +503,11 @@ html:not([dir="rtl"]) [class*="DraggableComponent-actions_"] :where(span, button
   transition: opacity 120ms ease;
 }
 
+.roacs-resizable-box.is-align-end > .roacs-resize-corner-br {
+  inset-inline-end: auto;
+  inset-inline-start: -5px;
+}
+
 .roacs-resizable-box.is-editing:hover > .roacs-resize-corner-br,
 .roacs-resizable-box.is-editing:focus-within > .roacs-resize-corner-br,
 .roacs-resizable-box.is-resizing > .roacs-resize-corner-br {
@@ -394,10 +517,17 @@ html:not([dir="rtl"]) [class*="DraggableComponent-actions_"] :where(span, button
 .roacs-resize-corner-mark {
   width: 9px;
   height: 9px;
-  border-right: 2.5px solid #2563eb;
+  border-inline-end: 2.5px solid #2563eb;
   border-bottom: 2.5px solid #2563eb;
-  border-bottom-right-radius: 2px;
+  border-end-end-radius: 2px;
   background: transparent;
+}
+
+.roacs-resizable-box.is-align-end .roacs-resize-corner-mark {
+  border-inline-end: none;
+  border-inline-start: 2.5px solid #2563eb;
+  border-end-end-radius: 0;
+  border-end-start-radius: 2px;
 }
 
 .roacs-img-resize-surface {

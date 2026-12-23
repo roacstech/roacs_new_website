@@ -26,7 +26,7 @@ import {
 import { roacsRichTextConfig } from "@/components/puck/puckRichText";
 
 export type SpacingScale = "compact" | "normal" | "spacious";
-export type TextAlign = "left" | "center" | "right";
+export type TextAlign = "start" | "left" | "center" | "right";
 export type HeadingColor =
   | "navy"
   | "crimson"
@@ -614,6 +614,7 @@ export const roacsPuckConfig: RoacsPuckConfig = {
           type: "radio",
           label: "Text Alignment",
           options: [
+            { label: "Auto", value: "start" },
             { label: "Left", value: "left" },
             { label: "Center", value: "center" },
             { label: "Right", value: "right" },
@@ -645,7 +646,7 @@ export const roacsPuckConfig: RoacsPuckConfig = {
       defaultProps: {
         text: "Section Heading",
         level: "h2",
-        align: "left",
+        align: "start",
         color: "navy",
         spacing: "compact",
         blockWidth: 100,
@@ -699,6 +700,7 @@ export const roacsPuckConfig: RoacsPuckConfig = {
           type: "radio",
           label: "Alignment",
           options: [
+            { label: "Auto", value: "start" },
             { label: "Left", value: "left" },
             { label: "Center", value: "center" },
             { label: "Right", value: "right" },
@@ -735,7 +737,7 @@ export const roacsPuckConfig: RoacsPuckConfig = {
       defaultProps: {
         content:
           "<p>Click here to type your paragraph. Highlight any text to change font size, colors, highlights, alignment, links, or lists.</p>",
-        align: "left",
+        align: "start",
         tone: "body",
         maxWidth: "full",
         spacing: "normal",
@@ -794,6 +796,7 @@ export const roacsPuckConfig: RoacsPuckConfig = {
           type: "radio",
           label: "Alignment",
           options: [
+            { label: "Auto", value: "start" },
             { label: "Left", value: "left" },
             { label: "Center", value: "center" },
             { label: "Right", value: "right" },
@@ -817,7 +820,7 @@ export const roacsPuckConfig: RoacsPuckConfig = {
       defaultProps: {
         heading: "Section Heading",
         headingLevel: "h2",
-        align: "left",
+        align: "start",
         image: "",
         body: "<p>Write detailed explanation text here.</p>",
         codeLabel: "",
@@ -949,7 +952,7 @@ export const roacsPuckConfig: RoacsPuckConfig = {
             props: {
               text: "Left Column",
               level: "h3",
-              align: "left",
+              align: "start",
               color: "navy",
               spacing: "compact",
               blockWidth: 100,
@@ -961,7 +964,7 @@ export const roacsPuckConfig: RoacsPuckConfig = {
             props: {
               content:
                 "<p>Click here to edit left column text, or drag any block from the sidebar.</p>",
-              align: "left",
+              align: "start",
               tone: "body",
               maxWidth: "full",
               spacing: "compact",
@@ -976,7 +979,7 @@ export const roacsPuckConfig: RoacsPuckConfig = {
             props: {
               text: "Right Column",
               level: "h3",
-              align: "left",
+              align: "start",
               color: "navy",
               spacing: "compact",
               blockWidth: 100,
@@ -988,7 +991,7 @@ export const roacsPuckConfig: RoacsPuckConfig = {
             props: {
               content:
                 "<p>Click here to edit right column text, or drag any block from the sidebar.</p>",
-              align: "left",
+              align: "start",
               tone: "body",
               maxWidth: "full",
               spacing: "compact",
@@ -1228,7 +1231,7 @@ export const roacsPuckConfig: RoacsPuckConfig = {
             props: {
               text: "Highlight Box",
               level: "h3",
-              align: "left",
+              align: "start",
               color: "inherit",
               spacing: "compact",
               blockWidth: 100,
@@ -1240,7 +1243,7 @@ export const roacsPuckConfig: RoacsPuckConfig = {
             props: {
               content:
                 "<p>Click here to edit inside this box, or drag more blocks in.</p>",
-              align: "left",
+              align: "start",
               tone: "body",
               maxWidth: "full",
               spacing: "compact",
@@ -1274,7 +1277,7 @@ export const roacsPuckConfig: RoacsPuckConfig = {
         const padMap = { sm: "14px", md: "24px", lg: "36px" };
         const borderStyle: React.CSSProperties =
           border === "accent"
-            ? { borderLeft: "4px solid #a81010" }
+            ? { borderInlineStart: "4px solid #a81010" }
             : border === "subtle"
               ? { border: "1px solid rgba(16, 29, 53, 0.12)" }
               : {};
@@ -1387,6 +1390,7 @@ export const roacsPuckConfig: RoacsPuckConfig = {
           type: "radio",
           label: "Caption Align",
           options: [
+            { label: "Auto", value: "start" },
             { label: "Left", value: "left" },
             { label: "Center", value: "center" },
             { label: "Right", value: "right" },
@@ -1418,7 +1422,7 @@ export const roacsPuckConfig: RoacsPuckConfig = {
         alt: "Article photo",
         caption: "Click to write image caption...",
         width: "contained",
-        align: "left",
+        align: "start",
         borderRadius: "none",
         linkHref: "",
         spacing: "normal",
@@ -1988,6 +1992,7 @@ export const roacsPuckConfig: RoacsPuckConfig = {
           type: "radio",
           label: "Alignment",
           options: [
+            { label: "Auto", value: "start" },
             { label: "Left", value: "left" },
             { label: "Center", value: "center" },
             { label: "Right", value: "right" },
@@ -2027,7 +2032,7 @@ export const roacsPuckConfig: RoacsPuckConfig = {
         ...blockResizeFields,
       },
       defaultProps: {
-        align: "left",
+        align: "start",
         items: [{ label: "Contact Roacs", href: "/contact", variant: "primary" }],
         spacing: "normal",
         blockWidth: 100,
@@ -2516,7 +2521,8 @@ function TableBlockView({
                       value={h}
                       placeholder={`Col ${i + 1}`}
                       onCommit={(val) => updateHeader(i, val)}
-                      style={{ color: "#ffffff", fontWeight: 700 }}
+                      className="is-on-dark"
+                      style={{ fontWeight: 700 }}
                     />
                   ) : (
                     h
@@ -2744,8 +2750,8 @@ function CodeBlockView({
               value={label || "Code"}
               placeholder="Language / Title"
               onCommit={(val) => patch((prev) => ({ ...prev, label: val }))}
-              className="bav-code-label"
-              style={{ color: "#e2e8f0", width: "60%" }}
+              className="bav-code-label is-on-dark"
+              style={{ width: "60%" }}
             />
           </div>
           <div style={{ padding: "0.9rem 1.1rem" }}>
@@ -2754,10 +2760,10 @@ function CodeBlockView({
               value={code}
               placeholder="Paste or type code here..."
               onCommit={(val) => patch((prev) => ({ ...prev, code: val }))}
+              className="is-on-dark"
               style={{
                 fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
                 fontSize: "0.87rem",
-                color: "#e2e8f0",
                 background: "transparent",
               }}
             />
@@ -2896,6 +2902,14 @@ function ButtonGroupBlockView({
 }) {
   const patch = usePatchBlock(id);
   const btns = items || [];
+  const flexAlign =
+    align === "center"
+      ? "center"
+      : align === "right"
+        ? "right"
+        : align === "left"
+          ? "left"
+          : "flex-start";
 
   return (
     <ResizableBlockFrame
@@ -2909,12 +2923,7 @@ function ButtonGroupBlockView({
         className={`bav-btn-group ${align === "center" ? "is-center" : ""}`}
         style={{
           margin: 0,
-          justifyContent:
-            align === "center"
-              ? "center"
-              : align === "right"
-                ? "flex-end"
-                : "flex-start",
+          justifyContent: flexAlign,
         }}
       >
         {btns.map((btn, idx) =>
@@ -2929,6 +2938,12 @@ function ButtonGroupBlockView({
               <InlineCanvasInput
                 value={btn.label}
                 placeholder="Button text"
+                size={Math.max(4, (btn.label || "Button").length + 1)}
+                className={
+                  btn.variant === "secondary"
+                    ? "roacs-btn-inline-input"
+                    : "roacs-btn-inline-input is-on-dark"
+                }
                 onCommit={(val) =>
                   patch((prev) => ({
                     ...prev,
@@ -2936,9 +2951,9 @@ function ButtonGroupBlockView({
                   }))
                 }
                 style={{
-                  color: btn.variant === "secondary" ? "#101d35" : "#ffffff",
-                  minWidth: 88,
+                  textAlign: "center",
                   width: "auto",
+                  minWidth: 44,
                 }}
               />
               {btns.length > 1 ? (
@@ -2970,7 +2985,7 @@ function ButtonGroupBlockView({
         )}
       </div>
       {puck?.isEditing ? (
-        <div style={{ marginTop: 10 }}>
+        <div style={{ marginTop: 10, display: "flex", justifyContent: flexAlign }}>
           <CanvasActionButton
             onClick={() =>
               patch((prev) => ({
@@ -3151,6 +3166,7 @@ function SidebarStatsView({
                 <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                   <InlineCanvasInput
                     value={st.value}
+                    dir="ltr"
                     placeholder="99%"
                     className="bav-sb-stat-val"
                     onCommit={(val) =>

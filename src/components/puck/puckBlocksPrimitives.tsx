@@ -70,6 +70,7 @@ export function InlineCanvasInput({
   className = "",
   style,
   dir,
+  size,
 }: {
   value: string;
   placeholder?: string;
@@ -78,6 +79,7 @@ export function InlineCanvasInput({
   className?: string;
   style?: React.CSSProperties;
   dir?: "ltr" | "rtl";
+  size?: number;
 }) {
   const inputRef = useRegisterPortalEl<HTMLInputElement>();
   const areaRef = useRegisterPortalEl<HTMLTextAreaElement>();
@@ -122,6 +124,7 @@ export function InlineCanvasInput({
       type="text"
       value={draft}
       dir={dir}
+      size={size}
       placeholder={placeholder}
       onChange={(e) => setDraftState({ base: value, text: e.target.value })}
       onBlur={() => commitIfChanged(draft)}
@@ -674,8 +677,11 @@ function useWidthDragController({
 
       const onMove = (me: PointerEvent) => {
         const cfg = latestRef.current;
+        const isRtl =
+          doc.defaultView?.getComputedStyle(outer).direction === "rtl";
         const deltaX = me.clientX - startX;
-        const signedDelta = cfg.blockAlign === "right" ? -deltaX : deltaX;
+        const baseSigned = isRtl ? -deltaX : deltaX;
+        const signedDelta = cfg.blockAlign === "right" ? -baseSigned : baseSigned;
         const factor = cfg.blockAlign === "center" ? 2 : 1;
         const nextPx = startWidthPx + signedDelta * factor;
         let pct = Math.round((nextPx / containerW) * 100);
@@ -855,7 +861,7 @@ export function ResizableBlockFrame({
         <div
           className={`roacs-resizable-box ${isEditing ? "is-editing" : ""} ${
             isResizing ? "is-resizing" : ""
-          }`}
+          } ${blockAlign === "right" ? "is-align-end" : ""}`}
           style={{
             width: `${displayWidth}%`,
             maxWidth: "100%",
@@ -967,7 +973,7 @@ export function ResizableRootMediaFrame({
         <div
           className={`roacs-resizable-box ${isEditing ? "is-editing" : ""} ${
             isResizing ? "is-resizing" : ""
-          }`}
+          } ${coverAlign === "right" ? "is-align-end" : ""}`}
           style={{
             width: `${displayWidth}%`,
             maxWidth: "100%",
@@ -1075,8 +1081,11 @@ export function ResizableSplitMediaBox({
 
     const onMove = (me: PointerEvent) => {
       const cfg = latestRef.current;
+      const isRtl =
+        doc.defaultView?.getComputedStyle(box).direction === "rtl";
       const dx = me.clientX - startX;
-      const signed = cfg.imagePosition === "right" ? -dx : dx;
+      const baseDx = isRtl ? -dx : dx;
+      const signed = cfg.imagePosition === "right" ? -baseDx : baseDx;
       const pct = Math.max(
         25,
         Math.min(75, Math.round(((startPx + signed) / totalW) * 100))
@@ -1172,6 +1181,7 @@ export function SlotQuickAddBar({
   return (
     <div
       ref={barRef}
+      dir="ltr"
       className="roacs-slot-quick-add"
       onClick={(e) => e.stopPropagation()}
     >
@@ -1260,7 +1270,12 @@ export function TwoColumnsDraggableGrid({
         if (!gridRef.current) return;
         const rect = gridRef.current.getBoundingClientRect();
         if (rect.width <= 0) return;
-        let pct = Math.round(((me.clientX - rect.left) / rect.width) * 100);
+        const isRtl =
+          doc.defaultView?.getComputedStyle(gridRef.current).direction ===
+          "rtl";
+        let pct = isRtl
+          ? Math.round(((rect.right - me.clientX) / rect.width) * 100)
+          : Math.round(((me.clientX - rect.left) / rect.width) * 100);
         pct = Math.max(20, Math.min(80, pct));
         latestPct = pct;
         setSplitDrag({ active: true, leftPct: pct });
@@ -1345,7 +1360,7 @@ export function TwoColumnsDraggableGrid({
           <SlotQuickAddBar
             componentId={componentId}
             slotProp="leftColumn"
-            label="Left:"
+            label="Col 1:"
           />
         ) : null}
       </div>
@@ -1356,7 +1371,7 @@ export function TwoColumnsDraggableGrid({
           <SlotQuickAddBar
             componentId={componentId}
             slotProp="rightColumn"
-            label="Right:"
+            label="Col 2:"
           />
         ) : null}
       </div>
@@ -1370,7 +1385,7 @@ export function TwoColumnsDraggableGrid({
           title="Drag left or right to resize columns"
           className={`roacs-col-splitter ${splitDrag.active ? "is-dragging" : ""}`}
           style={{
-            left: `calc(${activeLeft}% + ${((50 - activeLeft) * 0.01 * gapPx).toFixed(1)}px)`,
+            insetInlineStart: `calc(${activeLeft}% + ${((50 - activeLeft) * 0.01 * gapPx).toFixed(1)}px)`,
           }}
         >
           <span className="roacs-col-splitter-grip">

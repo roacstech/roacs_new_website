@@ -144,6 +144,14 @@ export default async function AdminPuckTestPage({
             authorRole: item.author_role || "",
             tagsCsv,
             coverImage: coverUrl,
+            ...(typeof item.metadata?.coverWidth === "number"
+              ? { coverWidth: item.metadata.coverWidth }
+              : {}),
+            ...(item.metadata?.coverAlign === "center" ||
+            item.metadata?.coverAlign === "right" ||
+            item.metadata?.coverAlign === "left"
+              ? { coverAlign: item.metadata.coverAlign }
+              : {}),
             title: source?.title || "Untitled",
             excerpt: source?.excerpt || "",
           });

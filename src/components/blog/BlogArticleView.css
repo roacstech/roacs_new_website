@@ -360,7 +360,7 @@
 .bav-callout {
   margin: 1.5rem 0;
   padding: 1.15rem 1.35rem;
-  border-left: 3px solid #c8a27a;
+  border-inline-start: 3px solid #c8a27a;
   background: rgba(200, 162, 122, 0.12);
   font-size: 0.95rem;
   line-height: 1.65;
@@ -579,13 +579,13 @@
 }
 
 .bav-callout-quote {
-  border-left-color: #0b1528;
+  border-inline-start-color: #0b1528;
   background: rgba(11, 21, 40, 0.05);
   font-style: italic;
 }
 
 .bav-callout-warning {
-  border-left-color: #a81010;
+  border-inline-start-color: #a81010;
   background: rgba(168, 16, 16, 0.06);
 }
 
@@ -825,7 +825,7 @@
 }
 
 .bav-table th {
-  text-align: left;
+  text-align: start;
   background: #101d35;
   color: #ffffff;
   padding: 0.75rem 1rem;
@@ -1022,9 +1022,50 @@
   }
   .bav-gallery-grid.cols-2,
   .bav-gallery-grid.cols-3,
-  .bav-columns-grid {
-    grid-template-columns: 1fr;
+  .bav-columns-grid,
+  .bav-split-hero-wrap,
+  .bav-split-block {
+    grid-template-columns: 1fr !important;
   }
+  .bav-split-block.is-img-right .bav-split-media {
+    order: 0;
+  }
+}
+
+/* RTL Arabic Typography, Alignment, Lists & Logical Directional Fixes */
+.bav-page[dir="rtl"],
+.bav-page[dir="rtl"] .bav-h2,
+.bav-page[dir="rtl"] .bav-h3,
+.bav-page[dir="rtl"] .bav-title,
+.bav-page[dir="rtl"] .bav-p,
+.bav-page[dir="rtl"] .bav-excerpt,
+.bav-page[dir="rtl"] .bav-cta-title,
+.bav-page[dir="rtl"] .bav-sb-cta-title,
+.bav-page[dir="rtl"] .bav-nav-title {
+  font-family: "Noto Sans Arabic", "Inter", system-ui, -apple-system, sans-serif;
+  letter-spacing: 0 !important;
+}
+
+.bav-page[dir="rtl"] .bav-p ul,
+.bav-page[dir="rtl"] .bav-p ol,
+.bav-page[dir="rtl"] .bav-sb-html ul,
+.bav-page[dir="rtl"] .bav-sb-html ol {
+  padding-inline-start: 1.65em;
+  padding-inline-end: 0;
+  list-style-position: outside;
+}
+
+.bav-page[dir="rtl"] .bav-p li,
+.bav-page[dir="rtl"] .bav-sb-html li {
+  text-align: start;
+}
+
+.bav-page[dir="rtl"] .bav-back:hover {
+  transform: translateX(3px);
+}
+
+.bav-page[dir="rtl"] .bav-nav-link.is-next {
+  text-align: start;
 }
 
 /* Uniform crisp sans numerals across article stats, dates, tags, tables & share controls */

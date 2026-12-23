@@ -61,7 +61,10 @@ interface TextSlotRef {
   apply: (translated: string) => void;
 }
 
-function collectTranslatableFields(data: Data): {
+function collectTranslatableFields(
+  data: Data,
+  target: TargetLocale
+): {
   cloned: Data;
   strings: string[];
   refs: TextSlotRef[];
@@ -76,8 +79,20 @@ function collectTranslatableFields(data: Data): {
     refs.push({ apply });
   };
 
+  const normalizeHtmlForLocale = (html: string): string => {
+    if (target !== "ar") return html;
+    return html
+      .replace(/\sdir=(["'])ltr\1/gi, "")
+      .replace(/text-align\s*:\s*left/gi, "text-align: right");
+  };
+
   const walkComponent = (item: ComponentData) => {
     const props = (item.props ?? {}) as Record<string, unknown>;
+
+    if (target === "ar") {
+      if (props.align === "left") props.align = "start";
+      if (props.blockAlign === "left") props.blockAlign = "left";
+    }
 
     for (const k of TRANSLATABLE_SIMPLE_KEYS) {
       if (typeof props[k] === "string" && (props[k] as string).trim()) {
@@ -91,7 +106,7 @@ function collectTranslatableFields(data: Data): {
     for (const k of TRANSLATABLE_HTML_KEYS) {
       if (typeof props[k] === "string" && (props[k] as string).trim()) {
         pushString(props[k] as string, (t) => {
-          props[k] = t;
+          props[k] = normalizeHtmlForLocale(t);
         });
       }
     }
@@ -276,7 +291,10 @@ export async function POST(req: Request) {
       );
     }
 
-    const { cloned, strings, refs } = collectTranslatableFields(body.puckData);
+    const { cloned, strings, refs } = collectTranslatableFields(
+      body.puckData,
+      target
+    );
     const translated = await translateBatchWithGemini(strings, target);
     for (let i = 0; i < refs.length; i++) {
       refs[i].apply(fixBrand(translated[i] ?? strings[i]));

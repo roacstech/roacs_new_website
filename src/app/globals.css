@@ -60,6 +60,19 @@ body::-webkit-scrollbar {
   color: #101D35;
 }
 
+@keyframes roacsSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: roacsSpin 0.8s linear infinite;
+}
+
 /* RTL & Arabic Typography */
 html[dir="rtl"],
 html[dir="rtl"] body,
