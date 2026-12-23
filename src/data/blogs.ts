@@ -14,6 +14,8 @@ export type BlogBlock =
       image?: string;
       html: string;
       codeSnippet?: { label: string; code: string };
+      blockWidth?: number;
+      blockAlign?: "left" | "center" | "right";
     }
   | {
       id: string;
@@ -22,6 +24,8 @@ export type BlogBlock =
       caption?: string;
       linkHref?: string;
       width?: "contained" | "wide";
+      blockWidth?: number;
+      blockAlign?: "left" | "center" | "right";
     }
   | {
       id: string;
@@ -29,6 +33,8 @@ export type BlogBlock =
       heading?: string;
       columns?: 2 | 3;
       images: { image: string; caption?: string }[];
+      blockWidth?: number;
+      blockAlign?: "left" | "center" | "right";
     }
   | {
       id: string;
@@ -36,6 +42,8 @@ export type BlogBlock =
       title?: string;
       url: string;
       caption?: string;
+      blockWidth?: number;
+      blockAlign?: "left" | "center" | "right";
     }
   | {
       id: string;
@@ -44,6 +52,9 @@ export type BlogBlock =
       image: string;
       html: string;
       imagePosition?: "left" | "right";
+      mediaWidth?: number;
+      blockWidth?: number;
+      blockAlign?: "left" | "center" | "right";
     }
   | {
       id: string;
@@ -51,6 +62,11 @@ export type BlogBlock =
       heading?: string;
       leftHtml: string;
       rightHtml: string;
+      ratio?: string;
+      gap?: string;
+      boxStyle?: "plain" | "bordered" | "tinted";
+      blockWidth?: number;
+      blockAlign?: "left" | "center" | "right";
     }
   | {
       id: string;
@@ -58,6 +74,8 @@ export type BlogBlock =
       heading?: string;
       style?: "check" | "numbered";
       items: string[];
+      blockWidth?: number;
+      blockAlign?: "left" | "center" | "right";
     }
   | {
       id: string;
@@ -65,12 +83,16 @@ export type BlogBlock =
       heading?: string;
       headers: string[];
       rows: string[][];
+      blockWidth?: number;
+      blockAlign?: "left" | "center" | "right";
     }
   | {
       id: string;
       type: "accordion";
       heading?: string;
       items: { question: string; answer: string }[];
+      blockWidth?: number;
+      blockAlign?: "left" | "center" | "right";
     }
   | {
       id: string;
@@ -78,18 +100,24 @@ export type BlogBlock =
       title?: string;
       text: string;
       variant?: "note" | "quote" | "warning";
+      blockWidth?: number;
+      blockAlign?: "left" | "center" | "right";
     }
   | {
       id: string;
       type: "code";
       label: string;
       code: string;
+      blockWidth?: number;
+      blockAlign?: "left" | "center" | "right";
     }
   | {
       id: string;
       type: "stats";
       heading?: string;
       items: { value: string; label: string }[];
+      blockWidth?: number;
+      blockAlign?: "left" | "center" | "right";
     }
   | {
       id: string;
@@ -99,12 +127,16 @@ export type BlogBlock =
       buttonText: string;
       buttonHref: string;
       theme?: "navy" | "crimson" | "cream";
+      blockWidth?: number;
+      blockAlign?: "left" | "center" | "right";
     }
   | {
       id: string;
       type: "buttons";
-      align?: "left" | "center";
+      align?: "left" | "center" | "right";
       items: { label: string; href: string; variant?: "primary" | "secondary" }[];
+      blockWidth?: number;
+      blockAlign?: "left" | "center" | "right";
     }
   | {
       id: string;

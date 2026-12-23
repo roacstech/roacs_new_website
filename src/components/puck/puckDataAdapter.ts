@@ -387,6 +387,121 @@ function slotArray(val: unknown): ComponentData[] {
   return Array.isArray(val) ? (val as ComponentData[]) : [];
 }
 
+function escHtml(text: string): string {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function sizeFields(props: Record<string, unknown>): {
+  blockWidth?: number;
+  blockAlign?: "left" | "center" | "right";
+} {
+  const w =
+    typeof props.blockWidth === "number" &&
+    Number.isFinite(props.blockWidth) &&
+    props.blockWidth > 0 &&
+    props.blockWidth < 100
+      ? Math.max(30, Math.min(100, Math.round(props.blockWidth)))
+      : undefined;
+  const a =
+    props.blockAlign === "center" || props.blockAlign === "right"
+      ? props.blockAlign
+      : props.blockAlign === "left" && w !== undefined
+        ? "left"
+        : undefined;
+  return {
+    ...(w !== undefined ? { blockWidth: w } : {}),
+    ...(a !== undefined ? { blockAlign: a } : {}),
+  };
+}
+
+function serializeColumnSlotToHtml(slotItems: ComponentData[]): string {
+  return slotItems
+    .map((child) => {
+      const cp = (child.props ?? {}) as Record<string, unknown>;
+      switch (child.type) {
+        case "Heading": {
+          const tag = cp.level === "h2" ? "h2" : "h3";
+          return `<${tag}>${escHtml(asStr(cp.text))}</${tag}>`;
+        }
+        case "Paragraph":
+          return asStr(cp.content);
+        case "HeadingAndText": {
+          const h = asStr(cp.heading);
+          const tag = cp.headingLevel === "h2" ? "h2" : "h3";
+          return `${h ? `<${tag}>${escHtml(h)}</${tag}>` : ""}${asStr(cp.body)}`;
+        }
+        case "ImageBlock": {
+          const src = asStr(cp.image);
+          if (!src) return "";
+          const cap = asStr(cp.caption);
+          const alt = escHtml(asStr(cp.alt, cap || "Column image"));
+          return `<figure style="margin:0.65rem 0"><img src="${escHtml(src)}" alt="${alt}" style="width:100%;height:auto;display:block;" />${cap ? `<figcaption style="font-size:0.84em;color:#64748b;margin-top:0.3rem">${escHtml(cap)}</figcaption>` : ""}</figure>`;
+        }
+        case "ChecklistBlock": {
+          const tag = cp.style === "numbered" ? "ol" : "ul";
+          const rows = Array.isArray(cp.items)
+            ? cp.items
+                .map((it) => asStr((it as Record<string, unknown>).text))
+                .filter(Boolean)
+            : [];
+          if (rows.length === 0) return "";
+          const h = asStr(cp.heading);
+          return `${h ? `<h3>${escHtml(h)}</h3>` : ""}<${tag}>${rows.map((r) => `<li>${escHtml(r)}</li>`).join("")}</${tag}>`;
+        }
+        case "CalloutBlock": {
+          const t = asStr(cp.title);
+          return `<blockquote>${t ? `<strong>${escHtml(t)}</strong><br/>` : ""}${escHtml(asStr(cp.text))}</blockquote>`;
+        }
+        case "CodeBlock":
+          return `<pre><code>${escHtml(asStr(cp.code))}</code></pre>`;
+        case "TableBlock": {
+          const headers = asStr(cp.headersText)
+            .split("|")
+            .map((s) => s.trim())
+            .filter(Boolean);
+          const rows = Array.isArray(cp.rows)
+            ? cp.rows.map((r) =>
+                asStr((r as Record<string, unknown>).cells)
+                  .split("|")
+                  .map((c) => c.trim())
+              )
+            : [];
+          return `<table><thead><tr>${headers.map((h) => `<th>${escHtml(h)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${headers.map((_, i) => `<td>${escHtml(r[i] ?? "")}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+        }
+        case "MetricsGridBlock": {
+          const stats = Array.isArray(cp.items) ? cp.items : [];
+          if (stats.length === 0) return "";
+          return `<div style="display:flex;flex-wrap:wrap;gap:12px;margin:0.75rem 0">${stats
+            .map((st) => {
+              const r = st as Record<string, unknown>;
+              return `<div style="border:1px solid rgba(16,29,53,0.12);padding:8px 12px;background:#fff"><strong>${escHtml(asStr(r.value))}</strong><div style="font-size:0.85em;color:#475569">${escHtml(asStr(r.label))}</div></div>`;
+            })
+            .join("")}</div>`;
+        }
+        case "ButtonGroupBlock": {
+          const btns = Array.isArray(cp.items) ? cp.items : [];
+          if (btns.length === 0) return "";
+          return `<div style="display:flex;flex-wrap:wrap;gap:8px;margin:0.75rem 0">${btns
+            .map((b) => {
+              const r = b as Record<string, unknown>;
+              return `<a href="${escHtml(asStr(r.href, "/contact"))}">${escHtml(asStr(r.label))}</a>`;
+            })
+            .join(" ")}</div>`;
+        }
+        case "Divider":
+          return "<hr />";
+        default:
+          return "";
+      }
+    })
+    .filter(Boolean)
+    .join("");
+}
+
 function flattenSlotContentToBlocks(
   items: Content,
   outBlocks: BlogBlock[],
@@ -406,6 +521,7 @@ function flattenSlotContentToBlocks(
           heading: text,
           headingLevel: level,
           html: "",
+          ...sizeFields(props),
         });
         outSections.push({ heading: text, html: "", paragraphs: [] });
         break;
@@ -417,6 +533,7 @@ function flattenSlotContentToBlocks(
           type: "section",
           heading: "",
           html,
+          ...sizeFields(props),
         });
         outSections.push({ heading: "", html, paragraphs: [] });
         break;
@@ -435,6 +552,7 @@ function flattenSlotContentToBlocks(
           ...(image ? { image } : {}),
           html,
           ...(code ? { codeSnippet: { label: codeLabel, code } } : {}),
+          ...sizeFields(props),
         });
         outSections.push({
           heading,
@@ -448,29 +566,32 @@ function flattenSlotContentToBlocks(
       case "TwoColumns": {
         const left = slotArray(props.leftColumn);
         const right = slotArray(props.rightColumn);
-        const colHtml = (slotItems: ComponentData[]) =>
-          slotItems
-            .map((child) => {
-              const cp = (child.props ?? {}) as Record<string, unknown>;
-              if (child.type === "Heading") return `<h3>${asStr(cp.text)}</h3>`;
-              if (child.type === "Paragraph") return asStr(cp.content);
-              if (child.type === "HeadingAndText") {
-                return `<h3>${asStr(cp.heading)}</h3>${asStr(cp.body)}`;
-              }
-              return "";
-            })
-            .filter(Boolean)
-            .join("");
         outBlocks.push({
           id,
           type: "columns",
           ...(asStr(props.heading) ? { heading: asStr(props.heading) } : {}),
-          leftHtml: colHtml(left) || "<p></p>",
-          rightHtml: colHtml(right) || "<p></p>",
+          leftHtml: serializeColumnSlotToHtml(left) || "<p></p>",
+          rightHtml: serializeColumnSlotToHtml(right) || "<p></p>",
+          ...(asStr(props.ratio) ? { ratio: asStr(props.ratio) } : {}),
+          ...(asStr(props.gap) ? { gap: asStr(props.gap) } : {}),
+          ...(props.boxStyle === "plain" ||
+          props.boxStyle === "bordered" ||
+          props.boxStyle === "tinted"
+            ? { boxStyle: props.boxStyle }
+            : {}),
+          ...sizeFields(props),
         });
         break;
       }
       case "SplitFeature": {
+        const mw =
+          typeof props.mediaWidth === "number" &&
+          Number.isFinite(props.mediaWidth) &&
+          props.mediaWidth >= 25 &&
+          props.mediaWidth <= 75 &&
+          Math.round(props.mediaWidth) !== 50
+            ? Math.round(props.mediaWidth)
+            : undefined;
         outBlocks.push({
           id,
           type: "split",
@@ -478,11 +599,23 @@ function flattenSlotContentToBlocks(
           image: asStr(props.image),
           html: asStr(props.body),
           imagePosition: props.imagePosition === "right" ? "right" : "left",
+          ...(mw !== undefined ? { mediaWidth: mw } : {}),
+          ...sizeFields(props),
         });
         break;
       }
       case "SectionBox": {
+        const startIdx = outBlocks.length;
         flattenSlotContentToBlocks(slotArray(props.content), outBlocks, outSections);
+        const boxSize = sizeFields(props);
+        if (boxSize.blockWidth !== undefined) {
+          for (let k = startIdx; k < outBlocks.length; k++) {
+            const blk = outBlocks[k];
+            if (blk.type !== "divider" && blk.blockWidth === undefined) {
+              outBlocks[k] = { ...blk, ...boxSize };
+            }
+          }
+        }
         break;
       }
       case "ImageBlock": {
@@ -493,6 +626,7 @@ function flattenSlotContentToBlocks(
           ...(asStr(props.caption) ? { caption: asStr(props.caption) } : {}),
           ...(asStr(props.linkHref) ? { linkHref: asStr(props.linkHref) } : {}),
           width: props.width === "wide" ? "wide" : "contained",
+          ...sizeFields(props),
         });
         break;
       }
@@ -510,6 +644,7 @@ function flattenSlotContentToBlocks(
               ...(asStr(row.caption) ? { caption: asStr(row.caption) } : {}),
             };
           }),
+          ...sizeFields(props),
         });
         break;
       }
@@ -520,6 +655,7 @@ function flattenSlotContentToBlocks(
           ...(asStr(props.title) ? { title: asStr(props.title) } : {}),
           url: asStr(props.url),
           ...(asStr(props.caption) ? { caption: asStr(props.caption) } : {}),
+          ...sizeFields(props),
         });
         break;
       }
@@ -533,6 +669,7 @@ function flattenSlotContentToBlocks(
           ...(asStr(props.heading) ? { heading: asStr(props.heading) } : {}),
           style: props.style === "numbered" ? "numbered" : "check",
           items: itemsList,
+          ...sizeFields(props),
         });
         break;
       }
@@ -554,6 +691,7 @@ function flattenSlotContentToBlocks(
           ...(asStr(props.heading) ? { heading: asStr(props.heading) } : {}),
           headers,
           rows,
+          ...sizeFields(props),
         });
         break;
       }
@@ -572,6 +710,7 @@ function flattenSlotContentToBlocks(
           type: "accordion",
           ...(asStr(props.heading) ? { heading: asStr(props.heading) } : {}),
           items: faqItems,
+          ...sizeFields(props),
         });
         break;
       }
@@ -585,6 +724,7 @@ function flattenSlotContentToBlocks(
               : "note",
           ...(asStr(props.title) ? { title: asStr(props.title) } : {}),
           text: asStr(props.text),
+          ...sizeFields(props),
         });
         break;
       }
@@ -594,6 +734,7 @@ function flattenSlotContentToBlocks(
           type: "code",
           label: asStr(props.label, "Code"),
           code: asStr(props.code),
+          ...sizeFields(props),
         });
         break;
       }
@@ -609,6 +750,7 @@ function flattenSlotContentToBlocks(
           type: "stats",
           ...(asStr(props.heading) ? { heading: asStr(props.heading) } : {}),
           items: statItems,
+          ...sizeFields(props),
         });
         break;
       }
@@ -626,6 +768,7 @@ function flattenSlotContentToBlocks(
             props.theme === "crimson" || props.theme === "cream"
               ? props.theme
               : "navy",
+          ...sizeFields(props),
         });
         break;
       }
@@ -645,8 +788,14 @@ function flattenSlotContentToBlocks(
         outBlocks.push({
           id,
           type: "buttons",
-          align: props.align === "center" ? "center" : "left",
+          align:
+            props.align === "center"
+              ? "center"
+              : props.align === "right"
+                ? "right"
+                : "left",
           items: btns,
+          ...sizeFields(props),
         });
         break;
       }
@@ -752,9 +901,9 @@ export function puckDataToRoacsBody(data: Data): RoacsPuckStoredBody {
         id,
         type: "note",
         ...(asStr(p.title) ? { title: asStr(p.title) } : {}),
-        html: asStr(p.message),
+        html: `<p>${escHtml(asStr(p.text) || asStr(p.message))}</p>`,
       });
-    } else if (sb.type === "CtaBanner") {
+    } else if (sb.type === "CtaBannerBlock" || sb.type === "CtaBanner") {
       sidebarBlocks.push({
         id,
         type: "cta",
@@ -763,6 +912,53 @@ export function puckDataToRoacsBody(data: Data): RoacsPuckStoredBody {
         buttonText: asStr(p.buttonText, "Contact Roacs"),
         buttonHref: asStr(p.buttonHref, "/contact"),
       });
+    } else if (sb.type === "Paragraph") {
+      const htmlText = asStr(p.content);
+      if (htmlText) {
+        sidebarBlocks.push({
+          id,
+          type: "note",
+          html: htmlText,
+        });
+      }
+    } else if (sb.type === "Heading") {
+      const titleText = asStr(p.text);
+      if (titleText) {
+        sidebarBlocks.push({
+          id,
+          type: "note",
+          title: titleText,
+          html: "",
+        });
+      }
+    } else if (sb.type === "MetricsGridBlock") {
+      const statItems = Array.isArray(p.items)
+        ? p.items.map((it) => {
+            const r = it as Record<string, unknown>;
+            return { value: asStr(r.value), label: asStr(r.label) };
+          })
+        : [];
+      if (statItems.length > 0) {
+        sidebarBlocks.push({
+          id,
+          type: "stats",
+          ...(asStr(p.heading) ? { title: asStr(p.heading) } : {}),
+          items: statItems,
+        });
+      }
+    } else if (sb.type === "ChecklistBlock") {
+      const rows = Array.isArray(p.items)
+        ? p.items.map((it) => asStr((it as Record<string, unknown>).text)).filter(Boolean)
+        : [];
+      if (rows.length > 0) {
+        const tag = p.style === "numbered" ? "ol" : "ul";
+        sidebarBlocks.push({
+          id,
+          type: "note",
+          ...(asStr(p.heading) ? { title: asStr(p.heading) } : {}),
+          html: `<${tag}>${rows.map((r) => `<li>${escHtml(r)}</li>`).join("")}</${tag}>`,
+        });
+      }
     } else if (
       sb.type === "RichParagraph" ||
       sb.type === "HeadingAndText" ||

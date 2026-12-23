@@ -13,13 +13,28 @@ import {
   CanvasImageUploadContext,
   InlineCanvasInput,
   PuckCopyCodeBlock,
+  ResizableBlockFrame,
+  ResizableRootMediaFrame,
+  ResizableSplitMediaBox,
   RichBody,
+  SlotQuickAddBar,
+  TwoColumnsDraggableGrid,
+  createColumnSplitField,
+  createWidthSliderField,
   toVideoEmbedUrl,
 } from "@/components/puck/puckBlocksPrimitives";
+import { roacsRichTextConfig } from "@/components/puck/puckRichText";
 
 export type SpacingScale = "compact" | "normal" | "spacious";
 export type TextAlign = "left" | "center" | "right";
-export type HeadingColor = "navy" | "crimson" | "slate" | "gold";
+export type HeadingColor =
+  | "navy"
+  | "crimson"
+  | "slate"
+  | "gold"
+  | "white"
+  | "inherit";
+export type BlockAlign = "left" | "center" | "right";
 
 const SPACING_PX: Record<SpacingScale, number> = {
   compact: 16,
@@ -32,6 +47,8 @@ const HEADING_COLORS: Record<HeadingColor, string> = {
   crimson: "#a81010",
   slate: "#334155",
   gold: "#9a7349",
+  white: "#ffffff",
+  inherit: "inherit",
 };
 
 const RADIUS_PX: Record<"none" | "sm" | "md", string> = {
@@ -44,6 +61,19 @@ function parsePipeRow(raw: string): string[] {
   return (raw || "").split("|").map((c) => c.trim());
 }
 
+const blockResizeFields = {
+  blockWidth: createWidthSliderField("Box Width / Shrink", 30),
+  blockAlign: {
+    type: "radio" as const,
+    label: "Box Alignment",
+    options: [
+      { label: "Left", value: "left" },
+      { label: "Center", value: "center" },
+      { label: "Right", value: "right" },
+    ],
+  },
+};
+
 export type RoacsPuckProps = {
   Heading: {
     text: string;
@@ -51,6 +81,8 @@ export type RoacsPuckProps = {
     align: TextAlign;
     color: HeadingColor;
     spacing: SpacingScale;
+    blockWidth?: number;
+    blockAlign?: BlockAlign;
   };
   Paragraph: {
     content: RichText;
@@ -58,6 +90,8 @@ export type RoacsPuckProps = {
     tone: "body" | "lead" | "muted";
     maxWidth: "contained" | "full";
     spacing: SpacingScale;
+    blockWidth?: number;
+    blockAlign?: BlockAlign;
   };
   HeadingAndText: {
     heading: string;
@@ -68,25 +102,32 @@ export type RoacsPuckProps = {
     codeLabel: string;
     code: string;
     spacing: SpacingScale;
+    blockWidth?: number;
+    blockAlign?: BlockAlign;
   };
   TwoColumns: {
     heading: string;
-    ratio: "1fr 1fr" | "1.35fr 1fr" | "1fr 1.35fr" | "2fr 1fr";
+    ratio: string;
     gap: "20px" | "32px" | "48px";
     verticalAlign: "start" | "center";
     boxStyle: "plain" | "bordered" | "tinted";
     leftColumn: Slot;
     rightColumn: Slot;
     spacing: SpacingScale;
+    blockWidth?: number;
+    blockAlign?: BlockAlign;
   };
   SplitFeature: {
     heading: string;
     image: string;
     imagePosition: "left" | "right";
+    mediaWidth?: number;
     imageRadius: "none" | "sm" | "md";
     verticalAlign: "start" | "center";
     body: RichText;
     spacing: SpacingScale;
+    blockWidth?: number;
+    blockAlign?: BlockAlign;
   };
   SectionBox: {
     label: string;
@@ -95,6 +136,8 @@ export type RoacsPuckProps = {
     padding: "sm" | "md" | "lg";
     content: Slot;
     spacing: SpacingScale;
+    blockWidth?: number;
+    blockAlign?: BlockAlign;
   };
   Divider: {
     variant: "subtle" | "accent" | "dashed";
@@ -109,6 +152,8 @@ export type RoacsPuckProps = {
     borderRadius: "none" | "sm" | "md";
     linkHref: string;
     spacing: SpacingScale;
+    blockWidth?: number;
+    blockAlign?: BlockAlign;
   };
   GalleryBlock: {
     heading: string;
@@ -116,6 +161,8 @@ export type RoacsPuckProps = {
     borderRadius: "none" | "sm" | "md";
     images: { image: string; caption: string }[];
     spacing: SpacingScale;
+    blockWidth?: number;
+    blockAlign?: BlockAlign;
   };
   VideoBlock: {
     title: string;
@@ -123,12 +170,16 @@ export type RoacsPuckProps = {
     caption: string;
     aspectRatio: "16/9" | "4/3";
     spacing: SpacingScale;
+    blockWidth?: number;
+    blockAlign?: BlockAlign;
   };
   ChecklistBlock: {
     heading: string;
     style: "check" | "numbered";
     items: { text: string }[];
     spacing: SpacingScale;
+    blockWidth?: number;
+    blockAlign?: BlockAlign;
   };
   TableBlock: {
     heading: string;
@@ -136,11 +187,15 @@ export type RoacsPuckProps = {
     striped: "yes" | "no";
     rows: { cells: string }[];
     spacing: SpacingScale;
+    blockWidth?: number;
+    blockAlign?: BlockAlign;
   };
   FaqAccordionBlock: {
     heading: string;
     items: { question: string; answer: string }[];
     spacing: SpacingScale;
+    blockWidth?: number;
+    blockAlign?: BlockAlign;
   };
   CalloutBlock: {
     variant: "note" | "quote" | "warning";
@@ -148,11 +203,15 @@ export type RoacsPuckProps = {
     text: string;
     accentColor: "gold" | "navy" | "crimson";
     spacing: SpacingScale;
+    blockWidth?: number;
+    blockAlign?: BlockAlign;
   };
   CodeBlock: {
     label: string;
     code: string;
     spacing: SpacingScale;
+    blockWidth?: number;
+    blockAlign?: BlockAlign;
   };
   MetricsGridBlock: {
     heading: string;
@@ -160,6 +219,8 @@ export type RoacsPuckProps = {
     valueColor: "navy" | "crimson";
     items: { value: string; label: string }[];
     spacing: SpacingScale;
+    blockWidth?: number;
+    blockAlign?: BlockAlign;
   };
   CtaBannerBlock: {
     title: string;
@@ -168,11 +229,15 @@ export type RoacsPuckProps = {
     buttonHref: string;
     theme: "navy" | "crimson" | "cream";
     spacing: SpacingScale;
+    blockWidth?: number;
+    blockAlign?: BlockAlign;
   };
   ButtonGroupBlock: {
     align: TextAlign;
     items: { label: string; href: string; variant: "primary" | "secondary" }[];
     spacing: SpacingScale;
+    blockWidth?: number;
+    blockAlign?: BlockAlign;
   };
   SidebarTakeaways: {
     title: string;
@@ -216,6 +281,8 @@ export type RoacsRootProps = {
   authorRole: string;
   tagsCsv: string;
   coverImage: string;
+  coverWidth?: number;
+  coverAlign?: BlockAlign;
   layout: "classic" | "left-sidebar" | "wide" | "minimal" | "split-hero";
   locale: "en" | "fr" | "es" | "ar";
   showHeroHeader: "yes" | "no";
@@ -237,8 +304,7 @@ const SIDEBAR_WIDGETS: Array<keyof RoacsPuckProps> = [
 
 const richTextDefaults = {
   type: "richtext" as const,
-  contentEditable: true,
-  initialHeight: 170,
+  ...roacsRichTextConfig,
 };
 
 function usePatchBlock(componentId: string) {
@@ -308,6 +374,16 @@ export const roacsPuckConfig: RoacsPuckConfig = {
         contentEditable: true,
       },
       coverImage: createS3ImageField("Cover Photo"),
+      coverWidth: createWidthSliderField("Cover Photo Width", 30),
+      coverAlign: {
+        type: "radio",
+        label: "Cover Alignment",
+        options: [
+          { label: "Left", value: "left" },
+          { label: "Center", value: "center" },
+          { label: "Right", value: "right" },
+        ],
+      },
       category: { type: "text", label: "Category", contentEditable: true },
       date: { type: "text", label: "Publish Date" },
       readTime: { type: "text", label: "Read Time" },
@@ -357,6 +433,8 @@ export const roacsPuckConfig: RoacsPuckConfig = {
       authorRole: "Applied AI & Systems Engineering",
       tagsCsv: "RAG, Private LLM, RBAC, pgvector",
       coverImage: "/images/blog/hero/01-applied-ai.webp",
+      coverWidth: 100,
+      coverAlign: "left",
       sidebar: [],
       afterSidebar: [],
     },
@@ -374,6 +452,8 @@ export const roacsPuckConfig: RoacsPuckConfig = {
       authorRole,
       tagsCsv,
       coverImage,
+      coverWidth,
+      coverAlign,
       sidebar: SidebarSlot,
       afterSidebar: AfterSidebarSlot,
       puck,
@@ -392,12 +472,16 @@ export const roacsPuckConfig: RoacsPuckConfig = {
           className={`bav-page bav-layout-${layout}`}
           dir={isRtl ? "rtl" : "ltr"}
           lang={locale || "en"}
-          style={{ minHeight: "100vh", paddingBottom: 56 }}
+          style={{
+            minHeight: "100vh",
+            paddingBottom: 56,
+            paddingTop: puck?.isEditing && showHeroHeader === "no" ? 56 : undefined,
+          }}
         >
           <div className="bav-wrap">
             {showHeroHeader !== "no" ? (
               <div className={isSplitHero ? "bav-split-hero-wrap" : undefined}>
-                <header className="bav-header" style={{ paddingTop: 24 }}>
+                <header className="bav-header" style={{ paddingTop: 48 }}>
                   <div className="bav-meta-top">
                     <span className="bav-cat">{category}</span>
                     <span className="bav-dot" aria-hidden="true" />
@@ -432,24 +516,30 @@ export const roacsPuckConfig: RoacsPuckConfig = {
                 </header>
 
                 {coverImage || puck?.isEditing ? (
-                  <div
-                    className={`bav-hero-media ${!coverImage ? "is-empty" : ""}`}
+                  <ResizableRootMediaFrame
+                    isEditing={puck?.isEditing}
+                    coverWidth={coverWidth}
+                    coverAlign={coverAlign}
                   >
-                    <CanvasImageFrame
-                      src={coverImage}
-                      alt="Article cover"
-                      isEditing={puck?.isEditing}
-                      isRoot
-                      propPath="coverImage"
-                      emptyTitle="Upload Cover Photo"
-                      emptyHint="Click or drag a 16:9 cover image here"
-                      style={
-                        coverImage
-                          ? { width: "100%", height: "100%", objectFit: "cover" }
-                          : { width: "100%", height: "auto", minHeight: 110 }
-                      }
-                    />
-                  </div>
+                    <div
+                      className={`bav-hero-media ${!coverImage ? "is-empty" : ""}`}
+                    >
+                      <CanvasImageFrame
+                        src={coverImage}
+                        alt="Article cover"
+                        isEditing={puck?.isEditing}
+                        isRoot
+                        propPath="coverImage"
+                        emptyTitle="Upload Cover Photo"
+                        emptyHint="Click or drag a 16:9 cover image here"
+                        style={
+                          coverImage
+                            ? { width: "100%", height: "100%", objectFit: "cover" }
+                            : { width: "100%", height: "auto", minHeight: 110 }
+                        }
+                      />
+                    </div>
+                  </ResizableRootMediaFrame>
                 ) : null}
               </div>
             ) : null}
@@ -537,6 +627,8 @@ export const roacsPuckConfig: RoacsPuckConfig = {
             { label: "Brand Red", value: "crimson" },
             { label: "Slate Gray", value: "slate" },
             { label: "Warm Gold", value: "gold" },
+            { label: "White", value: "white" },
+            { label: "Inherit Box Color", value: "inherit" },
           ],
         },
         spacing: {
@@ -548,6 +640,7 @@ export const roacsPuckConfig: RoacsPuckConfig = {
             { label: "Large (52px)", value: "spacious" },
           ],
         },
+        ...blockResizeFields,
       },
       defaultProps: {
         text: "Section Heading",
@@ -555,25 +648,45 @@ export const roacsPuckConfig: RoacsPuckConfig = {
         align: "left",
         color: "navy",
         spacing: "compact",
+        blockWidth: 100,
+        blockAlign: "left",
       },
-      render: ({ id, text, level, align, color, spacing }) => {
+      render: ({
+        id,
+        text,
+        level,
+        align,
+        color,
+        spacing,
+        blockWidth,
+        blockAlign,
+        puck,
+      }) => {
         const Tag = level || "h2";
         const cls = level === "h3" ? "bav-h3" : "bav-h2";
         return (
-          <Tag
-            id={`blk-${id}`}
-            className={cls}
-            style={{
-              textAlign: align,
-              color: HEADING_COLORS[color] || HEADING_COLORS.navy,
-              marginBottom: SPACING_PX[spacing] ?? 16,
-              ...(level === "h4"
-                ? { fontSize: "1.12rem", fontWeight: 700, marginTop: 8 }
-                : {}),
-            }}
+          <ResizableBlockFrame
+            componentId={id}
+            isEditing={puck?.isEditing}
+            blockWidth={blockWidth}
+            blockAlign={blockAlign}
+            marginBottom={SPACING_PX[spacing] ?? 16}
           >
-            {text}
-          </Tag>
+            <Tag
+              id={`blk-${id}`}
+              className={cls}
+              style={{
+                textAlign: align,
+                color: HEADING_COLORS[color] || HEADING_COLORS.navy,
+                marginBottom: 0,
+                ...(level === "h4"
+                  ? { fontSize: "1.12rem", fontWeight: 700, marginTop: 8 }
+                  : {}),
+              }}
+            >
+              {text}
+            </Tag>
+          </ResizableBlockFrame>
         );
       },
     },
@@ -593,7 +706,7 @@ export const roacsPuckConfig: RoacsPuckConfig = {
         },
         tone: {
           type: "select",
-          label: "Text Size",
+          label: "Base Paragraph Style",
           options: [
             { label: "Normal", value: "body" },
             { label: "Large Intro", value: "lead" },
@@ -617,30 +730,51 @@ export const roacsPuckConfig: RoacsPuckConfig = {
             { label: "Large (52px)", value: "spacious" },
           ],
         },
+        ...blockResizeFields,
       },
       defaultProps: {
         content:
-          "<p>Click here to type your paragraph. Highlight text to add bold, italics, links, or lists.</p>",
+          "<p>Click here to type your paragraph. Highlight any text to change font size, colors, highlights, alignment, links, or lists.</p>",
         align: "left",
         tone: "body",
         maxWidth: "full",
         spacing: "normal",
+        blockWidth: 100,
+        blockAlign: "left",
       },
-      render: ({ content, align, tone, maxWidth, spacing }) => (
-        <RichBody
-          content={content}
-          className="bav-p"
-          style={{
-            textAlign: align,
-            maxWidth: maxWidth === "contained" ? 680 : "none",
-            marginBottom: SPACING_PX[spacing] ?? 32,
-            ...(tone === "lead"
-              ? { fontSize: "1.18rem", lineHeight: 1.72, color: "#0b1528" }
-              : tone === "muted"
-                ? { fontSize: "0.94rem", color: "#64748b" }
-                : {}),
-          }}
-        />
+      render: ({
+        id,
+        content,
+        align,
+        tone,
+        maxWidth,
+        spacing,
+        blockWidth,
+        blockAlign,
+        puck,
+      }) => (
+        <ResizableBlockFrame
+          componentId={id}
+          isEditing={puck?.isEditing}
+          blockWidth={blockWidth}
+          blockAlign={blockAlign}
+          marginBottom={SPACING_PX[spacing] ?? 32}
+        >
+          <RichBody
+            content={content}
+            className="bav-p"
+            style={{
+              textAlign: align,
+              maxWidth: maxWidth === "contained" ? 680 : "none",
+              marginBottom: 0,
+              ...(tone === "lead"
+                ? { fontSize: "1.18rem", lineHeight: 1.72, color: "#0b1528" }
+                : tone === "muted"
+                  ? { fontSize: "0.94rem", color: "#64748b" }
+                  : {}),
+            }}
+          />
+        </ResizableBlockFrame>
       ),
     },
 
@@ -678,6 +812,7 @@ export const roacsPuckConfig: RoacsPuckConfig = {
             { label: "Large", value: "spacious" },
           ],
         },
+        ...blockResizeFields,
       },
       defaultProps: {
         heading: "Section Heading",
@@ -688,6 +823,8 @@ export const roacsPuckConfig: RoacsPuckConfig = {
         codeLabel: "",
         code: "",
         spacing: "normal",
+        blockWidth: 100,
+        blockAlign: "left",
       },
       render: ({
         id,
@@ -699,39 +836,49 @@ export const roacsPuckConfig: RoacsPuckConfig = {
         codeLabel,
         code,
         spacing,
+        blockWidth,
+        blockAlign,
         puck,
       }) => {
         const HeadingTag = headingLevel === "h3" ? "h3" : "h2";
         return (
-          <section
-            id={`blk-${id}`}
-            className="bav-section"
-            style={{
-              textAlign: align,
-              marginBottom: SPACING_PX[spacing] ?? 32,
-            }}
+          <ResizableBlockFrame
+            componentId={id}
+            isEditing={puck?.isEditing}
+            blockWidth={blockWidth}
+            blockAlign={blockAlign}
+            marginBottom={SPACING_PX[spacing] ?? 32}
           >
-            {heading || puck?.isEditing ? (
-              <HeadingTag className={headingLevel === "h3" ? "bav-h3" : "bav-h2"}>
-                {heading}
-              </HeadingTag>
-            ) : null}
-            {image ? (
-              <div style={{ margin: "16px 0 20px" }}>
-                <CanvasImageFrame
-                  src={image}
-                  alt="Section photo"
-                  isEditing={puck?.isEditing}
-                  componentId={id}
-                  propPath="image"
-                />
-              </div>
-            ) : null}
-            <RichBody content={body} className="bav-p" />
-            {code ? (
-              <PuckCopyCodeBlock label={codeLabel || "Code"} code={code} />
-            ) : null}
-          </section>
+            <section
+              id={`blk-${id}`}
+              className="bav-section"
+              style={{
+                textAlign: align,
+                marginBottom: 0,
+              }}
+            >
+              {heading || puck?.isEditing ? (
+                <HeadingTag className={headingLevel === "h3" ? "bav-h3" : "bav-h2"}>
+                  {heading}
+                </HeadingTag>
+              ) : null}
+              {image ? (
+                <div style={{ margin: "16px 0 20px" }}>
+                  <CanvasImageFrame
+                    src={image}
+                    alt="Section photo"
+                    isEditing={puck?.isEditing}
+                    componentId={id}
+                    propPath="image"
+                  />
+                </div>
+              ) : null}
+              <RichBody content={body} className="bav-p" />
+              {code ? (
+                <PuckCopyCodeBlock label={codeLabel || "Code"} code={code} />
+              ) : null}
+            </section>
+          </ResizableBlockFrame>
         );
       },
     },
@@ -744,16 +891,7 @@ export const roacsPuckConfig: RoacsPuckConfig = {
           label: "Section Heading (Optional)",
           contentEditable: true,
         },
-        ratio: {
-          type: "select",
-          label: "Column Width Split",
-          options: [
-            { label: "50% / 50%", value: "1fr 1fr" },
-            { label: "58% / 42%", value: "1.35fr 1fr" },
-            { label: "42% / 58%", value: "1fr 1.35fr" },
-            { label: "66% / 34%", value: "2fr 1fr" },
-          ],
-        },
+        ratio: createColumnSplitField("Column Width Split"),
         gap: {
           type: "select",
           label: "Gap Between Columns",
@@ -797,16 +935,71 @@ export const roacsPuckConfig: RoacsPuckConfig = {
             { label: "Large", value: "spacious" },
           ],
         },
+        ...blockResizeFields,
       },
       defaultProps: {
         heading: "",
-        ratio: "1fr 1fr",
+        ratio: "50fr 50fr",
         gap: "32px",
         verticalAlign: "start",
         boxStyle: "bordered",
-        leftColumn: [],
-        rightColumn: [],
+        leftColumn: [
+          {
+            type: "Heading",
+            props: {
+              text: "Left Column",
+              level: "h3",
+              align: "left",
+              color: "navy",
+              spacing: "compact",
+              blockWidth: 100,
+              blockAlign: "left",
+            },
+          },
+          {
+            type: "Paragraph",
+            props: {
+              content:
+                "<p>Click here to edit left column text, or drag any block from the sidebar.</p>",
+              align: "left",
+              tone: "body",
+              maxWidth: "full",
+              spacing: "compact",
+              blockWidth: 100,
+              blockAlign: "left",
+            },
+          },
+        ],
+        rightColumn: [
+          {
+            type: "Heading",
+            props: {
+              text: "Right Column",
+              level: "h3",
+              align: "left",
+              color: "navy",
+              spacing: "compact",
+              blockWidth: 100,
+              blockAlign: "left",
+            },
+          },
+          {
+            type: "Paragraph",
+            props: {
+              content:
+                "<p>Click here to edit right column text, or drag any block from the sidebar.</p>",
+              align: "left",
+              tone: "body",
+              maxWidth: "full",
+              spacing: "compact",
+              blockWidth: 100,
+              blockAlign: "left",
+            },
+          },
+        ],
         spacing: "normal",
+        blockWidth: 100,
+        blockAlign: "left",
       },
       render: ({
         id,
@@ -818,50 +1011,39 @@ export const roacsPuckConfig: RoacsPuckConfig = {
         leftColumn: LeftSlot,
         rightColumn: RightSlot,
         spacing,
+        blockWidth,
+        blockAlign,
         puck,
-      }) => {
-        const colBoxStyle: React.CSSProperties =
-          boxStyle === "bordered"
-            ? {
-                border: "1px solid rgba(16, 29, 53, 0.12)",
-                background: "#ffffff",
-                padding: "20px",
-              }
-            : boxStyle === "tinted"
-              ? {
-                  background: "rgba(248, 250, 252, 0.9)",
-                  border: "1px solid rgba(16, 29, 53, 0.08)",
-                  padding: "20px",
-                }
-              : { padding: 0, border: "none", background: "transparent" };
-
-        return (
+      }) => (
+        <ResizableBlockFrame
+          componentId={id}
+          isEditing={puck?.isEditing}
+          blockWidth={blockWidth}
+          blockAlign={blockAlign}
+          marginBottom={SPACING_PX[spacing] ?? 32}
+          minWidthPct={40}
+        >
           <section
             id={`blk-${id}`}
             className="bav-columns-wrap bav-puck-two-col-wrap"
-            style={{ marginBottom: SPACING_PX[spacing] ?? 32 }}
+            style={{ marginBottom: 0 }}
           >
-            {heading || puck?.isEditing ? <h2 className="bav-h2">{heading}</h2> : null}
-            <div
-              className="bav-columns-grid bav-puck-two-col"
-              style={
-                {
-                  "--puck-col-ratio": ratio || "1fr 1fr",
-                  gap,
-                  alignItems: verticalAlign,
-                } as React.CSSProperties
-              }
-            >
-              <div className="bav-puck-col-box" style={colBoxStyle}>
-                <LeftSlot minEmptyHeight={96} />
-              </div>
-              <div className="bav-puck-col-box" style={colBoxStyle}>
-                <RightSlot minEmptyHeight={96} />
-              </div>
-            </div>
+            {heading || puck?.isEditing ? (
+              <h2 className="bav-h2">{heading}</h2>
+            ) : null}
+            <TwoColumnsDraggableGrid
+              componentId={id}
+              ratio={ratio}
+              gap={gap}
+              verticalAlign={verticalAlign}
+              boxStyle={boxStyle}
+              isEditing={puck?.isEditing}
+              leftSlot={<LeftSlot minEmptyHeight={84} />}
+              rightSlot={<RightSlot minEmptyHeight={84} />}
+            />
           </section>
-        );
-      },
+        </ResizableBlockFrame>
+      ),
     },
 
     SplitFeature: {
@@ -877,6 +1059,7 @@ export const roacsPuckConfig: RoacsPuckConfig = {
             { label: "Right", value: "right" },
           ],
         },
+        mediaWidth: createWidthSliderField("Photo Split %", 25),
         imageRadius: {
           type: "radio",
           label: "Photo Corners",
@@ -904,55 +1087,90 @@ export const roacsPuckConfig: RoacsPuckConfig = {
             { label: "Large", value: "spacious" },
           ],
         },
+        ...blockResizeFields,
       },
       defaultProps: {
         heading: "Image & Commentary",
         image: "",
         imagePosition: "left",
+        mediaWidth: 50,
         imageRadius: "none",
         verticalAlign: "center",
         body: "<p>Click or drop an image on the left, then write your commentary here.</p>",
         spacing: "normal",
+        blockWidth: 100,
+        blockAlign: "left",
       },
       render: ({
         id,
         heading,
         image,
         imagePosition,
+        mediaWidth,
         imageRadius,
         verticalAlign,
         body,
         spacing,
+        blockWidth,
+        blockAlign,
         puck,
-      }) => (
-        <section
-          id={`blk-${id}`}
-          className={`bav-split-block ${
-            imagePosition === "right" ? "is-img-right" : ""
-          }`}
-          style={{
-            alignItems: verticalAlign,
-            marginBottom: SPACING_PX[spacing] ?? 32,
-          }}
-        >
-          <div className="bav-split-media">
-            <CanvasImageFrame
-              src={image}
-              alt="Feature image"
-              isEditing={puck?.isEditing}
-              componentId={id}
-              propPath="image"
-              emptyTitle="Upload Split Photo"
-              emptyHint="Click or drop a photo here"
-              style={{ borderRadius: RADIUS_PX[imageRadius] }}
-            />
-          </div>
-          <div className="bav-split-copy">
-            {heading || puck?.isEditing ? <h2 className="bav-h2">{heading}</h2> : null}
-            <RichBody content={body} className="bav-p" />
-          </div>
-        </section>
-      ),
+      }) => {
+        const mw =
+          typeof mediaWidth === "number" && Number.isFinite(mediaWidth)
+            ? Math.max(25, Math.min(75, Math.round(mediaWidth)))
+            : 50;
+        const gridCols =
+          imagePosition === "right"
+            ? `${100 - mw}fr ${mw}fr`
+            : `${mw}fr ${100 - mw}fr`;
+        return (
+          <ResizableBlockFrame
+            componentId={id}
+            isEditing={puck?.isEditing}
+            blockWidth={blockWidth}
+            blockAlign={blockAlign}
+            marginBottom={SPACING_PX[spacing] ?? 32}
+            minWidthPct={40}
+          >
+            <section
+              id={`blk-${id}`}
+              className={`bav-split-block ${
+                imagePosition === "right" ? "is-img-right" : ""
+              }`}
+              style={{
+                alignItems: verticalAlign,
+                margin: 0,
+                gridTemplateColumns: gridCols,
+              }}
+            >
+              <ResizableSplitMediaBox
+                componentId={id}
+                isEditing={puck?.isEditing}
+                mediaWidth={mw}
+                imagePosition={imagePosition}
+                className="bav-split-media"
+              >
+                <CanvasImageFrame
+                  src={image}
+                  alt="Feature image"
+                  isEditing={puck?.isEditing}
+                  componentId={id}
+                  propPath="image"
+                  emptyTitle="Upload Split Photo"
+                  emptyHint="Click or drop a photo here"
+                  style={{ borderRadius: RADIUS_PX[imageRadius] }}
+                />
+              </ResizableSplitMediaBox>
+              <div className="bav-split-copy">
+                {heading || puck?.isEditing ? (
+                  <h2 className="bav-h2">{heading}</h2>
+                ) : null}
+                <RichBody content={body} className="bav-p" />
+              </div>
+            </section>
+          </ResizableBlockFrame>
+        );
+      },
     },
 
     SectionBox: {
@@ -997,23 +1215,63 @@ export const roacsPuckConfig: RoacsPuckConfig = {
             { label: "Large", value: "spacious" },
           ],
         },
+        ...blockResizeFields,
       },
       defaultProps: {
         label: "",
         background: "subtle",
         border: "subtle",
         padding: "md",
-        content: [],
+        content: [
+          {
+            type: "Heading",
+            props: {
+              text: "Highlight Box",
+              level: "h3",
+              align: "left",
+              color: "inherit",
+              spacing: "compact",
+              blockWidth: 100,
+              blockAlign: "left",
+            },
+          },
+          {
+            type: "Paragraph",
+            props: {
+              content:
+                "<p>Click here to edit inside this box, or drag more blocks in.</p>",
+              align: "left",
+              tone: "body",
+              maxWidth: "full",
+              spacing: "compact",
+              blockWidth: 100,
+              blockAlign: "left",
+            },
+          },
+        ],
         spacing: "normal",
+        blockWidth: 100,
+        blockAlign: "left",
       },
-      render: ({ label, background, border, padding, content: BoxSlot, spacing, puck }) => {
+      render: ({
+        id,
+        label,
+        background,
+        border,
+        padding,
+        content: BoxSlot,
+        spacing,
+        blockWidth,
+        blockAlign,
+        puck,
+      }) => {
         const bgMap = {
           transparent: "transparent",
           subtle: "#f8fafc",
           cream: "rgba(200, 162, 122, 0.12)",
           navy: "#0b1528",
         };
-        const padMap = { sm: "16px", md: "26px", lg: "38px" };
+        const padMap = { sm: "14px", md: "24px", lg: "36px" };
         const borderStyle: React.CSSProperties =
           border === "accent"
             ? { borderLeft: "4px solid #a81010" }
@@ -1022,31 +1280,46 @@ export const roacsPuckConfig: RoacsPuckConfig = {
               : {};
 
         return (
-          <div
-            style={{
-              background: bgMap[background],
-              color: background === "navy" ? "#f8fafc" : undefined,
-              padding: padMap[padding],
-              marginBottom: SPACING_PX[spacing] ?? 32,
-              ...borderStyle,
-            }}
+          <ResizableBlockFrame
+            componentId={id}
+            isEditing={puck?.isEditing}
+            blockWidth={blockWidth}
+            blockAlign={blockAlign}
+            marginBottom={SPACING_PX[spacing] ?? 32}
           >
-            {label || puck?.isEditing ? (
-              <div
-                style={{
-                  fontSize: "0.72rem",
-                  fontWeight: 700,
-                  textTransform: "uppercase",
-                  letterSpacing: "0.08em",
-                  color: background === "navy" ? "#cbd5e1" : "#a81010",
-                  marginBottom: 12,
-                }}
-              >
-                {label}
-              </div>
-            ) : null}
-            <BoxSlot minEmptyHeight={80} />
-          </div>
+            <div
+              className={background === "navy" ? "roacs-box-navy" : undefined}
+              style={{
+                background: bgMap[background],
+                color: background === "navy" ? "#f8fafc" : undefined,
+                padding: padMap[padding],
+                ...borderStyle,
+              }}
+            >
+              {label || puck?.isEditing ? (
+                <div
+                  style={{
+                    fontSize: "0.72rem",
+                    fontWeight: 700,
+                    textTransform: "uppercase",
+                    letterSpacing: "0.08em",
+                    color: background === "navy" ? "#cbd5e1" : "#a81010",
+                    marginBottom: 12,
+                  }}
+                >
+                  {label}
+                </div>
+              ) : null}
+              <BoxSlot minEmptyHeight={80} />
+              {puck?.isEditing ? (
+                <SlotQuickAddBar
+                  componentId={id}
+                  slotProp="content"
+                  label="Add:"
+                />
+              ) : null}
+            </div>
+          </ResizableBlockFrame>
         );
       },
     },
@@ -1138,6 +1411,7 @@ export const roacsPuckConfig: RoacsPuckConfig = {
             { label: "Large", value: "spacious" },
           ],
         },
+        ...blockResizeFields,
       },
       defaultProps: {
         image: "",
@@ -1148,6 +1422,8 @@ export const roacsPuckConfig: RoacsPuckConfig = {
         borderRadius: "none",
         linkHref: "",
         spacing: "normal",
+        blockWidth: 100,
+        blockAlign: "left",
       },
       render: ({
         id,
@@ -1159,6 +1435,8 @@ export const roacsPuckConfig: RoacsPuckConfig = {
         borderRadius,
         linkHref,
         spacing,
+        blockWidth,
+        blockAlign,
         puck,
       }) => {
         const frame = (
@@ -1175,26 +1453,35 @@ export const roacsPuckConfig: RoacsPuckConfig = {
         );
 
         return (
-          <figure
-            className={`bav-figure ${width === "wide" ? "is-wide" : ""}`}
-            style={{
-              marginBottom: SPACING_PX[spacing] ?? 32,
-              textAlign: align,
-            }}
+          <ResizableBlockFrame
+            componentId={id}
+            isEditing={puck?.isEditing}
+            blockWidth={blockWidth}
+            blockAlign={blockAlign}
+            marginBottom={SPACING_PX[spacing] ?? 32}
           >
-            {linkHref && image && !puck?.isEditing ? (
-              <a href={linkHref} target="_blank" rel="noreferrer">
-                {frame}
-              </a>
-            ) : (
-              frame
-            )}
-            {caption || puck?.isEditing ? (
-              <figcaption className="bav-figcaption" style={{ textAlign: align }}>
-                {caption}
-              </figcaption>
-            ) : null}
-          </figure>
+            <figure
+              className={`bav-figure ${width === "wide" ? "is-wide" : ""}`}
+              style={{
+                marginTop: 0,
+                marginBottom: 0,
+                textAlign: align,
+              }}
+            >
+              {linkHref && image && !puck?.isEditing ? (
+                <a href={linkHref} target="_blank" rel="noreferrer">
+                  {frame}
+                </a>
+              ) : (
+                frame
+              )}
+              {caption || puck?.isEditing ? (
+                <figcaption className="bav-figcaption" style={{ textAlign: align }}>
+                  {caption}
+                </figcaption>
+              ) : null}
+            </figure>
+          </ResizableBlockFrame>
         );
       },
     },
@@ -1244,6 +1531,7 @@ export const roacsPuckConfig: RoacsPuckConfig = {
             { label: "Large", value: "spacious" },
           ],
         },
+        ...blockResizeFields,
       },
       defaultProps: {
         heading: "Photo Gallery",
@@ -1254,6 +1542,8 @@ export const roacsPuckConfig: RoacsPuckConfig = {
           { image: "", caption: "Photo 2 caption" },
         ],
         spacing: "normal",
+        blockWidth: 100,
+        blockAlign: "left",
       },
       render: GalleryBlockView,
     },
@@ -1281,6 +1571,7 @@ export const roacsPuckConfig: RoacsPuckConfig = {
             { label: "Large", value: "spacious" },
           ],
         },
+        ...blockResizeFields,
       },
       defaultProps: {
         title: "",
@@ -1288,6 +1579,8 @@ export const roacsPuckConfig: RoacsPuckConfig = {
         caption: "",
         aspectRatio: "16/9",
         spacing: "normal",
+        blockWidth: 100,
+        blockAlign: "left",
       },
       render: VideoBlockView,
     },
@@ -1322,6 +1615,7 @@ export const roacsPuckConfig: RoacsPuckConfig = {
             { label: "Large", value: "spacious" },
           ],
         },
+        ...blockResizeFields,
       },
       defaultProps: {
         heading: "Key Implementation Steps",
@@ -1331,6 +1625,8 @@ export const roacsPuckConfig: RoacsPuckConfig = {
           { text: "Validate citation spans against verified source chunks" },
         ],
         spacing: "normal",
+        blockWidth: 100,
+        blockAlign: "left",
       },
       render: ChecklistBlockView,
     },
@@ -1369,6 +1665,7 @@ export const roacsPuckConfig: RoacsPuckConfig = {
             { label: "Large", value: "spacious" },
           ],
         },
+        ...blockResizeFields,
       },
       defaultProps: {
         heading: "Comparison Table",
@@ -1379,6 +1676,8 @@ export const roacsPuckConfig: RoacsPuckConfig = {
           { cells: "Post-filter in app | ~95ms | Risk of empty results" },
         ],
         spacing: "normal",
+        blockWidth: 100,
+        blockAlign: "left",
       },
       render: TableBlockView,
     },
@@ -1409,6 +1708,7 @@ export const roacsPuckConfig: RoacsPuckConfig = {
             { label: "Large", value: "spacious" },
           ],
         },
+        ...blockResizeFields,
       },
       defaultProps: {
         heading: "Frequently Asked Questions",
@@ -1420,6 +1720,8 @@ export const roacsPuckConfig: RoacsPuckConfig = {
           },
         ],
         spacing: "normal",
+        blockWidth: 100,
+        blockAlign: "left",
       },
       render: FaqAccordionBlockView,
     },
@@ -1456,6 +1758,7 @@ export const roacsPuckConfig: RoacsPuckConfig = {
             { label: "Large", value: "spacious" },
           ],
         },
+        ...blockResizeFields,
       },
       defaultProps: {
         variant: "quote",
@@ -1463,8 +1766,20 @@ export const roacsPuckConfig: RoacsPuckConfig = {
         title: "Key Principle",
         text: "Filter documents in SQL before sending context to the model.",
         spacing: "normal",
+        blockWidth: 100,
+        blockAlign: "left",
       },
-      render: ({ variant, accentColor, title, text, spacing, puck }) => {
+      render: ({
+        id,
+        variant,
+        accentColor,
+        title,
+        text,
+        spacing,
+        blockWidth,
+        blockAlign,
+        puck,
+      }) => {
         const borderColor =
           accentColor === "crimson"
             ? "#a81010"
@@ -1472,16 +1787,26 @@ export const roacsPuckConfig: RoacsPuckConfig = {
               ? "#101d35"
               : "#c8a27a";
         return (
-          <div
-            className={`bav-callout bav-callout-${variant || "note"}`}
-            style={{
-              borderInlineStartColor: borderColor,
-              marginBottom: SPACING_PX[spacing] ?? 32,
-            }}
+          <ResizableBlockFrame
+            componentId={id}
+            isEditing={puck?.isEditing}
+            blockWidth={blockWidth}
+            blockAlign={blockAlign}
+            marginBottom={SPACING_PX[spacing] ?? 32}
           >
-            {title || puck?.isEditing ? <div className="bav-callout-title">{title}</div> : null}
-            <div>{text}</div>
-          </div>
+            <div
+              className={`bav-callout bav-callout-${variant || "note"}`}
+              style={{
+                borderInlineStartColor: borderColor,
+                margin: 0,
+              }}
+            >
+              {title || puck?.isEditing ? (
+                <div className="bav-callout-title">{title}</div>
+              ) : null}
+              <div>{text}</div>
+            </div>
+          </ResizableBlockFrame>
         );
       },
     },
@@ -1500,11 +1825,14 @@ export const roacsPuckConfig: RoacsPuckConfig = {
             { label: "Large", value: "spacious" },
           ],
         },
+        ...blockResizeFields,
       },
       defaultProps: {
         label: "SQL Query",
         code: "SELECT id, content FROM doc_chunks WHERE tenant_id = $1 LIMIT 8;",
         spacing: "normal",
+        blockWidth: 100,
+        blockAlign: "left",
       },
       render: CodeBlockView,
     },
@@ -1550,6 +1878,7 @@ export const roacsPuckConfig: RoacsPuckConfig = {
             { label: "Large", value: "spacious" },
           ],
         },
+        ...blockResizeFields,
       },
       defaultProps: {
         heading: "Key Metrics",
@@ -1561,6 +1890,8 @@ export const roacsPuckConfig: RoacsPuckConfig = {
           { value: "4.8x", label: "Faster Lookup" },
         ],
         spacing: "normal",
+        blockWidth: 100,
+        blockAlign: "left",
       },
       render: MetricsGridBlockView,
     },
@@ -1594,6 +1925,7 @@ export const roacsPuckConfig: RoacsPuckConfig = {
             { label: "Large", value: "spacious" },
           ],
         },
+        ...blockResizeFields,
       },
       defaultProps: {
         title: "Need help with private AI architecture?",
@@ -1602,37 +1934,50 @@ export const roacsPuckConfig: RoacsPuckConfig = {
         buttonHref: "/contact",
         theme: "navy",
         spacing: "normal",
+        blockWidth: 100,
+        blockAlign: "left",
       },
       render: ({
+        id,
         title,
         description,
         buttonText,
         buttonHref,
         theme,
         spacing,
+        blockWidth,
+        blockAlign,
         puck,
       }) => (
-        <section
-          className={`bav-cta-banner is-theme-${theme || "navy"}`}
-          style={{ marginBottom: SPACING_PX[spacing] ?? 32 }}
+        <ResizableBlockFrame
+          componentId={id}
+          isEditing={puck?.isEditing}
+          blockWidth={blockWidth}
+          blockAlign={blockAlign}
+          marginBottom={SPACING_PX[spacing] ?? 32}
         >
-          <div>
-            <h3 className="bav-cta-title">{title}</h3>
-            {description || puck?.isEditing ? (
-              <p className="bav-cta-desc">{description}</p>
-            ) : null}
-          </div>
-          <a
-            href={buttonHref || "/contact"}
-            className="bav-cta-btn"
-            onClick={(e) => {
-              if (puck?.isEditing) e.preventDefault();
-            }}
+          <section
+            className={`bav-cta-banner is-theme-${theme || "navy"}`}
+            style={{ margin: 0 }}
           >
-            <span>{buttonText}</span>
-            <ArrowRight size={15} aria-hidden="true" />
-          </a>
-        </section>
+            <div>
+              <h3 className="bav-cta-title">{title}</h3>
+              {description || puck?.isEditing ? (
+                <p className="bav-cta-desc">{description}</p>
+              ) : null}
+            </div>
+            <a
+              href={buttonHref || "/contact"}
+              className="bav-cta-btn"
+              onClick={(e) => {
+                if (puck?.isEditing) e.preventDefault();
+              }}
+            >
+              <span>{buttonText}</span>
+              <ArrowRight size={15} aria-hidden="true" />
+            </a>
+          </section>
+        </ResizableBlockFrame>
       ),
     },
 
@@ -1679,11 +2024,14 @@ export const roacsPuckConfig: RoacsPuckConfig = {
             { label: "Large", value: "spacious" },
           ],
         },
+        ...blockResizeFields,
       },
       defaultProps: {
         align: "left",
         items: [{ label: "Contact Roacs", href: "/contact", variant: "primary" }],
         spacing: "normal",
+        blockWidth: 100,
+        blockAlign: "left",
       },
       render: ButtonGroupBlockView,
     },
@@ -1875,16 +2223,21 @@ function VideoBlockView({
   caption,
   aspectRatio,
   spacing,
+  blockWidth,
+  blockAlign,
   puck,
 }: RoacsPuckProps["VideoBlock"] & { id: string; puck?: { isEditing?: boolean } }) {
   const patch = usePatchBlock(id);
   const embed = toVideoEmbedUrl(url);
   return (
-    <section
-      id={`blk-${id}`}
-      className="bav-video-wrap"
-      style={{ marginBottom: SPACING_PX[spacing] ?? 32 }}
+    <ResizableBlockFrame
+      componentId={id}
+      isEditing={puck?.isEditing}
+      blockWidth={blockWidth}
+      blockAlign={blockAlign}
+      marginBottom={SPACING_PX[spacing] ?? 32}
     >
+      <section id={`blk-${id}`} className="bav-video-wrap" style={{ margin: 0 }}>
       {title || puck?.isEditing ? <h2 className="bav-h2">{title}</h2> : null}
       <div className="bav-video-frame" style={{ aspectRatio }}>
         {embed ? (
@@ -1930,7 +2283,8 @@ function VideoBlockView({
         ) : null}
       </div>
       {caption || puck?.isEditing ? <p className="bav-figcaption">{caption}</p> : null}
-    </section>
+      </section>
+    </ResizableBlockFrame>
   );
 }
 
@@ -1941,17 +2295,22 @@ function GalleryBlockView({
   borderRadius,
   images,
   spacing,
+  blockWidth,
+  blockAlign,
   puck,
 }: RoacsPuckProps["GalleryBlock"] & { id: string; puck?: { isEditing?: boolean } }) {
   const patch = usePatchBlock(id);
   const items = images || [];
 
   return (
-    <section
-      id={`blk-${id}`}
-      className="bav-gallery-wrap"
-      style={{ marginBottom: SPACING_PX[spacing] ?? 32 }}
+    <ResizableBlockFrame
+      componentId={id}
+      isEditing={puck?.isEditing}
+      blockWidth={blockWidth}
+      blockAlign={blockAlign}
+      marginBottom={SPACING_PX[spacing] ?? 32}
     >
+      <section id={`blk-${id}`} className="bav-gallery-wrap" style={{ margin: 0 }}>
       {heading || puck?.isEditing ? <h2 className="bav-h2">{heading}</h2> : null}
       <div className={`bav-gallery-grid ${columns === 3 ? "cols-3" : "cols-2"}`}>
         {items.map((item, idx) => (
@@ -2018,7 +2377,8 @@ function GalleryBlockView({
           </CanvasActionButton>
         </div>
       ) : null}
-    </section>
+      </section>
+    </ResizableBlockFrame>
   );
 }
 
@@ -2028,6 +2388,8 @@ function ChecklistBlockView({
   style,
   items,
   spacing,
+  blockWidth,
+  blockAlign,
   puck,
 }: RoacsPuckProps["ChecklistBlock"] & { id: string; puck?: { isEditing?: boolean } }) {
   const patch = usePatchBlock(id);
@@ -2035,11 +2397,14 @@ function ChecklistBlockView({
   const rows = items || [];
 
   return (
-    <section
-      id={`blk-${id}`}
-      className="bav-checklist-wrap"
-      style={{ marginBottom: SPACING_PX[spacing] ?? 32 }}
+    <ResizableBlockFrame
+      componentId={id}
+      isEditing={puck?.isEditing}
+      blockWidth={blockWidth}
+      blockAlign={blockAlign}
+      marginBottom={SPACING_PX[spacing] ?? 32}
     >
+      <section id={`blk-${id}`} className="bav-checklist-wrap" style={{ margin: 0 }}>
       {heading || puck?.isEditing ? <h2 className="bav-h2">{heading}</h2> : null}
       <ListTag className={style === "numbered" ? "bav-steps-list" : "bav-list"}>
         {rows.map((item, idx) => (
@@ -2092,7 +2457,8 @@ function ChecklistBlockView({
           </CanvasActionButton>
         </div>
       ) : null}
-    </section>
+      </section>
+    </ResizableBlockFrame>
   );
 }
 
@@ -2103,6 +2469,8 @@ function TableBlockView({
   striped,
   rows,
   spacing,
+  blockWidth,
+  blockAlign,
   puck,
 }: RoacsPuckProps["TableBlock"] & { id: string; puck?: { isEditing?: boolean } }) {
   const patch = usePatchBlock(id);
@@ -2128,11 +2496,14 @@ function TableBlockView({
   }
 
   return (
-    <section
-      id={`blk-${id}`}
-      className="bav-table-section"
-      style={{ marginBottom: SPACING_PX[spacing] ?? 32 }}
+    <ResizableBlockFrame
+      componentId={id}
+      isEditing={puck?.isEditing}
+      blockWidth={blockWidth}
+      blockAlign={blockAlign}
+      marginBottom={SPACING_PX[spacing] ?? 32}
     >
+      <section id={`blk-${id}`} className="bav-table-section" style={{ margin: 0 }}>
       {heading || puck?.isEditing ? <h2 className="bav-h2">{heading}</h2> : null}
       <div className="bav-table-scroll">
         <table className="bav-table">
@@ -2234,7 +2605,8 @@ function TableBlockView({
           </CanvasActionButton>
         </div>
       ) : null}
-    </section>
+      </section>
+    </ResizableBlockFrame>
   );
 }
 
@@ -2243,6 +2615,8 @@ function FaqAccordionBlockView({
   heading,
   items,
   spacing,
+  blockWidth,
+  blockAlign,
   puck,
 }: RoacsPuckProps["FaqAccordionBlock"] & {
   id: string;
@@ -2252,11 +2626,14 @@ function FaqAccordionBlockView({
   const qaList = items || [];
 
   return (
-    <section
-      id={`blk-${id}`}
-      className="bav-faq-wrap"
-      style={{ marginBottom: SPACING_PX[spacing] ?? 32 }}
+    <ResizableBlockFrame
+      componentId={id}
+      isEditing={puck?.isEditing}
+      blockWidth={blockWidth}
+      blockAlign={blockAlign}
+      marginBottom={SPACING_PX[spacing] ?? 32}
     >
+      <section id={`blk-${id}`} className="bav-faq-wrap" style={{ margin: 0 }}>
       {heading || puck?.isEditing ? <h2 className="bav-h2">{heading}</h2> : null}
       <div className="bav-faq-list">
         {qaList.map((qa, idx) =>
@@ -2335,7 +2712,8 @@ function FaqAccordionBlockView({
           </CanvasActionButton>
         </div>
       ) : null}
-    </section>
+      </section>
+    </ResizableBlockFrame>
   );
 }
 
@@ -2344,42 +2722,49 @@ function CodeBlockView({
   label,
   code,
   spacing,
+  blockWidth,
+  blockAlign,
   puck,
 }: RoacsPuckProps["CodeBlock"] & { id: string; puck?: { isEditing?: boolean } }) {
   const patch = usePatchBlock(id);
-  if (!puck?.isEditing) {
-    return (
-      <div style={{ marginBottom: SPACING_PX[spacing] ?? 32 }}>
-        <PuckCopyCodeBlock label={label} code={code} />
-      </div>
-    );
-  }
   return (
-    <div className="bav-code-block" dir="ltr" style={{ marginBottom: SPACING_PX[spacing] ?? 32 }}>
-      <div className="bav-code-header">
-        <InlineCanvasInput
-          value={label || "Code"}
-          placeholder="Language / Title"
-          onCommit={(val) => patch((prev) => ({ ...prev, label: val }))}
-          className="bav-code-label"
-          style={{ color: "#e2e8f0", width: "60%" }}
-        />
-      </div>
-      <div style={{ padding: "0.9rem 1.1rem" }}>
-        <InlineCanvasInput
-          multiline
-          value={code}
-          placeholder="Paste or type code here..."
-          onCommit={(val) => patch((prev) => ({ ...prev, code: val }))}
-          style={{
-            fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
-            fontSize: "0.87rem",
-            color: "#e2e8f0",
-            background: "transparent",
-          }}
-        />
-      </div>
-    </div>
+    <ResizableBlockFrame
+      componentId={id}
+      isEditing={puck?.isEditing}
+      blockWidth={blockWidth}
+      blockAlign={blockAlign}
+      marginBottom={SPACING_PX[spacing] ?? 32}
+    >
+      {!puck?.isEditing ? (
+        <PuckCopyCodeBlock label={label} code={code} />
+      ) : (
+        <div className="bav-code-block" dir="ltr" style={{ margin: 0 }}>
+          <div className="bav-code-header">
+            <InlineCanvasInput
+              value={label || "Code"}
+              placeholder="Language / Title"
+              onCommit={(val) => patch((prev) => ({ ...prev, label: val }))}
+              className="bav-code-label"
+              style={{ color: "#e2e8f0", width: "60%" }}
+            />
+          </div>
+          <div style={{ padding: "0.9rem 1.1rem" }}>
+            <InlineCanvasInput
+              multiline
+              value={code}
+              placeholder="Paste or type code here..."
+              onCommit={(val) => patch((prev) => ({ ...prev, code: val }))}
+              style={{
+                fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
+                fontSize: "0.87rem",
+                color: "#e2e8f0",
+                background: "transparent",
+              }}
+            />
+          </div>
+        </div>
+      )}
+    </ResizableBlockFrame>
   );
 }
 
@@ -2390,6 +2775,8 @@ function MetricsGridBlockView({
   valueColor,
   items,
   spacing,
+  blockWidth,
+  blockAlign,
   puck,
 }: RoacsPuckProps["MetricsGridBlock"] & {
   id: string;
@@ -2399,11 +2786,14 @@ function MetricsGridBlockView({
   const stats = items || [];
 
   return (
-    <section
-      id={`blk-${id}`}
-      className="bav-stats-wrap"
-      style={{ marginBottom: SPACING_PX[spacing] ?? 32 }}
+    <ResizableBlockFrame
+      componentId={id}
+      isEditing={puck?.isEditing}
+      blockWidth={blockWidth}
+      blockAlign={blockAlign}
+      marginBottom={SPACING_PX[spacing] ?? 32}
     >
+      <section id={`blk-${id}`} className="bav-stats-wrap" style={{ margin: 0 }}>
       {heading || puck?.isEditing ? <h2 className="bav-h2">{heading}</h2> : null}
       <div
         className="bav-stats-grid"
@@ -2487,7 +2877,8 @@ function MetricsGridBlockView({
           </CanvasActionButton>
         </div>
       ) : null}
-    </section>
+      </section>
+    </ResizableBlockFrame>
   );
 }
 
@@ -2496,6 +2887,8 @@ function ButtonGroupBlockView({
   align,
   items,
   spacing,
+  blockWidth,
+  blockAlign,
   puck,
 }: RoacsPuckProps["ButtonGroupBlock"] & {
   id: string;
@@ -2505,10 +2898,17 @@ function ButtonGroupBlockView({
   const btns = items || [];
 
   return (
-    <div style={{ marginBottom: SPACING_PX[spacing] ?? 32 }}>
+    <ResizableBlockFrame
+      componentId={id}
+      isEditing={puck?.isEditing}
+      blockWidth={blockWidth}
+      blockAlign={blockAlign}
+      marginBottom={SPACING_PX[spacing] ?? 32}
+    >
       <div
         className={`bav-btn-group ${align === "center" ? "is-center" : ""}`}
         style={{
+          margin: 0,
           justifyContent:
             align === "center"
               ? "center"
@@ -2587,7 +2987,7 @@ function ButtonGroupBlockView({
           </CanvasActionButton>
         </div>
       ) : null}
-    </div>
+    </ResizableBlockFrame>
   );
 }
 

@@ -15,6 +15,7 @@ import {
   type Viewports,
 } from "@puckeditor/core";
 import { CanvasImageUploadContext } from "@/components/puck/puckBlocksPrimitives";
+import { BlogShareMenu } from "@/components/blog/BlogShareMenu";
 import "@puckeditor/core/puck.css";
 import "@/components/puck/puckStudio.css";
 import {
@@ -629,6 +630,39 @@ function RoacsPuckStoreBridge({ children }: { children: React.ReactNode }) {
           },
         });
       },
+      patchRootProps: (
+        updater: (prev: Record<string, unknown>) => Record<string, unknown>
+      ) => {
+        const puckApi = getPuck();
+        const currentRoot = puckApi.appState.data.root;
+        const prevProps = (currentRoot?.props ?? {}) as Record<string, unknown>;
+        puckApi.dispatch({
+          type: "replaceRoot",
+          root: {
+            ...currentRoot,
+            props: updater(prevProps),
+          },
+        });
+      },
+      insertIntoZone: (
+        componentId: string,
+        slotProp: string,
+        componentType: string
+      ) => {
+        const puckApi = getPuck();
+        const item = puckApi.getItemById(componentId);
+        const currentList =
+          item &&
+          Array.isArray((item.props as Record<string, unknown>)?.[slotProp])
+            ? ((item.props as Record<string, unknown>)[slotProp] as unknown[])
+            : [];
+        puckApi.dispatch({
+          type: "insert",
+          componentType,
+          destinationZone: `${componentId}:${slotProp}`,
+          destinationIndex: currentList.length,
+        });
+      },
     }),
     [getPuck]
   );
@@ -663,6 +697,8 @@ function RoacsIframeBridge({
 
     const fontLinks = [
       "https://fonts.googleapis.com/css2?family=Bona+Nova:wght@400;700&display=swap",
+      "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
+      "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&text=0123456789&display=swap",
       "https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap",
     ];
     for (const href of fontLinks) {
@@ -860,6 +896,12 @@ export function PuckTestEditorClient({
         metadata: {
           displayDate: String(enProps.date ?? ""),
           isPuckTest: true,
+          ...(typeof enProps.coverWidth === "number" && enProps.coverWidth < 100
+            ? {
+                coverWidth: enProps.coverWidth,
+                coverAlign: String(enProps.coverAlign ?? "left"),
+              }
+            : {}),
         },
         translations: translationsPayload,
       };
@@ -971,6 +1013,14 @@ export function PuckTestEditorClient({
           authorRole: item.author_role || "",
           tagsCsv,
           coverImage: coverUrl,
+          ...(typeof item.metadata?.coverWidth === "number"
+            ? { coverWidth: item.metadata.coverWidth }
+            : {}),
+          ...(item.metadata?.coverAlign === "center" ||
+          item.metadata?.coverAlign === "right" ||
+          item.metadata?.coverAlign === "left"
+            ? { coverAlign: item.metadata.coverAlign }
+            : {}),
           title: src?.title || "Untitled Article",
           excerpt: src?.excerpt || "",
         });
@@ -1183,6 +1233,32 @@ export function PuckTestEditorClient({
               <Eye size={12} />
               <span>Preview</span>
             </button>
+
+            <BlogShareMenu
+              variant="editor"
+              buttonLabel="Share"
+              title={String(currentRoot.title ?? "Untitled Article")}
+              summary={String(currentRoot.excerpt ?? "")}
+              isDraft={itemStatus !== "PUBLISHED"}
+              liveHref={
+                slug ? `/blog/${slug}` : undefined
+              }
+              url={(() => {
+                const resolvedSlug =
+                  (slug || "").trim() ||
+                  String(currentRoot.title ?? "")
+                    .toLowerCase()
+                    .replace(/[^a-z0-9\s-]+/g, "")
+                    .trim()
+                    .replace(/\s+/g, "-");
+                const path = resolvedSlug
+                  ? `/blog/${resolvedSlug}`
+                  : "/blog";
+                return typeof window !== "undefined"
+                  ? `${window.location.origin}${path}`
+                  : `https://roacs.com${path}`;
+              })()}
+            />
 
             <button
               type="button"
@@ -1470,23 +1546,48 @@ export function PuckTestEditorClient({
               <strong style={{ fontSize: 12.5 }}>
                 Article Preview ({activeLocale.toUpperCase()})
               </strong>
-              <button
-                type="button"
-                onClick={() => setShowRenderModal(false)}
-                style={{
-                  border: "none",
-                  background: "transparent",
-                  color: "#ffffff",
-                  cursor: "pointer",
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 4,
-                  fontSize: 12,
-                }}
-              >
-                <X size={15} />
-                <span>Close</span>
-              </button>
+              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                <BlogShareMenu
+                  variant="dark"
+                  buttonLabel="Share"
+                  title={String(currentRoot.title ?? "Untitled Article")}
+                  summary={String(currentRoot.excerpt ?? "")}
+                  isDraft={itemStatus !== "PUBLISHED"}
+                  liveHref={slug ? `/blog/${slug}` : undefined}
+                  url={(() => {
+                    const resolvedSlug =
+                      (slug || "").trim() ||
+                      String(currentRoot.title ?? "")
+                        .toLowerCase()
+                        .replace(/[^a-z0-9\s-]+/g, "")
+                        .trim()
+                        .replace(/\s+/g, "-");
+                    const path = resolvedSlug
+                      ? `/blog/${resolvedSlug}`
+                      : "/blog";
+                    return typeof window !== "undefined"
+                      ? `${window.location.origin}${path}`
+                      : `https://roacs.com${path}`;
+                  })()}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowRenderModal(false)}
+                  style={{
+                    border: "none",
+                    background: "transparent",
+                    color: "#ffffff",
+                    cursor: "pointer",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 4,
+                    fontSize: 12,
+                  }}
+                >
+                  <X size={15} />
+                  <span>Close</span>
+                </button>
+              </div>
             </div>
             <div style={{ flex: 1, overflowY: "auto" }}>
               <Render config={roacsPuckConfig} data={currentData} />

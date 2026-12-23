@@ -17,9 +17,12 @@
   grid-template-columns: 1fr;
 }
 
-@container (min-width: 560px) {
+@container (min-width: 360px) {
   .bav-puck-two-col {
     grid-template-columns: var(--puck-col-ratio, 1fr 1fr);
+  }
+  .roacs-col-splitter {
+    display: flex;
   }
 }
 
@@ -33,8 +36,79 @@
   min-height: 1.5em;
 }
 
+.bav-page .ProseMirror p {
+  margin: 0 0 0.75em;
+}
+
 .bav-page .ProseMirror p:last-child {
   margin-bottom: 0;
+}
+
+.bav-page .ProseMirror h1,
+.bav-page .ProseMirror h2,
+.bav-page .ProseMirror h3,
+.bav-page .ProseMirror h4,
+.bav-page .ProseMirror h5,
+.bav-page .ProseMirror h6 {
+  font-family: var(--font-bona-nova), Georgia, serif;
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0.7em 0 0.4em;
+}
+
+.bav-page .ProseMirror h1:first-child,
+.bav-page .ProseMirror h2:first-child,
+.bav-page .ProseMirror h3:first-child {
+  margin-top: 0;
+}
+
+.bav-page .ProseMirror ul {
+  list-style: disc;
+  padding-inline-start: 1.45em;
+  margin: 0.65em 0;
+}
+
+.bav-page .ProseMirror ol {
+  list-style: decimal;
+  padding-inline-start: 1.45em;
+  margin: 0.65em 0;
+}
+
+.bav-page .ProseMirror li {
+  margin-bottom: 0.25em;
+}
+
+.bav-page .ProseMirror u {
+  text-decoration: underline;
+}
+
+.bav-page .ProseMirror s,
+.bav-page .ProseMirror del {
+  text-decoration: line-through;
+}
+
+.bav-page .ProseMirror sub {
+  vertical-align: sub;
+  font-size: 0.75em;
+}
+
+.bav-page .ProseMirror sup {
+  vertical-align: super;
+  font-size: 0.75em;
+}
+
+.bav-page .ProseMirror code {
+  background: rgba(15, 23, 42, 0.08);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.88em;
+}
+
+.bav-page .ProseMirror hr {
+  border: none;
+  border-top: 1px solid rgba(16, 29, 53, 0.2);
+  margin: 1.25em 0;
 }
 
 .bav-page .ProseMirror a {
@@ -170,4 +244,268 @@
 
 .roacs-canvas-del-btn:hover {
   background: #fef2f2;
+}
+
+/* Keep inline rich-text & UI controls sharp and prevent Bona Nova old-style numbers inside editor/stats */
+html:not([dir="rtl"]) .roacs-resize-live-badge,
+html:not([dir="rtl"]) .roacs-col-splitter-badge,
+html:not([dir="rtl"]) .roacs-slot-quick-add,
+html:not([dir="rtl"]) .roacs-slot-quick-label,
+html:not([dir="rtl"]) .roacs-canvas-mini-btn,
+html:not([dir="rtl"]) .roacs-canvas-mini-btn span,
+html:not([dir="rtl"]) .roacs-canvas-del-btn,
+html:not([dir="rtl"]) .bav-meta-item,
+html:not([dir="rtl"]) .bav-cat,
+html:not([dir="rtl"]) .bav-tag,
+html:not([dir="rtl"]) .bav-stat-value,
+html:not([dir="rtl"]) .bav-stat-label,
+html:not([dir="rtl"]) .bav-sb-stat-val,
+html:not([dir="rtl"]) .bav-sb-stat-lbl,
+html:not([dir="rtl"]) .bav-table th,
+html:not([dir="rtl"]) .bav-table td,
+html:not([dir="rtl"]) [class*="DraggableComponent-actions_"],
+html:not([dir="rtl"]) [class*="DraggableComponent-actions_"] :where(span, button, input, div, a) {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Float Puck's action bar cleanly ABOVE selected block so it never covers selected lines */
+[class*="DraggableComponent-actions_"] {
+  top: auto !important;
+  bottom: 10px !important;
+  transform-origin: right bottom !important;
+  box-shadow: 0 10px 26px rgba(16, 29, 53, 0.24);
+}
+
+[class*="ActionBar"],
+[class*="RichTextMenu"] {
+  overflow: visible !important;
+}
+
+/* Suppress distracting Puck dashed portal box on custom resize grips/surfaces */
+[data-puck-entry][data-puck-preview-mode="edit"] .roacs-resize-edge-right[data-puck-overlay-portal]:hover,
+[data-puck-entry][data-puck-preview-mode="edit"] .roacs-resize-edge-right[data-puck-overlay-portal]:focus-within,
+[data-puck-entry][data-puck-preview-mode="edit"] .roacs-resize-corner-br[data-puck-overlay-portal]:hover,
+[data-puck-entry][data-puck-preview-mode="edit"] .roacs-resize-top-grip[data-puck-overlay-portal]:hover,
+[data-puck-entry][data-puck-preview-mode="edit"] .roacs-col-splitter[data-puck-overlay-portal]:hover,
+[data-puck-entry][data-puck-preview-mode="edit"] .roacs-img-resize-surface[data-puck-overlay-portal]:hover {
+  outline: none !important;
+}
+
+/* Navy highlight box readable text defaults */
+.roacs-box-navy .bav-h2,
+.roacs-box-navy .bav-h3,
+.roacs-box-navy .bav-p,
+.roacs-box-navy .ProseMirror {
+  color: #f8fafc;
+}
+
+/* Resizable / Shrinkable Block & Layout Frame (mouse edge/corner & double-tap drag — no +/- buttons) */
+.roacs-resizable-box {
+  position: relative;
+  transition: width 70ms ease-out;
+}
+
+.roacs-resizable-box.is-resizing {
+  transition: none;
+  outline: 1.5px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.roacs-resize-top-grip {
+  position: absolute;
+  top: -6px;
+  left: 20%;
+  right: 20%;
+  height: 12px;
+  z-index: 21;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: ew-resize;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.roacs-resizable-box.is-editing:hover > .roacs-resize-top-grip,
+.roacs-resizable-box.is-resizing > .roacs-resize-top-grip {
+  opacity: 1;
+}
+
+.roacs-resize-top-pill {
+  width: 36px;
+  height: 3.5px;
+  border-radius: 99px;
+  background: rgba(37, 99, 235, 0.72);
+  box-shadow: 0 0 0 2px #ffffff;
+}
+
+.roacs-resize-edge-right {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  right: -7px;
+  width: 14px;
+  cursor: ew-resize;
+  z-index: 22;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.roacs-resizable-box.is-editing:hover > .roacs-resize-edge-right,
+.roacs-resizable-box.is-editing:focus-within > .roacs-resize-edge-right,
+.roacs-resizable-box.is-resizing > .roacs-resize-edge-right {
+  opacity: 1;
+}
+
+.roacs-resize-pill {
+  width: 4px;
+  height: 32px;
+  max-height: 70%;
+  border-radius: 99px;
+  background: #2563eb;
+  box-shadow: 0 0 0 2px #ffffff;
+}
+
+.roacs-resize-corner-br {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  width: 16px;
+  height: 16px;
+  z-index: 24;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: ew-resize;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.roacs-resizable-box.is-editing:hover > .roacs-resize-corner-br,
+.roacs-resizable-box.is-editing:focus-within > .roacs-resize-corner-br,
+.roacs-resizable-box.is-resizing > .roacs-resize-corner-br {
+  opacity: 1;
+}
+
+.roacs-resize-corner-mark {
+  width: 9px;
+  height: 9px;
+  border-right: 2.5px solid #2563eb;
+  border-bottom: 2.5px solid #2563eb;
+  border-bottom-right-radius: 2px;
+  background: transparent;
+}
+
+.roacs-img-resize-surface {
+  cursor: pointer;
+}
+
+.roacs-resizable-box.is-resizing .roacs-img-resize-surface {
+  cursor: ew-resize;
+}
+
+.roacs-resize-live-badge {
+  position: absolute;
+  bottom: 8px;
+  right: 10px;
+  z-index: 30;
+  padding: 3px 9px;
+  border-radius: 5px;
+  background: #101d35;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 4px 12px rgba(16, 29, 53, 0.25);
+  pointer-events: none;
+}
+
+/* Draggable Column Splitter between 2 Columns */
+.roacs-col-splitter {
+  display: none;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 16px;
+  transform: translateX(-50%);
+  cursor: col-resize;
+  z-index: 20;
+  align-items: center;
+  justify-content: center;
+}
+
+.roacs-col-splitter::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  border-radius: 2px;
+  background: rgba(37, 99, 235, 0.22);
+  transition: background 120ms ease;
+}
+
+.roacs-col-splitter:hover::before,
+.roacs-col-splitter.is-dragging::before {
+  background: #2563eb;
+}
+
+.roacs-col-splitter-grip {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 26px;
+  border-radius: 4px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #101d35;
+  box-shadow: 0 2px 6px rgba(16, 29, 53, 0.14);
+}
+
+.roacs-col-splitter:hover .roacs-col-splitter-grip,
+.roacs-col-splitter.is-dragging .roacs-col-splitter-grip {
+  border-color: #2563eb;
+  color: #2563eb;
+}
+
+.roacs-col-splitter-badge {
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #101d35;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Quick Add Inside 2-Column / Highlight Box Slots */
+.roacs-slot-quick-add {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px dashed rgba(16, 29, 53, 0.15);
+}
+
+.roacs-slot-quick-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748b;
+  margin-right: 2px;
 }

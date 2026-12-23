@@ -30,6 +30,8 @@ export interface DbBlogPost extends BlogPost {
   publishedAtIso?: string;
   updatedAtIso?: string;
   layout?: BlogLayoutTemplate;
+  coverWidth?: number;
+  coverAlign?: "left" | "center" | "right";
   blocks?: BlogBlock[];
   sidebarBlocks?: BlogSidebarBlock[];
   translations: Partial<Record<ContentLocale, LocalizedBlogFields>>;
@@ -159,6 +161,27 @@ function normalizeSidebarBlocks(raw: unknown): BlogSidebarBlock[] | undefined {
   return out.length > 0 ? out : undefined;
 }
 
+function normalizeBlockSizing(b: Record<string, unknown>): {
+  blockWidth?: number;
+  blockAlign?: "left" | "center" | "right";
+} {
+  const w =
+    typeof b.blockWidth === "number" &&
+    Number.isFinite(b.blockWidth) &&
+    b.blockWidth >= 20 &&
+    b.blockWidth < 100
+      ? Math.round(b.blockWidth)
+      : undefined;
+  const a =
+    b.blockAlign === "center" || b.blockAlign === "right" || b.blockAlign === "left"
+      ? b.blockAlign
+      : undefined;
+  return {
+    ...(w !== undefined ? { blockWidth: w } : {}),
+    ...(w !== undefined && a ? { blockAlign: a } : {}),
+  };
+}
+
 function normalizeBlocks(raw: unknown): BlogBlock[] | undefined {
   if (!Array.isArray(raw) || raw.length === 0) return undefined;
   const out: BlogBlock[] = [];
@@ -166,6 +189,7 @@ function normalizeBlocks(raw: unknown): BlogBlock[] | undefined {
     const b = item as Record<string, unknown>;
     const id = String(b.id ?? `blk-${idx}`);
     const type = String(b.type ?? "");
+    const sizing = normalizeBlockSizing(b);
     if (type === "section") {
       const cs = b.codeSnippet as { label?: unknown; code?: unknown } | undefined;
       out.push({
@@ -178,6 +202,7 @@ function normalizeBlocks(raw: unknown): BlogBlock[] | undefined {
         ...(cs && String(cs.code ?? "").trim()
           ? { codeSnippet: { label: String(cs.label ?? "Code"), code: String(cs.code ?? "") } }
           : {}),
+        ...sizing,
       });
     } else if (type === "image") {
       const img = b.image ? getMediaPublicUrl(String(b.image).trim()) : "";
@@ -189,6 +214,7 @@ function normalizeBlocks(raw: unknown): BlogBlock[] | undefined {
           ...(b.caption ? { caption: String(b.caption) } : {}),
           ...(b.linkHref ? { linkHref: String(b.linkHref) } : {}),
           width: b.width === "wide" ? "wide" : "contained",
+          ...sizing,
         });
       }
     } else if (type === "gallery") {
@@ -210,6 +236,7 @@ function normalizeBlocks(raw: unknown): BlogBlock[] | undefined {
           ...(b.heading ? { heading: String(b.heading) } : {}),
           columns: b.columns === 3 ? 3 : 2,
           images,
+          ...sizing,
         });
       }
     } else if (type === "video") {
@@ -220,9 +247,17 @@ function normalizeBlocks(raw: unknown): BlogBlock[] | undefined {
           ...(b.title ? { title: String(b.title) } : {}),
           url: String(b.url).trim(),
           ...(b.caption ? { caption: String(b.caption) } : {}),
+          ...sizing,
         });
       }
     } else if (type === "split") {
+      const mw =
+        typeof b.mediaWidth === "number" &&
+        Number.isFinite(b.mediaWidth) &&
+        b.mediaWidth >= 25 &&
+        b.mediaWidth <= 75
+          ? Math.round(b.mediaWidth)
+          : undefined;
       out.push({
         id,
         type: "split",
@@ -230,6 +265,8 @@ function normalizeBlocks(raw: unknown): BlogBlock[] | undefined {
         image: b.image ? getMediaPublicUrl(String(b.image).trim()) : "",
         html: String(b.html ?? ""),
         imagePosition: b.imagePosition === "right" ? "right" : "left",
+        ...(mw !== undefined ? { mediaWidth: mw } : {}),
+        ...sizing,
       });
     } else if (type === "columns") {
       out.push({
@@ -238,6 +275,14 @@ function normalizeBlocks(raw: unknown): BlogBlock[] | undefined {
         ...(b.heading ? { heading: String(b.heading) } : {}),
         leftHtml: String(b.leftHtml ?? ""),
         rightHtml: String(b.rightHtml ?? ""),
+        ...(b.ratio ? { ratio: String(b.ratio) } : {}),
+        ...(b.gap ? { gap: String(b.gap) } : {}),
+        ...(b.boxStyle === "plain" ||
+        b.boxStyle === "bordered" ||
+        b.boxStyle === "tinted"
+          ? { boxStyle: b.boxStyle }
+          : {}),
+        ...sizing,
       });
     } else if (type === "checklist") {
       const items = Array.isArray(b.items)
@@ -250,6 +295,7 @@ function normalizeBlocks(raw: unknown): BlogBlock[] | undefined {
           ...(b.heading ? { heading: String(b.heading) } : {}),
           style: b.style === "numbered" ? "numbered" : "check",
           items,
+          ...sizing,
         });
       }
     } else if (type === "table") {
@@ -264,6 +310,7 @@ function normalizeBlocks(raw: unknown): BlogBlock[] | undefined {
           ...(b.heading ? { heading: String(b.heading) } : {}),
           headers,
           rows,
+          ...sizing,
         });
       }
     } else if (type === "accordion") {
@@ -281,6 +328,7 @@ function normalizeBlocks(raw: unknown): BlogBlock[] | undefined {
           type: "accordion",
           ...(b.heading ? { heading: String(b.heading) } : {}),
           items,
+          ...sizing,
         });
       }
     } else if (type === "callout") {
@@ -291,6 +339,7 @@ function normalizeBlocks(raw: unknown): BlogBlock[] | undefined {
         text: String(b.text ?? ""),
         variant:
           b.variant === "quote" || b.variant === "warning" ? b.variant : "note",
+        ...sizing,
       });
     } else if (type === "code") {
       out.push({
@@ -298,6 +347,7 @@ function normalizeBlocks(raw: unknown): BlogBlock[] | undefined {
         type: "code",
         label: String(b.label ?? "Code"),
         code: String(b.code ?? ""),
+        ...sizing,
       });
     } else if (type === "stats") {
       const items = Array.isArray(b.items)
@@ -317,6 +367,7 @@ function normalizeBlocks(raw: unknown): BlogBlock[] | undefined {
           type: "stats",
           ...(b.heading ? { heading: String(b.heading) } : {}),
           items,
+          ...sizing,
         });
       }
     } else if (type === "cta") {
@@ -329,6 +380,7 @@ function normalizeBlocks(raw: unknown): BlogBlock[] | undefined {
         buttonHref: String(b.buttonHref ?? "/contact"),
         theme:
           b.theme === "crimson" || b.theme === "cream" ? b.theme : "navy",
+        ...sizing,
       });
     } else if (type === "buttons") {
       const items = Array.isArray(b.items)
@@ -349,8 +401,14 @@ function normalizeBlocks(raw: unknown): BlogBlock[] | undefined {
         out.push({
           id,
           type: "buttons",
-          align: b.align === "center" ? "center" : "left",
+          align:
+            b.align === "center"
+              ? "center"
+              : b.align === "right"
+                ? "right"
+                : "left",
           items,
+          ...sizing,
         });
       }
     } else if (type === "divider") {
@@ -466,6 +524,17 @@ function mapRowToDbBlogPost(row: BlogDbRow, idx: number): DbBlogPost {
     keyTakeaways: en?.keyTakeaways ?? [],
     sections: en?.sections ?? [],
     layout: en?.layout ?? "classic",
+    ...(typeof meta.coverWidth === "number" &&
+    Number.isFinite(meta.coverWidth) &&
+    meta.coverWidth >= 30 &&
+    meta.coverWidth < 100
+      ? { coverWidth: Math.round(meta.coverWidth) }
+      : {}),
+    ...(meta.coverAlign === "center" ||
+    meta.coverAlign === "right" ||
+    meta.coverAlign === "left"
+      ? { coverAlign: meta.coverAlign }
+      : {}),
     ...(en?.blocks ? { blocks: en.blocks } : {}),
     ...(en?.sidebarBlocks ? { sidebarBlocks: en.sidebarBlocks } : {}),
     publishedAtIso: row.published_at ?? undefined,

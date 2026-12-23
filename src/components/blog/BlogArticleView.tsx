@@ -14,6 +14,7 @@ import type {
 import type { DbBlogPost } from "@/lib/content/blogs";
 import { useLanguage } from "@/lib/i18n";
 import { BLOGS_PAGE_TRANSLATIONS } from "@/lib/translations/blogsPage";
+import { BlogShareMenu } from "@/components/blog/BlogShareMenu";
 import "./BlogArticleView.css";
 
 function toEmbedUrl(raw: string): string | null {
@@ -180,18 +181,55 @@ export function BlogArticleView({ post, prevPost, nextPost }: BlogArticleViewPro
                 <p className="bav-author-role">{localizedPost.authorRole}</p>
               </div>
 
-              <div className="bav-tags">
-                {localizedPost.tags.map((tag) => (
-                  <span key={tag} className="bav-tag" dir="ltr" style={{ unicodeBidi: "isolate" }}>
-                    #{tag}
-                  </span>
-                ))}
+              <div className="bav-tags-share">
+                <div className="bav-tags">
+                  {localizedPost.tags.map((tag) => (
+                    <span key={tag} className="bav-tag" dir="ltr" style={{ unicodeBidi: "isolate" }}>
+                      #{tag}
+                    </span>
+                  ))}
+                </div>
+                <BlogShareMenu
+                  url={`https://roacs.com/blog/${post.slug}`}
+                  title={localizedPost.title}
+                  summary={localizedPost.excerpt}
+                  buttonLabel={t.shareArticle}
+                  instagramHint={t.instagramHint}
+                />
               </div>
             </div>
           </header>
 
-          <div className="bav-hero-media bav-reveal">
-            <img src={post.image} alt={localizedPost.title} />
+          <div
+            style={
+              typeof post.coverWidth === "number" &&
+              post.coverWidth >= 30 &&
+              post.coverWidth < 100
+                ? {
+                    display: "flex",
+                    justifyContent:
+                      post.coverAlign === "center"
+                        ? "center"
+                        : post.coverAlign === "right"
+                          ? "flex-end"
+                          : "flex-start",
+                    width: "100%",
+                  }
+                : undefined
+            }
+          >
+            <div
+              className="bav-hero-media bav-reveal"
+              style={
+                typeof post.coverWidth === "number" &&
+                post.coverWidth >= 30 &&
+                post.coverWidth < 100
+                  ? { width: `${post.coverWidth}%`, marginLeft: 0, marginRight: 0 }
+                  : undefined
+              }
+            >
+              <img src={post.image} alt={localizedPost.title} />
+            </div>
           </div>
         </div>
 
@@ -207,9 +245,33 @@ export function BlogArticleView({ post, prevPost, nextPost }: BlogArticleViewPro
           <div className="bav-content">
             {localizedBlocks && localizedBlocks.length > 0 ? (
               localizedBlocks.map((block) => {
+                const wrapSized = (node: React.ReactNode) => {
+                  const bw = "blockWidth" in block ? block.blockWidth : undefined;
+                  const ba = "blockAlign" in block ? block.blockAlign : undefined;
+                  if (typeof bw === "number" && bw > 0 && bw < 100) {
+                    const justifyContent =
+                      ba === "center"
+                        ? "center"
+                        : ba === "right"
+                          ? "flex-end"
+                          : "flex-start";
+                    return (
+                      <div
+                        key={block.id}
+                        style={{ display: "flex", justifyContent, width: "100%" }}
+                      >
+                        <div style={{ width: `${bw}%`, maxWidth: "100%", minWidth: 0 }}>
+                          {node}
+                        </div>
+                      </div>
+                    );
+                  }
+                  return node;
+                };
+
                 if (block.type === "section") {
                   const HeadingTag = block.headingLevel === "h3" ? "h3" : "h2";
-                  return (
+                  return wrapSized(
                     <section key={block.id} id={`blk-${block.id}`} className="bav-section">
                       {block.heading ? (
                         <HeadingTag className={block.headingLevel === "h3" ? "bav-h3" : "bav-h2"}>
@@ -249,7 +311,7 @@ export function BlogArticleView({ post, prevPost, nextPost }: BlogArticleViewPro
                       className="bav-block-img"
                     />
                   );
-                  return (
+                  return wrapSized(
                     <figure
                       key={block.id}
                       className={`bav-figure ${block.width === "wide" ? "is-wide" : ""}`}
@@ -269,7 +331,7 @@ export function BlogArticleView({ post, prevPost, nextPost }: BlogArticleViewPro
                 }
 
                 if (block.type === "gallery") {
-                  return (
+                  return wrapSized(
                     <section key={block.id} id={`blk-${block.id}`} className="bav-gallery-wrap">
                       {block.heading ? <h2 className="bav-h2">{block.heading}</h2> : null}
                       <div
@@ -296,7 +358,7 @@ export function BlogArticleView({ post, prevPost, nextPost }: BlogArticleViewPro
 
                 if (block.type === "video") {
                   const embed = toEmbedUrl(block.url);
-                  return (
+                  return wrapSized(
                     <section key={block.id} className="bav-video-wrap">
                       {block.title ? <h2 className="bav-h2">{block.title}</h2> : null}
                       <div className="bav-video-frame">
@@ -319,13 +381,24 @@ export function BlogArticleView({ post, prevPost, nextPost }: BlogArticleViewPro
                 }
 
                 if (block.type === "split") {
-                  return (
+                  const mw =
+                    typeof block.mediaWidth === "number" &&
+                    block.mediaWidth >= 25 &&
+                    block.mediaWidth <= 75
+                      ? block.mediaWidth
+                      : 50;
+                  const splitCols =
+                    block.imagePosition === "right"
+                      ? `${100 - mw}fr ${mw}fr`
+                      : `${mw}fr ${100 - mw}fr`;
+                  return wrapSized(
                     <section
                       key={block.id}
                       id={`blk-${block.id}`}
                       className={`bav-split-block ${
                         block.imagePosition === "right" ? "is-img-right" : ""
                       }`}
+                      style={mw !== 50 ? { gridTemplateColumns: splitCols } : undefined}
                     >
                       {block.image ? (
                         <div className="bav-split-media">
@@ -350,16 +423,30 @@ export function BlogArticleView({ post, prevPost, nextPost }: BlogArticleViewPro
                 }
 
                 if (block.type === "columns") {
-                  return (
+                  const boxClass =
+                    block.boxStyle === "plain"
+                      ? "bav-p bav-column-box is-plain"
+                      : block.boxStyle === "tinted"
+                        ? "bav-p bav-column-box is-tinted"
+                        : "bav-p bav-column-box";
+                  return wrapSized(
                     <section key={block.id} id={`blk-${block.id}`} className="bav-columns-wrap">
                       {block.heading ? <h2 className="bav-h2">{block.heading}</h2> : null}
-                      <div className="bav-columns-grid">
+                      <div
+                        className="bav-columns-grid"
+                        style={
+                          {
+                            ...(block.ratio ? { "--bav-col-ratio": block.ratio } : {}),
+                            ...(block.gap ? { gap: block.gap } : {}),
+                          } as React.CSSProperties
+                        }
+                      >
                         <div
-                          className="bav-p bav-column-box"
+                          className={boxClass}
                           dangerouslySetInnerHTML={{ __html: block.leftHtml }}
                         />
                         <div
-                          className="bav-p bav-column-box"
+                          className={boxClass}
                           dangerouslySetInnerHTML={{ __html: block.rightHtml }}
                         />
                       </div>
@@ -369,7 +456,7 @@ export function BlogArticleView({ post, prevPost, nextPost }: BlogArticleViewPro
 
                 if (block.type === "checklist") {
                   const ListTag = block.style === "numbered" ? "ol" : "ul";
-                  return (
+                  return wrapSized(
                     <section key={block.id} id={`blk-${block.id}`} className="bav-checklist-wrap">
                       {block.heading ? <h2 className="bav-h2">{block.heading}</h2> : null}
                       <ListTag
@@ -386,7 +473,7 @@ export function BlogArticleView({ post, prevPost, nextPost }: BlogArticleViewPro
                 }
 
                 if (block.type === "table") {
-                  return (
+                  return wrapSized(
                     <section key={block.id} id={`blk-${block.id}`} className="bav-table-section">
                       {block.heading ? <h2 className="bav-h2">{block.heading}</h2> : null}
                       <div className="bav-table-scroll">
@@ -414,7 +501,7 @@ export function BlogArticleView({ post, prevPost, nextPost }: BlogArticleViewPro
                 }
 
                 if (block.type === "accordion") {
-                  return (
+                  return wrapSized(
                     <section key={block.id} id={`blk-${block.id}`} className="bav-faq-wrap">
                       {block.heading ? <h2 className="bav-h2">{block.heading}</h2> : null}
                       <div className="bav-faq-list">
@@ -430,7 +517,7 @@ export function BlogArticleView({ post, prevPost, nextPost }: BlogArticleViewPro
                 }
 
                 if (block.type === "callout") {
-                  return (
+                  return wrapSized(
                     <div
                       key={block.id}
                       className={`bav-callout bav-callout-${block.variant ?? "note"}`}
@@ -444,11 +531,13 @@ export function BlogArticleView({ post, prevPost, nextPost }: BlogArticleViewPro
                 }
 
                 if (block.type === "code") {
-                  return <CopyCodeBlock key={block.id} label={block.label} code={block.code} />;
+                  return wrapSized(
+                    <CopyCodeBlock key={block.id} label={block.label} code={block.code} />
+                  );
                 }
 
                 if (block.type === "stats") {
-                  return (
+                  return wrapSized(
                     <section key={block.id} id={`blk-${block.id}`} className="bav-stats-wrap">
                       {block.heading ? <h2 className="bav-h2">{block.heading}</h2> : null}
                       <div className="bav-stats-grid">
@@ -466,7 +555,7 @@ export function BlogArticleView({ post, prevPost, nextPost }: BlogArticleViewPro
                 }
 
                 if (block.type === "cta") {
-                  return (
+                  return wrapSized(
                     <section
                       key={block.id}
                       className={`bav-cta-banner is-theme-${block.theme ?? "navy"}`}
@@ -490,10 +579,15 @@ export function BlogArticleView({ post, prevPost, nextPost }: BlogArticleViewPro
                 }
 
                 if (block.type === "buttons") {
-                  return (
+                  return wrapSized(
                     <div
                       key={block.id}
                       className={`bav-btn-group ${block.align === "center" ? "is-center" : ""}`}
+                      style={
+                        block.align === "right"
+                          ? { justifyContent: "flex-end" }
+                          : undefined
+                      }
                     >
                       {block.items.map((btn, bIdx) => (
                         <Link
@@ -700,6 +794,19 @@ export function BlogArticleView({ post, prevPost, nextPost }: BlogArticleViewPro
               </ul>
             </aside>
           ) : null}
+        </div>
+
+        <div className="bav-bottom-share-bar">
+          <div className="bav-bottom-share-meta">
+            <strong>{localizedPost.title}</strong>
+          </div>
+          <BlogShareMenu
+            url={`https://roacs.com/blog/${post.slug}`}
+            title={localizedPost.title}
+            summary={localizedPost.excerpt}
+            buttonLabel={t.shareArticle}
+            instagramHint={t.instagramHint}
+          />
         </div>
 
         <nav className="bav-nav" aria-label={t.moreArticlesAriaLabel}>

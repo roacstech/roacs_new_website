@@ -1,8 +1,21 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import { registerOverlayPortal, type RichText } from "@puckeditor/core";
-import { Check, Copy, ImagePlus, Loader2, Upload } from "lucide-react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import {
+  FieldLabel,
+  registerOverlayPortal,
+  type CustomField,
+  type RichText,
+} from "@puckeditor/core";
+import {
+  Check,
+  Copy,
+  GripVertical,
+  ImagePlus,
+  Loader2,
+  Plus,
+  Upload,
+} from "lucide-react";
 
 export interface CanvasImageUploadContextValue {
   uploadBlockImage?: (
@@ -15,18 +28,37 @@ export interface CanvasImageUploadContextValue {
     componentId: string,
     updater: (prev: Record<string, unknown>) => Record<string, unknown>
   ) => void;
+  patchRootProps?: (
+    updater: (prev: Record<string, unknown>) => Record<string, unknown>
+  ) => void;
+  insertIntoZone?: (
+    componentId: string,
+    slotProp: string,
+    componentType: string
+  ) => void;
 }
+
+interface ResizeSurfaceActions {
+  startHorizontalDrag: (startX: number) => void;
+}
+
+const ResizeSurfaceContext = React.createContext<ResizeSurfaceActions | null>(
+  null
+);
 
 export const CanvasImageUploadContext =
   React.createContext<CanvasImageUploadContextValue>({});
 
-export function useRegisterPortalEl<T extends HTMLElement>() {
+export function useRegisterPortalEl<T extends HTMLElement>(disableDrag = false) {
   const ref = useRef<T>(null);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    return registerOverlayPortal(el, { disableDragOnFocus: true });
-  }, []);
+    return registerOverlayPortal(
+      el,
+      disableDrag ? { disableDrag: true } : { disableDragOnFocus: true }
+    );
+  }, [disableDrag]);
   return ref;
 }
 
@@ -191,9 +223,18 @@ export function CanvasImageFrame({
   const { uploadBlockImage, uploadRootImage } = React.useContext(
     CanvasImageUploadContext
   );
+  const parentResize = React.useContext(ResizeSurfaceContext);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const portalRef = useRegisterPortalEl<HTMLDivElement>();
   const btnPortalRef = useRegisterPortalEl<HTMLButtonElement>();
+  const imgSurfaceRef = useRegisterPortalEl<HTMLDivElement>(false);
+  const startDragRef = useRef<((startX: number) => void) | undefined>(
+    parentResize?.startHorizontalDrag
+  );
+  useEffect(() => {
+    startDragRef.current = parentResize?.startHorizontalDrag;
+  }, [parentResize?.startHorizontalDrag]);
+  const lastTapRef = useRef<{ time: number; x: number; y: number } | null>(null);
   const [uploading, setUploading] = useState(false);
   const [dragOver, setDragOver] = useState(false);
   const [brokenSrc, setBrokenSrc] = useState<string | null>(null);
@@ -204,6 +245,42 @@ export function CanvasImageFrame({
   const canUpload = Boolean(
     isEditing && ((isRoot && uploadRootImage) || (componentId && uploadBlockImage))
   );
+  const showPlaceholder = !resolvedSrc || imgBroken;
+
+  useEffect(() => {
+    const el = imgSurfaceRef.current;
+    if (!el || !isEditing || showPlaceholder) return;
+
+    const onPointerDown = (e: PointerEvent) => {
+      if (e.button !== 0) return;
+      const tgt = e.target as Element | null;
+      if (tgt?.closest("button, input, a")) return;
+      const startFn = startDragRef.current;
+      if (!startFn) return;
+
+      const now = Date.now();
+      const prev = lastTapRef.current;
+      const isDoubleTap =
+        e.detail >= 2 ||
+        (prev !== null &&
+          now - prev.time <= 420 &&
+          Math.hypot(e.clientX - prev.x, e.clientY - prev.y) < 16);
+
+      if (isDoubleTap) {
+        lastTapRef.current = null;
+        e.preventDefault();
+        e.stopPropagation();
+        startFn(e.clientX);
+      } else {
+        lastTapRef.current = { time: now, x: e.clientX, y: e.clientY };
+      }
+    };
+
+    el.addEventListener("pointerdown", onPointerDown, { capture: true });
+    return () => {
+      el.removeEventListener("pointerdown", onPointerDown, { capture: true });
+    };
+  }, [imgSurfaceRef, isEditing, showPlaceholder]);
 
   async function processFile(file: File | undefined) {
     if (!file || !canUpload) return;
@@ -234,8 +311,6 @@ export function CanvasImageFrame({
       void processFile(file);
     }
   }
-
-  const showPlaceholder = !resolvedSrc || imgBroken;
 
   if (showPlaceholder && !canUpload) {
     return null;
@@ -299,6 +374,13 @@ export function CanvasImageFrame({
 
   return (
     <div
+      ref={isEditing ? imgSurfaceRef : undefined}
+      className={isEditing ? "roacs-img-resize-surface" : undefined}
+      title={
+        isEditing && parentResize
+          ? "Drag edge/corner or double-tap & hold mouse left/right to resize"
+          : undefined
+      }
       style={{ position: "relative" }}
       onDragOver={(e) => {
         if (canUpload && e.dataTransfer?.types?.includes("Files")) {
@@ -313,9 +395,11 @@ export function CanvasImageFrame({
       <img
         src={resolvedSrc}
         alt={alt}
+        draggable={isEditing ? false : undefined}
         className={className}
         style={{
           ...style,
+          ...(isEditing ? { userSelect: "none" } : {}),
           ...(dragOver ? { outline: "2px solid #101d35", opacity: 0.7 } : {}),
         }}
         onError={() => setBrokenSrc(resolvedSrc)}
@@ -493,4 +577,910 @@ export function AutoTocNav({ title }: { title: React.ReactNode }) {
       )}
     </div>
   );
+}
+
+export function clampPct(val: unknown, min = 30, max = 100, fallback = 100): number {
+  const n = typeof val === "number" ? val : Number(val);
+  if (!Number.isFinite(n) || n <= 0) return fallback;
+  return Math.max(min, Math.min(max, Math.round(n)));
+}
+
+export function parseRatioLeftPct(ratio: string | undefined, leftWidthPct?: number): number {
+  if (typeof leftWidthPct === "number" && Number.isFinite(leftWidthPct)) {
+    return Math.max(20, Math.min(80, Math.round(leftWidthPct)));
+  }
+  const raw = (ratio || "1fr 1fr").trim();
+  const parts = raw.split(/\s+/);
+  if (parts.length === 2) {
+    const a = parseFloat(parts[0]);
+    const b = parseFloat(parts[1]);
+    if (Number.isFinite(a) && Number.isFinite(b) && a + b > 0) {
+      return Math.max(20, Math.min(80, Math.round((a / (a + b)) * 100)));
+    }
+  }
+  return 50;
+}
+
+function useWidthDragController({
+  outerRef,
+  committedWidth,
+  minWidthPct,
+  maxWidthPct = 100,
+  blockAlign = "left",
+  onCommit,
+}: {
+  outerRef: React.RefObject<HTMLDivElement | null>;
+  committedWidth: number;
+  minWidthPct: number;
+  maxWidthPct?: number;
+  blockAlign?: "left" | "center" | "right";
+  onCommit: (nextPct: number) => void;
+}) {
+  const [dragState, setDragState] = useState<{
+    active: boolean;
+    pct: number;
+  }>({ active: false, pct: committedWidth });
+
+  const latestRef = useRef({
+    committedWidth,
+    minWidthPct,
+    maxWidthPct,
+    blockAlign,
+    onCommit,
+  });
+  useEffect(() => {
+    latestRef.current = {
+      committedWidth,
+      minWidthPct,
+      maxWidthPct,
+      blockAlign,
+      onCommit,
+    };
+  });
+
+  const cleanupRef = useRef<(() => void) | null>(null);
+
+  useEffect(() => {
+    return () => {
+      cleanupRef.current?.();
+    };
+  }, []);
+
+  const startHorizontalDrag = useCallback(
+    (startX: number) => {
+      const outer = outerRef.current;
+      if (!outer) return;
+      const doc = outer.ownerDocument;
+      if (!doc) return;
+
+      const { committedWidth: cw } = latestRef.current;
+      const containerW = outer.getBoundingClientRect().width;
+      if (containerW <= 0) return;
+
+      const startWidthPx = (cw / 100) * containerW;
+      let latestPct = cw;
+      setDragState({ active: true, pct: cw });
+
+      const prevCursor = doc.body.style.cursor;
+      const prevUserSelect = doc.body.style.userSelect;
+      doc.body.style.cursor = "ew-resize";
+      doc.body.style.userSelect = "none";
+
+      const suppressClick = (ce: MouseEvent) => {
+        ce.preventDefault();
+        ce.stopPropagation();
+      };
+      doc.addEventListener("click", suppressClick, { capture: true });
+
+      const onMove = (me: PointerEvent) => {
+        const cfg = latestRef.current;
+        const deltaX = me.clientX - startX;
+        const signedDelta = cfg.blockAlign === "right" ? -deltaX : deltaX;
+        const factor = cfg.blockAlign === "center" ? 2 : 1;
+        const nextPx = startWidthPx + signedDelta * factor;
+        let pct = Math.round((nextPx / containerW) * 100);
+        if (pct >= cfg.maxWidthPct - 2) pct = cfg.maxWidthPct;
+        pct = Math.max(cfg.minWidthPct, Math.min(cfg.maxWidthPct, pct));
+        latestPct = pct;
+        setDragState({ active: true, pct });
+      };
+
+      const finish = (commit: boolean) => {
+        doc.removeEventListener("pointermove", onMove, true);
+        doc.removeEventListener("pointerup", onUp, true);
+        doc.removeEventListener("pointercancel", onCancel, true);
+        doc.body.style.cursor = prevCursor;
+        doc.body.style.userSelect = prevUserSelect;
+        window.setTimeout(() => {
+          doc.removeEventListener("click", suppressClick, { capture: true });
+        }, 120);
+        cleanupRef.current = null;
+        if (commit) {
+          setDragState({ active: false, pct: latestPct });
+          latestRef.current.onCommit(latestPct);
+        } else {
+          setDragState({ active: false, pct: latestRef.current.committedWidth });
+        }
+      };
+
+      const onUp = () => finish(true);
+      const onCancel = () => finish(false);
+
+      doc.addEventListener("pointermove", onMove, true);
+      doc.addEventListener("pointerup", onUp, true);
+      doc.addEventListener("pointercancel", onCancel, true);
+      cleanupRef.current = () => finish(false);
+    },
+    [outerRef]
+  );
+
+  const displayWidth = dragState.active
+    ? dragState.pct
+    : Math.max(minWidthPct, Math.min(maxWidthPct, committedWidth));
+
+  return {
+    isResizing: dragState.active,
+    displayWidth,
+    startHorizontalDrag,
+  };
+}
+
+function useDirectDragHandle(
+  startHorizontalDrag: (startX: number) => void,
+  enabled?: boolean
+) {
+  const ref = useRegisterPortalEl<HTMLDivElement>(false);
+  const startRef = useRef(startHorizontalDrag);
+  useEffect(() => {
+    startRef.current = startHorizontalDrag;
+  }, [startHorizontalDrag]);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !enabled) return;
+
+    const onDown = (e: PointerEvent) => {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      e.stopPropagation();
+      startRef.current(e.clientX);
+    };
+
+    el.addEventListener("pointerdown", onDown, { capture: true });
+    return () => {
+      el.removeEventListener("pointerdown", onDown, { capture: true });
+    };
+  }, [ref, enabled]);
+
+  return ref;
+}
+
+export function ResizableBlockFrame({
+  componentId,
+  isEditing,
+  blockWidth = 100,
+  blockAlign = "left",
+  marginBottom = 32,
+  minWidthPct = 30,
+  children,
+}: {
+  componentId: string;
+  isEditing?: boolean;
+  blockWidth?: number;
+  blockAlign?: "left" | "center" | "right";
+  marginBottom?: number;
+  minWidthPct?: number;
+  children: React.ReactNode;
+}) {
+  const { patchBlockProps } = React.useContext(CanvasImageUploadContext);
+  const outerRef = useRef<HTMLDivElement>(null);
+
+  const committedWidth = clampPct(blockWidth, minWidthPct, 100, 100);
+  const { isResizing, displayWidth, startHorizontalDrag } =
+    useWidthDragController({
+      outerRef,
+      committedWidth,
+      minWidthPct,
+      maxWidthPct: 100,
+      blockAlign,
+      onCommit: (nextPct) => {
+        const clamped = clampPct(nextPct, minWidthPct, 100, 100);
+        patchBlockProps?.(componentId, (prev) => ({
+          ...prev,
+          blockWidth: clamped,
+        }));
+      },
+    });
+
+  const rightHandleRef = useDirectDragHandle(startHorizontalDrag, isEditing);
+  const cornerHandleRef = useDirectDragHandle(startHorizontalDrag, isEditing);
+  const frameDragRef = useRegisterPortalEl<HTMLDivElement>(false);
+  const lastFrameTapRef = useRef<{ time: number; x: number; y: number } | null>(
+    null
+  );
+
+  useEffect(() => {
+    const el = frameDragRef.current;
+    if (!el || !isEditing) return;
+
+    const onDown = (e: PointerEvent) => {
+      if (e.button !== 0) return;
+      const now = Date.now();
+      const prev = lastFrameTapRef.current;
+      const isDoubleTap =
+        e.detail >= 2 ||
+        (prev !== null &&
+          now - prev.time <= 420 &&
+          Math.hypot(e.clientX - prev.x, e.clientY - prev.y) < 16);
+
+      if (isDoubleTap) {
+        lastFrameTapRef.current = null;
+        e.preventDefault();
+        e.stopPropagation();
+        startHorizontalDrag(e.clientX);
+      } else {
+        lastFrameTapRef.current = { time: now, x: e.clientX, y: e.clientY };
+      }
+    };
+
+    el.addEventListener("pointerdown", onDown, { capture: true });
+    return () => {
+      el.removeEventListener("pointerdown", onDown, { capture: true });
+    };
+  }, [frameDragRef, isEditing, startHorizontalDrag]);
+
+  const justifyContent =
+    blockAlign === "center"
+      ? "center"
+      : blockAlign === "right"
+        ? "flex-end"
+        : "flex-start";
+
+  const surfaceCtx = React.useMemo(
+    () => ({ startHorizontalDrag }),
+    [startHorizontalDrag]
+  );
+
+  return (
+    <ResizeSurfaceContext.Provider value={surfaceCtx}>
+      <div
+        ref={outerRef}
+        style={{
+          display: "flex",
+          justifyContent,
+          width: "100%",
+          marginBottom,
+        }}
+      >
+        <div
+          className={`roacs-resizable-box ${isEditing ? "is-editing" : ""} ${
+            isResizing ? "is-resizing" : ""
+          }`}
+          style={{
+            width: `${displayWidth}%`,
+            maxWidth: "100%",
+            minWidth: 0,
+          }}
+        >
+          {isEditing ? (
+            <div
+              ref={frameDragRef}
+              className="roacs-resize-top-grip"
+              title="Double-tap & hold left/right to resize width"
+            >
+              <span className="roacs-resize-top-pill" />
+            </div>
+          ) : null}
+
+          {children}
+
+          {isEditing ? (
+            <>
+              <div
+                ref={rightHandleRef}
+                role="separator"
+                aria-orientation="vertical"
+                aria-label="Drag left or right to shrink or resize"
+                title="Drag left or right to shrink / resize"
+                className="roacs-resize-edge-right"
+              >
+                <span className="roacs-resize-pill" />
+              </div>
+
+              <div
+                ref={cornerHandleRef}
+                role="separator"
+                aria-label="Drag corner left or right to resize"
+                title="Drag left or right to resize"
+                className="roacs-resize-corner-br"
+              >
+                <span className="roacs-resize-corner-mark" />
+              </div>
+
+              {isResizing ? (
+                <div className="roacs-resize-live-badge">{displayWidth}%</div>
+              ) : null}
+            </>
+          ) : null}
+        </div>
+      </div>
+    </ResizeSurfaceContext.Provider>
+  );
+}
+
+export function ResizableRootMediaFrame({
+  isEditing,
+  coverWidth = 100,
+  coverAlign = "left",
+  children,
+}: {
+  isEditing?: boolean;
+  coverWidth?: number;
+  coverAlign?: "left" | "center" | "right";
+  children: React.ReactNode;
+}) {
+  const { patchRootProps } = React.useContext(CanvasImageUploadContext);
+  const outerRef = useRef<HTMLDivElement>(null);
+  const committedWidth = clampPct(coverWidth, 30, 100, 100);
+
+  const { isResizing, displayWidth, startHorizontalDrag } =
+    useWidthDragController({
+      outerRef,
+      committedWidth,
+      minWidthPct: 30,
+      maxWidthPct: 100,
+      blockAlign: coverAlign,
+      onCommit: (nextPct) => {
+        const clamped = clampPct(nextPct, 30, 100, 100);
+        patchRootProps?.((prev) => ({
+          ...prev,
+          coverWidth: clamped,
+        }));
+      },
+    });
+
+  const rightHandleRef = useDirectDragHandle(startHorizontalDrag, isEditing);
+  const cornerHandleRef = useDirectDragHandle(startHorizontalDrag, isEditing);
+
+  const justifyContent =
+    coverAlign === "center"
+      ? "center"
+      : coverAlign === "right"
+        ? "flex-end"
+        : "flex-start";
+
+  const surfaceCtx = React.useMemo(
+    () => ({ startHorizontalDrag }),
+    [startHorizontalDrag]
+  );
+
+  return (
+    <ResizeSurfaceContext.Provider value={surfaceCtx}>
+      <div
+        ref={outerRef}
+        style={{
+          display: "flex",
+          justifyContent,
+          width: "100%",
+        }}
+      >
+        <div
+          className={`roacs-resizable-box ${isEditing ? "is-editing" : ""} ${
+            isResizing ? "is-resizing" : ""
+          }`}
+          style={{
+            width: `${displayWidth}%`,
+            maxWidth: "100%",
+            minWidth: 0,
+          }}
+        >
+          {children}
+
+          {isEditing ? (
+            <>
+              <div
+                ref={rightHandleRef}
+                role="separator"
+                aria-orientation="vertical"
+                aria-label="Drag to resize cover image width"
+                title="Drag left or right (or double-tap photo & drag) to resize"
+                className="roacs-resize-edge-right"
+              >
+                <span className="roacs-resize-pill" />
+              </div>
+              <div
+                ref={cornerHandleRef}
+                role="separator"
+                aria-label="Drag corner to resize cover image width"
+                title="Drag left or right to resize"
+                className="roacs-resize-corner-br"
+              >
+                <span className="roacs-resize-corner-mark" />
+              </div>
+              {isResizing ? (
+                <div className="roacs-resize-live-badge">{displayWidth}%</div>
+              ) : null}
+            </>
+          ) : null}
+        </div>
+      </div>
+    </ResizeSurfaceContext.Provider>
+  );
+}
+
+export function ResizableSplitMediaBox({
+  componentId,
+  isEditing,
+  mediaWidth = 50,
+  imagePosition = "left",
+  className = "bav-split-media",
+  children,
+}: {
+  componentId: string;
+  isEditing?: boolean;
+  mediaWidth?: number;
+  imagePosition?: "left" | "right";
+  className?: string;
+  children: React.ReactNode;
+}) {
+  const { patchBlockProps } = React.useContext(CanvasImageUploadContext);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const committedWidth = clampPct(mediaWidth, 25, 75, 50);
+
+  const [dragState, setDragState] = useState<{
+    active: boolean;
+    pct: number;
+  }>({ active: false, pct: committedWidth });
+
+  const latestRef = useRef({
+    committedWidth,
+    imagePosition,
+    componentId,
+    patchBlockProps,
+  });
+  useEffect(() => {
+    latestRef.current = {
+      committedWidth,
+      imagePosition,
+      componentId,
+      patchBlockProps,
+    };
+  });
+
+  const startMediaDrag = useCallback((startX: number) => {
+    const box = boxRef.current;
+    const parent = box?.parentElement;
+    if (!box || !parent) return;
+    const doc = box.ownerDocument;
+    if (!doc) return;
+
+    const { committedWidth: cw } = latestRef.current;
+    const totalW = parent.getBoundingClientRect().width;
+    if (totalW <= 0) return;
+
+    const startPx = (cw / 100) * totalW;
+    let latestPct = cw;
+    setDragState({ active: true, pct: cw });
+
+    const prevCursor = doc.body.style.cursor;
+    const prevSelect = doc.body.style.userSelect;
+    doc.body.style.cursor = "ew-resize";
+    doc.body.style.userSelect = "none";
+
+    const suppressClick = (ce: MouseEvent) => {
+      ce.preventDefault();
+      ce.stopPropagation();
+    };
+    doc.addEventListener("click", suppressClick, { capture: true });
+
+    const onMove = (me: PointerEvent) => {
+      const cfg = latestRef.current;
+      const dx = me.clientX - startX;
+      const signed = cfg.imagePosition === "right" ? -dx : dx;
+      const pct = Math.max(
+        25,
+        Math.min(75, Math.round(((startPx + signed) / totalW) * 100))
+      );
+      latestPct = pct;
+      setDragState({ active: true, pct });
+    };
+
+    const finish = (commit: boolean) => {
+      doc.removeEventListener("pointermove", onMove, true);
+      doc.removeEventListener("pointerup", onUp, true);
+      doc.removeEventListener("pointercancel", onCancel, true);
+      doc.body.style.cursor = prevCursor;
+      doc.body.style.userSelect = prevSelect;
+      window.setTimeout(() => {
+        doc.removeEventListener("click", suppressClick, { capture: true });
+      }, 120);
+      if (commit) {
+        setDragState({ active: false, pct: latestPct });
+        latestRef.current.patchBlockProps?.(
+          latestRef.current.componentId,
+          (prev) => ({
+            ...prev,
+            mediaWidth: latestPct,
+          })
+        );
+      } else {
+        setDragState({ active: false, pct: latestRef.current.committedWidth });
+      }
+    };
+
+    const onUp = () => finish(true);
+    const onCancel = () => finish(false);
+
+    doc.addEventListener("pointermove", onMove, true);
+    doc.addEventListener("pointerup", onUp, true);
+    doc.addEventListener("pointercancel", onCancel, true);
+  }, []);
+
+  const displayWidth = dragState.active ? dragState.pct : committedWidth;
+  const edgeRef = useDirectDragHandle(startMediaDrag, isEditing);
+  const surfaceCtx = React.useMemo(
+    () => ({ startHorizontalDrag: startMediaDrag }),
+    [startMediaDrag]
+  );
+
+  return (
+    <ResizeSurfaceContext.Provider value={surfaceCtx}>
+      <div
+        ref={boxRef}
+        className={`${className} roacs-resizable-box ${isEditing ? "is-editing" : ""} ${
+          dragState.active ? "is-resizing" : ""
+        }`}
+        style={{ position: "relative" }}
+      >
+        {children}
+        {isEditing ? (
+          <>
+            <div
+              ref={edgeRef}
+              role="separator"
+              aria-orientation="vertical"
+              aria-label="Drag to resize split image size"
+              title="Drag left or right (or double-tap photo & drag) to resize image"
+              className="roacs-resize-edge-right"
+            >
+              <span className="roacs-resize-pill" />
+            </div>
+            {dragState.active ? (
+              <div className="roacs-resize-live-badge">{displayWidth}%</div>
+            ) : null}
+          </>
+        ) : null}
+      </div>
+    </ResizeSurfaceContext.Provider>
+  );
+}
+
+export function SlotQuickAddBar({
+  componentId,
+  slotProp,
+  label,
+}: {
+  componentId: string;
+  slotProp: string;
+  label?: string;
+}) {
+  const { insertIntoZone } = React.useContext(CanvasImageUploadContext);
+  const barRef = useRegisterPortalEl<HTMLDivElement>(true);
+
+  if (!insertIntoZone) return null;
+
+  return (
+    <div
+      ref={barRef}
+      className="roacs-slot-quick-add"
+      onClick={(e) => e.stopPropagation()}
+    >
+      {label ? <span className="roacs-slot-quick-label">{label}</span> : null}
+      <button
+        type="button"
+        className="roacs-canvas-mini-btn"
+        onClick={() => insertIntoZone(componentId, slotProp, "Paragraph")}
+      >
+        <Plus size={11} />
+        <span>Text</span>
+      </button>
+      <button
+        type="button"
+        className="roacs-canvas-mini-btn"
+        onClick={() => insertIntoZone(componentId, slotProp, "Heading")}
+      >
+        <Plus size={11} />
+        <span>Heading</span>
+      </button>
+      <button
+        type="button"
+        className="roacs-canvas-mini-btn"
+        onClick={() => insertIntoZone(componentId, slotProp, "ImageBlock")}
+      >
+        <Plus size={11} />
+        <span>Image</span>
+      </button>
+    </div>
+  );
+}
+
+export function TwoColumnsDraggableGrid({
+  componentId,
+  ratio,
+  gap,
+  verticalAlign,
+  boxStyle,
+  isEditing,
+  leftSlot,
+  rightSlot,
+}: {
+  componentId: string;
+  ratio: string;
+  gap: string;
+  verticalAlign: "start" | "center";
+  boxStyle: "plain" | "bordered" | "tinted";
+  isEditing?: boolean;
+  leftSlot: React.ReactNode;
+  rightSlot: React.ReactNode;
+}) {
+  const { patchBlockProps } = React.useContext(CanvasImageUploadContext);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const splitterRef = useRegisterPortalEl<HTMLDivElement>(false);
+
+  const committedLeft = parseRatioLeftPct(ratio);
+  const [splitDrag, setSplitDrag] = useState<{
+    active: boolean;
+    leftPct: number;
+  }>({ active: false, leftPct: committedLeft });
+  const latestMetaRef = useRef({ committedLeft, componentId, patchBlockProps });
+  useEffect(() => {
+    latestMetaRef.current = { committedLeft, componentId, patchBlockProps };
+  });
+
+  useEffect(() => {
+    const el = splitterRef.current;
+    if (!el || !isEditing) return;
+
+    const onDown = (e: PointerEvent) => {
+      if (e.button !== 0 || !gridRef.current) return;
+      const doc = el.ownerDocument;
+      if (!doc) return;
+      e.preventDefault();
+      e.stopPropagation();
+
+      let latestPct = latestMetaRef.current.committedLeft;
+      setSplitDrag({ active: true, leftPct: latestPct });
+
+      const prevCursor = doc.body.style.cursor;
+      const prevSelect = doc.body.style.userSelect;
+      doc.body.style.cursor = "col-resize";
+      doc.body.style.userSelect = "none";
+
+      const onMove = (me: PointerEvent) => {
+        if (!gridRef.current) return;
+        const rect = gridRef.current.getBoundingClientRect();
+        if (rect.width <= 0) return;
+        let pct = Math.round(((me.clientX - rect.left) / rect.width) * 100);
+        pct = Math.max(20, Math.min(80, pct));
+        latestPct = pct;
+        setSplitDrag({ active: true, leftPct: pct });
+      };
+
+      const finish = (commit: boolean) => {
+        doc.removeEventListener("pointermove", onMove, true);
+        doc.removeEventListener("pointerup", onUp, true);
+        doc.removeEventListener("pointercancel", onCancel, true);
+        doc.body.style.cursor = prevCursor;
+        doc.body.style.userSelect = prevSelect;
+        if (commit) {
+          setSplitDrag({ active: false, leftPct: latestPct });
+          latestMetaRef.current.patchBlockProps?.(
+            latestMetaRef.current.componentId,
+            (prev) => ({
+              ...prev,
+              ratio: `${latestPct}fr ${100 - latestPct}fr`,
+            })
+          );
+        } else {
+          setSplitDrag({
+            active: false,
+            leftPct: latestMetaRef.current.committedLeft,
+          });
+        }
+      };
+
+      const onUp = () => finish(true);
+      const onCancel = () => finish(false);
+
+      doc.addEventListener("pointermove", onMove, true);
+      doc.addEventListener("pointerup", onUp, true);
+      doc.addEventListener("pointercancel", onCancel, true);
+    };
+
+    el.addEventListener("pointerdown", onDown, { capture: true });
+    return () => {
+      el.removeEventListener("pointerdown", onDown, { capture: true });
+    };
+  }, [splitterRef, isEditing]);
+
+  const activeLeft = splitDrag.active ? splitDrag.leftPct : committedLeft;
+  const activeRight = 100 - activeLeft;
+  const gapPx = parseInt(gap, 10) || 32;
+
+  const colBoxStyle: React.CSSProperties =
+    boxStyle === "bordered"
+      ? {
+          border: "1px solid rgba(16, 29, 53, 0.14)",
+          background: "#ffffff",
+          padding: "18px",
+        }
+      : boxStyle === "tinted"
+        ? {
+            background: "rgba(248, 250, 252, 0.9)",
+            border: "1px solid rgba(16, 29, 53, 0.08)",
+            padding: "18px",
+          }
+        : {
+            padding: isEditing ? "8px" : 0,
+            border: isEditing ? "1px dashed rgba(16,29,53,0.14)" : "none",
+            background: "transparent",
+          };
+
+  return (
+    <div
+      ref={gridRef}
+      className="bav-columns-grid bav-puck-two-col"
+      style={
+        {
+          "--puck-col-ratio": `${activeLeft}fr ${activeRight}fr`,
+          gap,
+          alignItems: verticalAlign,
+          position: "relative",
+        } as React.CSSProperties
+      }
+    >
+      <div className="bav-puck-col-box" style={colBoxStyle}>
+        {leftSlot}
+        {isEditing ? (
+          <SlotQuickAddBar
+            componentId={componentId}
+            slotProp="leftColumn"
+            label="Left:"
+          />
+        ) : null}
+      </div>
+
+      <div className="bav-puck-col-box" style={colBoxStyle}>
+        {rightSlot}
+        {isEditing ? (
+          <SlotQuickAddBar
+            componentId={componentId}
+            slotProp="rightColumn"
+            label="Right:"
+          />
+        ) : null}
+      </div>
+
+      {isEditing ? (
+        <div
+          ref={splitterRef}
+          role="separator"
+          aria-orientation="vertical"
+          aria-label="Drag to resize columns"
+          title="Drag left or right to resize columns"
+          className={`roacs-col-splitter ${splitDrag.active ? "is-dragging" : ""}`}
+          style={{
+            left: `calc(${activeLeft}% + ${((50 - activeLeft) * 0.01 * gapPx).toFixed(1)}px)`,
+          }}
+        >
+          <span className="roacs-col-splitter-grip">
+            <GripVertical size={12} />
+          </span>
+          {splitDrag.active ? (
+            <span className="roacs-col-splitter-badge">
+              {activeLeft}% / {activeRight}%
+            </span>
+          ) : null}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+export function createWidthSliderField(
+  label = "Box Width / Shrink",
+  min = 30
+): CustomField<number | undefined> {
+  return {
+    type: "custom",
+    label,
+    render: ({ field, value, onChange }) => {
+      const current = clampPct(value, min, 100, 100);
+      return (
+        <FieldLabel label={field.label || label}>
+          <div className="roacs-width-field">
+            <div className="roacs-width-slider-row">
+              <input
+                type="range"
+                min={min}
+                max={100}
+                value={current}
+                onChange={(e) => onChange(Number(e.target.value))}
+                className="roacs-width-range"
+              />
+              <span className="roacs-width-value">{current}%</span>
+            </div>
+            <div className="roacs-width-presets">
+              {[50, 65, 80, 100].map((pct) => (
+                <button
+                  key={pct}
+                  type="button"
+                  onClick={() => onChange(pct)}
+                  className={`roacs-width-preset-btn ${
+                    current === pct ? "is-active" : ""
+                  }`}
+                >
+                  {pct}%
+                </button>
+              ))}
+            </div>
+          </div>
+        </FieldLabel>
+      );
+    },
+  };
+}
+
+export function createColumnSplitField(
+  label = "Column Width Split"
+): CustomField<string> {
+  return {
+    type: "custom",
+    label,
+    render: ({ field, value, onChange }) => {
+      const leftPct = parseRatioLeftPct(value);
+      const rightPct = 100 - leftPct;
+      return (
+        <FieldLabel label={field.label || label}>
+          <div className="roacs-width-field">
+            <div className="roacs-width-slider-row">
+              <input
+                type="range"
+                min={20}
+                max={80}
+                value={leftPct}
+                onChange={(e) => {
+                  const l = Number(e.target.value);
+                  onChange(`${l}fr ${100 - l}fr`);
+                }}
+                className="roacs-width-range"
+              />
+              <span className="roacs-width-value">
+                {leftPct}/{rightPct}
+              </span>
+            </div>
+            <div className="roacs-width-presets">
+              {[
+                { label: "50/50", l: 50 },
+                { label: "60/40", l: 60 },
+                { label: "40/60", l: 40 },
+                { label: "67/33", l: 67 },
+              ].map((p) => (
+                <button
+                  key={p.label}
+                  type="button"
+                  onClick={() => onChange(`${p.l}fr ${100 - p.l}fr`)}
+                  className={`roacs-width-preset-btn ${
+                    Math.abs(leftPct - p.l) <= 1 ? "is-active" : ""
+                  }`}
+                >
+                  {p.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        </FieldLabel>
+      );
+    },
+  };
 }

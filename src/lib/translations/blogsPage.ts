@@ -25,6 +25,8 @@ export interface BlogsPageTranslations {
     prevArticle: string;
     nextArticle: string;
     moreArticlesAriaLabel: string;
+    shareArticle: string;
+    instagramHint: string;
   };
 }
 
@@ -54,6 +56,8 @@ export const BLOGS_PAGE_TRANSLATIONS: Record<Locale, BlogsPageTranslations> = {
       prevArticle: "Previous Article",
       nextArticle: "Next Article",
       moreArticlesAriaLabel: "More blog articles",
+      shareArticle: "Share",
+      instagramHint: "Link copied — paste in your Instagram post, story or bio.",
     },
   },
 
@@ -82,6 +86,8 @@ export const BLOGS_PAGE_TRANSLATIONS: Record<Locale, BlogsPageTranslations> = {
       prevArticle: "Article Précédent",
       nextArticle: "Article Suivant",
       moreArticlesAriaLabel: "Plus d'articles du blog",
+      shareArticle: "Partager",
+      instagramHint: "Lien copié — collez-le dans votre publication ou story Instagram.",
     },
   },
 
@@ -110,6 +116,8 @@ export const BLOGS_PAGE_TRANSLATIONS: Record<Locale, BlogsPageTranslations> = {
       prevArticle: "Artículo Anterior",
       nextArticle: "Siguiente Artículo",
       moreArticlesAriaLabel: "Más artículos del blog",
+      shareArticle: "Compartir",
+      instagramHint: "Enlace copiado — pégalo en tu publicación o historia de Instagram.",
     },
   },
 
@@ -138,6 +146,8 @@ export const BLOGS_PAGE_TRANSLATIONS: Record<Locale, BlogsPageTranslations> = {
       prevArticle: "المقال السابق",
       nextArticle: "المقال التالي",
       moreArticlesAriaLabel: "مزيد من مقالات المدونة",
+      shareArticle: "مشاركة",
+      instagramHint: "تم نسخ الرابط — الصقه في منشورك أو قصتك على إنستغرام.",
     },
   },
 };
