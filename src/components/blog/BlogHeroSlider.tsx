@@ -120,11 +120,11 @@ export function BlogHeroSlider({ posts }: { posts: DbBlogPost[] }) {
     // New text elements
     const newTitle = document.createElement("h1");
     newTitle.textContent = slideData.title;
-    gsap.set(newTitle, { y: direction === "down" ? 60 : -60 });
+    gsap.set(newTitle, { yPercent: direction === "down" ? 115 : -115 });
 
     const newDesc = document.createElement("p");
     newDesc.textContent = slideData.description;
-    gsap.set(newDesc, { y: direction === "down" ? 26 : -26 });
+    gsap.set(newDesc, { yPercent: direction === "down" ? 115 : -115 });
 
     const newCounter = document.createElement("p");
     newCounter.textContent = String(state.currentSlide);
@@ -181,8 +181,8 @@ export function BlogHeroSlider({ posts }: { posts: DbBlogPost[] }) {
         0
       )
       .to(newMainImg, { y: 0, duration: 1.25, ease }, 0)
-      .to(newTitle, { y: 0, duration: 1.25, ease }, 0)
-      .to(newDesc, { y: 0, duration: 1.25, ease }, 0)
+      .to(newTitle, { yPercent: 0, duration: 1.25, ease }, 0)
+      .to(newDesc, { yPercent: 0, duration: 1.25, ease }, 0)
       .to(newCounter, { y: 0, duration: 1.25, ease }, 0);
 
     if (currentBgSlide) {
@@ -198,10 +198,10 @@ export function BlogHeroSlider({ posts }: { posts: DbBlogPost[] }) {
       }
     }
     if (currentTitle) {
-      tl.to(currentTitle, { y: direction === "down" ? -60 : 60, duration: 1.25, ease }, 0);
+      tl.to(currentTitle, { yPercent: direction === "down" ? -115 : 115, duration: 1.25, ease }, 0);
     }
     if (currentDesc) {
-      tl.to(currentDesc, { y: direction === "down" ? -26 : 26, duration: 1.25, ease }, 0);
+      tl.to(currentDesc, { yPercent: direction === "down" ? -115 : 115, duration: 1.25, ease }, 0);
     }
     if (currentCounter) {
       tl.to(currentCounter, { y: direction === "down" ? -20 : 20, duration: 1.25, ease }, 0);
