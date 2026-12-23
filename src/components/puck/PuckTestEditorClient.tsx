@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ActionBar,
   createUsePuck,
@@ -15,7 +16,10 @@ import {
   type Plugin,
   type Viewports,
 } from "@puckeditor/core";
-import { CanvasImageUploadContext } from "@/components/puck/puckBlocksPrimitives";
+import {
+  BlogLiveChromeContext,
+  CanvasImageUploadContext,
+} from "@/components/puck/puckBlocksPrimitives";
 import { BlogShareMenu } from "@/components/blog/BlogShareMenu";
 import "@puckeditor/core/puck.css";
 import "@/components/puck/puckStudio.css";
@@ -85,6 +89,7 @@ export interface InitialPuckTestRecord {
   status?: ContentStatus;
   slug: string;
   subtitle: string;
+  subtitles?: Partial<Record<ContentLocale, string>>;
   coverImageKey: string;
   byLocale: Record<ContentLocale, Data>;
   translatedFlag: Record<ContentLocale, boolean>;
@@ -876,12 +881,20 @@ export function PuckTestEditorClient({
   initialRecord: InitialPuckTestRecord;
   existingBlogs: ExistingBlogOption[];
 }) {
+  const router = useRouter();
   const [contentId, setContentId] = useState<string | null>(initialRecord.id);
   const [itemStatus, setItemStatus] = useState<ContentStatus>(
     initialRecord.status ?? "DRAFT"
   );
   const [slug, setSlug] = useState(initialRecord.slug);
-  const [subtitle, setSubtitle] = useState(initialRecord.subtitle);
+  const [subtitlesByLocale, setSubtitlesByLocale] = useState<
+    Record<ContentLocale, string>
+  >({
+    en: initialRecord.subtitles?.en ?? initialRecord.subtitle ?? "",
+    fr: initialRecord.subtitles?.fr ?? "",
+    es: initialRecord.subtitles?.es ?? "",
+    ar: initialRecord.subtitles?.ar ?? "",
+  });
   const [activeLocale, setActiveLocale] = useState<ContentLocale>("en");
   const [byLocale, setByLocale] = useState<Record<ContentLocale, Data>>(
     initialRecord.byLocale
@@ -932,7 +945,12 @@ export function PuckTestEditorClient({
     setContentId(null);
     setItemStatus("DRAFT");
     setSlug("");
-    setSubtitle(defaultSubtitle);
+    setSubtitlesByLocale({
+      en: defaultSubtitle,
+      fr: defaultSubtitle,
+      es: defaultSubtitle,
+      ar: defaultSubtitle,
+    });
     setOverwritePrompt(false);
     setByLocale({
       en: factory({ locale: "en" }),
@@ -996,9 +1014,102 @@ export function PuckTestEditorClient({
         ...byLocale,
         ...(explicitData ? { [activeLocale]: explicitData } : {}),
       };
+      const nextFlags: Record<ContentLocale, boolean> = { ...editedLocales };
+      const nextSubtitles: Record<ContentLocale, string> = {
+        ...subtitlesByLocale,
+      };
+
+      const enData = latestMap.en;
+      const enProps = (enData.root?.props ?? {}) as Record<string, unknown>;
+      const enCat = String(enProps.category ?? "").trim();
+      const enSubtitle = String(nextSubtitles.en ?? "").trim();
+
+      // When publishing, ensure FR / ES / AR hero & body translations are all populated cleanly
+      if (targetStatus === "PUBLISHED") {
+        const localesToSync = (["fr", "es", "ar"] as const).filter((loc) => {
+          if (!nextFlags[loc]) return true;
+          const locProps = (latestMap[loc]?.root?.props ?? {}) as Record<
+            string,
+            unknown
+          >;
+          const locCat = String(locProps.category ?? "").trim();
+          const needCat = Boolean(
+            enCat && (!locCat || locCat.toLowerCase() === enCat.toLowerCase())
+          );
+          const needSub = Boolean(
+            enSubtitle && !String(nextSubtitles[loc] ?? "").trim()
+          );
+          return needCat || needSub;
+        });
+
+        if (localesToSync.length > 0) {
+          const results = await Promise.all(
+            localesToSync.map(async (loc) => {
+              const wasEdited = Boolean(nextFlags[loc]);
+              try {
+                const trRes = await fetch("/api/admin/puck-test/translate", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    targetLocale: loc,
+                    puckData: enData,
+                    subtitle: enSubtitle,
+                  }),
+                });
+                if (!trRes.ok) return null;
+                const trJson = (await trRes.json()) as {
+                  puckData?: Data;
+                  subtitle?: string;
+                };
+                if (!trJson.puckData) return null;
+                return { loc, wasEdited, ...trJson };
+              } catch {
+                return null;
+              }
+            })
+          );
+
+          for (const resItem of results) {
+            if (!resItem || !resItem.puckData) continue;
+            if (!resItem.wasEdited) {
+              latestMap[resItem.loc] = resItem.puckData;
+              nextFlags[resItem.loc] = true;
+            } else {
+              const trRoot = (resItem.puckData.root?.props ?? {}) as Record<
+                string,
+                unknown
+              >;
+              const prevLoc = latestMap[resItem.loc];
+              const prevLocRoot = (prevLoc?.root?.props ?? {}) as Record<
+                string,
+                unknown
+              >;
+              latestMap[resItem.loc] = {
+                ...prevLoc,
+                root: {
+                  ...prevLoc.root,
+                  props: {
+                    ...prevLocRoot,
+                    ...(trRoot.category ? { category: trRoot.category } : {}),
+                    ...(trRoot.readTime ? { readTime: trRoot.readTime } : {}),
+                    ...(!prevLocRoot.tagsCsv && trRoot.tagsCsv
+                      ? { tagsCsv: trRoot.tagsCsv }
+                      : {}),
+                  } as NonNullable<Data["root"]["props"]>,
+                },
+              };
+            }
+            if (resItem.subtitle) {
+              nextSubtitles[resItem.loc] = resItem.subtitle;
+            }
+          }
+          setEditedLocales(nextFlags);
+          setSubtitlesByLocale(nextSubtitles);
+        }
+      }
+
       setByLocale(latestMap);
 
-      const enProps = (latestMap.en.root?.props ?? {}) as Record<string, unknown>;
       const titleSlug = String(enProps.title ?? "")
         .toLowerCase()
         .replace(/[^a-z0-9\s-]+/g, "")
@@ -1019,14 +1130,14 @@ export function PuckTestEditorClient({
       );
 
       const translationsPayload = LOCALES.filter(
-        ({ code }) => code === "en" || editedLocales[code]
+        ({ code }) => code === "en" || nextFlags[code]
       ).map(({ code }) => {
         const d = latestMap[code];
         const rp = (d.root?.props ?? {}) as Record<string, unknown>;
         return {
           locale: code,
           title: String(rp.title ?? "").trim() || "Untitled Article",
-          subtitle: subtitle || "",
+          subtitle: nextSubtitles[code] || enSubtitle || "",
           excerpt: String(rp.excerpt ?? ""),
           body: puckDataToRoacsBody(d) as unknown as Record<string, unknown>,
         };
@@ -1089,10 +1200,13 @@ export function PuckTestEditorClient({
         setContentId(json.id);
         window.history.replaceState(null, "", `/admin/puck-test?id=${json.id}`);
       }
-      setStatus(
-        "success",
-        targetStatus === "PUBLISHED" ? "Article published." : "Draft saved."
-      );
+      if (targetStatus === "PUBLISHED") {
+        setStatus("success", "Article published! Redirecting...");
+        router.push("/admin/blogs?saved=1");
+        router.refresh();
+        return;
+      }
+      setStatus("success", "Draft saved.");
     } catch {
       setStatus("error", "Could not save article. Please try again.");
     } finally {
@@ -1150,18 +1264,67 @@ export function PuckTestEditorClient({
 
       const nextMap = {} as Record<ContentLocale, Data>;
       const nextFlags = {} as Record<ContentLocale, boolean>;
+      const nextSubtitles = {} as Record<ContentLocale, string>;
       for (const { code } of LOCALES) {
         const found = trs.find((t) => t.locale === code);
         nextFlags[code] = Boolean(found);
+        nextSubtitles[code] = found?.subtitle ?? "";
         const src = found ?? enTr;
+        const srcBody = (src?.body ?? {}) as Record<string, unknown>;
+        const srcPuckRoot = (
+          (
+            srcBody.puck as
+              | { root?: { props?: Record<string, unknown> } }
+              | undefined
+          )?.root?.props ?? {}
+        ) as Record<string, unknown>;
+        const pickLoc = (
+          bodyKey: string,
+          rootKey: string,
+          fallback: string
+        ) => {
+          const bVal =
+            typeof srcBody[bodyKey] === "string"
+              ? String(srcBody[bodyKey]).trim()
+              : "";
+          if (bVal) return bVal;
+          const pVal =
+            typeof srcPuckRoot[rootKey] === "string"
+              ? String(srcPuckRoot[rootKey]).trim()
+              : "";
+          return pVal || fallback;
+        };
+        const locTagsCsv =
+          Array.isArray(srcBody.tags) && srcBody.tags.length > 0
+            ? srcBody.tags
+                .map((t) => String(t).trim())
+                .filter(Boolean)
+                .join(", ")
+            : typeof srcPuckRoot.tagsCsv === "string" &&
+                srcPuckRoot.tagsCsv.trim()
+              ? srcPuckRoot.tagsCsv.trim()
+              : tagsCsv;
+
         nextMap[code] = roacsBodyToPuckData(src?.body ?? {}, {
           locale: code,
-          category: item.category || "Engineering",
-          date: displayDate,
-          readTime: item.read_time || "5 min read",
-          author: item.author || "Roacs Team",
-          authorRole: item.author_role || "",
-          tagsCsv,
+          category: pickLoc(
+            "category",
+            "category",
+            item.category || "Engineering"
+          ),
+          date: pickLoc("displayDate", "date", displayDate),
+          readTime: pickLoc(
+            "readTime",
+            "readTime",
+            item.read_time || "5 min read"
+          ),
+          author: pickLoc("author", "author", item.author || "Roacs Team"),
+          authorRole: pickLoc(
+            "authorRole",
+            "authorRole",
+            item.author_role || ""
+          ),
+          tagsCsv: locTagsCsv,
           coverImage: coverUrl,
           ...(typeof item.metadata?.coverWidth === "number"
             ? { coverWidth: item.metadata.coverWidth }
@@ -1178,7 +1341,7 @@ export function PuckTestEditorClient({
       setContentId(item.id || draftId);
       setItemStatus(item.status ?? "DRAFT");
       setSlug(item.slug || `draft-${Date.now()}`);
-      setSubtitle(enTr?.subtitle || "");
+      setSubtitlesByLocale(nextSubtitles);
       setByLocale(nextMap);
       setEditedLocales(nextFlags);
       setActiveLocale("en");
@@ -1210,11 +1373,13 @@ export function PuckTestEditorClient({
         body: JSON.stringify({
           targetLocale: activeLocale,
           puckData: byLocale.en,
+          subtitle: subtitlesByLocale.en || "",
         }),
       });
       const json = (await res.json()) as {
         ok?: boolean;
         puckData?: Data;
+        subtitle?: string;
         error?: string;
       };
       if (!res.ok || !json.puckData) {
@@ -1226,6 +1391,12 @@ export function PuckTestEditorClient({
         ...prev,
         [activeLocale]: json.puckData!,
       }));
+      if (json.subtitle) {
+        setSubtitlesByLocale((prev) => ({
+          ...prev,
+          [activeLocale]: json.subtitle!,
+        }));
+      }
       setEditedLocales((prev) => ({ ...prev, [activeLocale]: true }));
       setPuckRevision((r) => r + 1);
       setStatus("success", `Translated to ${activeLocale.toUpperCase()}.`);
@@ -1437,11 +1608,7 @@ export function PuckTestEditorClient({
                 <Globe size={12} />
               )}
               <span>
-                {saving
-                  ? "Publishing..."
-                  : itemStatus === "PUBLISHED"
-                    ? "Update"
-                    : "Publish"}
+                {saving ? "Publishing..." : "Publish"}
               </span>
             </button>
           </div>
@@ -1600,8 +1767,14 @@ export function PuckTestEditorClient({
               <span className="roacs-admin-label">Hero Subtitle (SEO)</span>
               <input
                 className="roacs-admin-input"
-                value={subtitle}
-                onChange={(e) => setSubtitle(e.target.value)}
+                value={subtitlesByLocale[activeLocale] ?? ""}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setSubtitlesByLocale((prev) => ({
+                    ...prev,
+                    [activeLocale]: val,
+                  }));
+                }}
                 placeholder="Short eyebrow subtitle"
               />
             </label>
@@ -1747,7 +1920,36 @@ export function PuckTestEditorClient({
               </div>
             </div>
             <div style={{ flex: 1, overflowY: "auto" }}>
-              <Render config={roacsPuckConfig} data={currentData} />
+              <BlogLiveChromeContext.Provider
+                value={{
+                  shareSlot: (
+                    <BlogShareMenu
+                      buttonLabel="Share"
+                      title={String(currentRoot.title ?? "Untitled Article")}
+                      summary={String(currentRoot.excerpt ?? "")}
+                      isDraft={itemStatus !== "PUBLISHED"}
+                      liveHref={slug ? `/blog/${slug}` : undefined}
+                      url={(() => {
+                        const resolvedSlug =
+                          (slug || "").trim() ||
+                          String(currentRoot.title ?? "")
+                            .toLowerCase()
+                            .replace(/[^a-z0-9\s-]+/g, "")
+                            .trim()
+                            .replace(/\s+/g, "-");
+                        const path = resolvedSlug
+                          ? `/blog/${resolvedSlug}`
+                          : "/blog";
+                        return typeof window !== "undefined"
+                          ? `${window.location.origin}${path}`
+                          : `https://roacs.com${path}`;
+                      })()}
+                    />
+                  ),
+                }}
+              >
+                <Render config={roacsPuckConfig} data={currentData} />
+              </BlogLiveChromeContext.Provider>
             </div>
           </div>
         </div>

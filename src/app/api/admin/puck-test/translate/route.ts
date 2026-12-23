@@ -184,7 +184,15 @@ function collectTranslatableFields(
   };
 
   const rootProps = (cloned.root?.props ?? {}) as Record<string, unknown>;
-  for (const k of ["title", "excerpt", "category", "date", "readTime", "authorRole"] as const) {
+  for (const k of [
+    "title",
+    "excerpt",
+    "category",
+    "date",
+    "readTime",
+    "authorRole",
+    "tagsCsv",
+  ] as const) {
     if (typeof rootProps[k] === "string" && (rootProps[k] as string).trim()) {
       pushString(rootProps[k] as string, (t) => {
         rootProps[k] = t;
@@ -254,9 +262,10 @@ async function translateBatchWithGemini(
     const prompt = `Translate every item in the JSON string array below into natural ${LANG_NAMES[target]} ("${target}").
 Rules:
 1. Return ONLY a valid JSON object: { "items": string[] } with the EXACT same length (${protectedList.length}) in the exact same order.
-2. Preserve any HTML tags (<p>, <strong>, <em>, <a>, <ul>, <li>, <blockquote>, <code>) and any pipe "|" separators intact; only translate human-readable text.
-3. Preserve tokens like "ZXROACS0XZ" untouched in place.
-4. Keep formatting concise and editorial.
+2. Translate ALL human-readable fields completely into ${LANG_NAMES[target]} — including category names (such as "IT Services", "Applied AI", "Web Security", "Cloud Native", "Case Study", "Custom SaaS", "Engineering"), titles, subtitles, excerpts, read-time labels, dates, author roles, tags, buttons, and body text. Do NOT leave English category names untranslated.
+3. Preserve any HTML tags (<p>, <strong>, <em>, <a>, <ul>, <li>, <blockquote>, <code>) and any pipe "|" separators intact; only translate human-readable text.
+4. Preserve tokens like "ZXROACS0XZ" untouched in place.
+5. Keep formatting concise and editorial.
 
 Input array:
 ${JSON.stringify(protectedList.map((p) => p.masked))}`;
@@ -301,6 +310,7 @@ export async function POST(req: Request) {
     const body = (await req.json()) as {
       targetLocale?: TargetLocale;
       puckData?: Data;
+      subtitle?: string;
     };
     const target = body.targetLocale;
     if (target !== "fr" && target !== "es" && target !== "ar") {
@@ -316,20 +326,56 @@ export async function POST(req: Request) {
       );
     }
 
+    const enCategory =
+      typeof (body.puckData.root?.props as Record<string, unknown>)?.category ===
+      "string"
+        ? String(
+            (body.puckData.root?.props as Record<string, unknown>).category
+          ).trim()
+        : "";
+
     const { cloned, strings, refs } = collectTranslatableFields(
       body.puckData,
       target
     );
+
+    let translatedSubtitle =
+      typeof body.subtitle === "string" ? body.subtitle.trim() : "";
+    if (translatedSubtitle) {
+      strings.push(translatedSubtitle);
+      refs.push({
+        apply: (t: string) => {
+          translatedSubtitle = t;
+        },
+      });
+    }
+
     const translated = await translateBatchWithGemini(strings, target);
     for (let i = 0; i < refs.length; i++) {
       refs[i].apply(fixBrand(translated[i] ?? strings[i]));
     }
 
     if (cloned.root?.props) {
-      (cloned.root.props as Record<string, unknown>).locale = target;
+      const rp = cloned.root.props as Record<string, unknown>;
+      rp.locale = target;
+      const curCat = typeof rp.category === "string" ? rp.category.trim() : "";
+      if (enCategory && (!curCat || curCat.toLowerCase() === enCategory.toLowerCase())) {
+        try {
+          const catGtx = await googleGtxTranslateOne(enCategory, target);
+          if (catGtx.trim()) {
+            rp.category = fixBrand(catGtx.trim());
+          }
+        } catch {
+          // keep fallback if network translation fails
+        }
+      }
     }
 
-    return NextResponse.json({ ok: true, puckData: cloned });
+    return NextResponse.json({
+      ok: true,
+      puckData: cloned,
+      ...(translatedSubtitle ? { subtitle: translatedSubtitle } : {}),
+    });
   } catch (err) {
     console.error("POST /api/admin/puck-test/translate error:", err);
     return NextResponse.json(

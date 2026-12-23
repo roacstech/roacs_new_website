@@ -151,3 +151,97 @@ export const BLOGS_PAGE_TRANSLATIONS: Record<Locale, BlogsPageTranslations> = {
     },
   },
 };
+
+const CATEGORY_FALLBACKS: Record<
+  string,
+  Partial<Record<Exclude<Locale, "en">, string>>
+> = {
+  "it services": {
+    fr: "Services informatiques",
+    es: "Servicios de TI",
+    ar: "خدمات تكنولوجيا المعلومات",
+  },
+  "applied ai": {
+    fr: "IA appliquée",
+    es: "IA aplicada",
+    ar: "الذكاء الاصطناعي التطبيقي",
+  },
+  "web security": {
+    fr: "Sécurité Web",
+    es: "Seguridad Web",
+    ar: "أمان الويب",
+  },
+  "cloud native": {
+    fr: "Cloud Native",
+    es: "Nube Nativa",
+    ar: "السحابة الأصلية",
+  },
+  "custom saas": {
+    fr: "SaaS sur mesure",
+    es: "SaaS a medida",
+    ar: "برمجيات SaaS مخصصة",
+  },
+  "smart logistics": {
+    fr: "Logistique intelligente",
+    es: "Logística inteligente",
+    ar: "الخدمات اللوجستية الذكية",
+  },
+  "edge vision": {
+    fr: "Vision en périphérie",
+    es: "Visión en el borde",
+    ar: "الرؤية الحاسوبية الطرفية",
+  },
+  "e-governance": {
+    fr: "E-Gouvernance",
+    es: "Gobernanza digital",
+    ar: "الحوكمة الإلكترونية",
+  },
+  engineering: {
+    fr: "Ingénierie",
+    es: "Ingeniería",
+    ar: "الهندسة",
+  },
+  "case study": {
+    fr: "Étude de cas",
+    es: "Caso de estudio",
+    ar: "دراسة حالة",
+  },
+  "private ai": {
+    fr: "IA privée",
+    es: "IA privada",
+    ar: "الذكاء الاصطناعي الخاص",
+  },
+  "software engineering": {
+    fr: "Génie logiciel",
+    es: "Ingeniería de software",
+    ar: "هندسة البرمجيات",
+  },
+  "data engineering": {
+    fr: "Ingénierie des données",
+    es: "Ingeniería de datos",
+    ar: "هندسة البيانات",
+  },
+  category: {
+    fr: "Catégorie",
+    es: "Categoría",
+    ar: "الفئة",
+  },
+};
+
+export function localizeBlogCategory(
+  rawCategory: string,
+  locale: Locale,
+  baseEnglishCategory?: string
+): string {
+  const cat = (rawCategory || "").trim();
+  const base = (baseEnglishCategory || cat).trim();
+  if (!cat) return base;
+  if (locale === "en") return cat;
+  // If already translated away from English base, keep the translated string
+  if (baseEnglishCategory && cat.toLowerCase() !== base.toLowerCase()) {
+    return cat;
+  }
+  const hit = CATEGORY_FALLBACKS[cat.toLowerCase()];
+  if (hit?.[locale]) return hit[locale]!;
+  return cat;
+}

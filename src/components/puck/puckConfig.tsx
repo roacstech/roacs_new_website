@@ -8,6 +8,7 @@ import "@/components/puck/puckCanvas.css";
 import { createS3ImageField } from "@/components/puck/S3ImageField";
 import {
   AutoTocNav,
+  BlogLiveChromeContext,
   CanvasActionButton,
   CanvasImageFrame,
   CanvasImageUploadContext,
@@ -501,127 +502,150 @@ export const roacsPuckConfig: RoacsPuckConfig = {
         .filter(Boolean);
 
       return (
-        <article
-          className={`bav-page bav-layout-${layout}`}
-          dir={isRtl ? "rtl" : "ltr"}
-          lang={locale || "en"}
-          style={{
-            minHeight: "100vh",
-            paddingBottom: 56,
-            paddingTop: puck?.isEditing && showHeroHeader === "no" ? 56 : undefined,
-          }}
-        >
-          <div className="bav-wrap">
-            {showHeroHeader !== "no" ? (
-              <div className={isSplitHero ? "bav-split-hero-wrap" : undefined}>
-                <header className="bav-header" style={{ paddingTop: 48 }}>
-                  <div className="bav-meta-top">
-                    <span className="bav-cat">{category}</span>
-                    <span className="bav-dot" aria-hidden="true" />
-                    <span className="bav-meta-item">{date}</span>
-                    <span className="bav-dot" aria-hidden="true" />
-                    <span className="bav-meta-item">{readTime}</span>
-                  </div>
+        <BlogLiveChromeContext.Consumer>
+          {(liveChrome) => (
+            <article
+              className={`bav-page bav-layout-${layout}`}
+              dir={isRtl ? "rtl" : "ltr"}
+              lang={locale || "en"}
+              style={{
+                minHeight: "100vh",
+                paddingBottom: 56,
+                paddingTop: puck?.isEditing && showHeroHeader === "no" ? 56 : undefined,
+              }}
+            >
+              {!puck?.isEditing ? liveChrome.progressSlot : null}
+              <div className="bav-wrap">
+                {showHeroHeader !== "no" ? (
+                  <div className={isSplitHero ? "bav-split-hero-wrap" : undefined}>
+                    <header
+                      className="bav-header"
+                      style={
+                        puck?.isEditing || !liveChrome.topBackSlot
+                          ? { paddingTop: 48 }
+                          : undefined
+                      }
+                    >
+                      {!puck?.isEditing ? liveChrome.topBackSlot : null}
 
-                  <h1 className="bav-title">{title}</h1>
-                  <p className="bav-excerpt">{excerpt}</p>
-
-                  <div className="bav-author-row">
-                    <div>
-                      <p className="bav-author-name">{author}</p>
-                      <p className="bav-author-role">{authorRole}</p>
-                    </div>
-                    {tags.length > 0 ? (
-                      <div className="bav-tags">
-                        {tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="bav-tag"
-                            dir="ltr"
-                            style={{ unicodeBidi: "isolate" }}
-                          >
-                            #{tag}
-                          </span>
-                        ))}
+                      <div className="bav-meta-top">
+                        <span className="bav-cat">{category}</span>
+                        <span className="bav-dot" aria-hidden="true" />
+                        <span className="bav-meta-item">{date}</span>
+                        <span className="bav-dot" aria-hidden="true" />
+                        <span className="bav-meta-item">{readTime}</span>
                       </div>
+
+                      <h1 className="bav-title">{title}</h1>
+                      <p className="bav-excerpt">{excerpt}</p>
+
+                      <div className="bav-author-row">
+                        <div>
+                          <p className="bav-author-name">{author}</p>
+                          <p className="bav-author-role">{authorRole}</p>
+                        </div>
+                        {tags.length > 0 || (!puck?.isEditing && liveChrome.shareSlot) ? (
+                          <div className="bav-tags-share">
+                            {tags.length > 0 ? (
+                              <div className="bav-tags">
+                                {tags.map((tag) => (
+                                  <span
+                                    key={tag}
+                                    className="bav-tag"
+                                    dir="ltr"
+                                    style={{ unicodeBidi: "isolate" }}
+                                  >
+                                    #{tag}
+                                  </span>
+                                ))}
+                              </div>
+                            ) : null}
+                            {!puck?.isEditing ? liveChrome.shareSlot : null}
+                          </div>
+                        ) : null}
+                      </div>
+                    </header>
+
+                    {coverImage || puck?.isEditing ? (
+                      <ResizableRootMediaFrame
+                        isEditing={puck?.isEditing}
+                        coverWidth={coverWidth}
+                        coverAlign={coverAlign}
+                      >
+                        <div
+                          className={`bav-hero-media ${!coverImage ? "is-empty" : ""}`}
+                        >
+                          <CanvasImageFrame
+                            src={coverImage}
+                            alt="Article cover"
+                            isEditing={puck?.isEditing}
+                            isRoot
+                            propPath="coverImage"
+                            emptyTitle="Upload Cover Photo"
+                            emptyHint="Click or drag a 16:9 cover image here"
+                            style={
+                              coverImage
+                                ? { width: "100%", height: "100%", objectFit: "cover" }
+                                : { width: "100%", height: "auto", minHeight: 110 }
+                            }
+                          />
+                        </div>
+                      </ResizableRootMediaFrame>
                     ) : null}
                   </div>
-                </header>
-
-                {coverImage || puck?.isEditing ? (
-                  <ResizableRootMediaFrame
-                    isEditing={puck?.isEditing}
-                    coverWidth={coverWidth}
-                    coverAlign={coverAlign}
-                  >
-                    <div
-                      className={`bav-hero-media ${!coverImage ? "is-empty" : ""}`}
-                    >
-                      <CanvasImageFrame
-                        src={coverImage}
-                        alt="Article cover"
-                        isEditing={puck?.isEditing}
-                        isRoot
-                        propPath="coverImage"
-                        emptyTitle="Upload Cover Photo"
-                        emptyHint="Click or drag a 16:9 cover image here"
-                        style={
-                          coverImage
-                            ? { width: "100%", height: "100%", objectFit: "cover" }
-                            : { width: "100%", height: "auto", minHeight: 110 }
-                        }
-                      />
-                    </div>
-                  </ResizableRootMediaFrame>
+                ) : !puck?.isEditing && liveChrome.topBackSlot ? (
+                  <div style={{ paddingTop: 32 }}>{liveChrome.topBackSlot}</div>
                 ) : null}
-              </div>
-            ) : null}
 
-            <div
-              className={
-                isLeftSidebar
-                  ? "bav-body-grid is-left-sidebar"
-                  : isSidebarLayout
-                    ? "bav-body-grid"
-                    : "bav-body-single"
-              }
-            >
-              <div id="bav-puck-main" className="bav-content">
-                {children}
-              </div>
-
-              {isSidebarLayout ? (
-                <aside className="bav-side" aria-label="Article Sidebar">
-                  {puck?.isEditing ? (
-                    <div className="bav-puck-slot-edit">
-                      <span className="bav-puck-slot-badge">
-                        {isLeftSidebar ? "Left Sidebar" : "Right Sidebar"} — Drop any block here
-                      </span>
-                      <SidebarSlot minEmptyHeight={150} />
-                    </div>
-                  ) : (
-                    <SidebarSlot />
-                  )}
-                </aside>
-              ) : null}
-            </div>
-
-            {AfterSidebarSlot ? (
-              <div className="bav-after-sidebar-wrap">
-                {puck?.isEditing ? (
-                  <div className="bav-puck-slot-edit">
-                    <span className="bav-puck-slot-badge">
-                      Full-Width Below Sidebar — Drag columns, banners, galleries or text here
-                    </span>
-                    <AfterSidebarSlot minEmptyHeight={100} />
+                <div
+                  className={
+                    isLeftSidebar
+                      ? "bav-body-grid is-left-sidebar"
+                      : isSidebarLayout
+                        ? "bav-body-grid"
+                        : "bav-body-single"
+                  }
+                >
+                  <div id="bav-puck-main" className="bav-content">
+                    {children}
                   </div>
-                ) : (
-                  <AfterSidebarSlot />
-                )}
+
+                  {isSidebarLayout ? (
+                    <aside className="bav-side" aria-label="Article Sidebar">
+                      {puck?.isEditing ? (
+                        <div className="bav-puck-slot-edit">
+                          <span className="bav-puck-slot-badge">
+                            {isLeftSidebar ? "Left Sidebar" : "Right Sidebar"} — Drop any block here
+                          </span>
+                          <SidebarSlot minEmptyHeight={150} />
+                        </div>
+                      ) : (
+                        <SidebarSlot />
+                      )}
+                    </aside>
+                  ) : null}
+                </div>
+
+                {AfterSidebarSlot ? (
+                  <div className="bav-after-sidebar-wrap">
+                    {puck?.isEditing ? (
+                      <div className="bav-puck-slot-edit">
+                        <span className="bav-puck-slot-badge">
+                          Full-Width Below Sidebar — Drag columns, banners, galleries or text here
+                        </span>
+                        <AfterSidebarSlot minEmptyHeight={100} />
+                      </div>
+                    ) : (
+                      <AfterSidebarSlot />
+                    )}
+                  </div>
+                ) : null}
+
+                {!puck?.isEditing ? liveChrome.bottomNavSlot : null}
               </div>
-            ) : null}
-          </div>
-        </article>
+            </article>
+          )}
+        </BlogLiveChromeContext.Consumer>
       );
     },
   },

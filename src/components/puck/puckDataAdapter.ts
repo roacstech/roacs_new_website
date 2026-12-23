@@ -10,6 +10,12 @@ import type { RoacsRootProps } from "@/components/puck/puckConfig";
 export interface RoacsPuckStoredBody {
   version: "puck-v1";
   layout: BlogLayoutTemplate;
+  category?: string;
+  readTime?: string;
+  displayDate?: string;
+  author?: string;
+  authorRole?: string;
+  tags?: string[];
   puck: Data;
   keyTakeaways: string[];
   blocks: BlogBlock[];
@@ -1036,9 +1042,25 @@ export function puckDataToRoacsBody(data: Data): RoacsPuckStoredBody {
     }
   }
 
+  const category = asStr(rootProps.category).trim();
+  const readTime = asStr(rootProps.readTime).trim();
+  const displayDate = asStr(rootProps.date).trim();
+  const author = asStr(rootProps.author).trim();
+  const authorRole = asStr(rootProps.authorRole).trim();
+  const tags = asStr(rootProps.tagsCsv)
+    .split(",")
+    .map((t) => t.trim())
+    .filter(Boolean);
+
   return {
     version: "puck-v1",
     layout,
+    ...(category ? { category } : {}),
+    ...(readTime ? { readTime } : {}),
+    ...(displayDate ? { displayDate } : {}),
+    ...(author ? { author } : {}),
+    ...(authorRole ? { authorRole } : {}),
+    ...(tags.length > 0 ? { tags } : {}),
     puck: data,
     keyTakeaways,
     blocks,

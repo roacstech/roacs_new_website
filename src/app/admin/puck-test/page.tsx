@@ -130,19 +130,68 @@ export default async function AdminPuckTestPage({
 
         const byLocale = {} as Record<ContentLocale, Data>;
         const translatedFlag = {} as Record<ContentLocale, boolean>;
+        const subtitles = {} as Partial<Record<ContentLocale, string>>;
 
         for (const loc of LOCALES) {
           const found = trRes.rows.find((t) => t.locale === loc);
           translatedFlag[loc] = Boolean(found);
+          subtitles[loc] = found?.subtitle ?? "";
           const source = found ?? enTr;
+          const srcBody = (source?.body ?? {}) as Record<string, unknown>;
+          const srcPuckRoot = (
+            (
+              srcBody.puck as
+                | { root?: { props?: Record<string, unknown> } }
+                | undefined
+            )?.root?.props ?? {}
+          ) as Record<string, unknown>;
+          const pickLoc = (
+            bodyKey: string,
+            rootKey: string,
+            fallback: string
+          ) => {
+            const bVal =
+              typeof srcBody[bodyKey] === "string"
+                ? String(srcBody[bodyKey]).trim()
+                : "";
+            if (bVal) return bVal;
+            const pVal =
+              typeof srcPuckRoot[rootKey] === "string"
+                ? String(srcPuckRoot[rootKey]).trim()
+                : "";
+            return pVal || fallback;
+          };
+          const locTagsCsv =
+            Array.isArray(srcBody.tags) && srcBody.tags.length > 0
+              ? srcBody.tags
+                  .map((t) => String(t).trim())
+                  .filter(Boolean)
+                  .join(", ")
+              : typeof srcPuckRoot.tagsCsv === "string" &&
+                  srcPuckRoot.tagsCsv.trim()
+                ? srcPuckRoot.tagsCsv.trim()
+                : tagsCsv;
+
           byLocale[loc] = roacsBodyToPuckData(source?.body ?? {}, {
             locale: loc,
-            category: item.category || "Engineering",
-            date: displayDate,
-            readTime: item.read_time || "5 min read",
-            author: item.author || "Roacs Team",
-            authorRole: item.author_role || "",
-            tagsCsv,
+            category: pickLoc(
+              "category",
+              "category",
+              item.category || "Engineering"
+            ),
+            date: pickLoc("displayDate", "date", displayDate),
+            readTime: pickLoc(
+              "readTime",
+              "readTime",
+              item.read_time || "5 min read"
+            ),
+            author: pickLoc("author", "author", item.author || "Roacs Team"),
+            authorRole: pickLoc(
+              "authorRole",
+              "authorRole",
+              item.author_role || ""
+            ),
+            tagsCsv: locTagsCsv,
             coverImage: coverUrl,
             ...(typeof item.metadata?.coverWidth === "number"
               ? { coverWidth: item.metadata.coverWidth }
@@ -162,6 +211,7 @@ export default async function AdminPuckTestPage({
           status: item.status,
           slug: item.slug,
           subtitle: enTr?.subtitle || "",
+          subtitles,
           coverImageKey: item.cover_image_key || "",
           byLocale,
           translatedFlag,

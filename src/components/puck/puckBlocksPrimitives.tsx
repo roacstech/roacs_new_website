@@ -49,6 +49,16 @@ const ResizeSurfaceContext = React.createContext<ResizeSurfaceActions | null>(
 export const CanvasImageUploadContext =
   React.createContext<CanvasImageUploadContextValue>({});
 
+export interface BlogLiveChromeContextValue {
+  topBackSlot?: React.ReactNode;
+  shareSlot?: React.ReactNode;
+  bottomNavSlot?: React.ReactNode;
+  progressSlot?: React.ReactNode;
+}
+
+export const BlogLiveChromeContext =
+  React.createContext<BlogLiveChromeContextValue>({});
+
 export function useRegisterPortalEl<T extends HTMLElement>(disableDrag = false) {
   const ref = useRef<T>(null);
   useEffect(() => {

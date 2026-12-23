@@ -5,7 +5,10 @@ import gsap from "gsap";
 import { CustomEase } from "gsap/CustomEase";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
-import { BLOGS_PAGE_TRANSLATIONS } from "@/lib/translations/blogsPage";
+import {
+  BLOGS_PAGE_TRANSLATIONS,
+  localizeBlogCategory,
+} from "@/lib/translations/blogsPage";
 import type { DbBlogPost } from "@/lib/content/blogs";
 import "./BlogHeroSlider.css";
 
@@ -21,9 +24,13 @@ export function BlogHeroSlider({ posts }: { posts: DbBlogPost[] }) {
   const BLOG_SLIDES = useMemo<BlogSlide[]>(
     () =>
       posts.slice(0, 5).map((p) => {
-        const tr = p.translations?.[locale] ?? p.translations?.en;
+        const locTr = p.translations?.[locale];
+        const tr = locTr ?? p.translations?.en;
+        const cat = locTr?.category
+          ? localizeBlogCategory(locTr.category, locale, p.category)
+          : localizeBlogCategory(p.category, locale);
         return {
-          title: tr?.category || p.category || tr?.title || p.title,
+          title: cat || tr?.title || p.title,
           description: tr?.subtitle || p.subtitle || tr?.title || p.title,
           image: p.image,
         };

@@ -1,3 +1,4 @@
+import type { Data } from "@puckeditor/core";
 import { query } from "@/lib/db";
 import { getMediaPublicUrl } from "@/lib/storage";
 import type {
@@ -8,6 +9,7 @@ import type {
   BlogSidebarBlock,
 } from "@/data/blogs";
 import type { ContentLocale } from "@/lib/content/types";
+import { localizeBlogCategory } from "@/lib/translations/blogsPage";
 
 export interface LocalizedBlogFields {
   category: string;
@@ -24,6 +26,7 @@ export interface LocalizedBlogFields {
   sections: BlogSection[];
   blocks?: BlogBlock[];
   sidebarBlocks?: BlogSidebarBlock[];
+  puckData?: Data;
 }
 
 export interface DbBlogPost extends BlogPost {
@@ -34,6 +37,7 @@ export interface DbBlogPost extends BlogPost {
   coverAlign?: "left" | "center" | "right";
   blocks?: BlogBlock[];
   sidebarBlocks?: BlogSidebarBlock[];
+  puckData?: Data;
   translations: Partial<Record<ContentLocale, LocalizedBlogFields>>;
 }
 
@@ -66,6 +70,7 @@ interface BlogDbRow {
       sections?: BlogSection[];
       blocks?: unknown[];
       sidebarBlocks?: unknown[];
+      puck?: unknown;
     } | null;
   }[];
 }
@@ -477,20 +482,54 @@ function mapRowToDbBlogPost(row: BlogDbRow, idx: number): DbBlogPost {
 
   for (const tr of row.translations ?? []) {
     const body = tr.body ?? {};
-    const resolvedCategory = body.category?.trim() || row.category;
+    const rawPuck =
+      body.puck &&
+      typeof body.puck === "object" &&
+      Array.isArray((body.puck as Data).content)
+        ? (body.puck as Data)
+        : undefined;
+    const puckRoot = (rawPuck?.root?.props ?? {}) as Record<string, unknown>;
+    const puckCategory =
+      typeof puckRoot.category === "string" ? puckRoot.category.trim() : "";
+    const puckReadTime =
+      typeof puckRoot.readTime === "string" ? puckRoot.readTime.trim() : "";
+    const puckDate =
+      typeof puckRoot.date === "string" ? puckRoot.date.trim() : "";
+    const puckAuthor =
+      typeof puckRoot.author === "string" ? puckRoot.author.trim() : "";
+    const puckAuthorRole =
+      typeof puckRoot.authorRole === "string" ? puckRoot.authorRole.trim() : "";
+    const puckTags =
+      typeof puckRoot.tagsCsv === "string" && puckRoot.tagsCsv.trim()
+        ? puckRoot.tagsCsv
+            .split(",")
+            .map((t) => t.trim())
+            .filter(Boolean)
+        : [];
+
+    const resolvedCategory = localizeBlogCategory(
+      body.category?.trim() || puckCategory || row.category,
+      tr.locale,
+      row.category
+    );
     const resolvedSubtitle = tr.subtitle?.trim() || "";
-    const resolvedReadTime = body.readTime?.trim() || row.read_time;
+    const resolvedReadTime =
+      body.readTime?.trim() || puckReadTime || row.read_time;
     const resolvedDate =
       body.displayDate?.trim() ||
+      puckDate ||
       formatDisplayDate(row.published_at, String(meta.displayDate ?? ""));
-    const resolvedAuthor = body.author?.trim() || row.author;
-    const resolvedAuthorRole = body.authorRole?.trim() || row.author_role;
+    const resolvedAuthor = body.author?.trim() || puckAuthor || row.author;
+    const resolvedAuthorRole =
+      body.authorRole?.trim() || puckAuthorRole || row.author_role;
     const resolvedTags =
       Array.isArray(body.tags) && body.tags.length > 0
         ? body.tags.map((t) => String(t).trim()).filter(Boolean)
-        : Array.isArray(row.tags)
-          ? row.tags
-          : [];
+        : puckTags.length > 0
+          ? puckTags
+          : Array.isArray(row.tags)
+            ? row.tags
+            : [];
 
     const normalizedBlocks = normalizeBlocks(body.blocks);
     const normalizedSidebar = normalizeSidebarBlocks(body.sidebarBlocks);
@@ -513,6 +552,7 @@ function mapRowToDbBlogPost(row: BlogDbRow, idx: number): DbBlogPost {
       sections: normalizeSections(body.sections),
       ...(normalizedBlocks ? { blocks: normalizedBlocks } : {}),
       ...(normalizedSidebar ? { sidebarBlocks: normalizedSidebar } : {}),
+      ...(rawPuck ? { puckData: rawPuck } : {}),
     };
   }
 
@@ -552,6 +592,7 @@ function mapRowToDbBlogPost(row: BlogDbRow, idx: number): DbBlogPost {
       : {}),
     ...(en?.blocks ? { blocks: en.blocks } : {}),
     ...(en?.sidebarBlocks ? { sidebarBlocks: en.sidebarBlocks } : {}),
+    ...(en?.puckData ? { puckData: en.puckData } : {}),
     publishedAtIso: row.published_at ?? undefined,
     updatedAtIso: row.updated_at ?? undefined,
     translations: trMap,

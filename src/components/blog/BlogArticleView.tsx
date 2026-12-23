@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Render, type Data } from "@puckeditor/core";
 import { ArrowLeft, ArrowRight, Check, Copy } from "lucide-react";
 import type {
   BlogBlock,
@@ -13,8 +14,13 @@ import type {
 } from "@/data/blogs";
 import type { DbBlogPost } from "@/lib/content/blogs";
 import { useLanguage } from "@/lib/i18n";
-import { BLOGS_PAGE_TRANSLATIONS } from "@/lib/translations/blogsPage";
+import {
+  BLOGS_PAGE_TRANSLATIONS,
+  localizeBlogCategory,
+} from "@/lib/translations/blogsPage";
 import { BlogShareMenu } from "@/components/blog/BlogShareMenu";
+import { roacsPuckConfig } from "@/components/puck/puckConfig";
+import { BlogLiveChromeContext } from "@/components/puck/puckBlocksPrimitives";
 import "./BlogArticleView.css";
 
 function toEmbedUrl(raw: string): string | null {
@@ -62,16 +68,20 @@ interface BlogArticleViewProps {
 
 export function BlogArticleView({ post, prevPost, nextPost }: BlogArticleViewProps) {
   const progressRef = useRef<HTMLDivElement>(null);
-  const articleRef = useRef<HTMLElement>(null);
+  const articleRef = useRef<HTMLDivElement>(null);
   const { locale, isRTL } = useLanguage();
   const t = BLOGS_PAGE_TRANSLATIONS[locale].articleView;
-  const dbPostTr = post.translations?.[locale] ?? post.translations?.en;
+  const exactPostTr = post.translations?.[locale];
+  const dbPostTr = exactPostTr ?? post.translations?.en;
   const dbPrevTr = prevPost.translations?.[locale] ?? prevPost.translations?.en;
   const dbNextTr = nextPost.translations?.[locale] ?? nextPost.translations?.en;
+  const hasExactLocale = Boolean(exactPostTr);
 
   const localizedPost = {
     ...post,
-    category: dbPostTr?.category || post.category,
+    category: exactPostTr?.category
+      ? localizeBlogCategory(exactPostTr.category, locale, post.category)
+      : localizeBlogCategory(post.category, locale),
     title: dbPostTr?.title || post.title,
     excerpt: dbPostTr?.excerpt || post.excerpt,
     readTime: dbPostTr?.readTime || post.readTime,
@@ -83,6 +93,7 @@ export function BlogArticleView({ post, prevPost, nextPost }: BlogArticleViewPro
   const localizedPrev = { ...prevPost, title: dbPrevTr?.title || prevPost.title };
   const localizedNext = { ...nextPost, title: dbNextTr?.title || nextPost.title };
 
+  const localizedPuckData = dbPostTr?.puckData ?? post.puckData;
   const localizedSections: BlogSection[] =
     dbPostTr && dbPostTr.sections.length > 0 ? dbPostTr.sections : post.sections;
   const localizedBlocks: BlogBlock[] | undefined =
@@ -99,6 +110,49 @@ export function BlogArticleView({ post, prevPost, nextPost }: BlogArticleViewPro
     dbPostTr && dbPostTr.keyTakeaways.length > 0
       ? dbPostTr.keyTakeaways
       : post.keyTakeaways;
+
+  const preparedPuckData = useMemo<Data | null>(() => {
+    if (!localizedPuckData) return null;
+    const effectiveLocale = hasExactLocale ? locale : "en";
+    return {
+      ...localizedPuckData,
+      root: {
+        ...localizedPuckData.root,
+        props: {
+          ...(localizedPuckData.root?.props ?? {}),
+          layout,
+          locale: effectiveLocale,
+          category: localizedPost.category,
+          title: localizedPost.title,
+          excerpt: localizedPost.excerpt,
+          readTime: localizedPost.readTime,
+          date: localizedPost.date,
+          author: localizedPost.author,
+          authorRole: localizedPost.authorRole,
+          tagsCsv: localizedPost.tags.join(", "),
+          coverImage: post.image,
+          coverWidth: post.coverWidth ?? 100,
+          coverAlign: post.coverAlign ?? "left",
+        },
+      },
+    };
+  }, [
+    localizedPuckData,
+    hasExactLocale,
+    locale,
+    layout,
+    localizedPost.category,
+    localizedPost.title,
+    localizedPost.excerpt,
+    localizedPost.readTime,
+    localizedPost.date,
+    localizedPost.author,
+    localizedPost.authorRole,
+    localizedPost.tags,
+    post.image,
+    post.coverWidth,
+    post.coverAlign,
+  ]);
 
   const tocHeadings: { id: string; text: string }[] = (
     localizedBlocks && localizedBlocks.length > 0
@@ -133,36 +187,105 @@ export function BlogArticleView({ post, prevPost, nextPost }: BlogArticleViewPro
         });
       }
 
-      gsap.from(".bav-reveal", {
-        y: 26,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.08,
-        ease: "power3.out",
-        clearProps: "transform",
-      });
+      if (!preparedPuckData) {
+        gsap.from(".bav-reveal", {
+          y: 26,
+          opacity: 0,
+          duration: 0.8,
+          stagger: 0.08,
+          ease: "power3.out",
+          clearProps: "transform",
+        });
+      }
     }, articleRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [preparedPuckData]);
 
   const isSplitHero = layout === "split-hero";
   const isSidebarLayout = layout === "classic" || layout === "left-sidebar";
   const isLeftSidebar = layout === "left-sidebar";
 
+  const backLinkNode = (
+    <Link href="/blog#all-articles" className="bav-back">
+      <ArrowLeft
+        size={16}
+        aria-hidden="true"
+        style={isRTL ? { transform: "scaleX(-1)" } : undefined}
+      />
+      <span>{t.backToBlog}</span>
+    </Link>
+  );
+
+  const shareMenuNode = (
+    <BlogShareMenu
+      url={`https://roacs.com/blog/${post.slug}`}
+      title={localizedPost.title}
+      summary={localizedPost.excerpt}
+      buttonLabel={t.shareArticle}
+      instagramHint={t.instagramHint}
+    />
+  );
+
+  const bottomNavNode = (
+    <nav className="bav-nav" aria-label={t.moreArticlesAriaLabel}>
+      <Link href={`/blog/${prevPost.slug}`} className="bav-nav-link">
+        <span className="bav-nav-label">
+          <ArrowLeft
+            size={14}
+            aria-hidden="true"
+            style={isRTL ? { transform: "scaleX(-1)" } : undefined}
+          />
+          <span>{t.prevArticle}</span>
+        </span>
+        <span className="bav-nav-title">{localizedPrev.title}</span>
+      </Link>
+
+      <Link href={`/blog/${nextPost.slug}`} className="bav-nav-link is-next">
+        <span className="bav-nav-label">
+          <span>{t.nextArticle}</span>
+          <ArrowRight
+            size={14}
+            aria-hidden="true"
+            style={isRTL ? { transform: "scaleX(-1)" } : undefined}
+          />
+        </span>
+        <span className="bav-nav-title">{localizedNext.title}</span>
+      </Link>
+    </nav>
+  );
+
+  const progressBarNode = (
+    <div className="bav-progress" aria-hidden="true">
+      <div ref={progressRef} className="bav-progress-bar" />
+    </div>
+  );
+
+  if (preparedPuckData) {
+    return (
+      <div ref={articleRef}>
+        <BlogLiveChromeContext.Provider
+          value={{
+            progressSlot: progressBarNode,
+            topBackSlot: backLinkNode,
+            shareSlot: shareMenuNode,
+            bottomNavSlot: bottomNavNode,
+          }}
+        >
+          <Render config={roacsPuckConfig} data={preparedPuckData} />
+        </BlogLiveChromeContext.Provider>
+      </div>
+    );
+  }
+
   return (
-    <article ref={articleRef} className={`bav-page bav-layout-${layout}`}>
+    <div ref={articleRef}>
+    <article className={`bav-page bav-layout-${layout}`}>
+      {progressBarNode}
       <div className="bav-wrap">
         <div className={isSplitHero ? "bav-split-hero-wrap" : undefined}>
           <header className="bav-header">
-            <Link href="/blog#all-articles" className="bav-back">
-              <ArrowLeft
-                size={16}
-                aria-hidden="true"
-                style={isRTL ? { transform: "scaleX(-1)" } : undefined}
-              />
-              <span>{t.backToBlog}</span>
-            </Link>
+            {backLinkNode}
 
             <div className="bav-meta-top bav-reveal">
               <span className="bav-cat">{localizedPost.category}</span>
@@ -807,45 +930,9 @@ export function BlogArticleView({ post, prevPost, nextPost }: BlogArticleViewPro
           ) : null}
         </div>
 
-        <div className="bav-bottom-share-bar">
-          <div className="bav-bottom-share-meta">
-            <strong>{localizedPost.title}</strong>
-          </div>
-          <BlogShareMenu
-            url={`https://roacs.com/blog/${post.slug}`}
-            title={localizedPost.title}
-            summary={localizedPost.excerpt}
-            buttonLabel={t.shareArticle}
-            instagramHint={t.instagramHint}
-          />
-        </div>
-
-        <nav className="bav-nav" aria-label={t.moreArticlesAriaLabel}>
-          <Link href={`/blog/${prevPost.slug}`} className="bav-nav-link">
-            <span className="bav-nav-label">
-              <ArrowLeft
-                size={14}
-                aria-hidden="true"
-                style={isRTL ? { transform: "scaleX(-1)" } : undefined}
-              />
-              <span>{t.prevArticle}</span>
-            </span>
-            <span className="bav-nav-title">{localizedPrev.title}</span>
-          </Link>
-
-          <Link href={`/blog/${nextPost.slug}`} className="bav-nav-link is-next">
-            <span className="bav-nav-label">
-              <span>{t.nextArticle}</span>
-              <ArrowRight
-                size={14}
-                aria-hidden="true"
-                style={isRTL ? { transform: "scaleX(-1)" } : undefined}
-              />
-            </span>
-            <span className="bav-nav-title">{localizedNext.title}</span>
-          </Link>
-        </nav>
+        {bottomNavNode}
       </div>
     </article>
+    </div>
   );
 }

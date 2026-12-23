@@ -8,7 +8,10 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight, Search } from "lucide-react";
 import type { DbBlogPost } from "@/lib/content/blogs";
 import { useLanguage } from "@/lib/i18n";
-import { BLOGS_PAGE_TRANSLATIONS } from "@/lib/translations/blogsPage";
+import {
+  BLOGS_PAGE_TRANSLATIONS,
+  localizeBlogCategory,
+} from "@/lib/translations/blogsPage";
 import "./BlogBentoMagazine.css";
 
 export function BlogBentoMagazine({ posts }: { posts: DbBlogPost[] }) {
@@ -19,10 +22,13 @@ export function BlogBentoMagazine({ posts }: { posts: DbBlogPost[] }) {
   const { locale, isRTL } = useLanguage();
   const t = BLOGS_PAGE_TRANSLATIONS[locale].magazine;
   const localizedPosts = posts.map((p) => {
-    const dbTr = p.translations?.[locale] ?? p.translations?.en;
+    const locTr = p.translations?.[locale];
+    const dbTr = locTr ?? p.translations?.en;
     return {
       ...p,
-      category: dbTr?.category || p.category,
+      category: locTr?.category
+        ? localizeBlogCategory(locTr.category, locale, p.category)
+        : localizeBlogCategory(p.category, locale),
       title: dbTr?.title || p.title,
       excerpt: dbTr?.excerpt || p.excerpt,
       readTime: dbTr?.readTime || p.readTime,
