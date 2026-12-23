@@ -62,6 +62,9 @@ export type BlogBlock =
       heading?: string;
       leftHtml: string;
       rightHtml: string;
+      columnsHtml?: string[];
+      columnsCount?: number;
+      layoutMode?: "columns" | "grid";
       ratio?: string;
       gap?: string;
       boxStyle?: "plain" | "bordered" | "tinted";

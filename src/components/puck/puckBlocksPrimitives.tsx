@@ -1168,10 +1168,12 @@ export function SlotQuickAddBar({
   componentId,
   slotProp,
   label,
+  compact = false,
 }: {
   componentId: string;
   slotProp: string;
   label?: string;
+  compact?: boolean;
 }) {
   const { insertIntoZone } = React.useContext(CanvasImageUploadContext);
   const barRef = useRegisterPortalEl<HTMLDivElement>(true);
@@ -1182,13 +1184,14 @@ export function SlotQuickAddBar({
     <div
       ref={barRef}
       dir="ltr"
-      className="roacs-slot-quick-add"
+      className={`roacs-slot-quick-add ${compact ? "is-compact" : ""}`}
       onClick={(e) => e.stopPropagation()}
     >
       {label ? <span className="roacs-slot-quick-label">{label}</span> : null}
       <button
         type="button"
         className="roacs-canvas-mini-btn"
+        title="Add Text Paragraph"
         onClick={() => insertIntoZone(componentId, slotProp, "Paragraph")}
       >
         <Plus size={11} />
@@ -1197,18 +1200,20 @@ export function SlotQuickAddBar({
       <button
         type="button"
         className="roacs-canvas-mini-btn"
+        title="Add Heading"
         onClick={() => insertIntoZone(componentId, slotProp, "Heading")}
       >
         <Plus size={11} />
-        <span>Heading</span>
+        <span>{compact ? "H" : "Heading"}</span>
       </button>
       <button
         type="button"
         className="roacs-canvas-mini-btn"
+        title="Add Image"
         onClick={() => insertIntoZone(componentId, slotProp, "ImageBlock")}
       >
         <Plus size={11} />
-        <span>Image</span>
+        <span>{compact ? "Img" : "Image"}</span>
       </button>
     </div>
   );
@@ -1216,22 +1221,26 @@ export function SlotQuickAddBar({
 
 export function TwoColumnsDraggableGrid({
   componentId,
+  columnsCount = 2,
   ratio,
   gap,
   verticalAlign,
   boxStyle,
   isEditing,
+  columnSlots,
   leftSlot,
   rightSlot,
 }: {
   componentId: string;
+  columnsCount?: number;
   ratio: string;
   gap: string;
   verticalAlign: "start" | "center";
   boxStyle: "plain" | "bordered" | "tinted";
   isEditing?: boolean;
-  leftSlot: React.ReactNode;
-  rightSlot: React.ReactNode;
+  columnSlots?: Array<{ slotProp: string; label: string; node: React.ReactNode }>;
+  leftSlot?: React.ReactNode;
+  rightSlot?: React.ReactNode;
 }) {
   const { patchBlockProps } = React.useContext(CanvasImageUploadContext);
   const gridRef = useRef<HTMLDivElement>(null);
@@ -1318,28 +1327,43 @@ export function TwoColumnsDraggableGrid({
     };
   }, [splitterRef, isEditing]);
 
+  const activeCols = Math.max(2, Math.min(6, columnsCount));
   const activeLeft = splitDrag.active ? splitDrag.leftPct : committedLeft;
   const activeRight = 100 - activeLeft;
   const gapPx = parseInt(gap, 10) || 32;
+  const effectiveGap = activeCols >= 4 && gapPx > 20 ? "16px" : gap;
 
   const colBoxStyle: React.CSSProperties =
     boxStyle === "bordered"
       ? {
           border: "1px solid rgba(16, 29, 53, 0.14)",
           background: "#ffffff",
-          padding: "18px",
+          padding: activeCols >= 5 ? "12px" : "18px",
         }
       : boxStyle === "tinted"
         ? {
             background: "rgba(248, 250, 252, 0.9)",
             border: "1px solid rgba(16, 29, 53, 0.08)",
-            padding: "18px",
+            padding: activeCols >= 5 ? "12px" : "18px",
           }
         : {
-            padding: isEditing ? "8px" : 0,
+            padding: isEditing ? (activeCols >= 5 ? "6px" : "8px") : 0,
             border: isEditing ? "1px dashed rgba(16,29,53,0.14)" : "none",
             background: "transparent",
           };
+
+  const renderedCols =
+    columnSlots && columnSlots.length > 0
+      ? columnSlots.slice(0, activeCols)
+      : [
+          { slotProp: "leftColumn", label: "Col 1:", node: leftSlot },
+          { slotProp: "rightColumn", label: "Col 2:", node: rightSlot },
+        ];
+
+  const colTemplate =
+    activeCols === 2
+      ? `${activeLeft}fr ${activeRight}fr`
+      : `repeat(${activeCols}, minmax(0, 1fr))`;
 
   return (
     <div
@@ -1347,36 +1371,28 @@ export function TwoColumnsDraggableGrid({
       className="bav-columns-grid bav-puck-two-col"
       style={
         {
-          "--puck-col-ratio": `${activeLeft}fr ${activeRight}fr`,
-          gap,
+          "--puck-col-ratio": colTemplate,
+          gap: effectiveGap,
           alignItems: verticalAlign,
           position: "relative",
         } as React.CSSProperties
       }
     >
-      <div className="bav-puck-col-box" style={colBoxStyle}>
-        {leftSlot}
-        {isEditing ? (
-          <SlotQuickAddBar
-            componentId={componentId}
-            slotProp="leftColumn"
-            label="Col 1:"
-          />
-        ) : null}
-      </div>
+      {renderedCols.map((col) => (
+        <div key={col.slotProp} className="bav-puck-col-box" style={colBoxStyle}>
+          {col.node}
+          {isEditing ? (
+            <SlotQuickAddBar
+              componentId={componentId}
+              slotProp={col.slotProp}
+              label={activeCols <= 3 ? col.label : undefined}
+              compact={activeCols >= 4}
+            />
+          ) : null}
+        </div>
+      ))}
 
-      <div className="bav-puck-col-box" style={colBoxStyle}>
-        {rightSlot}
-        {isEditing ? (
-          <SlotQuickAddBar
-            componentId={componentId}
-            slotProp="rightColumn"
-            label="Col 2:"
-          />
-        ) : null}
-      </div>
-
-      {isEditing ? (
+      {isEditing && activeCols === 2 ? (
         <div
           ref={splitterRef}
           role="separator"
@@ -1398,6 +1414,73 @@ export function TwoColumnsDraggableGrid({
           ) : null}
         </div>
       ) : null}
+    </div>
+  );
+}
+
+export function GridDraggableCells({
+  componentId,
+  gridColumns = 3,
+  gap = "24px",
+  verticalAlign = "start",
+  boxStyle = "bordered",
+  isEditing,
+  cells,
+}: {
+  componentId: string;
+  gridColumns: number;
+  gap: string;
+  verticalAlign: "start" | "center";
+  boxStyle: "plain" | "bordered" | "tinted";
+  isEditing?: boolean;
+  cells: Array<{ slotProp: string; label: string; node: React.ReactNode }>;
+}) {
+  const safeCols = Math.max(2, Math.min(6, gridColumns));
+  const cellStyle: React.CSSProperties =
+    boxStyle === "bordered"
+      ? {
+          border: "1px solid rgba(16, 29, 53, 0.14)",
+          background: "#ffffff",
+          padding: safeCols >= 5 ? "12px" : "16px",
+        }
+      : boxStyle === "tinted"
+        ? {
+            background: "rgba(248, 250, 252, 0.9)",
+            border: "1px solid rgba(16, 29, 53, 0.08)",
+            padding: safeCols >= 5 ? "12px" : "16px",
+          }
+        : {
+            padding: isEditing ? "8px" : 0,
+            border: isEditing ? "1px dashed rgba(16,29,53,0.14)" : "none",
+            background: "transparent",
+          };
+
+  return (
+    <div className="bav-puck-two-col-wrap">
+      <div
+        className="bav-columns-grid bav-puck-two-col"
+        style={
+          {
+            "--puck-col-ratio": `repeat(${safeCols}, minmax(0, 1fr))`,
+            gap,
+            alignItems: verticalAlign,
+          } as React.CSSProperties
+        }
+      >
+        {cells.map((cell) => (
+          <div key={cell.slotProp} className="bav-puck-col-box" style={cellStyle}>
+            {cell.node}
+            {isEditing ? (
+              <SlotQuickAddBar
+                componentId={componentId}
+                slotProp={cell.slotProp}
+                label={safeCols <= 3 ? cell.label : undefined}
+                compact={safeCols >= 4}
+              />
+            ) : null}
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

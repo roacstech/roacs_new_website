@@ -779,10 +779,9 @@ html:not([dir="rtl"]) .roacs-puck-studio .bav-page :where(pre, code) {
 }
 
 .roacs-rte-inline-wrap {
-  flex-wrap: nowrap;
-  white-space: nowrap;
-  max-width: none;
-  gap: 1px;
+  flex-wrap: wrap;
+  max-width: min(460px, 88vw);
+  gap: 2px;
   padding: 1px 2px;
 }
 

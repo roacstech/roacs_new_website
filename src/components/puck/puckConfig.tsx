@@ -11,6 +11,7 @@ import {
   CanvasActionButton,
   CanvasImageFrame,
   CanvasImageUploadContext,
+  GridDraggableCells,
   InlineCanvasInput,
   PuckCopyCodeBlock,
   ResizableBlockFrame,
@@ -107,12 +108,44 @@ export type RoacsPuckProps = {
   };
   TwoColumns: {
     heading: string;
+    columnsCount?: 2 | 3 | 4 | 5 | 6;
     ratio: string;
     gap: "20px" | "32px" | "48px";
     verticalAlign: "start" | "center";
     boxStyle: "plain" | "bordered" | "tinted";
     leftColumn: Slot;
     rightColumn: Slot;
+    col3?: Slot;
+    col4?: Slot;
+    col5?: Slot;
+    col6?: Slot;
+    spacing: SpacingScale;
+    blockWidth?: number;
+    blockAlign?: BlockAlign;
+  };
+  GridLayout: {
+    heading: string;
+    gridColumns: 2 | 3 | 4 | 5 | 6;
+    gridRows: 1 | 2 | 3 | 4;
+    gap: "16px" | "24px" | "32px";
+    verticalAlign: "start" | "center";
+    boxStyle: "plain" | "bordered" | "tinted";
+    cell1: Slot;
+    cell2: Slot;
+    cell3: Slot;
+    cell4: Slot;
+    cell5: Slot;
+    cell6: Slot;
+    cell7?: Slot;
+    cell8?: Slot;
+    cell9?: Slot;
+    cell10?: Slot;
+    cell11?: Slot;
+    cell12?: Slot;
+    cell13?: Slot;
+    cell14?: Slot;
+    cell15?: Slot;
+    cell16?: Slot;
     spacing: SpacingScale;
     blockWidth?: number;
     blockAlign?: BlockAlign;
@@ -323,7 +356,7 @@ export const roacsPuckConfig: RoacsPuckConfig = {
     },
     layout: {
       title: "Layout & Columns",
-      components: ["TwoColumns", "SplitFeature", "SectionBox", "Divider"],
+      components: ["TwoColumns", "GridLayout", "SplitFeature", "SectionBox", "Divider"],
       defaultExpanded: true,
     },
     media: {
@@ -887,12 +920,32 @@ export const roacsPuckConfig: RoacsPuckConfig = {
     },
 
     TwoColumns: {
-      label: "2 Columns",
+      label: "Columns (2-6)",
+      resolveFields: (data, { fields }) => {
+        const cnt = Number(data.props.columnsCount ?? 2);
+        if (cnt !== 2) {
+          const rest = { ...fields };
+          delete (rest as Record<string, unknown>).ratio;
+          return rest;
+        }
+        return fields;
+      },
       fields: {
         heading: {
           type: "text",
           label: "Section Heading (Optional)",
           contentEditable: true,
+        },
+        columnsCount: {
+          type: "select",
+          label: "Number of Columns",
+          options: [
+            { label: "2 Columns", value: 2 },
+            { label: "3 Columns", value: 3 },
+            { label: "4 Columns", value: 4 },
+            { label: "5 Columns", value: 5 },
+            { label: "6 Columns", value: 6 },
+          ],
         },
         ratio: createColumnSplitField("Column Width Split"),
         gap: {
@@ -921,14 +974,12 @@ export const roacsPuckConfig: RoacsPuckConfig = {
             { label: "Soft Fill", value: "tinted" },
           ],
         },
-        leftColumn: {
-          type: "slot",
-          label: "Left Column",
-        },
-        rightColumn: {
-          type: "slot",
-          label: "Right Column",
-        },
+        leftColumn: { type: "slot", label: "Column 1" },
+        rightColumn: { type: "slot", label: "Column 2" },
+        col3: { type: "slot", label: "Column 3" },
+        col4: { type: "slot", label: "Column 4" },
+        col5: { type: "slot", label: "Column 5" },
+        col6: { type: "slot", label: "Column 6" },
         spacing: {
           type: "select",
           label: "Bottom Gap",
@@ -942,6 +993,7 @@ export const roacsPuckConfig: RoacsPuckConfig = {
       },
       defaultProps: {
         heading: "",
+        columnsCount: 2,
         ratio: "50fr 50fr",
         gap: "32px",
         verticalAlign: "start",
@@ -950,7 +1002,7 @@ export const roacsPuckConfig: RoacsPuckConfig = {
           {
             type: "Heading",
             props: {
-              text: "Left Column",
+              text: "Column 1",
               level: "h3",
               align: "start",
               color: "navy",
@@ -962,8 +1014,7 @@ export const roacsPuckConfig: RoacsPuckConfig = {
           {
             type: "Paragraph",
             props: {
-              content:
-                "<p>Click here to edit left column text, or drag any block from the sidebar.</p>",
+              content: "<p>Click here to edit text, or drag any block.</p>",
               align: "start",
               tone: "body",
               maxWidth: "full",
@@ -977,7 +1028,7 @@ export const roacsPuckConfig: RoacsPuckConfig = {
           {
             type: "Heading",
             props: {
-              text: "Right Column",
+              text: "Column 2",
               level: "h3",
               align: "start",
               color: "navy",
@@ -989,8 +1040,63 @@ export const roacsPuckConfig: RoacsPuckConfig = {
           {
             type: "Paragraph",
             props: {
-              content:
-                "<p>Click here to edit right column text, or drag any block from the sidebar.</p>",
+              content: "<p>Click here to edit text, or drag any block.</p>",
+              align: "start",
+              tone: "body",
+              maxWidth: "full",
+              spacing: "compact",
+              blockWidth: 100,
+              blockAlign: "left",
+            },
+          },
+        ],
+        col3: [
+          {
+            type: "Paragraph",
+            props: {
+              content: "<p><strong>Column 3</strong><br/>Edit or add blocks.</p>",
+              align: "start",
+              tone: "body",
+              maxWidth: "full",
+              spacing: "compact",
+              blockWidth: 100,
+              blockAlign: "left",
+            },
+          },
+        ],
+        col4: [
+          {
+            type: "Paragraph",
+            props: {
+              content: "<p><strong>Column 4</strong><br/>Edit or add blocks.</p>",
+              align: "start",
+              tone: "body",
+              maxWidth: "full",
+              spacing: "compact",
+              blockWidth: 100,
+              blockAlign: "left",
+            },
+          },
+        ],
+        col5: [
+          {
+            type: "Paragraph",
+            props: {
+              content: "<p><strong>Column 5</strong><br/>Edit or add blocks.</p>",
+              align: "start",
+              tone: "body",
+              maxWidth: "full",
+              spacing: "compact",
+              blockWidth: 100,
+              blockAlign: "left",
+            },
+          },
+        ],
+        col6: [
+          {
+            type: "Paragraph",
+            props: {
+              content: "<p><strong>Column 6</strong><br/>Edit or add blocks.</p>",
               align: "start",
               tone: "body",
               maxWidth: "full",
@@ -1007,46 +1113,270 @@ export const roacsPuckConfig: RoacsPuckConfig = {
       render: ({
         id,
         heading,
+        columnsCount,
         ratio,
         gap,
         verticalAlign,
         boxStyle,
         leftColumn: LeftSlot,
         rightColumn: RightSlot,
+        col3: Col3Slot,
+        col4: Col4Slot,
+        col5: Col5Slot,
+        col6: Col6Slot,
         spacing,
         blockWidth,
         blockAlign,
         puck,
-      }) => (
-        <ResizableBlockFrame
-          componentId={id}
-          isEditing={puck?.isEditing}
-          blockWidth={blockWidth}
-          blockAlign={blockAlign}
-          marginBottom={SPACING_PX[spacing] ?? 32}
-          minWidthPct={40}
-        >
-          <section
-            id={`blk-${id}`}
-            className="bav-columns-wrap bav-puck-two-col-wrap"
-            style={{ marginBottom: 0 }}
+      }) => {
+        const activeCols = Math.max(2, Math.min(6, Number(columnsCount ?? 2)));
+        const columnSlots = [
+          { slotProp: "leftColumn", label: "Col 1:", node: <LeftSlot minEmptyHeight={84} /> },
+          { slotProp: "rightColumn", label: "Col 2:", node: <RightSlot minEmptyHeight={84} /> },
+          ...(Col3Slot
+            ? [{ slotProp: "col3", label: "Col 3:", node: <Col3Slot minEmptyHeight={84} /> }]
+            : []),
+          ...(Col4Slot
+            ? [{ slotProp: "col4", label: "Col 4:", node: <Col4Slot minEmptyHeight={84} /> }]
+            : []),
+          ...(Col5Slot
+            ? [{ slotProp: "col5", label: "Col 5:", node: <Col5Slot minEmptyHeight={84} /> }]
+            : []),
+          ...(Col6Slot
+            ? [{ slotProp: "col6", label: "Col 6:", node: <Col6Slot minEmptyHeight={84} /> }]
+            : []),
+        ];
+        return (
+          <ResizableBlockFrame
+            componentId={id}
+            isEditing={puck?.isEditing}
+            blockWidth={blockWidth}
+            blockAlign={blockAlign}
+            marginBottom={SPACING_PX[spacing] ?? 32}
+            minWidthPct={activeCols >= 4 ? 60 : 40}
           >
-            {heading || puck?.isEditing ? (
-              <h2 className="bav-h2">{heading}</h2>
-            ) : null}
-            <TwoColumnsDraggableGrid
-              componentId={id}
-              ratio={ratio}
-              gap={gap}
-              verticalAlign={verticalAlign}
-              boxStyle={boxStyle}
-              isEditing={puck?.isEditing}
-              leftSlot={<LeftSlot minEmptyHeight={84} />}
-              rightSlot={<RightSlot minEmptyHeight={84} />}
-            />
-          </section>
-        </ResizableBlockFrame>
-      ),
+            <section
+              id={`blk-${id}`}
+              className="bav-columns-wrap bav-puck-two-col-wrap"
+              style={{ marginBottom: 0 }}
+            >
+              {heading || puck?.isEditing ? (
+                <h2 className="bav-h2">{heading}</h2>
+              ) : null}
+              <TwoColumnsDraggableGrid
+                componentId={id}
+                columnsCount={activeCols}
+                ratio={ratio}
+                gap={gap}
+                verticalAlign={verticalAlign}
+                boxStyle={boxStyle}
+                isEditing={puck?.isEditing}
+                columnSlots={columnSlots}
+              />
+            </section>
+          </ResizableBlockFrame>
+        );
+      },
+    },
+
+    GridLayout: {
+      label: "Grid Layout",
+      fields: {
+        heading: {
+          type: "text",
+          label: "Grid Heading (Optional)",
+          contentEditable: true,
+        },
+        gridColumns: {
+          type: "select",
+          label: "Grid Columns",
+          options: [
+            { label: "2× (2 Columns)", value: 2 },
+            { label: "3× (3 Columns)", value: 3 },
+            { label: "4× (4 Columns)", value: 4 },
+            { label: "5× (5 Columns)", value: 5 },
+            { label: "6× (6 Columns)", value: 6 },
+          ],
+        },
+        gridRows: {
+          type: "radio",
+          label: "Rows",
+          options: [
+            { label: "1 Row", value: 1 },
+            { label: "2 Rows", value: 2 },
+            { label: "3 Rows", value: 3 },
+            { label: "4 Rows", value: 4 },
+          ],
+        },
+        gap: {
+          type: "select",
+          label: "Grid Gap",
+          options: [
+            { label: "Compact (16px)", value: "16px" },
+            { label: "Medium (24px)", value: "24px" },
+            { label: "Wide (32px)", value: "32px" },
+          ],
+        },
+        verticalAlign: {
+          type: "radio",
+          label: "Vertical Align",
+          options: [
+            { label: "Top", value: "start" },
+            { label: "Middle", value: "center" },
+          ],
+        },
+        boxStyle: {
+          type: "radio",
+          label: "Card Style",
+          options: [
+            { label: "Clean", value: "plain" },
+            { label: "Bordered", value: "bordered" },
+            { label: "Soft Fill", value: "tinted" },
+          ],
+        },
+        cell1: { type: "slot", label: "Cell 1" },
+        cell2: { type: "slot", label: "Cell 2" },
+        cell3: { type: "slot", label: "Cell 3" },
+        cell4: { type: "slot", label: "Cell 4" },
+        cell5: { type: "slot", label: "Cell 5" },
+        cell6: { type: "slot", label: "Cell 6" },
+        cell7: { type: "slot", label: "Cell 7" },
+        cell8: { type: "slot", label: "Cell 8" },
+        cell9: { type: "slot", label: "Cell 9" },
+        cell10: { type: "slot", label: "Cell 10" },
+        cell11: { type: "slot", label: "Cell 11" },
+        cell12: { type: "slot", label: "Cell 12" },
+        cell13: { type: "slot", label: "Cell 13" },
+        cell14: { type: "slot", label: "Cell 14" },
+        cell15: { type: "slot", label: "Cell 15" },
+        cell16: { type: "slot", label: "Cell 16" },
+        spacing: {
+          type: "select",
+          label: "Bottom Gap",
+          options: [
+            { label: "Small", value: "compact" },
+            { label: "Medium", value: "normal" },
+            { label: "Large", value: "spacious" },
+          ],
+        },
+        ...blockResizeFields,
+      },
+      defaultProps: {
+        heading: "",
+        gridColumns: 3,
+        gridRows: 2,
+        gap: "24px",
+        verticalAlign: "start",
+        boxStyle: "bordered",
+        ...Object.fromEntries(
+          Array.from({ length: 16 }, (_, idx) => [
+            `cell${idx + 1}`,
+            [
+              {
+                type: "Paragraph",
+                props: {
+                  content: `<p><strong>Card ${idx + 1}</strong></p><p>Edit text or click + to add Heading or Image.</p>`,
+                  align: "start",
+                  tone: "body",
+                  maxWidth: "full",
+                  spacing: "compact",
+                  blockWidth: 100,
+                  blockAlign: "left",
+                },
+              },
+            ],
+          ])
+        ),
+        spacing: "normal",
+        blockWidth: 100,
+        blockAlign: "left",
+      } as unknown as RoacsPuckProps["GridLayout"],
+      render: ({
+        id,
+        heading,
+        gridColumns,
+        gridRows,
+        gap,
+        verticalAlign,
+        boxStyle,
+        cell1: Cell1,
+        cell2: Cell2,
+        cell3: Cell3,
+        cell4: Cell4,
+        cell5: Cell5,
+        cell6: Cell6,
+        cell7: Cell7,
+        cell8: Cell8,
+        cell9: Cell9,
+        cell10: Cell10,
+        cell11: Cell11,
+        cell12: Cell12,
+        cell13: Cell13,
+        cell14: Cell14,
+        cell15: Cell15,
+        cell16: Cell16,
+        spacing,
+        blockWidth,
+        blockAlign,
+        puck,
+      }) => {
+        const safeCols = Math.max(2, Math.min(6, Number(gridColumns ?? 3)));
+        const safeRows = Math.max(1, Math.min(4, Number(gridRows ?? 2)));
+        const total = Math.min(16, safeCols * safeRows);
+        const allSlots = [
+          Cell1,
+          Cell2,
+          Cell3,
+          Cell4,
+          Cell5,
+          Cell6,
+          Cell7,
+          Cell8,
+          Cell9,
+          Cell10,
+          Cell11,
+          Cell12,
+          Cell13,
+          Cell14,
+          Cell15,
+          Cell16,
+        ];
+        const visibleCells = allSlots.slice(0, total).map((SlotComp, i) => ({
+          slotProp: `cell${i + 1}`,
+          label: `Cell ${i + 1}:`,
+          node: SlotComp ? <SlotComp minEmptyHeight={72} /> : null,
+        }));
+
+        return (
+          <ResizableBlockFrame
+            componentId={id}
+            isEditing={puck?.isEditing}
+            blockWidth={blockWidth}
+            blockAlign={blockAlign}
+            marginBottom={SPACING_PX[spacing] ?? 32}
+            minWidthPct={safeCols >= 4 ? 60 : 40}
+          >
+            <section
+              id={`blk-${id}`}
+              className="bav-columns-wrap"
+              style={{ marginBottom: 0 }}
+            >
+              {heading || puck?.isEditing ? (
+                <h2 className="bav-h2">{heading}</h2>
+              ) : null}
+              <GridDraggableCells
+                componentId={id}
+                gridColumns={safeCols}
+                gap={gap}
+                verticalAlign={verticalAlign}
+                boxStyle={boxStyle}
+                isEditing={puck?.isEditing}
+                cells={visibleCells}
+              />
+            </section>
+          </ResizableBlockFrame>
+        );
+      },
     },
 
     SplitFeature: {

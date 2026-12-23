@@ -51,14 +51,18 @@
 
 .bav-puck-two-col-wrap {
   container-type: inline-size;
+  width: 100%;
 }
 
+.bav-page .bav-puck-two-col-wrap .bav-puck-two-col,
 .bav-puck-two-col {
   display: grid;
   grid-template-columns: 1fr;
+  width: 100%;
 }
 
-@container (min-width: 360px) {
+@container (min-width: 300px) {
+  .bav-page .bav-puck-two-col-wrap .bav-puck-two-col,
   .bav-puck-two-col {
     grid-template-columns: var(--puck-col-ratio, 1fr 1fr);
   }
@@ -69,6 +73,7 @@
 
 .bav-puck-col-box {
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 /* Ensure inline rich text editing works cleanly everywhere (main, columns, sidebar, footer) */
@@ -395,6 +400,224 @@ html:not([dir="rtl"]) [class*="DraggableComponent-actions_"] :where(span, button
   overflow: visible !important;
 }
 
+/* Inline MS-Word RichTextMenu controls when rendered inside Puck canvas iframe */
+.roacs-rte-inline-wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  max-width: min(460px, 88vw);
+  gap: 2px;
+  padding: 1px 2px;
+}
+
+.roacs-rte-pop-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.roacs-rte-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 25px;
+  padding: 0 5px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #f8fafc;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.roacs-rte-trigger:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.roacs-rte-trigger.is-active {
+  background: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+.roacs-rte-color-icon {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+}
+
+.roacs-rte-color-bar {
+  width: 13px;
+  height: 3px;
+  border-radius: 1px;
+  margin-top: 1px;
+}
+
+.roacs-rte-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 320;
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
+}
+
+.roacs-rte-popover.is-list {
+  min-width: 158px;
+  max-height: 240px;
+  overflow-y: auto;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.roacs-rte-opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 5px 8px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: #0f172a;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.roacs-rte-opt:hover {
+  background: #f1f5f9;
+}
+
+.roacs-rte-opt.is-selected {
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-weight: 600;
+}
+
+.roacs-rte-popover.is-palette {
+  width: 184px;
+  padding: 8px;
+}
+
+.roacs-rte-palette-title {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+  margin-bottom: 6px;
+}
+
+.roacs-rte-swatches {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+.roacs-rte-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  border: 1px solid rgba(15, 23, 42, 0.18);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #475569;
+  padding: 0;
+}
+
+.roacs-rte-swatch.is-none {
+  background: #f8fafc;
+}
+
+.roacs-rte-swatch.is-selected {
+  outline: 2px solid #2563eb;
+  outline-offset: 1px;
+}
+
+.roacs-rte-custom-color {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid #e2e8f0;
+  font-size: 11px;
+  color: #475569;
+}
+
+.roacs-rte-custom-color input[type="color"] {
+  width: 34px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.roacs-rte-popover.is-linkbox {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px;
+  width: 256px;
+}
+
+.roacs-rte-link-input {
+  flex: 1;
+  min-width: 0;
+  height: 26px;
+  padding: 0 7px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  font-size: 12px;
+  color: #0f172a;
+  background: #ffffff;
+  outline: none;
+}
+
+.roacs-rte-link-input:focus {
+  border-color: #101d35;
+}
+
+.roacs-rte-link-apply {
+  height: 26px;
+  padding: 0 9px;
+  border: none;
+  border-radius: 4px;
+  background: #101d35;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.roacs-rte-link-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid #fecaca;
+  border-radius: 4px;
+  background: #fef2f2;
+  color: #a81010;
+  cursor: pointer;
+}
+
 /* Suppress distracting Puck dashed portal box on custom resize grips/surfaces */
 [data-puck-entry][data-puck-preview-mode="edit"] .roacs-resize-edge-right[data-puck-overlay-portal]:hover,
 [data-puck-entry][data-puck-preview-mode="edit"] .roacs-resize-edge-right[data-puck-overlay-portal]:focus-within,
@@ -638,4 +861,16 @@ html:not([dir="rtl"]) [class*="DraggableComponent-actions_"] :where(span, button
   letter-spacing: 0.04em;
   color: #64748b;
   margin-right: 2px;
+}
+
+.roacs-slot-quick-add.is-compact {
+  gap: 3px;
+  margin-top: 6px;
+  padding-top: 6px;
+}
+
+.roacs-slot-quick-add.is-compact .roacs-canvas-mini-btn {
+  padding: 3px 6px;
+  font-size: 10.5px;
+  gap: 2px;
 }

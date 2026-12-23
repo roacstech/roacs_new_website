@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import {
+  ActionBar,
   createUsePuck,
   Drawer,
   Puck,
@@ -20,6 +21,9 @@ import "@puckeditor/core/puck.css";
 import "@/components/puck/puckStudio.css";
 import {
   AlertCircle,
+  AlignCenter,
+  AlignLeft,
+  AlignRight,
   BookOpen,
   Briefcase,
   CheckCircle2,
@@ -440,6 +444,152 @@ const ROACS_PLUGINS: Plugin[] = [
 ];
 
 const useRoacsPuck = createUsePuck<typeof roacsPuckConfig>();
+
+function RoacsActionBar({
+  label,
+  children,
+  parentAction,
+  dragHandle,
+}: {
+  label?: string;
+  children: React.ReactNode;
+  parentAction: React.ReactNode;
+  dragHandle?: React.ReactNode;
+}) {
+  const selectedItem = useRoacsPuck((s) => s.selectedItem);
+  const itemSelector = useRoacsPuck((s) => s.appState.ui.itemSelector);
+  const getPuck = useGetPuck();
+
+  const patchSelectedProps = (patch: Record<string, unknown>) => {
+    if (!selectedItem) return;
+    const puckApi = getPuck();
+    const selId =
+      typeof (selectedItem.props as { id?: unknown })?.id === "string"
+        ? (selectedItem.props as { id: string }).id
+        : undefined;
+    const target =
+      (selId ? puckApi.getSelectorForId(selId) : undefined) ?? itemSelector;
+    if (!target || typeof target.zone !== "string") return;
+    const nextProps = {
+      ...(selectedItem.props as typeof selectedItem.props),
+      ...patch,
+    } as typeof selectedItem.props;
+    puckApi.dispatch({
+      type: "replace",
+      destinationIndex: target.index,
+      destinationZone: target.zone,
+      data: {
+        ...selectedItem,
+        props: nextProps,
+      },
+    });
+  };
+
+  const itemProps = (selectedItem?.props ?? {}) as Record<string, unknown>;
+  const itemType = selectedItem?.type;
+
+  return (
+    <ActionBar>
+      <ActionBar.Group>
+        {parentAction}
+        {label && <ActionBar.Label label={label} />}
+      </ActionBar.Group>
+
+      {itemType === "Heading" ? (
+        <ActionBar.Group>
+          {(["h2", "h3", "h4"] as const).map((lvl) => (
+            <ActionBar.Action
+              key={lvl}
+              label={`Heading ${lvl.toUpperCase()}`}
+              active={(itemProps.level ?? "h2") === lvl}
+              onClick={() => patchSelectedProps({ level: lvl })}
+            >
+              <span
+                style={{
+                  fontSize: "11px",
+                  fontWeight: 700,
+                  lineHeight: 1,
+                }}
+              >
+                {lvl.toUpperCase()}
+              </span>
+            </ActionBar.Action>
+          ))}
+          {(
+            [
+              { val: "left", label: "Align Left", Icon: AlignLeft },
+              { val: "center", label: "Align Center", Icon: AlignCenter },
+              { val: "right", label: "Align Right", Icon: AlignRight },
+            ] as const
+          ).map(({ val, label: btnLabel, Icon }) => {
+            const cur = itemProps.align ?? "start";
+            const isActive =
+              cur === val || (val === "left" && cur === "start");
+            return (
+              <ActionBar.Action
+                key={val}
+                label={btnLabel}
+                active={isActive}
+                onClick={() => patchSelectedProps({ align: val })}
+              >
+                <Icon size={13} />
+              </ActionBar.Action>
+            );
+          })}
+        </ActionBar.Group>
+      ) : null}
+
+      {itemType === "TwoColumns" ? (
+        <ActionBar.Group>
+          {([2, 3, 4, 5, 6] as const).map((cnt) => (
+            <ActionBar.Action
+              key={cnt}
+              label={`${cnt} Columns`}
+              active={Number(itemProps.columnsCount ?? 2) === cnt}
+              onClick={() => patchSelectedProps({ columnsCount: cnt })}
+            >
+              <span
+                style={{
+                  fontSize: "11px",
+                  fontWeight: 700,
+                  lineHeight: 1,
+                }}
+              >
+                {cnt}C
+              </span>
+            </ActionBar.Action>
+          ))}
+        </ActionBar.Group>
+      ) : null}
+
+      {itemType === "GridLayout" ? (
+        <ActionBar.Group>
+          {([2, 3, 4, 5, 6] as const).map((cnt) => (
+            <ActionBar.Action
+              key={cnt}
+              label={`${cnt} Grid Columns`}
+              active={Number(itemProps.gridColumns ?? 3) === cnt}
+              onClick={() => patchSelectedProps({ gridColumns: cnt })}
+            >
+              <span
+                style={{
+                  fontSize: "11px",
+                  fontWeight: 700,
+                  lineHeight: 1,
+                }}
+              >
+                {cnt}×
+              </span>
+            </ActionBar.Action>
+          ))}
+        </ActionBar.Group>
+      ) : null}
+
+      <ActionBar.Group>{children}</ActionBar.Group>
+      {dragHandle ? <ActionBar.Group>{dragHandle}</ActionBar.Group> : null}
+    </ActionBar>
+  );
+}
 
 function RoacsViewportExtraControls() {
   const getPuck = useGetPuck();
@@ -1092,6 +1242,7 @@ export function PuckTestEditorClient({
       drawer: SearchableDrawerWrapper,
       drawerItem: RoacsDrawerItem,
       iframe: RoacsIframeBridge,
+      actionBar: RoacsActionBar,
       header: () => <></>,
       headerActions: () => <></>,
     }),

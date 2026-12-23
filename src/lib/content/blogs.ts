@@ -269,12 +269,27 @@ function normalizeBlocks(raw: unknown): BlogBlock[] | undefined {
         ...sizing,
       });
     } else if (type === "columns") {
+      const colsHtml = Array.isArray(b.columnsHtml)
+        ? b.columnsHtml.map((c) => String(c ?? ""))
+        : undefined;
+      const colsCnt =
+        typeof b.columnsCount === "number" &&
+        Number.isFinite(b.columnsCount) &&
+        b.columnsCount >= 2 &&
+        b.columnsCount <= 6
+          ? Math.round(b.columnsCount)
+          : undefined;
       out.push({
         id,
         type: "columns",
         ...(b.heading ? { heading: String(b.heading) } : {}),
         leftHtml: String(b.leftHtml ?? ""),
         rightHtml: String(b.rightHtml ?? ""),
+        ...(colsHtml && colsHtml.length > 0 ? { columnsHtml: colsHtml } : {}),
+        ...(colsCnt !== undefined ? { columnsCount: colsCnt } : {}),
+        ...(b.layoutMode === "grid" || b.layoutMode === "columns"
+          ? { layoutMode: b.layoutMode }
+          : {}),
         ...(b.ratio ? { ratio: String(b.ratio) } : {}),
         ...(b.gap ? { gap: String(b.gap) } : {}),
         ...(b.boxStyle === "plain" ||

@@ -429,6 +429,18 @@ export function BlogArticleView({ post, prevPost, nextPost }: BlogArticleViewPro
                       : block.boxStyle === "tinted"
                         ? "bav-p bav-column-box is-tinted"
                         : "bav-p bav-column-box";
+                  const cellList =
+                    block.columnsHtml && block.columnsHtml.length > 0
+                      ? block.columnsHtml
+                      : [block.leftHtml, block.rightHtml];
+                  const colCount =
+                    block.columnsCount && block.columnsCount >= 2 && block.columnsCount <= 6
+                      ? block.columnsCount
+                      : cellList.length;
+                  const gridTemplate =
+                    block.layoutMode === "grid" || colCount > 2
+                      ? `repeat(${colCount}, minmax(0, 1fr))`
+                      : block.ratio || undefined;
                   return wrapSized(
                     <section key={block.id} id={`blk-${block.id}`} className="bav-columns-wrap">
                       {block.heading ? <h2 className="bav-h2">{block.heading}</h2> : null}
@@ -436,19 +448,18 @@ export function BlogArticleView({ post, prevPost, nextPost }: BlogArticleViewPro
                         className="bav-columns-grid"
                         style={
                           {
-                            ...(block.ratio ? { "--bav-col-ratio": block.ratio } : {}),
+                            ...(gridTemplate ? { "--bav-col-ratio": gridTemplate } : {}),
                             ...(block.gap ? { gap: block.gap } : {}),
                           } as React.CSSProperties
                         }
                       >
-                        <div
-                          className={boxClass}
-                          dangerouslySetInnerHTML={{ __html: block.leftHtml }}
-                        />
-                        <div
-                          className={boxClass}
-                          dangerouslySetInnerHTML={{ __html: block.rightHtml }}
-                        />
+                        {cellList.map((cellHtml, idx) => (
+                          <div
+                            key={idx}
+                            className={boxClass}
+                            dangerouslySetInnerHTML={{ __html: cellHtml }}
+                          />
+                        ))}
                       </div>
                     </section>
                   );

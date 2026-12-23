@@ -564,15 +564,72 @@ function flattenSlotContentToBlocks(
         break;
       }
       case "TwoColumns": {
-        const left = slotArray(props.leftColumn);
-        const right = slotArray(props.rightColumn);
+        const rawCount = Number(props.columnsCount ?? 2);
+        const columnsCount = Math.max(
+          2,
+          Math.min(6, Number.isFinite(rawCount) ? Math.round(rawCount) : 2)
+        );
+        const colKeys = [
+          "leftColumn",
+          "rightColumn",
+          "col3",
+          "col4",
+          "col5",
+          "col6",
+        ] as const;
+        const columnsHtml = colKeys
+          .slice(0, columnsCount)
+          .map(
+            (k) => serializeColumnSlotToHtml(slotArray(props[k])) || "<p></p>"
+          );
         outBlocks.push({
           id,
           type: "columns",
           ...(asStr(props.heading) ? { heading: asStr(props.heading) } : {}),
-          leftHtml: serializeColumnSlotToHtml(left) || "<p></p>",
-          rightHtml: serializeColumnSlotToHtml(right) || "<p></p>",
-          ...(asStr(props.ratio) ? { ratio: asStr(props.ratio) } : {}),
+          leftHtml: columnsHtml[0] || "<p></p>",
+          rightHtml: columnsHtml[1] || "<p></p>",
+          columnsHtml,
+          columnsCount,
+          layoutMode: "columns",
+          ...(columnsCount === 2 && asStr(props.ratio)
+            ? { ratio: asStr(props.ratio) }
+            : {}),
+          ...(asStr(props.gap) ? { gap: asStr(props.gap) } : {}),
+          ...(props.boxStyle === "plain" ||
+          props.boxStyle === "bordered" ||
+          props.boxStyle === "tinted"
+            ? { boxStyle: props.boxStyle }
+            : {}),
+          ...sizeFields(props),
+        });
+        break;
+      }
+      case "GridLayout": {
+        const rawCols = Number(props.gridColumns ?? 3);
+        const rawRows = Number(props.gridRows ?? 2);
+        const cols = Math.max(
+          2,
+          Math.min(6, Number.isFinite(rawCols) ? Math.round(rawCols) : 3)
+        );
+        const rows = Math.max(
+          1,
+          Math.min(4, Number.isFinite(rawRows) ? Math.round(rawRows) : 2)
+        );
+        const total = Math.min(16, cols * rows);
+        const cellsHtml: string[] = [];
+        for (let i = 1; i <= total; i += 1) {
+          const slot = slotArray(props[`cell${i}`]);
+          cellsHtml.push(serializeColumnSlotToHtml(slot) || "<p></p>");
+        }
+        outBlocks.push({
+          id,
+          type: "columns",
+          ...(asStr(props.heading) ? { heading: asStr(props.heading) } : {}),
+          leftHtml: cellsHtml[0] || "<p></p>",
+          rightHtml: cellsHtml[1] || "<p></p>",
+          columnsHtml: cellsHtml,
+          columnsCount: cols,
+          layoutMode: "grid",
           ...(asStr(props.gap) ? { gap: asStr(props.gap) } : {}),
           ...(props.boxStyle === "plain" ||
           props.boxStyle === "bordered" ||
@@ -1141,47 +1198,108 @@ export function roacsBodyToPuckData(
           },
         });
       } else if (b.type === "columns") {
-        content.push({
-          type: "TwoColumns",
-          props: {
-            id,
-            heading: asStr(b.heading),
-            ratio: asStr(b.ratio, "50fr 50fr"),
-            gap: asStr(b.gap, "32px"),
-            verticalAlign: "start",
-            boxStyle:
-              b.boxStyle === "plain" || b.boxStyle === "tinted"
-                ? b.boxStyle
-                : "bordered",
-            spacing: "normal",
-            leftColumn: [
-              {
-                type: "Paragraph",
-                props: {
-                  id: uid("col-l"),
-                  content: asStr(b.leftHtml),
-                  align: "start",
-                  tone: "body",
-                  maxWidth: "full",
-                  spacing: "compact",
-                },
-              },
-            ],
-            rightColumn: [
-              {
-                type: "Paragraph",
-                props: {
-                  id: uid("col-r"),
-                  content: asStr(b.rightHtml),
-                  align: "start",
-                  tone: "body",
-                  maxWidth: "full",
-                  spacing: "compact",
-                },
-              },
-            ],
+        const colHtmlList =
+          Array.isArray(b.columnsHtml) && b.columnsHtml.length >= 2
+            ? b.columnsHtml.map((h) => asStr(h))
+            : [asStr(b.leftHtml), asStr(b.rightHtml)];
+        const makeCellParagraph = (prefix: string, html: string) => [
+          {
+            type: "Paragraph",
+            props: {
+              id: uid(prefix),
+              content: html,
+              align: "start",
+              tone: "body",
+              maxWidth: "full",
+              spacing: "compact",
+            },
           },
-        });
+        ];
+        const sizeRestore = {
+          ...(typeof b.blockWidth === "number"
+            ? { blockWidth: b.blockWidth }
+            : {}),
+          ...(b.blockAlign ? { blockAlign: b.blockAlign } : {}),
+        };
+
+        if (b.layoutMode === "grid") {
+          const gridColumns = Math.max(
+            2,
+            Math.min(6, Number(b.columnsCount || 3))
+          );
+          const totalCells = Math.max(
+            gridColumns,
+            Math.min(16, colHtmlList.length)
+          );
+          const gridRows = Math.max(
+            1,
+            Math.min(4, Math.ceil(totalCells / gridColumns))
+          );
+          const cellProps: Record<string, unknown> = {};
+          for (let i = 1; i <= 16; i += 1) {
+            const html =
+              colHtmlList[i - 1] ?? `<p>Click to edit grid item ${i}.</p>`;
+            cellProps[`cell${i}`] = makeCellParagraph(`grid-c${i}`, html);
+          }
+          content.push({
+            type: "GridLayout",
+            props: {
+              id,
+              heading: asStr(b.heading),
+              gridColumns,
+              gridRows,
+              gap: asStr(b.gap, "20px"),
+              verticalAlign: "start",
+              boxStyle:
+                b.boxStyle === "plain" || b.boxStyle === "tinted"
+                  ? b.boxStyle
+                  : "bordered",
+              spacing: "normal",
+              ...sizeRestore,
+              ...cellProps,
+            },
+          });
+        } else {
+          const columnsCount = Math.max(
+            2,
+            Math.min(6, Number(b.columnsCount || colHtmlList.length || 2))
+          );
+          content.push({
+            type: "TwoColumns",
+            props: {
+              id,
+              heading: asStr(b.heading),
+              columnsCount,
+              ratio: asStr(b.ratio, "50fr 50fr"),
+              gap: asStr(b.gap, "32px"),
+              verticalAlign: "start",
+              boxStyle:
+                b.boxStyle === "plain" || b.boxStyle === "tinted"
+                  ? b.boxStyle
+                  : "bordered",
+              spacing: "normal",
+              ...sizeRestore,
+              leftColumn: makeCellParagraph("col-l", colHtmlList[0] ?? ""),
+              rightColumn: makeCellParagraph("col-r", colHtmlList[1] ?? ""),
+              col3: makeCellParagraph(
+                "col-3",
+                colHtmlList[2] ?? "<p>Click here to edit column 3.</p>"
+              ),
+              col4: makeCellParagraph(
+                "col-4",
+                colHtmlList[3] ?? "<p>Click here to edit column 4.</p>"
+              ),
+              col5: makeCellParagraph(
+                "col-5",
+                colHtmlList[4] ?? "<p>Click here to edit column 5.</p>"
+              ),
+              col6: makeCellParagraph(
+                "col-6",
+                colHtmlList[5] ?? "<p>Click here to edit column 6.</p>"
+              ),
+            },
+          });
+        }
       } else if (b.type === "gallery") {
         content.push({
           type: "GalleryBlock",

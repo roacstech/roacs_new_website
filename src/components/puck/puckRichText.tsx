@@ -4,12 +4,19 @@ import React, { useEffect, useRef, useState } from "react";
 import { Mark } from "@tiptap/core";
 import { RichTextMenu, type RichtextField } from "@puckeditor/core";
 import {
+  AlignCenter,
+  AlignJustify,
+  AlignLeft,
+  AlignRight,
   Check,
   ChevronDown,
   Highlighter,
   Link2,
+  List,
+  ListOrdered,
   MoreHorizontal,
   Palette,
+  Pilcrow,
   Quote,
   RemoveFormatting,
   Subscript,
@@ -250,14 +257,283 @@ function useCloseOnOutside(
         onClose();
       }
     };
+    const targetDoc = ref.current?.ownerDocument ?? document;
+    const targetWin = targetDoc.defaultView ?? window;
     const handleBlur = () => onClose();
-    document.addEventListener("pointerdown", handlePointerDown);
-    window.addEventListener("blur", handleBlur);
+    targetDoc.addEventListener("pointerdown", handlePointerDown);
+    targetWin.addEventListener("blur", handleBlur);
     return () => {
-      document.removeEventListener("pointerdown", handlePointerDown);
-      window.removeEventListener("blur", handleBlur);
+      targetDoc.removeEventListener("pointerdown", handlePointerDown);
+      targetWin.removeEventListener("blur", handleBlur);
     };
   }, [open, onClose, ref]);
+}
+
+function InlineHeadingControl({
+  editor,
+  readOnly,
+}: {
+  editor: PuckEditor | null;
+  readOnly: boolean;
+}) {
+  const [open, setOpen] = useState(false);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  useCloseOnOutside(open, () => setOpen(false), wrapRef);
+
+  const activeLevel =
+    editor && !editor.isDestroyed
+      ? ([2, 3, 4] as const).find((lvl) =>
+          editor.isActive("heading", { level: lvl })
+        )
+      : undefined;
+
+  return (
+    <div
+      ref={wrapRef}
+      className="roacs-rte-pop-wrap is-inline"
+      data-puck-rte-menu="true"
+    >
+      <button
+        type="button"
+        disabled={readOnly || !editor}
+        onMouseDown={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+        }}
+        onClick={(e) => {
+          e.stopPropagation();
+          setOpen((v) => !v);
+        }}
+        className={`roacs-rte-trigger ${activeLevel ? "is-active" : ""}`}
+        title="Heading / Paragraph Style"
+      >
+        <span>{activeLevel ? `H${activeLevel}` : "Text"}</span>
+        <ChevronDown size={11} />
+      </button>
+
+      {open ? (
+        <div
+          className="roacs-rte-popover is-list"
+          data-puck-rte-menu="true"
+          onMouseDown={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+          }}
+        >
+          <button
+            type="button"
+            className={`roacs-rte-opt ${!activeLevel ? "is-selected" : ""}`}
+            onClick={() => {
+              editor?.chain().focus().setParagraph().run();
+              setOpen(false);
+            }}
+          >
+            <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+              <Pilcrow size={12} /> Normal Text
+            </span>
+            {!activeLevel ? <Check size={12} /> : null}
+          </button>
+          {([2, 3, 4] as const).map((lvl) => {
+            const selected = activeLevel === lvl;
+            return (
+              <button
+                key={lvl}
+                type="button"
+                className={`roacs-rte-opt ${selected ? "is-selected" : ""}`}
+                onClick={() => {
+                  editor?.chain().focus().toggleHeading({ level: lvl }).run();
+                  setOpen(false);
+                }}
+              >
+                <span style={{ fontWeight: 700 }}>Heading {lvl}</span>
+                {selected ? <Check size={12} /> : null}
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function InlineListControl({
+  editor,
+  readOnly,
+}: {
+  editor: PuckEditor | null;
+  readOnly: boolean;
+}) {
+  const [open, setOpen] = useState(false);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  useCloseOnOutside(open, () => setOpen(false), wrapRef);
+
+  const isBullet = Boolean(
+    editor && !editor.isDestroyed && editor.isActive("bulletList")
+  );
+  const isOrdered = Boolean(
+    editor && !editor.isDestroyed && editor.isActive("orderedList")
+  );
+
+  return (
+    <div
+      ref={wrapRef}
+      className="roacs-rte-pop-wrap is-inline"
+      data-puck-rte-menu="true"
+    >
+      <button
+        type="button"
+        disabled={readOnly || !editor}
+        onMouseDown={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+        }}
+        onClick={(e) => {
+          e.stopPropagation();
+          setOpen((v) => !v);
+        }}
+        className={`roacs-rte-trigger ${isBullet || isOrdered ? "is-active" : ""}`}
+        title="Bullets or Numbered List"
+      >
+        {isOrdered ? <ListOrdered size={13} /> : <List size={13} />}
+        <ChevronDown size={10} />
+      </button>
+
+      {open ? (
+        <div
+          className="roacs-rte-popover is-list"
+          data-puck-rte-menu="true"
+          onMouseDown={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+          }}
+        >
+          <button
+            type="button"
+            className={`roacs-rte-opt ${isBullet ? "is-selected" : ""}`}
+            onClick={() => {
+              editor?.chain().focus().toggleBulletList().run();
+              setOpen(false);
+            }}
+          >
+            <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+              <List size={13} /> Bullet List
+            </span>
+            {isBullet ? <Check size={12} /> : null}
+          </button>
+          <button
+            type="button"
+            className={`roacs-rte-opt ${isOrdered ? "is-selected" : ""}`}
+            onClick={() => {
+              editor?.chain().focus().toggleOrderedList().run();
+              setOpen(false);
+            }}
+          >
+            <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+              <ListOrdered size={13} /> Numbered List
+            </span>
+            {isOrdered ? <Check size={12} /> : null}
+          </button>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function InlineAlignControl({
+  editor,
+  readOnly,
+}: {
+  editor: PuckEditor | null;
+  readOnly: boolean;
+}) {
+  const [open, setOpen] = useState(false);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  useCloseOnOutside(open, () => setOpen(false), wrapRef);
+
+  const activeAlign =
+    editor && !editor.isDestroyed
+      ? editor.isActive({ textAlign: "center" })
+        ? "center"
+        : editor.isActive({ textAlign: "right" })
+          ? "right"
+          : editor.isActive({ textAlign: "justify" })
+            ? "justify"
+            : "left"
+      : "left";
+
+  const ActiveIcon =
+    activeAlign === "center"
+      ? AlignCenter
+      : activeAlign === "right"
+        ? AlignRight
+        : activeAlign === "justify"
+          ? AlignJustify
+          : AlignLeft;
+
+  return (
+    <div
+      ref={wrapRef}
+      className="roacs-rte-pop-wrap is-inline"
+      data-puck-rte-menu="true"
+    >
+      <button
+        type="button"
+        disabled={readOnly || !editor}
+        onMouseDown={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+        }}
+        onClick={(e) => {
+          e.stopPropagation();
+          setOpen((v) => !v);
+        }}
+        className={`roacs-rte-trigger ${activeAlign !== "left" ? "is-active" : ""}`}
+        title="Text Alignment"
+      >
+        <ActiveIcon size={13} />
+        <ChevronDown size={10} />
+      </button>
+
+      {open ? (
+        <div
+          className="roacs-rte-popover is-list"
+          style={{ left: "auto", right: 0 }}
+          data-puck-rte-menu="true"
+          onMouseDown={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+          }}
+        >
+          {(
+            [
+              { val: "left", label: "Align Left", Icon: AlignLeft },
+              { val: "center", label: "Align Center", Icon: AlignCenter },
+              { val: "right", label: "Align Right", Icon: AlignRight },
+              { val: "justify", label: "Justify", Icon: AlignJustify },
+            ] as const
+          ).map(({ val, label, Icon }) => {
+            const selected = activeAlign === val;
+            return (
+              <button
+                key={val}
+                type="button"
+                className={`roacs-rte-opt ${selected ? "is-selected" : ""}`}
+                onClick={() => {
+                  editor?.chain().focus().setTextAlign(val).run();
+                  setOpen(false);
+                }}
+              >
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                  <Icon size={13} /> {label}
+                </span>
+                {selected ? <Check size={12} /> : null}
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
+    </div>
+  );
 }
 
 function FontSizeControl({
@@ -863,7 +1139,7 @@ export const roacsRichTextConfig: Omit<
     <RichTextMenu>
       <div className="roacs-rte-inline-wrap" data-puck-rte-menu="true">
         <RichTextMenu.Group>
-          <RichTextMenu.HeadingSelect />
+          <InlineHeadingControl editor={editor} readOnly={readOnly} />
           <FontSizeControl editor={editor} inline readOnly={readOnly} />
           <FontFamilyControl editor={editor} inline readOnly={readOnly} />
         </RichTextMenu.Group>
@@ -888,8 +1164,8 @@ export const roacsRichTextConfig: Omit<
           />
         </RichTextMenu.Group>
         <RichTextMenu.Group>
-          <RichTextMenu.ListSelect />
-          <RichTextMenu.AlignSelect />
+          <InlineListControl editor={editor} readOnly={readOnly} />
+          <InlineAlignControl editor={editor} readOnly={readOnly} />
           <LinkPopoverControl editor={editor} inline readOnly={readOnly} />
           <MoreInlineFormatControl editor={editor} readOnly={readOnly} />
         </RichTextMenu.Group>

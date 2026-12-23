@@ -149,7 +149,32 @@ function collectTranslatableFields(
       }
     }
 
-    for (const slotKey of ["leftColumn", "rightColumn", "content"] as const) {
+    const slotKeys = [
+      "leftColumn",
+      "rightColumn",
+      "col3",
+      "col4",
+      "col5",
+      "col6",
+      "content",
+      "cell1",
+      "cell2",
+      "cell3",
+      "cell4",
+      "cell5",
+      "cell6",
+      "cell7",
+      "cell8",
+      "cell9",
+      "cell10",
+      "cell11",
+      "cell12",
+      "cell13",
+      "cell14",
+      "cell15",
+      "cell16",
+    ] as const;
+    for (const slotKey of slotKeys) {
       if (Array.isArray(props[slotKey])) {
         for (const nested of props[slotKey] as ComponentData[]) {
           walkComponent(nested);

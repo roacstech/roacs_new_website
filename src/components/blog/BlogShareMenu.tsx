@@ -1,13 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import {
   Check,
   Copy,
   ExternalLink,
   Link2,
   Mail,
-  MessageCircle,
   Share2,
   X,
 } from "lucide-react";
@@ -23,46 +22,87 @@ interface BlogShareMenuProps {
   variant?: "article" | "editor" | "dark";
 }
 
-function FacebookIcon() {
+function InstagramLogo() {
+  const gradId = useId();
   return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.1H7.7v3h2.5V21h3.3z" />
+    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+      <defs>
+        <radialGradient id={gradId} cx="30%" cy="107%" r="150%">
+          <stop offset="0%" stopColor="#fdf497" />
+          <stop offset="5%" stopColor="#fdf497" />
+          <stop offset="45%" stopColor="#fd5949" />
+          <stop offset="60%" stopColor="#d6249f" />
+          <stop offset="90%" stopColor="#285AEB" />
+        </radialGradient>
+      </defs>
+      <rect width="22" height="22" x="1" y="1" rx="6" fill={`url(#${gradId})`} />
+      <circle
+        cx="12"
+        cy="12"
+        r="4.2"
+        fill="none"
+        stroke="#ffffff"
+        strokeWidth="1.9"
+      />
+      <rect
+        x="4.2"
+        y="4.2"
+        width="15.6"
+        height="15.6"
+        rx="4.2"
+        fill="none"
+        stroke="#ffffff"
+        strokeWidth="1.7"
+      />
+      <circle cx="17.2" cy="6.8" r="1.15" fill="#ffffff" />
     </svg>
   );
 }
 
-function InstagramIcon() {
+function FacebookLogo() {
   return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="11" fill="#1877F2" />
+      <path
+        d="M13.3 22v-8.1h2.7l.4-3.1h-3.1V8.8c0-.9.3-1.5 1.5-1.5h1.7V4.5c-.3 0-1.3-.1-2.5-.1-2.4 0-4.1 1.5-4.1 4.2v2.2H7.2v3.1h2.7V22h3.4z"
+        fill="#ffffff"
+      />
     </svg>
   );
 }
 
-function LinkedInIcon() {
+function LinkedInLogo() {
   return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.21 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z" />
+    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+      <rect width="22" height="22" x="1" y="1" rx="4" fill="#0A66C2" />
+      <path
+        d="M7.6 18.2H5V9.8h2.6v8.4zM6.3 8.7c-.8 0-1.5-.7-1.5-1.5s.7-1.5 1.5-1.5 1.5.7 1.5 1.5-.7 1.5-1.5 1.5zm12.7 9.5h-2.6v-4.1c0-1-.02-2.2-1.4-2.2-1.4 0-1.6 1.1-1.6 2.2v4.1h-2.6V9.8h2.5v1.1h.04c.35-.7 1.2-1.4 2.5-1.4 2.7 0 3.16 1.8 3.16 4.1v4.6z"
+        fill="#ffffff"
+      />
     </svg>
   );
 }
 
-function XSocialIcon() {
+function XOriginalLogo() {
   return (
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+      <rect width="22" height="22" x="1" y="1" rx="5" fill="#0F1419" />
+      <path
+        d="M15.9 5.5h2.2l-4.8 5.5 5.6 7.5h-4.4l-3.4-4.5-4 4.5H5l5.1-5.8L4.7 5.5h4.5l3.1 4.1 3.6-4.1zm-.8 11.7h1.2L8.9 6.8H7.6l7.5 10.4z"
+        fill="#ffffff"
+      />
+    </svg>
+  );
+}
+
+function WhatsAppLogo() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="11" fill="#25D366" />
+      <path
+        d="M16.9 14.3c-.3-.1-1.6-.8-1.9-.9-.3-.1-.4-.1-.6.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.6-1.5-.8-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.7 1.2 2.9.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.6-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3z"
+        fill="#ffffff"
+      />
     </svg>
   );
 }
@@ -177,127 +217,137 @@ export function BlogShareMenu({
               className="roacs-share-close"
               aria-label="Close share menu"
             >
-              <X size={13} />
+              <X size={14} />
             </button>
           </div>
 
-          {isDraft ? (
-            <div className="roacs-share-note">
-              Draft mode: Publish first so public readers can open this link.
-            </div>
-          ) : null}
+          <div className="roacs-share-body">
+            {isDraft ? (
+              <div className="roacs-share-note">
+                Draft mode: Publish first so public readers can open this link.
+              </div>
+            ) : null}
 
-          {copiedKey === "insta" ? (
-            <div className="roacs-share-toast">{instagramHint}</div>
-          ) : null}
+            {copiedKey === "insta" ? (
+              <div className="roacs-share-toast">{instagramHint}</div>
+            ) : null}
 
-          <div className="roacs-share-grid">
-            <button
-              type="button"
-              onClick={() => void copyText(url, "link")}
-              className="roacs-share-item is-primary"
-            >
-              {copiedKey === "link" ? <Check size={14} /> : <Link2 size={14} />}
-              <span>{copiedKey === "link" ? "Link Copied!" : "Copy Hyperlink"}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={handleInstagramShare}
-              className="roacs-share-item is-insta"
-            >
-              <InstagramIcon />
-              <span>Instagram</span>
-            </button>
-
-            <a
-              href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="roacs-share-item is-fb"
-            >
-              <FacebookIcon />
-              <span>Facebook</span>
-            </a>
-
-            <a
-              href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="roacs-share-item is-li"
-            >
-              <LinkedInIcon />
-              <span>LinkedIn</span>
-            </a>
-
-            <a
-              href={`https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="roacs-share-item"
-            >
-              <XSocialIcon />
-              <span>X (Twitter)</span>
-            </a>
-
-            <a
-              href={`https://wa.me/?text=${encodedText}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="roacs-share-item is-wa"
-            >
-              <MessageCircle size={14} aria-hidden="true" />
-              <span>WhatsApp</span>
-            </a>
-
-            <a
-              href={`mailto:?subject=${encodedTitle}&body=${encodedText}`}
-              className="roacs-share-item"
-            >
-              <Mail size={14} aria-hidden="true" />
-              <span>Email Link</span>
-            </a>
-
-            {canNativeShare ? (
+            <div className="roacs-share-grid">
               <button
                 type="button"
-                onClick={() => void handleNativeShare()}
+                onClick={() => void copyText(url, "link")}
+                className={`roacs-share-item is-primary ${
+                  copiedKey === "link" ? "is-copied" : ""
+                }`}
+              >
+                {copiedKey === "link" ? <Check size={14} /> : <Link2 size={14} />}
+                <span>{copiedKey === "link" ? "Link Copied!" : "Copy Hyperlink"}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleInstagramShare}
                 className="roacs-share-item"
               >
-                <Share2 size={14} aria-hidden="true" />
-                <span>More Apps</span>
+                <InstagramLogo />
+                <span>Instagram</span>
               </button>
-            ) : liveHref && !isDraft ? (
+
               <a
-                href={liveHref}
+                href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="roacs-share-item"
               >
-                <ExternalLink size={14} aria-hidden="true" />
-                <span>Open Blog</span>
+                <FacebookLogo />
+                <span>Facebook</span>
               </a>
-            ) : null}
-          </div>
 
-          <div className="roacs-share-url-row">
-            <input
-              type="text"
-              readOnly
-              value={url}
-              aria-label="Blog link URL"
-              className="roacs-share-url-input"
-              onClick={(e) => e.currentTarget.select()}
-            />
-            <button
-              type="button"
-              onClick={() => void copyText(url, "link")}
-              className="roacs-share-copy-mini"
-              title="Copy link"
-              aria-label="Copy link"
-            >
-              {copiedKey === "link" ? <Check size={13} /> : <Copy size={13} />}
-            </button>
+              <a
+                href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="roacs-share-item"
+              >
+                <LinkedInLogo />
+                <span>LinkedIn</span>
+              </a>
+
+              <a
+                href={`https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="roacs-share-item"
+              >
+                <XOriginalLogo />
+                <span>X (Twitter)</span>
+              </a>
+
+              <a
+                href={`https://wa.me/?text=${encodedText}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="roacs-share-item"
+              >
+                <WhatsAppLogo />
+                <span>WhatsApp</span>
+              </a>
+
+              <a
+                href={`mailto:?subject=${encodedTitle}&body=${encodedText}`}
+                className="roacs-share-item"
+              >
+                <span className="roacs-share-icon-badge is-email">
+                  <Mail size={12} aria-hidden="true" />
+                </span>
+                <span>Email Link</span>
+              </a>
+
+              {canNativeShare ? (
+                <button
+                  type="button"
+                  onClick={() => void handleNativeShare()}
+                  className="roacs-share-item"
+                >
+                  <span className="roacs-share-icon-badge">
+                    <Share2 size={12} aria-hidden="true" />
+                  </span>
+                  <span>More Apps</span>
+                </button>
+              ) : liveHref && !isDraft ? (
+                <a
+                  href={liveHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="roacs-share-item"
+                >
+                  <span className="roacs-share-icon-badge">
+                    <ExternalLink size={12} aria-hidden="true" />
+                  </span>
+                  <span>Open Blog</span>
+                </a>
+              ) : null}
+            </div>
+
+            <div className="roacs-share-url-row">
+              <input
+                type="text"
+                readOnly
+                value={url}
+                aria-label="Blog link URL"
+                className="roacs-share-url-input"
+                onClick={(e) => e.currentTarget.select()}
+              />
+              <button
+                type="button"
+                onClick={() => void copyText(url, "link")}
+                className="roacs-share-copy-mini"
+                title="Copy link"
+                aria-label="Copy link"
+              >
+                {copiedKey === "link" ? <Check size={13} /> : <Copy size={13} />}
+              </button>
+            </div>
           </div>
         </div>
       ) : null}
