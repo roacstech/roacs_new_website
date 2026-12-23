@@ -1,6 +1,12 @@
 import { query } from "@/lib/db";
 import { getMediaPublicUrl } from "@/lib/storage";
-import type { BlogPost, BlogSection } from "@/data/blogs";
+import type {
+  BlogBlock,
+  BlogLayoutTemplate,
+  BlogPost,
+  BlogSection,
+  BlogSidebarBlock,
+} from "@/data/blogs";
 import type { ContentLocale } from "@/lib/content/types";
 
 export interface LocalizedBlogFields {
@@ -13,13 +19,19 @@ export interface LocalizedBlogFields {
   author: string;
   authorRole: string;
   tags: string[];
+  layout?: BlogLayoutTemplate;
   keyTakeaways: string[];
   sections: BlogSection[];
+  blocks?: BlogBlock[];
+  sidebarBlocks?: BlogSidebarBlock[];
 }
 
 export interface DbBlogPost extends BlogPost {
   publishedAtIso?: string;
   updatedAtIso?: string;
+  layout?: BlogLayoutTemplate;
+  blocks?: BlogBlock[];
+  sidebarBlocks?: BlogSidebarBlock[];
   translations: Partial<Record<ContentLocale, LocalizedBlogFields>>;
 }
 
@@ -47,8 +59,11 @@ interface BlogDbRow {
       author?: string;
       authorRole?: string;
       tags?: string[];
+      layout?: BlogLayoutTemplate;
       keyTakeaways?: string[];
       sections?: BlogSection[];
+      blocks?: unknown[];
+      sidebarBlocks?: unknown[];
     } | null;
   }[];
 }
@@ -59,6 +74,290 @@ function formatDisplayDate(iso: string | null, fallback?: string): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "";
   return d.toLocaleDateString("en-US", { month: "short", year: "numeric" });
+}
+
+function normalizeLayout(raw: unknown): BlogLayoutTemplate {
+  if (
+    raw === "classic" ||
+    raw === "left-sidebar" ||
+    raw === "wide" ||
+    raw === "minimal" ||
+    raw === "split-hero"
+  ) {
+    return raw;
+  }
+  return "classic";
+}
+
+function normalizeSidebarBlocks(raw: unknown): BlogSidebarBlock[] | undefined {
+  if (!Array.isArray(raw) || raw.length === 0) return undefined;
+  const out: BlogSidebarBlock[] = [];
+  raw.forEach((item, idx) => {
+    const b = item as Record<string, unknown>;
+    const id = String(b.id ?? `sb-${idx}`);
+    const type = String(b.type ?? "");
+    if (type === "toc") {
+      out.push({ id, type: "toc", title: String(b.title ?? "In This Article") });
+    } else if (type === "note") {
+      out.push({
+        id,
+        type: "note",
+        ...(b.title ? { title: String(b.title) } : {}),
+        html: String(b.html ?? ""),
+      });
+    } else if (type === "image") {
+      const img = b.image ? getMediaPublicUrl(String(b.image).trim()) : "";
+      if (img) {
+        out.push({
+          id,
+          type: "image",
+          image: img,
+          ...(b.caption ? { caption: String(b.caption) } : {}),
+          ...(b.linkHref ? { linkHref: String(b.linkHref) } : {}),
+        });
+      }
+    } else if (type === "links") {
+      const items = Array.isArray(b.items)
+        ? b.items
+            .map((it) => {
+              const r = it as Record<string, unknown>;
+              return { label: String(r.label ?? ""), href: String(r.href ?? "") };
+            })
+            .filter((x) => x.label || x.href)
+        : [];
+      if (items.length > 0) {
+        out.push({ id, type: "links", title: String(b.title ?? "Resources"), items });
+      }
+    } else if (type === "cta") {
+      out.push({
+        id,
+        type: "cta",
+        title: String(b.title ?? ""),
+        ...(b.description ? { description: String(b.description) } : {}),
+        buttonText: String(b.buttonText ?? "Learn More"),
+        buttonHref: String(b.buttonHref ?? "/contact"),
+      });
+    } else if (type === "stats") {
+      const items = Array.isArray(b.items)
+        ? b.items
+            .map((it) => {
+              const r = it as Record<string, unknown>;
+              return { value: String(r.value ?? ""), label: String(r.label ?? "") };
+            })
+            .filter((x) => x.value || x.label)
+        : [];
+      if (items.length > 0) {
+        out.push({
+          id,
+          type: "stats",
+          ...(b.title ? { title: String(b.title) } : {}),
+          items,
+        });
+      }
+    }
+  });
+  return out.length > 0 ? out : undefined;
+}
+
+function normalizeBlocks(raw: unknown): BlogBlock[] | undefined {
+  if (!Array.isArray(raw) || raw.length === 0) return undefined;
+  const out: BlogBlock[] = [];
+  raw.forEach((item, idx) => {
+    const b = item as Record<string, unknown>;
+    const id = String(b.id ?? `blk-${idx}`);
+    const type = String(b.type ?? "");
+    if (type === "section") {
+      const cs = b.codeSnippet as { label?: unknown; code?: unknown } | undefined;
+      out.push({
+        id,
+        type: "section",
+        heading: String(b.heading ?? ""),
+        headingLevel: b.headingLevel === "h3" ? "h3" : "h2",
+        ...(b.image ? { image: getMediaPublicUrl(String(b.image).trim()) } : {}),
+        html: String(b.html ?? ""),
+        ...(cs && String(cs.code ?? "").trim()
+          ? { codeSnippet: { label: String(cs.label ?? "Code"), code: String(cs.code ?? "") } }
+          : {}),
+      });
+    } else if (type === "image") {
+      const img = b.image ? getMediaPublicUrl(String(b.image).trim()) : "";
+      if (img) {
+        out.push({
+          id,
+          type: "image",
+          image: img,
+          ...(b.caption ? { caption: String(b.caption) } : {}),
+          ...(b.linkHref ? { linkHref: String(b.linkHref) } : {}),
+          width: b.width === "wide" ? "wide" : "contained",
+        });
+      }
+    } else if (type === "gallery") {
+      const images = Array.isArray(b.images)
+        ? b.images
+            .map((it) => {
+              const r = it as Record<string, unknown>;
+              const img = r.image ? getMediaPublicUrl(String(r.image).trim()) : "";
+              return img
+                ? { image: img, ...(r.caption ? { caption: String(r.caption) } : {}) }
+                : null;
+            })
+            .filter((x): x is { image: string; caption?: string } => x !== null)
+        : [];
+      if (images.length > 0) {
+        out.push({
+          id,
+          type: "gallery",
+          ...(b.heading ? { heading: String(b.heading) } : {}),
+          columns: b.columns === 3 ? 3 : 2,
+          images,
+        });
+      }
+    } else if (type === "video") {
+      if (b.url) {
+        out.push({
+          id,
+          type: "video",
+          ...(b.title ? { title: String(b.title) } : {}),
+          url: String(b.url).trim(),
+          ...(b.caption ? { caption: String(b.caption) } : {}),
+        });
+      }
+    } else if (type === "split") {
+      out.push({
+        id,
+        type: "split",
+        ...(b.heading ? { heading: String(b.heading) } : {}),
+        image: b.image ? getMediaPublicUrl(String(b.image).trim()) : "",
+        html: String(b.html ?? ""),
+        imagePosition: b.imagePosition === "right" ? "right" : "left",
+      });
+    } else if (type === "columns") {
+      out.push({
+        id,
+        type: "columns",
+        ...(b.heading ? { heading: String(b.heading) } : {}),
+        leftHtml: String(b.leftHtml ?? ""),
+        rightHtml: String(b.rightHtml ?? ""),
+      });
+    } else if (type === "checklist") {
+      const items = Array.isArray(b.items)
+        ? b.items.map((x) => String(x)).filter((x) => x.trim())
+        : [];
+      if (items.length > 0) {
+        out.push({
+          id,
+          type: "checklist",
+          ...(b.heading ? { heading: String(b.heading) } : {}),
+          style: b.style === "numbered" ? "numbered" : "check",
+          items,
+        });
+      }
+    } else if (type === "table") {
+      const headers = Array.isArray(b.headers) ? b.headers.map((h) => String(h)) : [];
+      const rows = Array.isArray(b.rows)
+        ? b.rows.map((r) => (Array.isArray(r) ? r.map((c) => String(c)) : []))
+        : [];
+      if (headers.length > 0 || rows.length > 0) {
+        out.push({
+          id,
+          type: "table",
+          ...(b.heading ? { heading: String(b.heading) } : {}),
+          headers,
+          rows,
+        });
+      }
+    } else if (type === "accordion") {
+      const items = Array.isArray(b.items)
+        ? b.items
+            .map((it) => {
+              const r = it as Record<string, unknown>;
+              return { question: String(r.question ?? ""), answer: String(r.answer ?? "") };
+            })
+            .filter((x) => x.question || x.answer)
+        : [];
+      if (items.length > 0) {
+        out.push({
+          id,
+          type: "accordion",
+          ...(b.heading ? { heading: String(b.heading) } : {}),
+          items,
+        });
+      }
+    } else if (type === "callout") {
+      out.push({
+        id,
+        type: "callout",
+        ...(b.title ? { title: String(b.title) } : {}),
+        text: String(b.text ?? ""),
+        variant:
+          b.variant === "quote" || b.variant === "warning" ? b.variant : "note",
+      });
+    } else if (type === "code") {
+      out.push({
+        id,
+        type: "code",
+        label: String(b.label ?? "Code"),
+        code: String(b.code ?? ""),
+      });
+    } else if (type === "stats") {
+      const items = Array.isArray(b.items)
+        ? b.items
+            .map((it) => {
+              const row = it as Record<string, unknown>;
+              return {
+                value: String(row.value ?? ""),
+                label: String(row.label ?? ""),
+              };
+            })
+            .filter((it) => it.value || it.label)
+        : [];
+      if (items.length > 0) {
+        out.push({
+          id,
+          type: "stats",
+          ...(b.heading ? { heading: String(b.heading) } : {}),
+          items,
+        });
+      }
+    } else if (type === "cta") {
+      out.push({
+        id,
+        type: "cta",
+        title: String(b.title ?? ""),
+        ...(b.description ? { description: String(b.description) } : {}),
+        buttonText: String(b.buttonText ?? "Learn More"),
+        buttonHref: String(b.buttonHref ?? "/contact"),
+        theme:
+          b.theme === "crimson" || b.theme === "cream" ? b.theme : "navy",
+      });
+    } else if (type === "buttons") {
+      const items = Array.isArray(b.items)
+        ? b.items
+            .map((it) => {
+              const r = it as Record<string, unknown>;
+              return {
+                label: String(r.label ?? ""),
+                href: String(r.href ?? "/contact"),
+                variant: (r.variant === "secondary" ? "secondary" : "primary") as
+                  | "primary"
+                  | "secondary",
+              };
+            })
+            .filter((x) => x.label)
+        : [];
+      if (items.length > 0) {
+        out.push({
+          id,
+          type: "buttons",
+          align: b.align === "center" ? "center" : "left",
+          items,
+        });
+      }
+    } else if (type === "divider") {
+      out.push({ id, type: "divider" });
+    }
+  });
+  return out.length > 0 ? out : undefined;
 }
 
 function normalizeSections(raw: unknown): BlogSection[] {
@@ -120,6 +419,10 @@ function mapRowToDbBlogPost(row: BlogDbRow, idx: number): DbBlogPost {
           ? row.tags
           : [];
 
+    const normalizedBlocks = normalizeBlocks(body.blocks);
+    const normalizedSidebar = normalizeSidebarBlocks(body.sidebarBlocks);
+    const layout = normalizeLayout(body.layout);
+
     trMap[tr.locale] = {
       category: resolvedCategory,
       title: tr.title || row.slug,
@@ -130,10 +433,13 @@ function mapRowToDbBlogPost(row: BlogDbRow, idx: number): DbBlogPost {
       author: resolvedAuthor,
       authorRole: resolvedAuthorRole,
       tags: resolvedTags,
+      layout,
       keyTakeaways: Array.isArray(body.keyTakeaways)
         ? body.keyTakeaways.map((k) => String(k)).filter(Boolean)
         : [],
       sections: normalizeSections(body.sections),
+      ...(normalizedBlocks ? { blocks: normalizedBlocks } : {}),
+      ...(normalizedSidebar ? { sidebarBlocks: normalizedSidebar } : {}),
     };
   }
 
@@ -159,6 +465,9 @@ function mapRowToDbBlogPost(row: BlogDbRow, idx: number): DbBlogPost {
     tags: en?.tags ?? (Array.isArray(row.tags) ? row.tags : []),
     keyTakeaways: en?.keyTakeaways ?? [],
     sections: en?.sections ?? [],
+    layout: en?.layout ?? "classic",
+    ...(en?.blocks ? { blocks: en.blocks } : {}),
+    ...(en?.sidebarBlocks ? { sidebarBlocks: en.sidebarBlocks } : {}),
     publishedAtIso: row.published_at ?? undefined,
     updatedAtIso: row.updated_at ?? undefined,
     translations: trMap,

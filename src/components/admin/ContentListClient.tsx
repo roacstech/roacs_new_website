@@ -149,7 +149,12 @@ export function ContentListClient({
     }
   }
 
-  const createHref = typeFilter ? `/admin/new?type=${typeFilter}` : "/admin/new";
+  const createHref =
+    typeFilter === "BLOG"
+      ? "/admin/puck-test?new=1"
+      : typeFilter
+        ? `/admin/new?type=${typeFilter}`
+        : "/admin/new";
 
   return (
     <div>

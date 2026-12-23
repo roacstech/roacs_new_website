@@ -1,3 +1,5 @@
+import { planBlockItems, rebuildBlockItems } from "@/lib/admin/translateBlocks";
+
 export type TargetLocale = "fr" | "es" | "ar";
 
 interface RawSection {
@@ -156,7 +158,13 @@ export async function browserTranslateBlog(params: {
   author?: string;
   authorRole?: string;
   tags?: string[];
-  body: { keyTakeaways?: unknown[]; sections?: RawSection[] };
+  body: {
+    layout?: string;
+    keyTakeaways?: unknown[];
+    sections?: RawSection[];
+    blocks?: Record<string, unknown>[];
+    sidebarBlocks?: Record<string, unknown>[];
+  };
 }) {
   const { targetLocale } = params;
   const allStrings: string[] = [];
@@ -199,6 +207,21 @@ export async function browserTranslateBlog(params: {
         : null,
     };
   });
+
+  const rawBlocks = Array.isArray(params.body?.blocks) ? params.body.blocks : [];
+  const blockPlans = planBlockItems(
+    rawBlocks,
+    pushStr,
+    extractTextAndRebuildHtml
+  );
+  const rawSidebarBlocks = Array.isArray(params.body?.sidebarBlocks)
+    ? params.body.sidebarBlocks
+    : [];
+  const sidebarPlans = planBlockItems(
+    rawSidebarBlocks,
+    pushStr,
+    extractTextAndRebuildHtml
+  );
 
   // Translate non-empty strings in small ~900-char chunks using XQZ9911
   const result = new Array<string>(allStrings.length).fill("");
@@ -277,7 +300,22 @@ export async function browserTranslateBlog(params: {
     authorRole: fixedAuthorRole,
     tags: rawTags,
     body: {
+      ...(params.body?.layout ? { layout: params.body.layout } : {}),
       keyTakeaways: takeawayIndices.map((idx) => result[idx] ?? ""),
+      ...(blockPlans.length > 0
+        ? {
+            blocks: rebuildBlockItems(blockPlans, result, (s) =>
+              s.replace(ARABIC_ROACS_REGEX, "Roacs")
+            ),
+          }
+        : {}),
+      ...(sidebarPlans.length > 0
+        ? {
+            sidebarBlocks: rebuildBlockItems(sidebarPlans, result, (s) =>
+              s.replace(ARABIC_ROACS_REGEX, "Roacs")
+            ),
+          }
+        : {}),
       sections: sectionPlans.map((plan) => ({
         heading: result[plan.headingIdx] ?? "",
         ...(plan.sec.image ? { image: plan.sec.image } : {}),

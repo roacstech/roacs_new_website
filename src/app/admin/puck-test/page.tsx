@@ -1,0 +1,173 @@
+import React from "react";
+import { redirect } from "next/navigation";
+import type { Data } from "@puckeditor/core";
+import { getAdminSession } from "@/lib/admin/auth";
+import { query } from "@/lib/db";
+import type { ContentLocale, ContentStatus } from "@/lib/content/types";
+import {
+  createEmptyPuckData,
+  createStarterPuckData,
+  roacsBodyToPuckData,
+} from "@/components/puck/puckDataAdapter";
+import {
+  PuckTestEditorClient,
+  type ExistingBlogOption,
+  type InitialPuckTestRecord,
+} from "@/components/puck/PuckTestEditorClient";
+
+export const dynamic = "force-dynamic";
+
+const LOCALES: ContentLocale[] = ["en", "fr", "es", "ar"];
+
+export default async function AdminPuckTestPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ id?: string; new?: string }>;
+}) {
+  const session = await getAdminSession();
+  if (!session) {
+    redirect("/admin/login");
+  }
+
+  const sp = await searchParams;
+  const requestedId = sp.id?.trim() || null;
+  const isNew = sp.new === "1";
+
+  let existingBlogs: ExistingBlogOption[] = [];
+  let initialRecord: InitialPuckTestRecord = {
+    id: null,
+    status: "DRAFT",
+    slug: isNew ? "" : `puck-test-${new Date().toISOString().slice(0, 10)}`,
+    subtitle: isNew ? "" : "Visual Architecture Deep Dive",
+    coverImageKey: isNew ? "" : "blogs/01-applied-ai.webp",
+    byLocale: isNew
+      ? {
+          en: createEmptyPuckData({ locale: "en" }),
+          fr: createEmptyPuckData({ locale: "fr" }),
+          es: createEmptyPuckData({ locale: "es" }),
+          ar: createEmptyPuckData({ locale: "ar" }),
+        }
+      : {
+          en: createStarterPuckData({ locale: "en" }),
+          fr: createStarterPuckData({ locale: "fr" }),
+          es: createStarterPuckData({ locale: "es" }),
+          ar: createStarterPuckData({ locale: "ar" }),
+        },
+    translatedFlag: {
+      en: true,
+      fr: false,
+      es: false,
+      ar: false,
+    },
+  };
+
+  try {
+    const listRes = await query<{
+      id: string;
+      slug: string;
+      status: string;
+      title: string;
+    }>(
+      `SELECT ci.id, ci.slug, ci.status, COALESCE(en_tr.title, ci.slug) AS title
+       FROM content_items ci
+       LEFT JOIN content_translations en_tr
+         ON en_tr.content_id = ci.id AND en_tr.locale = 'en'
+       WHERE ci.type = 'BLOG' AND ci.status = 'DRAFT'
+       ORDER BY ci.updated_at DESC
+       LIMIT 15`
+    );
+    existingBlogs = listRes.rows;
+
+    const idToLoad = isNew
+      ? null
+      : requestedId ||
+        listRes.rows.find(
+          (r) => r.status === "DRAFT" && r.slug.startsWith("puck-test-")
+        )?.id ||
+        null;
+
+    if (idToLoad) {
+      const itemRes = await query<{
+        id: string;
+        slug: string;
+        status: ContentStatus;
+        category: string;
+        tags: string[];
+        author: string;
+        author_role: string;
+        read_time: string;
+        cover_image_key: string | null;
+        metadata: Record<string, unknown>;
+      }>(`SELECT * FROM content_items WHERE id = $1 LIMIT 1`, [idToLoad]);
+
+      if (itemRes.rows.length > 0) {
+        const item = itemRes.rows[0];
+        const trRes = await query<{
+          locale: ContentLocale;
+          title: string;
+          subtitle: string;
+          excerpt: string;
+          body: Record<string, unknown>;
+        }>(
+          `SELECT locale, title, subtitle, excerpt, body
+           FROM content_translations
+           WHERE content_id = $1`,
+          [item.id]
+        );
+
+        const enTr = trRes.rows.find((t) => t.locale === "en") ?? trRes.rows[0];
+        const coverUrl = item.cover_image_key
+          ? item.cover_image_key.startsWith("/") ||
+            item.cover_image_key.startsWith("http")
+            ? item.cover_image_key
+            : `/api/media/${item.cover_image_key}`
+          : "";
+        const tagsCsv = Array.isArray(item.tags) ? item.tags.join(", ") : "";
+        const displayDate =
+          typeof item.metadata?.displayDate === "string"
+            ? item.metadata.displayDate
+            : "Dec 2026";
+
+        const byLocale = {} as Record<ContentLocale, Data>;
+        const translatedFlag = {} as Record<ContentLocale, boolean>;
+
+        for (const loc of LOCALES) {
+          const found = trRes.rows.find((t) => t.locale === loc);
+          translatedFlag[loc] = Boolean(found);
+          const source = found ?? enTr;
+          byLocale[loc] = roacsBodyToPuckData(source?.body ?? {}, {
+            locale: loc,
+            category: item.category || "Engineering",
+            date: displayDate,
+            readTime: item.read_time || "5 min read",
+            author: item.author || "Roacs Team",
+            authorRole: item.author_role || "",
+            tagsCsv,
+            coverImage: coverUrl,
+            title: source?.title || "Untitled",
+            excerpt: source?.excerpt || "",
+          });
+        }
+
+        initialRecord = {
+          id: item.id,
+          status: item.status,
+          slug: item.slug,
+          subtitle: enTr?.subtitle || "",
+          coverImageKey: item.cover_image_key || "",
+          byLocale,
+          translatedFlag,
+        };
+      }
+    }
+  } catch (err) {
+    console.warn("AdminPuckTestPage DB load skipped:", err);
+  }
+
+  return (
+    <PuckTestEditorClient
+      initialRecord={initialRecord}
+      existingBlogs={existingBlogs}
+    />
+  );
+}

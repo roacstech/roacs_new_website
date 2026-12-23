@@ -1,0 +1,771 @@
+/* Roacs Theme & Clean Studio Shell for Puck Visual Editor */
+
+.roacs-puck-studio {
+  --puck-color-azure-01: #0b1528;
+  --puck-color-azure-02: #101d35;
+  --puck-color-azure-03: #1b2f52;
+  --puck-color-azure-04: #101d35;
+  --puck-color-azure-05: #334155;
+  --puck-color-azure-06: #64748b;
+  --puck-color-azure-07: #94a3b8;
+  --puck-color-azure-08: #cbd5e1;
+  --puck-color-azure-09: #e2e8f0;
+  --puck-color-azure-10: #f1f5f9;
+  --puck-color-azure-11: #f8fafc;
+  --puck-color-azure-12: #ffffff;
+
+  --puck-color-surface: #ffffff;
+  --puck-color-surface-muted: #f3f5f7;
+  --puck-color-surface-subtle: #f8fafc;
+  --puck-color-border: #e2e8f0;
+  --puck-color-border-hover: #cbd5e1;
+  --puck-color-border-muted: #f1f5f9;
+  --puck-color-text: #101d35;
+  --puck-color-text-secondary: #475569;
+  --puck-color-text-muted: #64748b;
+
+  /* Compact, calm typography scale for dense studio controls */
+  --puck-font-size-xxxs: 10.5px;
+  --puck-font-size-xxs: 11.5px;
+  --puck-font-size-xs: 12.5px;
+  --puck-font-size-s: 13px;
+  --puck-field-label-font-size: 11px;
+  --puck-field-font-size: 12px;
+  --puck-field-space-y: 7px;
+  --puck-field-space-x: 9px;
+  --puck-field-label-space-y: 5px;
+  --puck-drawer-item-font-size: 11.5px;
+  --puck-drawer-category-font-size: 10.5px;
+  --puck-outline-font-size: 11.5px;
+  --puck-outline-zone-font-size: 10.5px;
+  --puck-fieldtabs-font-size: 11px;
+  --puck-space-3: 8px;
+  --puck-space-4: 12px;
+  --puck-space-chrome-gutter: 10px;
+
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background: #f3f5f7;
+  color: #101d35;
+  font-size: 12px;
+}
+
+/* Override globals.css Bona Nova serif inside editor chrome (keep article typography in preview modal) */
+html:not([dir="rtl"]) .roacs-puck-studio,
+html:not([dir="rtl"]) .roacs-puck-studio :where(button, input, select, textarea, label, span, p, a, li, dt, dd, h1, h2, h3, h4, h5, h6, strong, div) {
+  font-family: var(--puck-font-family, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+}
+
+html:not([dir="rtl"]) .roacs-puck-studio .bav-page :where(h1, h2, h3, .bav-title, .bav-h2, .bav-nav-title, .bav-stat-value) {
+  font-family: var(--font-bona-nova), Georgia, serif;
+}
+
+html:not([dir="rtl"]) .roacs-puck-studio .bav-page :where(pre, code) {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Remove clunky OS scrollbars inside Puck panels & canvas while keeping wheel scroll */
+.roacs-puck-studio *,
+.roacs-puck-studio *::before,
+.roacs-puck-studio *::after {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.roacs-puck-studio *::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Remove Puck's duplicate header bar (undo/redo/sidebar toggles live in the canvas controls bar) */
+.roacs-puck-studio [class*="PuckLayout-header"] {
+  display: none !important;
+}
+
+/* Compact, readable sidebar headings and fields */
+.roacs-puck-studio [class*="SidebarSection-title"] {
+  padding: 9px 12px;
+}
+
+.roacs-puck-studio [class*="SidebarSection-heading"] h2,
+.roacs-puck-studio [class*="SidebarSection-heading"] {
+  font-size: 12px !important;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.roacs-puck-studio [class*="Breadcrumbs"] {
+  font-size: 11.5px;
+}
+
+.roacs-puck-studio [class*="PuckFields--wrapFields"] [class*="PuckFields-rows"] > * {
+  padding: 10px 12px;
+}
+
+.roacs-puck-studio [class*="PuckFields"] [class*="Input-label"] {
+  font-size: 11px;
+  font-weight: 600;
+  padding-bottom: 5px;
+  color: #475569;
+}
+
+.roacs-puck-studio [class*="PuckFields"] [class*="Input-input"] {
+  font-size: 12px;
+  padding: 6px 9px;
+  line-height: 1.4;
+}
+
+.roacs-puck-studio [class*="PuckFields"] [class*="Input-radioInner"] {
+  font-size: 11.5px;
+  padding: 5px 8px;
+}
+
+.roacs-puck-studio [class*="PuckFields"] input,
+.roacs-puck-studio [class*="PuckFields"] textarea,
+.roacs-puck-studio [class*="PuckFields"] select {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+.roacs-puck-studio [class*="ComponentList-title"] {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 5px 6px;
+  margin-bottom: 4px;
+}
+
+/* Modal inputs inside studio stay compact & crisp */
+.roacs-puck-studio .roacs-admin-label {
+  font-size: 10.5px;
+}
+
+.roacs-puck-studio .roacs-admin-input {
+  font-size: 12.5px;
+  padding: 8px 10px;
+}
+
+/* Canvas Viewport Controls Bar + Inline Undo/Redo/Sidebar Toggles next to 100% */
+.roacs-puck-studio [class*="PuckCanvas-controls"] {
+  padding: 8px 12px 4px;
+}
+
+.roacs-puck-studio [class*="ViewportControls-actionsInner"] {
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 2px 6px;
+  gap: 1px;
+  flex-wrap: wrap;
+  max-width: 100%;
+  box-shadow: 0 1px 2px rgba(16, 29, 53, 0.04);
+}
+
+.roacs-puck-studio [class*="ViewportButton-inner"] {
+  height: 28px;
+  width: 28px;
+}
+
+.roacs-puck-studio [class*="ViewportControls-zoom"] {
+  align-items: center;
+}
+
+.roacs-puck-studio [class*="ViewportControls-zoomSelect"] {
+  width: auto;
+  min-width: 64px;
+  padding: 0 22px 0 8px;
+  height: 28px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #101d35;
+  background-position: calc(100% - 7px) calc(50% + 2px);
+  background-size: 8px;
+  cursor: pointer;
+}
+
+.roacs-puck-vc-divider {
+  width: 1px;
+  height: 16px;
+  background: #e2e8f0;
+  margin: 0 5px;
+  flex-shrink: 0;
+}
+
+.roacs-puck-vc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: #475569;
+  cursor: pointer;
+  padding: 0;
+  transition: background 120ms ease, color 120ms ease;
+}
+
+.roacs-puck-vc-btn:hover:not(:disabled) {
+  background: #f1f5f9;
+  color: #101d35;
+}
+
+.roacs-puck-vc-btn.is-active {
+  color: #0158ad;
+  background: rgba(1, 88, 173, 0.08);
+}
+
+.roacs-puck-vc-btn.is-active:hover {
+  background: rgba(1, 88, 173, 0.14);
+}
+
+.roacs-puck-vc-btn:disabled {
+  color: #cbd5e1;
+  cursor: not-allowed;
+}
+
+/* Slim / Expandable Left Admin Rail */
+.roacs-puck-rail {
+  width: 48px;
+  flex-shrink: 0;
+  background: #ffffff;
+  border-right: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 6px 14px;
+  gap: 5px;
+  z-index: 20;
+  transition: width 160ms ease;
+  box-sizing: border-box;
+}
+
+.roacs-puck-rail.is-expanded {
+  width: 192px;
+  align-items: stretch;
+  padding: 10px 10px 14px;
+}
+
+.roacs-puck-rail-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.roacs-puck-rail.is-expanded .roacs-puck-rail-header {
+  justify-content: space-between;
+}
+
+.roacs-puck-rail-logo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 4px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  color: #101d35;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+.roacs-puck-rail-logo-btn:hover {
+  background: #f3f5f7;
+  border-color: #e2e8f0;
+}
+
+.roacs-puck-rail-favicon {
+  width: 24px;
+  height: 24px;
+  display: block;
+  object-fit: contain;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.roacs-puck-rail-brand-text {
+  font-size: 12px;
+  font-weight: 700;
+  color: #101d35;
+  white-space: nowrap;
+}
+
+.roacs-puck-rail-win-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.roacs-puck-rail-ctrl-btn {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  padding: 0;
+  transition: background 120ms ease, color 120ms ease;
+}
+
+.roacs-puck-rail-ctrl-btn:hover {
+  background: #f1f5f9;
+  color: #101d35;
+}
+
+.roacs-puck-rail-close-mini {
+  width: 34px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 0;
+  transition: background 120ms ease, color 120ms ease;
+}
+
+.roacs-puck-rail-close-mini:hover {
+  background: #f3f5f7;
+  color: #101d35;
+}
+
+.roacs-puck-rail-divider {
+  width: 24px;
+  height: 1px;
+  background: #e2e8f0;
+  margin: 2px 0;
+}
+
+.roacs-puck-rail.is-expanded .roacs-puck-rail-divider {
+  width: 100%;
+  margin: 4px 0;
+}
+
+.roacs-puck-rail-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.roacs-puck-rail.is-expanded .roacs-puck-rail-nav {
+  align-items: stretch;
+}
+
+.roacs-puck-rail-btn {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border-radius: 5px;
+  color: #64748b;
+  text-decoration: none;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 140ms ease;
+}
+
+.roacs-puck-rail.is-expanded .roacs-puck-rail-btn {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 0 10px;
+  height: 34px;
+  box-sizing: border-box;
+}
+
+.roacs-puck-rail-btn:hover {
+  background: #f3f5f7;
+  color: #101d35;
+}
+
+.roacs-puck-rail-btn.active {
+  background: rgba(168, 16, 16, 0.08);
+  color: #a81010;
+  border-color: rgba(168, 16, 16, 0.25);
+  font-weight: 600;
+}
+
+.roacs-puck-topbar-reopen {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 2px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: #ffffff;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.roacs-puck-topbar-reopen:hover {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+}
+
+.roacs-puck-workspace {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Calm Single Top Studio Header Bar */
+.roacs-puck-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 14px;
+  min-height: 44px;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  flex-shrink: 0;
+}
+
+.roacs-puck-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.roacs-puck-topbar-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #101d35;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.roacs-puck-topbar-sep {
+  width: 1px;
+  height: 18px;
+  background: #e2e8f0;
+  margin: 0 2px;
+  flex-shrink: 0;
+}
+
+.roacs-puck-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.roacs-puck-status-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #475569;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.roacs-puck-status-dot::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f59e0b;
+}
+
+.roacs-puck-status-dot.is-saved::before {
+  background: #10b981;
+}
+
+.roacs-puck-lang-tabs {
+  display: inline-flex;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #ffffff;
+  height: 28px;
+}
+
+.roacs-puck-lang-btn {
+  padding: 0 8px;
+  font-size: 11px;
+  font-weight: 700;
+  border: none;
+  background: transparent;
+  color: #475569;
+  cursor: pointer;
+  transition: all 120ms ease;
+}
+
+.roacs-puck-lang-btn:hover {
+  background: #f8fafc;
+  color: #101d35;
+}
+
+.roacs-puck-lang-btn.active {
+  background: #101d35;
+  color: #ffffff;
+}
+
+.roacs-puck-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: 5px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #101d35;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 120ms ease;
+  white-space: nowrap;
+}
+
+.roacs-puck-tool-btn:hover:not(:disabled) {
+  border-color: #101d35;
+  background: #f8fafc;
+}
+
+.roacs-puck-tool-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.roacs-puck-tool-btn.is-accent {
+  color: #a81010;
+  border-color: rgba(168, 16, 16, 0.35);
+}
+
+.roacs-puck-tool-btn.is-accent:hover:not(:disabled) {
+  background: rgba(168, 16, 16, 0.06);
+  border-color: #a81010;
+}
+
+.roacs-puck-tool-btn.is-primary {
+  background: #101d35;
+  color: #ffffff;
+  border-color: #101d35;
+}
+
+.roacs-puck-tool-btn.is-primary:hover:not(:disabled) {
+  background: #a81010;
+  border-color: #a81010;
+}
+
+.roacs-puck-select {
+  height: 28px;
+  padding: 0 8px;
+  font-size: 11.5px;
+  font-weight: 500;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  background: #ffffff;
+  color: #101d35;
+  max-width: 175px;
+  cursor: pointer;
+}
+
+/* Clean Block Item in Left Sidebar Drawer */
+.roacs-puck-drawer-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 9px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 5px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #101d35;
+  cursor: grab;
+  transition: border-color 140ms ease, background 140ms ease, box-shadow 140ms ease;
+}
+
+.roacs-puck-drawer-item:hover {
+  border-color: #101d35;
+  background: #f8fafc;
+  box-shadow: 0 2px 6px rgba(16, 29, 53, 0.06);
+}
+
+/* Collapse Puck's vertical 68px plugin rail on desktop & show compact Blocks | Outline tabs above Search */
+@media (min-width: 638px) {
+  .roacs-puck-studio [class*="PuckLayout-inner"] {
+    --puck-pluginbar-width: 0px !important;
+  }
+  .roacs-puck-studio [class*="PuckLayout-nav"] {
+    display: none !important;
+  }
+}
+
+.roacs-puck-left-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  background: #ffffff;
+}
+
+.roacs-puck-left-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  padding: 7px 10px;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  flex-shrink: 0;
+}
+
+.roacs-puck-left-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border: 1px solid #e2e8f0;
+  border-radius: 5px;
+  background: #f8fafc;
+  color: #475569;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.roacs-puck-left-tab-btn:hover {
+  background: #f1f5f9;
+  color: #101d35;
+}
+
+.roacs-puck-left-tab-btn.active {
+  background: #101d35;
+  color: #ffffff;
+  border-color: #101d35;
+}
+
+.roacs-puck-left-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 8px 10px 16px;
+}
+
+/* Bottom-right Auto-Closing Notification Toast */
+@keyframes roacsToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.roacs-puck-toast {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 340px;
+  padding: 9px 12px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  box-shadow: 0 10px 28px rgba(16, 29, 53, 0.14);
+  animation: roacsToastIn 160ms ease-out;
+}
+
+.roacs-puck-toast.is-success {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+}
+
+.roacs-puck-toast.is-error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+.roacs-puck-toast-icon {
+  flex-shrink: 0;
+}
+
+.roacs-puck-toast-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.roacs-puck-toast-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: inherit;
+  opacity: 0.7;
+  cursor: pointer;
+  padding: 2px;
+  flex-shrink: 0;
+}
+
+.roacs-puck-toast-close:hover {
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .roacs-puck-rail:not(.is-expanded) {
+    display: none;
+  }
+  .roacs-puck-rail.is-expanded {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 60;
+    box-shadow: 4px 0 24px rgba(16, 29, 53, 0.16);
+  }
+  .roacs-puck-topbar {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .roacs-puck-toast {
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    max-width: none;
+  }
+}

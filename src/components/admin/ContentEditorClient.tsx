@@ -419,6 +419,26 @@ export function ContentEditorClient({
       return;
     }
 
+    if (type === "BLOG") {
+      if (!coverImageKey.trim()) {
+        setError("Please upload a Cover Image in Step 1 before saving.");
+        setBlogStep(1);
+        return;
+      }
+      if (
+        !(translations.en.category ?? category).trim() ||
+        !(translations.en.displayDate ?? displayDate).trim() ||
+        !(translations.en.readTime ?? readTime).trim() ||
+        !translations.en.excerpt.trim() ||
+        !translations.en.subtitle.trim() ||
+        !slug.trim()
+      ) {
+        setError("Please complete all required (*) fields in Step 1 before saving.");
+        setBlogStep(1);
+        return;
+      }
+    }
+
     const enCategory = (translations.en.category ?? category).trim();
     const enTags = parseTagsCsv(translations.en.tagsInput ?? tagsInput);
     const enAuthor = (translations.en.author ?? author).trim() || "Roacs Team";
@@ -582,18 +602,6 @@ export function ContentEditorClient({
           </button>
           <button
             type="button"
-            disabled={
-              !(
-                coverImageKey.trim() &&
-                (translations.en.category ?? category).trim() &&
-                (translations.en.displayDate ?? displayDate).trim() &&
-                (translations.en.readTime ?? readTime).trim() &&
-                translations.en.title.trim() &&
-                translations.en.excerpt.trim() &&
-                translations.en.subtitle.trim() &&
-                slug.trim()
-              )
-            }
             onClick={() => setBlogStep(2)}
             className={`roacs-admin-btn ${
               blogStep === 2 ? "roacs-admin-btn-primary" : "roacs-admin-btn-secondary"
@@ -1275,17 +1283,33 @@ export function ContentEditorClient({
                 let hasTakeaway = false;
                 try {
                   const parsed = JSON.parse(translations.en.bodyText || "{}") as {
+                    blocks?: { type?: string; heading?: string; html?: string; text?: string; image?: string; code?: string; title?: string; items?: unknown[] }[];
                     sections?: { heading?: string; html?: string; paragraphs?: string[] }[];
                     keyTakeaways?: string[];
                   };
+                  const hasBlock =
+                    Array.isArray(parsed.blocks) &&
+                    parsed.blocks.some((b) => {
+                      if (b.type === "divider") return true;
+                      if (b.type === "image") return Boolean(String(b.image ?? "").trim());
+                      if (b.type === "code") return Boolean(String(b.code ?? "").trim());
+                      if (b.type === "callout") return Boolean(String(b.text ?? "").trim());
+                      if (b.type === "cta") return Boolean(String(b.title ?? "").trim());
+                      if (b.type === "stats") return Array.isArray(b.items) && b.items.length > 0;
+                      return Boolean(
+                        String(b.heading ?? "").trim() ||
+                          String(b.html ?? "").replace(/<[^>]*>/g, "").trim()
+                      );
+                    });
                   hasSection =
-                    Array.isArray(parsed.sections) &&
-                    parsed.sections.some(
-                      (s) =>
-                        String(s.heading ?? "").trim() &&
-                        (String(s.html ?? "").replace(/<[^>]*>/g, "").trim() ||
-                          (Array.isArray(s.paragraphs) && s.paragraphs.length > 0))
-                    );
+                    hasBlock ||
+                    (Array.isArray(parsed.sections) &&
+                      parsed.sections.some(
+                        (s) =>
+                          String(s.heading ?? "").trim() &&
+                          (String(s.html ?? "").replace(/<[^>]*>/g, "").trim() ||
+                            (Array.isArray(s.paragraphs) && s.paragraphs.length > 0))
+                      ));
                   hasTakeaway =
                     Array.isArray(parsed.keyTakeaways) &&
                     parsed.keyTakeaways.some((k) => String(k).trim().length > 0);

@@ -312,6 +312,39 @@
   font-weight: 600;
 }
 
+.roacs-admin-nav-divider {
+  height: 1px;
+  background: var(--border-light, #e2e8f0);
+  margin: 12px 4px 10px;
+}
+
+.roacs-admin-nav-section-label {
+  padding: 0 12px 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-light, #94a3b8);
+}
+
+.roacs-admin-nav-badge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: #f1f5f9;
+  color: var(--color-primary-navy, #101d35);
+  border: 1px solid var(--border-light, #e2e8f0);
+}
+
+.roacs-admin-nav-link.active .roacs-admin-nav-badge {
+  background: rgba(168, 16, 16, 0.12);
+  color: var(--color-brand-accent, #a81010);
+  border-color: rgba(168, 16, 16, 0.28);
+}
+
 .roacs-admin-sidebar-footer {
   border-top: 1px solid var(--border-light, #e2e8f0);
   padding: 14px;

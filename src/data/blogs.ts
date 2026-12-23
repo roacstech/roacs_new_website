@@ -1,3 +1,156 @@
+export type BlogLayoutTemplate =
+  | "classic"
+  | "left-sidebar"
+  | "wide"
+  | "minimal"
+  | "split-hero";
+
+export type BlogBlock =
+  | {
+      id: string;
+      type: "section";
+      heading: string;
+      headingLevel?: "h2" | "h3";
+      image?: string;
+      html: string;
+      codeSnippet?: { label: string; code: string };
+    }
+  | {
+      id: string;
+      type: "image";
+      image: string;
+      caption?: string;
+      linkHref?: string;
+      width?: "contained" | "wide";
+    }
+  | {
+      id: string;
+      type: "gallery";
+      heading?: string;
+      columns?: 2 | 3;
+      images: { image: string; caption?: string }[];
+    }
+  | {
+      id: string;
+      type: "video";
+      title?: string;
+      url: string;
+      caption?: string;
+    }
+  | {
+      id: string;
+      type: "split";
+      heading?: string;
+      image: string;
+      html: string;
+      imagePosition?: "left" | "right";
+    }
+  | {
+      id: string;
+      type: "columns";
+      heading?: string;
+      leftHtml: string;
+      rightHtml: string;
+    }
+  | {
+      id: string;
+      type: "checklist";
+      heading?: string;
+      style?: "check" | "numbered";
+      items: string[];
+    }
+  | {
+      id: string;
+      type: "table";
+      heading?: string;
+      headers: string[];
+      rows: string[][];
+    }
+  | {
+      id: string;
+      type: "accordion";
+      heading?: string;
+      items: { question: string; answer: string }[];
+    }
+  | {
+      id: string;
+      type: "callout";
+      title?: string;
+      text: string;
+      variant?: "note" | "quote" | "warning";
+    }
+  | {
+      id: string;
+      type: "code";
+      label: string;
+      code: string;
+    }
+  | {
+      id: string;
+      type: "stats";
+      heading?: string;
+      items: { value: string; label: string }[];
+    }
+  | {
+      id: string;
+      type: "cta";
+      title: string;
+      description?: string;
+      buttonText: string;
+      buttonHref: string;
+      theme?: "navy" | "crimson" | "cream";
+    }
+  | {
+      id: string;
+      type: "buttons";
+      align?: "left" | "center";
+      items: { label: string; href: string; variant?: "primary" | "secondary" }[];
+    }
+  | {
+      id: string;
+      type: "divider";
+    };
+
+export type BlogSidebarBlock =
+  | {
+      id: string;
+      type: "toc";
+      title: string;
+    }
+  | {
+      id: string;
+      type: "note";
+      title?: string;
+      html: string;
+    }
+  | {
+      id: string;
+      type: "image";
+      image: string;
+      caption?: string;
+      linkHref?: string;
+    }
+  | {
+      id: string;
+      type: "links";
+      title: string;
+      items: { label: string; href: string }[];
+    }
+  | {
+      id: string;
+      type: "cta";
+      title: string;
+      description?: string;
+      buttonText: string;
+      buttonHref: string;
+    }
+  | {
+      id: string;
+      type: "stats";
+      title?: string;
+      items: { value: string; label: string }[];
+    };
+
 export interface BlogSection {
   heading: string;
   image?: string;

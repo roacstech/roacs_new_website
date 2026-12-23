@@ -1,0 +1,1526 @@
+"use client";
+
+import React, { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
+import Link from "next/link";
+import {
+  createUsePuck,
+  Drawer,
+  Puck,
+  Render,
+  useGetPuck,
+  type Data,
+  type Overrides,
+  type Plugin,
+  type Viewports,
+} from "@puckeditor/core";
+import { CanvasImageUploadContext } from "@/components/puck/puckBlocksPrimitives";
+import "@puckeditor/core/puck.css";
+import "@/components/puck/puckStudio.css";
+import {
+  AlertCircle,
+  BookOpen,
+  Briefcase,
+  CheckCircle2,
+  ChevronsLeft,
+  ExternalLink,
+  Eye,
+  FileText,
+  Globe,
+  GripVertical,
+  Hammer,
+  Languages,
+  Layers,
+  LayoutDashboard,
+  Lightbulb,
+  Loader2,
+  PanelLeft,
+  PanelRight,
+  Redo2,
+  Save,
+  Search,
+  SlidersHorizontal,
+  Undo2,
+  X,
+} from "lucide-react";
+import { roacsPuckConfig } from "@/components/puck/puckConfig";
+import {
+  createEmptyPuckData,
+  createMinimalPuckData,
+  createSplitHeroPuckData,
+  createStarterPuckData,
+  puckDataToRoacsBody,
+  roacsBodyToPuckData,
+} from "@/components/puck/puckDataAdapter";
+import type { ContentLocale, ContentStatus } from "@/lib/content/types";
+
+const LOCALES: { code: ContentLocale; label: string; rtl?: boolean }[] = [
+  { code: "en", label: "EN" },
+  { code: "fr", label: "FR" },
+  { code: "es", label: "ES" },
+  { code: "ar", label: "AR", rtl: true },
+];
+
+const VIEWPORTS: Viewports = [
+  { width: "100%", height: "auto", label: "Fit Screen", icon: "Monitor" },
+  { width: 1280, height: "auto", label: "Desktop", icon: "Monitor" },
+  { width: 768, height: "auto", label: "Tablet", icon: "Tablet" },
+  { width: 390, height: "auto", label: "Mobile", icon: "Smartphone" },
+];
+
+export interface ExistingBlogOption {
+  id: string;
+  slug: string;
+  status: string;
+  title: string;
+}
+
+export interface InitialPuckTestRecord {
+  id: string | null;
+  status?: ContentStatus;
+  slug: string;
+  subtitle: string;
+  coverImageKey: string;
+  byLocale: Record<ContentLocale, Data>;
+  translatedFlag: Record<ContentLocale, boolean>;
+}
+
+const DrawerSearchContext = React.createContext<{
+  query: string;
+  setQuery: (q: string) => void;
+}>({
+  query: "",
+  setQuery: () => {},
+});
+
+const IframeSyncContext = React.createContext<{
+  locale: ContentLocale;
+}>({
+  locale: "en",
+});
+
+function SearchableDrawerWrapper({ children }: { children: React.ReactNode }) {
+  const { query, setQuery } = React.useContext(DrawerSearchContext);
+  const trimmed = query.trim().toLowerCase();
+
+  const matches = useMemo(() => {
+    if (!trimmed) return [];
+    const categoryByComp: Record<string, string> = {};
+    for (const [, cat] of Object.entries(roacsPuckConfig.categories || {})) {
+      for (const compName of cat.components || []) {
+        categoryByComp[String(compName)] = cat.title || "";
+      }
+    }
+
+    return Object.entries(roacsPuckConfig.components)
+      .filter(([key, comp]) => {
+        const label = (comp.label || key).toLowerCase();
+        const cat = (categoryByComp[key] || "").toLowerCase();
+        return (
+          label.includes(trimmed) ||
+          key.toLowerCase().includes(trimmed) ||
+          cat.includes(trimmed)
+        );
+      })
+      .map(([key, comp]) => ({
+        name: key,
+        label: comp.label || key,
+      }));
+  }, [trimmed]);
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+      <div style={{ position: "relative" }}>
+        <Search
+          size={13}
+          style={{
+            position: "absolute",
+            left: 9,
+            top: "50%",
+            transform: "translateY(-50%)",
+            color: "#64748b",
+            pointerEvents: "none",
+          }}
+        />
+        <input
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search blocks..."
+          aria-label="Search blocks"
+          style={{
+            width: "100%",
+            padding: "6px 26px 6px 28px",
+            fontSize: 11.5,
+            border: "1px solid #cbd5e1",
+            borderRadius: 5,
+            background: "#ffffff",
+            color: "#101d35",
+            boxSizing: "border-box",
+          }}
+        />
+        {query ? (
+          <button
+            type="button"
+            onClick={() => setQuery("")}
+            aria-label="Clear search"
+            style={{
+              position: "absolute",
+              right: 8,
+              top: "50%",
+              transform: "translateY(-50%)",
+              border: "none",
+              background: "transparent",
+              color: "#64748b",
+              cursor: "pointer",
+              padding: 2,
+            }}
+          >
+            <X size={13} />
+          </button>
+        ) : null}
+      </div>
+
+      {trimmed ? (
+        matches.length > 0 ? (
+          <Drawer droppableId="roacs-drawer-search">
+            {matches.map((item, idx) => (
+              <Drawer.Item
+                key={item.name}
+                name={item.name}
+                label={item.label}
+                index={idx}
+              />
+            ))}
+          </Drawer>
+        ) : (
+          <div style={{ fontSize: 11.5, color: "#64748b", padding: "8px 4px" }}>
+            No blocks matching &ldquo;{query}&rdquo;.
+          </div>
+        )
+      ) : (
+        children
+      )}
+    </div>
+  );
+}
+
+function RoacsDrawerItem({
+  children,
+  name,
+}: {
+  children: React.ReactNode;
+  name: string;
+}) {
+  const compMap = roacsPuckConfig.components as Record<
+    string,
+    { label?: string }
+  >;
+  const label = compMap[name]?.label || name;
+  return (
+    <div className="roacs-puck-drawer-item" title={`Drag ${label} onto canvas`}>
+      <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+        {label || children}
+      </span>
+      <GripVertical size={13} style={{ color: "#94a3b8", flexShrink: 0 }} />
+    </div>
+  );
+}
+
+type AdminRailMode = "minimized" | "expanded" | "closed";
+
+function RoacsLeftAdminRail({
+  mode,
+  onChangeMode,
+}: {
+  mode: AdminRailMode;
+  onChangeMode: (next: AdminRailMode) => void;
+}) {
+  if (mode === "closed") return null;
+
+  const isExpanded = mode === "expanded";
+
+  return (
+    <aside
+      className={`roacs-puck-rail ${isExpanded ? "is-expanded" : ""}`}
+      aria-label="Admin Navigation"
+    >
+      <div className="roacs-puck-rail-header">
+        <button
+          type="button"
+          className="roacs-puck-rail-logo-btn"
+          onClick={() => onChangeMode(isExpanded ? "minimized" : "expanded")}
+          title={isExpanded ? "Minimize sidebar" : "Expand sidebar"}
+          aria-label={isExpanded ? "Minimize sidebar" : "Expand sidebar"}
+          aria-expanded={isExpanded}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logos/roacs-favicon-tight/favicon-48x48.png"
+            alt="Roacs"
+            className="roacs-puck-rail-favicon"
+          />
+          {isExpanded ? (
+            <span className="roacs-puck-rail-brand-text">Roacs Admin</span>
+          ) : null}
+        </button>
+
+        {isExpanded ? (
+          <div className="roacs-puck-rail-win-actions">
+            <button
+              type="button"
+              className="roacs-puck-rail-ctrl-btn"
+              onClick={() => onChangeMode("minimized")}
+              title="Minimize sidebar"
+              aria-label="Minimize sidebar"
+            >
+              <ChevronsLeft size={14} />
+            </button>
+            <button
+              type="button"
+              className="roacs-puck-rail-ctrl-btn"
+              onClick={() => onChangeMode("closed")}
+              title="Close sidebar"
+              aria-label="Close sidebar"
+            >
+              <X size={13} />
+            </button>
+          </div>
+        ) : null}
+      </div>
+
+      {!isExpanded ? (
+        <button
+          type="button"
+          className="roacs-puck-rail-close-mini"
+          onClick={() => onChangeMode("closed")}
+          title="Close sidebar"
+          aria-label="Close sidebar"
+        >
+          <X size={12} />
+        </button>
+      ) : null}
+
+      <div className="roacs-puck-rail-divider" />
+
+      <nav className="roacs-puck-rail-nav">
+        <Link
+          href="/admin"
+          className="roacs-puck-rail-btn"
+          title="Overview"
+        >
+          <LayoutDashboard size={15} />
+          {isExpanded ? <span>Overview</span> : null}
+        </Link>
+        <Link
+          href="/admin/blogs"
+          className="roacs-puck-rail-btn active"
+          title="Blogs"
+        >
+          <BookOpen size={15} />
+          {isExpanded ? <span>Blogs</span> : null}
+        </Link>
+        <Link
+          href="/admin/insights"
+          className="roacs-puck-rail-btn"
+          title="Insights"
+        >
+          <Lightbulb size={15} />
+          {isExpanded ? <span>Insights</span> : null}
+        </Link>
+        <Link
+          href="/admin/case-studies"
+          className="roacs-puck-rail-btn"
+          title="Case Studies"
+        >
+          <Briefcase size={15} />
+          {isExpanded ? <span>Case Studies</span> : null}
+        </Link>
+        <Link
+          href="/admin/whitepapers"
+          className="roacs-puck-rail-btn"
+          title="Whitepapers"
+        >
+          <FileText size={15} />
+          {isExpanded ? <span>Whitepapers</span> : null}
+        </Link>
+      </nav>
+
+      <div style={{ flex: 1 }} />
+
+      <Link
+        href="/blog"
+        target="_blank"
+        className="roacs-puck-rail-btn"
+        title="Open Live Blog Page"
+      >
+        <ExternalLink size={14} />
+        {isExpanded ? <span>Live Blog</span> : null}
+      </Link>
+    </aside>
+  );
+}
+
+function setPropByPath(
+  props: Record<string, unknown>,
+  path: string,
+  val: string
+): Record<string, unknown> {
+  const arrMatch = path.match(/^([a-zA-Z0-9_]+)\[(\d+)\]\.([a-zA-Z0-9_]+)$/);
+  if (arrMatch) {
+    const [, arrKey, idxStr, subKey] = arrMatch;
+    const idx = Number(idxStr);
+    const list = Array.isArray(props[arrKey])
+      ? [...(props[arrKey] as unknown[])]
+      : [];
+    const existing = (
+      list[idx] && typeof list[idx] === "object" ? list[idx] : {}
+    ) as Record<string, unknown>;
+    list[idx] = { ...existing, [subKey]: val };
+    return { ...props, [arrKey]: list };
+  }
+  return { ...props, [path]: val };
+}
+
+async function uploadMediaFile(file: File): Promise<string> {
+  const fd = new FormData();
+  fd.append("file", file);
+  fd.append("folder", "blogs");
+  const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
+  const json = (await res.json()) as { url?: string; error?: string };
+  if (!res.ok || !json.url) {
+    throw new Error(json.error || "Upload failed");
+  }
+  return json.url;
+}
+
+function RoacsLeftTabbedSidebar() {
+  const [tab, setTab] = useState<"blocks" | "outline">("blocks");
+  return (
+    <div className="roacs-puck-left-panel">
+      <div
+        className="roacs-puck-left-tabs"
+        role="tablist"
+        aria-label="Left sidebar mode"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === "blocks"}
+          className={`roacs-puck-left-tab-btn ${tab === "blocks" ? "active" : ""}`}
+          onClick={() => setTab("blocks")}
+        >
+          <Hammer size={12} />
+          <span>Blocks</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === "outline"}
+          className={`roacs-puck-left-tab-btn ${tab === "outline" ? "active" : ""}`}
+          onClick={() => setTab("outline")}
+        >
+          <Layers size={12} />
+          <span>Outline</span>
+        </button>
+      </div>
+      <div className="roacs-puck-left-body">
+        {tab === "blocks" ? <Puck.Components /> : <Puck.Outline />}
+      </div>
+    </div>
+  );
+}
+
+const ROACS_PLUGINS: Plugin[] = [
+  {
+    name: "legacy-side-bar",
+    render: () => <RoacsLeftTabbedSidebar />,
+  },
+];
+
+const useRoacsPuck = createUsePuck<typeof roacsPuckConfig>();
+
+function RoacsViewportExtraControls() {
+  const getPuck = useGetPuck();
+  const hasPast = useRoacsPuck((s) => s.history.hasPast);
+  const hasFuture = useRoacsPuck((s) => s.history.hasFuture);
+  const leftSideBarVisible = useRoacsPuck(
+    (s) => s.appState.ui.leftSideBarVisible
+  );
+  const rightSideBarVisible = useRoacsPuck(
+    (s) => s.appState.ui.rightSideBarVisible
+  );
+  const anchorRef = React.useRef<HTMLSpanElement>(null);
+  const [portalTarget, setPortalTarget] = useState<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const puckRoot = anchorRef.current?.closest(".Puck");
+    if (!puckRoot) return;
+
+    const syncTarget = () => {
+      const el = puckRoot.querySelector<HTMLElement>(
+        '[data-puck-viewport-controls] [class*="ViewportControls-actionsInner"]'
+      );
+      setPortalTarget((prev) => (prev === el ? prev : el));
+    };
+
+    syncTarget();
+    const observer = new MutationObserver(syncTarget);
+    observer.observe(puckRoot, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, []);
+
+  function toggleSidebar(side: "left" | "right") {
+    const api = getPuck();
+    const widerViewport =
+      typeof window !== "undefined" &&
+      window.matchMedia("(min-width: 638px)").matches;
+    const currentVisible =
+      side === "left"
+        ? api.appState.ui.leftSideBarVisible
+        : api.appState.ui.rightSideBarVisible;
+    const oppositeKey =
+      side === "left" ? "rightSideBarVisible" : "leftSideBarVisible";
+    api.dispatch({
+      type: "setUi",
+      ui: {
+        [`${side}SideBarVisible`]: !currentVisible,
+        ...(!widerViewport ? { [oppositeKey]: false } : {}),
+      },
+    });
+  }
+
+  return (
+    <>
+      <span ref={anchorRef} style={{ display: "none" }} />
+      {portalTarget && portalTarget.isConnected
+        ? createPortal(
+            <>
+              <div className="roacs-puck-vc-divider" />
+              <button
+                type="button"
+                className="roacs-puck-vc-btn"
+                disabled={!hasPast}
+                onClick={() => getPuck().history.back()}
+                title="Undo"
+                aria-label="Undo"
+              >
+                <Undo2 size={14} />
+              </button>
+              <button
+                type="button"
+                className="roacs-puck-vc-btn"
+                disabled={!hasFuture}
+                onClick={() => getPuck().history.forward()}
+                title="Redo"
+                aria-label="Redo"
+              >
+                <Redo2 size={14} />
+              </button>
+              <div className="roacs-puck-vc-divider" />
+              <button
+                type="button"
+                className={`roacs-puck-vc-btn ${leftSideBarVisible ? "is-active" : ""}`}
+                onClick={() => toggleSidebar("left")}
+                title={
+                  leftSideBarVisible ? "Hide blocks panel" : "Show blocks panel"
+                }
+                aria-label={
+                  leftSideBarVisible ? "Hide blocks panel" : "Show blocks panel"
+                }
+                aria-pressed={leftSideBarVisible}
+              >
+                <PanelLeft size={14} />
+              </button>
+              <button
+                type="button"
+                className={`roacs-puck-vc-btn ${rightSideBarVisible ? "is-active" : ""}`}
+                onClick={() => toggleSidebar("right")}
+                title={
+                  rightSideBarVisible
+                    ? "Hide settings panel"
+                    : "Show settings panel"
+                }
+                aria-label={
+                  rightSideBarVisible
+                    ? "Hide settings panel"
+                    : "Show settings panel"
+                }
+                aria-pressed={rightSideBarVisible}
+              >
+                <PanelRight size={14} />
+              </button>
+            </>,
+            portalTarget
+          )
+        : null}
+    </>
+  );
+}
+
+function RoacsPuckStoreBridge({ children }: { children: React.ReactNode }) {
+  const getPuck = useGetPuck();
+
+  const ctxValue = useMemo(
+    () => ({
+      patchBlockProps: (
+        componentId: string,
+        updater: (prev: Record<string, unknown>) => Record<string, unknown>
+      ) => {
+        const puckApi = getPuck();
+        const selector = puckApi.getSelectorForId(componentId);
+        const item = puckApi.getItemById(componentId);
+        if (!selector || !item) return;
+        const prevProps = (item.props ?? {}) as Record<string, unknown>;
+        const nextProps = updater(prevProps);
+        puckApi.dispatch({
+          type: "replace",
+          destinationZone: selector.zone,
+          destinationIndex: selector.index,
+          data: {
+            ...item,
+            props: {
+              ...nextProps,
+              id: String(nextProps.id ?? componentId),
+            },
+          },
+        });
+      },
+      uploadBlockImage: async (
+        componentId: string,
+        propPath: string,
+        file: File
+      ) => {
+        const url = await uploadMediaFile(file);
+        const puckApi = getPuck();
+        const selector = puckApi.getSelectorForId(componentId);
+        const item = puckApi.getItemById(componentId);
+        if (!selector || !item) return;
+        const nextProps = setPropByPath(
+          (item.props ?? {}) as Record<string, unknown>,
+          propPath,
+          url
+        );
+        puckApi.dispatch({
+          type: "replace",
+          destinationZone: selector.zone,
+          destinationIndex: selector.index,
+          data: {
+            ...item,
+            props: {
+              ...nextProps,
+              id: String(nextProps.id ?? componentId),
+            },
+          },
+        });
+      },
+      uploadRootImage: async (propPath: string, file: File) => {
+        const url = await uploadMediaFile(file);
+        const puckApi = getPuck();
+        const currentRoot = puckApi.appState.data.root;
+        puckApi.dispatch({
+          type: "replaceRoot",
+          root: {
+            ...currentRoot,
+            props: {
+              ...(currentRoot?.props ?? {}),
+              [propPath]: url,
+            },
+          },
+        });
+      },
+    }),
+    [getPuck]
+  );
+
+  return (
+    <CanvasImageUploadContext.Provider value={ctxValue}>
+      {children}
+      <RoacsViewportExtraControls />
+    </CanvasImageUploadContext.Provider>
+  );
+}
+
+function RoacsIframeBridge({
+  children,
+}: {
+  children: React.ReactNode;
+  document?: Document;
+}) {
+  const { locale } = React.useContext(IframeSyncContext);
+  const anchorRef = React.useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const targetDoc = anchorRef.current?.ownerDocument;
+    if (!targetDoc) return;
+    const html = targetDoc.documentElement;
+    html.setAttribute("lang", locale);
+    html.setAttribute("dir", locale === "ar" ? "rtl" : "ltr");
+
+    if (typeof window !== "undefined" && window.document?.documentElement) {
+      html.setAttribute("class", window.document.documentElement.className);
+    }
+
+    const fontLinks = [
+      "https://fonts.googleapis.com/css2?family=Bona+Nova:wght@400;700&display=swap",
+      "https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap",
+    ];
+    for (const href of fontLinks) {
+      if (!targetDoc.head.querySelector(`link[href="${href}"]`)) {
+        const link = targetDoc.createElement("link");
+        link.rel = "stylesheet";
+        link.href = href;
+        targetDoc.head.appendChild(link);
+      }
+    }
+  }, [locale]);
+
+  return (
+    <>
+      <span ref={anchorRef} style={{ display: "none" }} />
+      {children}
+    </>
+  );
+}
+
+export function PuckTestEditorClient({
+  initialRecord,
+  existingBlogs,
+}: {
+  initialRecord: InitialPuckTestRecord;
+  existingBlogs: ExistingBlogOption[];
+}) {
+  const [contentId, setContentId] = useState<string | null>(initialRecord.id);
+  const [itemStatus, setItemStatus] = useState<ContentStatus>(
+    initialRecord.status ?? "DRAFT"
+  );
+  const [slug, setSlug] = useState(initialRecord.slug);
+  const [subtitle, setSubtitle] = useState(initialRecord.subtitle);
+  const [activeLocale, setActiveLocale] = useState<ContentLocale>("en");
+  const [byLocale, setByLocale] = useState<Record<ContentLocale, Data>>(
+    initialRecord.byLocale
+  );
+  const [editedLocales, setEditedLocales] = useState<
+    Record<ContentLocale, boolean>
+  >(initialRecord.translatedFlag);
+  const [puckRevision, setPuckRevision] = useState(1);
+  const [drawerQuery, setDrawerQuery] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [loadingDraft, setLoadingDraft] = useState(false);
+  const [translating, setTranslating] = useState(false);
+  const [railMode, setRailMode] = useState<AdminRailMode>("minimized");
+  const [showMetaModal, setShowMetaModal] = useState(false);
+  const [showRenderModal, setShowRenderModal] = useState(false);
+  const [overwritePrompt, setOverwritePrompt] = useState(false);
+  const [statusBanner, setStatusBanner] = useState<{
+    id: number;
+    kind: "success" | "error";
+    text: string;
+  } | null>(null);
+
+  const draftOptions = useMemo(
+    () => existingBlogs.filter((b) => b.status === "DRAFT"),
+    [existingBlogs]
+  );
+
+  const currentData = byLocale[activeLocale];
+  const currentRoot = (currentData.root?.props ?? {}) as Record<string, unknown>;
+
+  function setStatus(kind: "success" | "error", text: string) {
+    setStatusBanner({ id: Date.now(), kind, text });
+  }
+
+  useEffect(() => {
+    if (!statusBanner) return;
+    const timer = window.setTimeout(() => {
+      setStatusBanner(null);
+    }, 3500);
+    return () => window.clearTimeout(timer);
+  }, [statusBanner]);
+
+  function applyTemplate(
+    factory: (opts: { locale: ContentLocale }) => Data,
+    label: string,
+    defaultSubtitle = ""
+  ) {
+    setContentId(null);
+    setItemStatus("DRAFT");
+    setSlug("");
+    setSubtitle(defaultSubtitle);
+    setOverwritePrompt(false);
+    setByLocale({
+      en: factory({ locale: "en" }),
+      fr: factory({ locale: "fr" }),
+      es: factory({ locale: "es" }),
+      ar: factory({ locale: "ar" }),
+    });
+    setEditedLocales({ en: true, fr: false, es: false, ar: false });
+    setActiveLocale("en");
+    setPuckRevision((r) => r + 1);
+    if (typeof window !== "undefined") {
+      window.history.replaceState(null, "", "/admin/puck-test");
+    }
+    setStatus("success", `Loaded ${label}.`);
+  }
+
+  function updateRootField(key: string, val: string) {
+    setByLocale((prev) => {
+      const curr = prev[activeLocale];
+      return {
+        ...prev,
+        [activeLocale]: {
+          ...curr,
+          root: {
+            ...curr.root,
+            props: {
+              ...curr.root?.props,
+              [key]: val,
+            },
+          },
+        },
+      };
+    });
+    setEditedLocales((prev) => ({ ...prev, [activeLocale]: true }));
+    setPuckRevision((r) => r + 1);
+  }
+
+  function handleLocaleSwitch(nextLocale: ContentLocale) {
+    setOverwritePrompt(false);
+    setActiveLocale(nextLocale);
+    setPuckRevision((r) => r + 1);
+  }
+
+  function handlePuckChange(nextData: Data) {
+    setByLocale((prev) => ({
+      ...prev,
+      [activeLocale]: nextData,
+    }));
+    setEditedLocales((prev) => ({ ...prev, [activeLocale]: true }));
+  }
+
+  async function handleSave(
+    targetStatus: "DRAFT" | "PUBLISHED",
+    explicitData?: Data
+  ) {
+    setSaving(true);
+    setStatusBanner(null);
+
+    try {
+      const latestMap: Record<ContentLocale, Data> = {
+        ...byLocale,
+        ...(explicitData ? { [activeLocale]: explicitData } : {}),
+      };
+      setByLocale(latestMap);
+
+      const enProps = (latestMap.en.root?.props ?? {}) as Record<string, unknown>;
+      const titleSlug = String(enProps.title ?? "")
+        .toLowerCase()
+        .replace(/[^a-z0-9\s-]+/g, "")
+        .trim()
+        .replace(/\s+/g, "-");
+      const cleanSlug =
+        (slug || "").trim().toLowerCase().replace(/[^a-z0-9-]+/g, "-") ||
+        (titleSlug && titleSlug !== "untitled-article"
+          ? titleSlug
+          : `article-${Date.now().toString(36)}`);
+      const tags = String(enProps.tagsCsv ?? "")
+        .split(",")
+        .map((t) => t.trim())
+        .filter(Boolean);
+      const coverKey = String(enProps.coverImage ?? "").replace(
+        /^\/api\/media\//,
+        ""
+      );
+
+      const translationsPayload = LOCALES.filter(
+        ({ code }) => code === "en" || editedLocales[code]
+      ).map(({ code }) => {
+        const d = latestMap[code];
+        const rp = (d.root?.props ?? {}) as Record<string, unknown>;
+        return {
+          locale: code,
+          title: String(rp.title ?? "").trim() || "Untitled Article",
+          subtitle: subtitle || "",
+          excerpt: String(rp.excerpt ?? ""),
+          body: puckDataToRoacsBody(d) as unknown as Record<string, unknown>,
+        };
+      });
+
+      const payload = {
+        type: "BLOG",
+        slug: cleanSlug,
+        status: targetStatus,
+        category: String(enProps.category ?? "Engineering"),
+        tags,
+        author: String(enProps.author ?? "Roacs Team"),
+        author_role: String(enProps.authorRole ?? ""),
+        read_time: String(enProps.readTime ?? "5 min read"),
+        cover_image_key: coverKey || null,
+        banner_image_key: coverKey || null,
+        metadata: {
+          displayDate: String(enProps.date ?? ""),
+          isPuckTest: true,
+        },
+        translations: translationsPayload,
+      };
+
+      const url = contentId
+        ? `/api/admin/content/${contentId}`
+        : "/api/admin/content";
+      const method = contentId ? "PUT" : "POST";
+
+      const res = await fetch(url, {
+        method,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const json = (await res.json()) as {
+        ok?: boolean;
+        id?: string;
+        error?: string;
+      };
+
+      if (!res.ok || !json.id) {
+        setStatus(
+          "error",
+          json.error ||
+            (targetStatus === "PUBLISHED"
+              ? "Failed to publish article."
+              : "Failed to save draft.")
+        );
+        return;
+      }
+
+      setSlug(cleanSlug);
+      setItemStatus(targetStatus);
+      if (!contentId) {
+        setContentId(json.id);
+        window.history.replaceState(null, "", `/admin/puck-test?id=${json.id}`);
+      }
+      setStatus(
+        "success",
+        targetStatus === "PUBLISHED" ? "Article published." : "Draft saved."
+      );
+    } catch {
+      setStatus("error", "Could not save article. Please try again.");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function handleOpenDraft(draftId: string) {
+    if (!draftId) return;
+    setLoadingDraft(true);
+    setStatusBanner(null);
+    try {
+      const res = await fetch(`/api/admin/content/${draftId}`, {
+        cache: "no-store",
+      });
+      const json = (await res.json()) as {
+        item?: {
+          id?: string;
+          slug?: string;
+          status?: ContentStatus;
+          category?: string;
+          tags?: string[];
+          author?: string;
+          author_role?: string;
+          read_time?: string;
+          cover_image_key?: string | null;
+          metadata?: Record<string, unknown>;
+        };
+        translations?: Array<{
+          locale: ContentLocale;
+          title: string;
+          subtitle: string;
+          excerpt: string;
+          body: Record<string, unknown>;
+        }>;
+      };
+      if (!res.ok || !json.item) {
+        setStatus("error", "Could not load selected draft.");
+        return;
+      }
+      const item = json.item;
+      const trs = json.translations || [];
+      const enTr = trs.find((t) => t.locale === "en") ?? trs[0];
+      const coverUrl = item.cover_image_key
+        ? item.cover_image_key.startsWith("/") ||
+          item.cover_image_key.startsWith("http")
+          ? item.cover_image_key
+          : `/api/media/${item.cover_image_key}`
+        : "";
+      const tagsCsv = Array.isArray(item.tags) ? item.tags.join(", ") : "";
+      const displayDate =
+        typeof item.metadata?.displayDate === "string"
+          ? item.metadata.displayDate
+          : "Dec 2026";
+
+      const nextMap = {} as Record<ContentLocale, Data>;
+      const nextFlags = {} as Record<ContentLocale, boolean>;
+      for (const { code } of LOCALES) {
+        const found = trs.find((t) => t.locale === code);
+        nextFlags[code] = Boolean(found);
+        const src = found ?? enTr;
+        nextMap[code] = roacsBodyToPuckData(src?.body ?? {}, {
+          locale: code,
+          category: item.category || "Engineering",
+          date: displayDate,
+          readTime: item.read_time || "5 min read",
+          author: item.author || "Roacs Team",
+          authorRole: item.author_role || "",
+          tagsCsv,
+          coverImage: coverUrl,
+          title: src?.title || "Untitled Article",
+          excerpt: src?.excerpt || "",
+        });
+      }
+      setContentId(item.id || draftId);
+      setItemStatus(item.status ?? "DRAFT");
+      setSlug(item.slug || `draft-${Date.now()}`);
+      setSubtitle(enTr?.subtitle || "");
+      setByLocale(nextMap);
+      setEditedLocales(nextFlags);
+      setActiveLocale("en");
+      setPuckRevision((r) => r + 1);
+      window.history.replaceState(null, "", `/admin/puck-test?id=${draftId}`);
+      setStatus("success", "Draft loaded.");
+    } catch {
+      setStatus("error", "Error loading saved draft.");
+    } finally {
+      setLoadingDraft(false);
+    }
+  }
+
+  async function runTranslate(forceOverwrite = false) {
+    if (activeLocale === "en") return;
+    if (editedLocales[activeLocale] && !forceOverwrite) {
+      setOverwritePrompt(true);
+      return;
+    }
+
+    setOverwritePrompt(false);
+    setTranslating(true);
+    setStatusBanner(null);
+
+    try {
+      const res = await fetch("/api/admin/puck-test/translate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          targetLocale: activeLocale,
+          puckData: byLocale.en,
+        }),
+      });
+      const json = (await res.json()) as {
+        ok?: boolean;
+        puckData?: Data;
+        error?: string;
+      };
+      if (!res.ok || !json.puckData) {
+        setStatus("error", json.error || "Translation failed.");
+        return;
+      }
+
+      setByLocale((prev) => ({
+        ...prev,
+        [activeLocale]: json.puckData!,
+      }));
+      setEditedLocales((prev) => ({ ...prev, [activeLocale]: true }));
+      setPuckRevision((r) => r + 1);
+      setStatus("success", `Translated to ${activeLocale.toUpperCase()}.`);
+    } catch {
+      setStatus("error", "Translation request failed.");
+    } finally {
+      setTranslating(false);
+    }
+  }
+
+  const overrides: Partial<Overrides> = useMemo(
+    () => ({
+      puck: RoacsPuckStoreBridge,
+      drawer: SearchableDrawerWrapper,
+      drawerItem: RoacsDrawerItem,
+      iframe: RoacsIframeBridge,
+      header: () => <></>,
+      headerActions: () => <></>,
+    }),
+    []
+  );
+
+  return (
+    <div className="roacs-puck-studio">
+      <RoacsLeftAdminRail mode={railMode} onChangeMode={setRailMode} />
+
+      <div className="roacs-puck-workspace">
+        {/* Clean Single Top Studio Bar */}
+        <div className="roacs-puck-topbar">
+          <div className="roacs-puck-topbar-left">
+            {railMode === "closed" ? (
+              <button
+                type="button"
+                className="roacs-puck-topbar-reopen"
+                onClick={() => setRailMode("minimized")}
+                title="Open sidebar"
+                aria-label="Open sidebar"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/logos/roacs-favicon-tight/favicon-48x48.png"
+                  alt="Roacs"
+                  className="roacs-puck-rail-favicon"
+                />
+              </button>
+            ) : null}
+            <strong className="roacs-puck-topbar-title">
+              Blog Editor
+            </strong>
+            <span className={`roacs-puck-status-dot ${contentId ? "is-saved" : ""}`}>
+              {!contentId
+                ? "Unsaved"
+                : itemStatus === "PUBLISHED"
+                  ? "Published"
+                  : "Saved Draft"}
+            </span>
+
+            <span className="roacs-puck-topbar-sep" aria-hidden="true" />
+
+            <select
+              aria-label="Choose a template"
+              value=""
+              disabled={loadingDraft}
+              className="roacs-puck-select"
+              onChange={(e) => {
+                const val = e.target.value;
+                if (!val) return;
+                if (val === "__blank__") {
+                  applyTemplate(createEmptyPuckData, "New Blank Template");
+                } else if (val === "__starter__") {
+                  applyTemplate(
+                    createStarterPuckData,
+                    "Article with Sidebar",
+                    "Visual Architecture Deep Dive"
+                  );
+                } else if (val === "__split__") {
+                  applyTemplate(createSplitHeroPuckData, "Split Hero Feature");
+                } else if (val === "__minimal__") {
+                  applyTemplate(createMinimalPuckData, "Minimal Essay");
+                } else {
+                  void handleOpenDraft(val);
+                }
+              }}
+            >
+              <option value="">Templates...</option>
+              <optgroup label="Templates">
+                <option value="__blank__">New Blank Template</option>
+                <option value="__starter__">Article with Sidebar</option>
+                <option value="__split__">Split Hero Feature</option>
+                <option value="__minimal__">Minimal Essay</option>
+              </optgroup>
+              {draftOptions.length > 0 ? (
+                <optgroup label="Saved Drafts">
+                  {draftOptions.map((b) => (
+                    <option key={b.id} value={b.id}>
+                      {b.title.length > 30 ? `${b.title.slice(0, 30)}...` : b.title}
+                    </option>
+                  ))}
+                </optgroup>
+              ) : null}
+            </select>
+          </div>
+
+          <div className="roacs-puck-topbar-right">
+            <div className="roacs-puck-lang-tabs">
+              {LOCALES.map((loc) => {
+                const active = loc.code === activeLocale;
+                return (
+                  <button
+                    key={loc.code}
+                    type="button"
+                    onClick={() => handleLocaleSwitch(loc.code)}
+                    className={`roacs-puck-lang-btn ${active ? "active" : ""}`}
+                  >
+                    {loc.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            {activeLocale !== "en" ? (
+              <button
+                type="button"
+                disabled={translating}
+                onClick={() => runTranslate(false)}
+                className="roacs-puck-tool-btn is-accent"
+              >
+                {translating ? (
+                  <Loader2 size={12} className="animate-spin" />
+                ) : (
+                  <Languages size={12} />
+                )}
+                <span>Translate</span>
+              </button>
+            ) : null}
+
+            <span className="roacs-puck-topbar-sep" aria-hidden="true" />
+
+            <button
+              type="button"
+              onClick={() => setShowMetaModal(true)}
+              className="roacs-puck-tool-btn"
+              title="Edit URL slug, author, tags & SEO"
+            >
+              <SlidersHorizontal size={12} />
+              <span>Article Info</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setShowRenderModal(true)}
+              className="roacs-puck-tool-btn"
+              title="Preview final blog view"
+            >
+              <Eye size={12} />
+              <span>Preview</span>
+            </button>
+
+            <button
+              type="button"
+              disabled={saving}
+              onClick={() => handleSave("DRAFT")}
+              className="roacs-puck-tool-btn"
+            >
+              {saving ? (
+                <Loader2 size={12} className="animate-spin" />
+              ) : (
+                <Save size={12} />
+              )}
+              <span>Save Draft</span>
+            </button>
+
+            <button
+              type="button"
+              disabled={saving}
+              onClick={() => handleSave("PUBLISHED")}
+              className="roacs-puck-tool-btn is-primary"
+            >
+              {saving ? (
+                <Loader2 size={12} className="animate-spin" />
+              ) : (
+                <Globe size={12} />
+              )}
+              <span>{itemStatus === "PUBLISHED" ? "Update" : "Publish"}</span>
+            </button>
+          </div>
+        </div>
+
+      {/* Overwrite manual translation confirmation */}
+      {overwritePrompt ? (
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            padding: "6px 14px",
+            background: "#fffbeb",
+            borderBottom: "1px solid #fde68a",
+            fontSize: 11.5,
+            color: "#92400e",
+          }}
+        >
+          <span>
+            {activeLocale.toUpperCase()} already has content. Overwrite with a fresh Gemini
+            translation from EN?
+          </span>
+          <div style={{ display: "flex", gap: 6 }}>
+            <button
+              type="button"
+              onClick={() => runTranslate(true)}
+              style={{
+                padding: "4px 9px",
+                fontSize: 11,
+                fontWeight: 600,
+                background: "#a81010",
+                color: "#fff",
+                border: "none",
+                borderRadius: 4,
+                cursor: "pointer",
+              }}
+            >
+              Yes, Translate & Overwrite
+            </button>
+            <button
+              type="button"
+              onClick={() => setOverwritePrompt(false)}
+              style={{
+                padding: "4px 9px",
+                fontSize: 11,
+                background: "#fff",
+                border: "1px solid #cbd5e1",
+                borderRadius: 4,
+                cursor: "pointer",
+              }}
+            >
+              Keep Manual Edits
+            </button>
+          </div>
+        </div>
+      ) : null}
+
+      {/* Main 3-Panel Visual Editor Canvas */}
+      <div style={{ flex: 1, minHeight: 0, position: "relative" }}>
+        <DrawerSearchContext.Provider
+          value={{ query: drawerQuery, setQuery: setDrawerQuery }}
+        >
+          <IframeSyncContext.Provider value={{ locale: activeLocale }}>
+            <Puck
+              key={`${activeLocale}-${puckRevision}`}
+              config={roacsPuckConfig}
+              data={currentData}
+              plugins={ROACS_PLUGINS}
+              height="100%"
+              ui={{
+                leftSideBarWidth: 232,
+                rightSideBarWidth: 258,
+                viewports: {
+                  current: { width: "100%", height: "auto" },
+                  controlsVisible: true,
+                  options: VIEWPORTS,
+                },
+              }}
+              viewports={VIEWPORTS}
+              dnd={{ enableDragHandle: true }}
+              iframe={{ enabled: true, syncHostStyles: true }}
+              headerTitle=""
+              headerPath=""
+              onChange={handlePuckChange}
+              onPublish={(d) => handleSave("PUBLISHED", d)}
+              overrides={overrides}
+            />
+          </IframeSyncContext.Provider>
+        </DrawerSearchContext.Provider>
+      </div>
+
+      {/* SEO & Metadata Modal */}
+      {showMetaModal ? (
+        <div
+          style={{
+            position: "fixed",
+            inset: 0,
+            background: "rgba(16, 29, 53, 0.55)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            zIndex: 90,
+            padding: 16,
+          }}
+        >
+          <div
+            style={{
+              width: "100%",
+              maxWidth: 540,
+              background: "#fff",
+              borderRadius: 6,
+              padding: 20,
+              boxShadow: "0 20px 50px rgba(0,0,0,0.25)",
+              display: "flex",
+              flexDirection: "column",
+              gap: 12,
+              maxHeight: "88vh",
+              overflowY: "auto",
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+              }}
+            >
+              <strong style={{ fontSize: 13.5, color: "#101d35" }}>
+                Article Info ({activeLocale.toUpperCase()})
+              </strong>
+              <button
+                type="button"
+                onClick={() => setShowMetaModal(false)}
+                style={{
+                  border: "none",
+                  background: "transparent",
+                  cursor: "pointer",
+                  color: "#64748b",
+                }}
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            <label className="roacs-admin-field">
+              <span className="roacs-admin-label">URL Slug (Shared)</span>
+              <input
+                className="roacs-admin-input"
+                value={slug}
+                onChange={(e) => setSlug(e.target.value)}
+              />
+            </label>
+
+            <label className="roacs-admin-field">
+              <span className="roacs-admin-label">Hero Subtitle (SEO)</span>
+              <input
+                className="roacs-admin-input"
+                value={subtitle}
+                onChange={(e) => setSubtitle(e.target.value)}
+                placeholder="Short eyebrow subtitle"
+              />
+            </label>
+
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+              <label className="roacs-admin-field">
+                <span className="roacs-admin-label">Category</span>
+                <input
+                  className="roacs-admin-input"
+                  value={String(currentRoot.category ?? "")}
+                  onChange={(e) => updateRootField("category", e.target.value)}
+                />
+              </label>
+              <label className="roacs-admin-field">
+                <span className="roacs-admin-label">Read Time</span>
+                <input
+                  className="roacs-admin-input"
+                  value={String(currentRoot.readTime ?? "")}
+                  onChange={(e) => updateRootField("readTime", e.target.value)}
+                />
+              </label>
+            </div>
+
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+              <label className="roacs-admin-field">
+                <span className="roacs-admin-label">Author</span>
+                <input
+                  className="roacs-admin-input"
+                  value={String(currentRoot.author ?? "")}
+                  onChange={(e) => updateRootField("author", e.target.value)}
+                />
+              </label>
+              <label className="roacs-admin-field">
+                <span className="roacs-admin-label">Author Role</span>
+                <input
+                  className="roacs-admin-input"
+                  value={String(currentRoot.authorRole ?? "")}
+                  onChange={(e) => updateRootField("authorRole", e.target.value)}
+                />
+              </label>
+            </div>
+
+            <label className="roacs-admin-field">
+              <span className="roacs-admin-label">Tags (comma separated)</span>
+              <input
+                className="roacs-admin-input"
+                value={String(currentRoot.tagsCsv ?? "")}
+                onChange={(e) => updateRootField("tagsCsv", e.target.value)}
+              />
+            </label>
+
+            <div style={{ display: "flex", justifyContent: "flex-end", gap: 8 }}>
+              <button
+                type="button"
+                onClick={() => setShowMetaModal(false)}
+                className="roacs-admin-btn roacs-admin-btn-primary roacs-admin-btn-sm"
+              >
+                Done
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      {/* Public <Render /> Preview Modal */}
+      {showRenderModal ? (
+        <div
+          style={{
+            position: "fixed",
+            inset: 0,
+            background: "rgba(16, 29, 53, 0.6)",
+            display: "flex",
+            flexDirection: "column",
+            zIndex: 95,
+            padding: 20,
+          }}
+        >
+          <div
+            style={{
+              flex: 1,
+              background: "#ffffff",
+              borderRadius: 6,
+              overflow: "hidden",
+              display: "flex",
+              flexDirection: "column",
+              boxShadow: "0 24px 60px rgba(0,0,0,0.35)",
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                padding: "10px 18px",
+                background: "#101d35",
+                color: "#ffffff",
+              }}
+            >
+              <strong style={{ fontSize: 12.5 }}>
+                Article Preview ({activeLocale.toUpperCase()})
+              </strong>
+              <button
+                type="button"
+                onClick={() => setShowRenderModal(false)}
+                style={{
+                  border: "none",
+                  background: "transparent",
+                  color: "#ffffff",
+                  cursor: "pointer",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 4,
+                  fontSize: 12,
+                }}
+              >
+                <X size={15} />
+                <span>Close</span>
+              </button>
+            </div>
+            <div style={{ flex: 1, overflowY: "auto" }}>
+              <Render config={roacsPuckConfig} data={currentData} />
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      {/* Bottom-right Auto-Closing Toast */}
+      {statusBanner ? (
+        <div
+          role="status"
+          aria-live="polite"
+          className={`roacs-puck-toast ${
+            statusBanner.kind === "success" ? "is-success" : "is-error"
+          }`}
+        >
+          {statusBanner.kind === "success" ? (
+            <CheckCircle2 size={15} className="roacs-puck-toast-icon" />
+          ) : (
+            <AlertCircle size={15} className="roacs-puck-toast-icon" />
+          )}
+          <span className="roacs-puck-toast-text">{statusBanner.text}</span>
+          <button
+            type="button"
+            onClick={() => setStatusBanner(null)}
+            className="roacs-puck-toast-close"
+            aria-label="Dismiss notification"
+          >
+            <X size={13} />
+          </button>
+        </div>
+      ) : null}
+      </div>
+    </div>
+  );
+}

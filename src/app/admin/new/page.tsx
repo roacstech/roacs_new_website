@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import { AdminShell } from "@/components/admin/AdminShell";
 import {
   ContentEditorClient,
@@ -55,6 +56,9 @@ export default async function AdminNewContentPage({
 }) {
   const sp = await searchParams;
   const rawType = sp.type?.toUpperCase() as ContentType | undefined;
+  if (rawType === "BLOG") {
+    redirect("/admin/puck-test?new=1");
+  }
   const type: ContentType = rawType && VALID_TYPES.has(rawType) ? rawType : "BLOG";
   const defaultBody = getDefaultBody(type);
 

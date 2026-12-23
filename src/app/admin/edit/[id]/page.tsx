@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { query } from "@/lib/db";
 import { AdminShell } from "@/components/admin/AdminShell";
 import {
@@ -40,6 +40,13 @@ export default async function AdminEditContentPage({
      WHERE content_id = $1`,
     [id]
   );
+
+  if (
+    item.type === "BLOG" &&
+    trRes.rows.some((r) => r.body && (r.body as Record<string, unknown>).version === "puck-v1")
+  ) {
+    redirect(`/admin/puck-test?id=${item.id}`);
+  }
 
   const byLocale = new Map<ContentLocale, TranslationDbRow>();
   for (const row of trRes.rows) {

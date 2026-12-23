@@ -1,6 +1,11 @@
 import { NextResponse } from "next/server";
 import { GoogleGenAI } from "@google/genai";
 import { getAdminSession } from "@/lib/admin/auth";
+import {
+  fixBrandInBlockItems,
+  planBlockItems,
+  rebuildBlockItems,
+} from "@/lib/admin/translateBlocks";
 
 export const runtime = "nodejs";
 
@@ -52,8 +57,19 @@ function fixBrandDeep(obj: {
   title?: string;
   subtitle?: string;
   excerpt?: string;
-  body?: { keyTakeaways?: unknown[]; sections?: unknown[] };
+  body?: {
+    layout?: unknown;
+    keyTakeaways?: unknown[];
+    sections?: unknown[];
+    blocks?: unknown[];
+    sidebarBlocks?: unknown[];
+  };
 }) {
+  const fixedBlocks = fixBrandInBlockItems(obj.body?.blocks, fixBrandInText);
+  const fixedSidebarBlocks = fixBrandInBlockItems(
+    obj.body?.sidebarBlocks,
+    fixBrandInText
+  );
   return {
     ...obj,
     ...(obj.category ? { category: fixBrandInText(obj.category) } : {}),
@@ -65,9 +81,12 @@ function fixBrandDeep(obj: {
     ...(obj.subtitle ? { subtitle: fixBrandInText(obj.subtitle) } : {}),
     ...(obj.excerpt ? { excerpt: fixBrandInText(obj.excerpt) } : {}),
     body: {
+      ...(obj.body?.layout ? { layout: obj.body.layout } : {}),
       keyTakeaways: Array.isArray(obj.body?.keyTakeaways)
         ? obj.body!.keyTakeaways.map((k) => fixBrandInText(String(k ?? "")))
         : [],
+      ...(fixedBlocks ? { blocks: fixedBlocks } : {}),
+      ...(fixedSidebarBlocks ? { sidebarBlocks: fixedSidebarBlocks } : {}),
       sections: Array.isArray(obj.body?.sections)
         ? obj.body!.sections.map((raw) => {
             const s = raw as Record<string, unknown>;
@@ -140,8 +159,11 @@ interface TranslateRequest {
   authorRole?: string;
   tags?: string[];
   body?: {
+    layout?: string;
     keyTakeaways?: unknown[];
     sections?: RawSection[];
+    blocks?: Record<string, unknown>[];
+    sidebarBlocks?: Record<string, unknown>[];
   };
 }
 
@@ -176,8 +198,21 @@ function normalizeSectionToHtml(sec: RawSection): string {
 }
 
 function normalizeBodyForTranslation(rawBody?: TranslateRequest["body"]) {
+  const layout =
+    rawBody?.layout === "left-sidebar" ||
+    rawBody?.layout === "wide" ||
+    rawBody?.layout === "minimal" ||
+    rawBody?.layout === "split-hero"
+      ? rawBody.layout
+      : "classic";
+
   const keyTakeaways = Array.isArray(rawBody?.keyTakeaways)
     ? rawBody.keyTakeaways.map((k) => String(k ?? "")).filter((k) => k.trim())
+    : [];
+
+  const blocks = Array.isArray(rawBody?.blocks) ? rawBody.blocks : [];
+  const sidebarBlocks = Array.isArray(rawBody?.sidebarBlocks)
+    ? rawBody.sidebarBlocks
     : [];
 
   const sections = Array.isArray(rawBody?.sections)
@@ -197,7 +232,7 @@ function normalizeBodyForTranslation(rawBody?: TranslateRequest["body"]) {
       }))
     : [];
 
-  return { keyTakeaways, sections };
+  return { layout, keyTakeaways, blocks, sidebarBlocks, sections };
 }
 
 /**
@@ -544,6 +579,17 @@ async function translatePayloadSafely(
     };
   });
 
+  const blockPlans = planBlockItems(
+    normalizedBody.blocks,
+    pushStr,
+    extractTextAndRebuildHtml
+  );
+  const sidebarPlans = planBlockItems(
+    normalizedBody.sidebarBlocks,
+    pushStr,
+    extractTextAndRebuildHtml
+  );
+
   const translatedAll = await batchTranslateStrings(allStrings, target);
 
   // Verify the title actually changed away from English (prevents silent English overwrite!)
@@ -597,6 +643,13 @@ async function translatePayloadSafely(
     target
   );
 
+  const blocks = rebuildBlockItems(blockPlans, translatedAll, fixBrandInText);
+  const sidebarBlocks = rebuildBlockItems(
+    sidebarPlans,
+    translatedAll,
+    fixBrandInText
+  );
+
   return {
     title: fixBrandInText(repaired.title),
     subtitle: fixBrandInText(repaired.subtitle),
@@ -607,7 +660,13 @@ async function translatePayloadSafely(
     author: fixBrandInText(translatedAll[authorIdx] ?? payload.author ?? ""),
     authorRole: fixBrandInText(repaired.authorRole),
     tags: rawTags,
-    body: { keyTakeaways, sections },
+    body: {
+      layout: normalizedBody.layout,
+      keyTakeaways,
+      ...(blocks.length > 0 ? { blocks } : {}),
+      ...(sidebarBlocks.length > 0 ? { sidebarBlocks } : {}),
+      sections,
+    },
   };
 }
 
@@ -647,11 +706,11 @@ export async function POST(req: Request) {
         const ai = new GoogleGenAI({ apiKey });
         const prompt = `Translate the following English JSON into ${LANG_NAMES[target]} ("${target}").
 Rules:
-1. Return ONLY valid JSON: { "category": string, "displayDate": string, "readTime": string, "author": string, "authorRole": string, "title": string, "subtitle": string, "excerpt": string, "body": { "keyTakeaways": string[], "sections": [...] } }.
-2. Keep the EXACT same number of items in "keyTakeaways" (${normalizedBody.keyTakeaways.length}) and "sections" (${normalizedBody.sections.length}). Never merge or omit sections.
+1. Return ONLY valid JSON: { "category": string, "displayDate": string, "readTime": string, "author": string, "authorRole": string, "title": string, "subtitle": string, "excerpt": string, "body": { "layout": string, "keyTakeaways": string[], "blocks": [...], "sidebarBlocks": [...], "sections": [...] } }.
+2. Keep the EXACT same number of items in "keyTakeaways" (${normalizedBody.keyTakeaways.length}), "blocks" (${normalizedBody.blocks.length}), "sidebarBlocks" (${normalizedBody.sidebarBlocks.length}), and "sections" (${normalizedBody.sections.length}). Never merge or omit blocks, sidebarBlocks, or sections.
 3. CRITICAL COMPANY NAME RULE: "ROACS" / "Roacs" is our company name. NEVER translate, transliterate (NEVER write "روكس" or "Rox"), or change its spelling in ANY language—always keep "ROACS" or "Roacs" in exact Latin letters everywhere (for example in Arabic: "ممارسة Roacs للذكاء الاصطناعي").
-4. ALWAYS translate "category", "displayDate" (month name), "readTime" (e.g. "7 min read"), "authorRole", "title", "subtitle", "excerpt", and all section headings, HTML content, code snippet labels, and key takeaways completely and naturally into ${LANG_NAMES[target]}. For "author", translate descriptive practice/team words (like "Practice", "Team") while keeping "Roacs" / "ROACS" and personal names unchanged.
-5. Preserve all HTML tags in "html" and keep any "image" or "codeSnippet.code" values unchanged.
+4. ALWAYS translate "category", "displayDate" (month name), "readTime" (e.g. "7 min read"), "authorRole", "title", "subtitle", "excerpt", and all block, sidebarBlock, and section text fields ("heading", "html", "leftHtml", "rightHtml", "caption", "title", "text", "label", "description", "buttonText", "images[].caption", "items[]" strings, "items[].label", "items[].question", "items[].answer", "headers[]", "rows[][]") and "keyTakeaways" into ${LANG_NAMES[target]}. For "author", translate descriptive practice/team words (like "Practice", "Team") while keeping "Roacs" / "ROACS" and personal names unchanged.
+5. Preserve all HTML tags in "html", "leftHtml", and "rightHtml", and keep "layout", block "id", "type", "url", "image", "images[].url", "href", "buttonHref", "width", "imagePosition", "columns", "style", "variant", "theme", "align", "headingLevel", "code", "codeSnippet.code", and "items[].value" unchanged.
 
 Input:
 ${JSON.stringify({
@@ -676,15 +735,26 @@ ${JSON.stringify({
           subtitle?: string;
           excerpt?: string;
           body?: {
+            layout?: unknown;
             keyTakeaways?: unknown[];
+            blocks?: unknown[];
+            sidebarBlocks?: unknown[];
             sections?: unknown[];
           };
         };
 
         const returnedSections = parsed.body?.sections;
+        const returnedBlocks = parsed.body?.blocks;
+        const returnedSidebar = parsed.body?.sidebarBlocks;
         const countMatches =
           Array.isArray(returnedSections) &&
-          returnedSections.length === normalizedBody.sections.length;
+          returnedSections.length === normalizedBody.sections.length &&
+          (normalizedBody.blocks.length === 0 ||
+            (Array.isArray(returnedBlocks) &&
+              returnedBlocks.length === normalizedBody.blocks.length)) &&
+          (normalizedBody.sidebarBlocks.length === 0 ||
+            (Array.isArray(returnedSidebar) &&
+              returnedSidebar.length === normalizedBody.sidebarBlocks.length));
 
         const actuallyTranslated =
           parsed.title &&
@@ -708,6 +778,10 @@ ${JSON.stringify({
           const cleaned = fixBrandDeep({
             ...parsed,
             ...repaired,
+            body: {
+              ...parsed.body,
+              layout: normalizedBody.layout,
+            },
           });
           return NextResponse.json({
             ok: true,

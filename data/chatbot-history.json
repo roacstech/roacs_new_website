@@ -230,7 +230,7 @@
     "id": "conv-0427cf41-cee5-455c-a94a-a69f7514f54b",
     "sessionId": "sess-647ffefd-f5d2-4632-aa91-56617c127118",
     "title": "hi",
-    "preview": "Hello! Welcome to Roacs Corporation. How can I assist you with our ente...",
+    "preview": "You can easily reach our team by visiting our /contact page or emailing...",
     "messages": [
       {
         "id": "welcome",
@@ -251,10 +251,24 @@
         "text": "Hello! Welcome to Roacs Corporation. How can I assist you with our enterprise software, AI solutions, or cloud engineering services today? \n\nExplore our /services or /products/knowledge-ai, or reach out to us at /contact.",
         "createdAt": 1797510068268,
         "fresh": false
+      },
+      {
+        "id": "u-1797944564056",
+        "role": "user",
+        "text": "how to contact roacs",
+        "createdAt": 1797944564056,
+        "fresh": false
+      },
+      {
+        "id": "a-1797944572782",
+        "role": "assistant",
+        "text": "You can easily reach our team by visiting our /contact page or emailing us directly at info@roacs.com. \n\n- US Phone: +1 (415) 890-4320\n- India Phone: +91 80 4123 8900\n- Connect with us: /contact or /about",
+        "createdAt": 1797944572782,
+        "fresh": false
       }
     ],
-    "interactionId": "v1_ChdzTk1qYTRpaktQbVE2OTRQekpHMW9BdxIXc05NamE0aWpLUG1RNjk0UHpKRzFvQXc",
+    "interactionId": "v1_ChdzTk1qYTRpaktQbVE2OTRQekpHMW9BdxIXLUhRcWFfU0RMdS1vbU5NUGhvYUoyUUU",
     "createdAt": 1797510059942,
-    "updatedAt": 1797510068268
+    "updatedAt": 1797944572782
   }
 ]
