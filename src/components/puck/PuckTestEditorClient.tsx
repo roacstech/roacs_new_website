@@ -2,7 +2,6 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   ActionBar,
@@ -20,28 +19,28 @@ import {
   BlogLiveChromeContext,
   CanvasImageUploadContext,
 } from "@/components/puck/puckBlocksPrimitives";
+import {
+  computeItemSeoScore,
+  inspectArticleHeadings,
+  suggestTrimmedSummary,
+  suggestTrimmedTitle,
+} from "@/lib/admin/seoScore";
 import { BlogShareMenu } from "@/components/blog/BlogShareMenu";
 import "@puckeditor/core/puck.css";
 import "@/components/puck/puckStudio.css";
+import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import {
   AlertCircle,
   AlignCenter,
   AlignLeft,
   AlignRight,
-  BookOpen,
-  Briefcase,
   CheckCircle2,
-  ChevronsLeft,
-  ExternalLink,
   Eye,
-  FileText,
   Globe,
   GripVertical,
   Hammer,
   Languages,
   Layers,
-  LayoutDashboard,
-  Lightbulb,
   Loader2,
   PanelLeft,
   PanelRight,
@@ -234,140 +233,6 @@ function RoacsDrawerItem({
       </span>
       <GripVertical size={13} style={{ color: "#94a3b8", flexShrink: 0 }} />
     </div>
-  );
-}
-
-type AdminRailMode = "minimized" | "expanded" | "closed";
-
-function RoacsLeftAdminRail({
-  mode,
-  onChangeMode,
-}: {
-  mode: AdminRailMode;
-  onChangeMode: (next: AdminRailMode) => void;
-}) {
-  if (mode === "closed") return null;
-
-  const isExpanded = mode === "expanded";
-
-  return (
-    <aside
-      className={`roacs-puck-rail ${isExpanded ? "is-expanded" : ""}`}
-      aria-label="Admin Navigation"
-    >
-      <div className="roacs-puck-rail-header">
-        <button
-          type="button"
-          className="roacs-puck-rail-logo-btn"
-          onClick={() => onChangeMode(isExpanded ? "minimized" : "expanded")}
-          title={isExpanded ? "Minimize sidebar" : "Expand sidebar"}
-          aria-label={isExpanded ? "Minimize sidebar" : "Expand sidebar"}
-          aria-expanded={isExpanded}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/logos/roacs-favicon-tight/favicon-48x48.png"
-            alt="Roacs"
-            className="roacs-puck-rail-favicon"
-          />
-          {isExpanded ? (
-            <span className="roacs-puck-rail-brand-text">Roacs Admin</span>
-          ) : null}
-        </button>
-
-        {isExpanded ? (
-          <div className="roacs-puck-rail-win-actions">
-            <button
-              type="button"
-              className="roacs-puck-rail-ctrl-btn"
-              onClick={() => onChangeMode("minimized")}
-              title="Minimize sidebar"
-              aria-label="Minimize sidebar"
-            >
-              <ChevronsLeft size={14} />
-            </button>
-            <button
-              type="button"
-              className="roacs-puck-rail-ctrl-btn"
-              onClick={() => onChangeMode("closed")}
-              title="Close sidebar"
-              aria-label="Close sidebar"
-            >
-              <X size={13} />
-            </button>
-          </div>
-        ) : null}
-      </div>
-
-      {!isExpanded ? (
-        <button
-          type="button"
-          className="roacs-puck-rail-close-mini"
-          onClick={() => onChangeMode("closed")}
-          title="Close sidebar"
-          aria-label="Close sidebar"
-        >
-          <X size={12} />
-        </button>
-      ) : null}
-
-      <div className="roacs-puck-rail-divider" />
-
-      <nav className="roacs-puck-rail-nav">
-        <Link
-          href="/admin"
-          className="roacs-puck-rail-btn"
-          title="Overview"
-        >
-          <LayoutDashboard size={15} />
-          {isExpanded ? <span>Overview</span> : null}
-        </Link>
-        <Link
-          href="/admin/blogs"
-          className="roacs-puck-rail-btn active"
-          title="Blogs"
-        >
-          <BookOpen size={15} />
-          {isExpanded ? <span>Blogs</span> : null}
-        </Link>
-        <Link
-          href="/admin/insights"
-          className="roacs-puck-rail-btn"
-          title="Insights"
-        >
-          <Lightbulb size={15} />
-          {isExpanded ? <span>Insights</span> : null}
-        </Link>
-        <Link
-          href="/admin/case-studies"
-          className="roacs-puck-rail-btn"
-          title="Case Studies"
-        >
-          <Briefcase size={15} />
-          {isExpanded ? <span>Case Studies</span> : null}
-        </Link>
-        <Link
-          href="/admin/whitepapers"
-          className="roacs-puck-rail-btn"
-          title="Whitepapers"
-        >
-          <FileText size={15} />
-          {isExpanded ? <span>Whitepapers</span> : null}
-        </Link>
-      </nav>
-
-      <div style={{ flex: 1 }} />
-
-      <Link
-        href="/blog"
-        target="_blank"
-        className="roacs-puck-rail-btn"
-        title="Open Live Blog Page"
-      >
-        <ExternalLink size={14} />
-        {isExpanded ? <span>Live Blog</span> : null}
-      </Link>
-    </aside>
   );
 }
 
@@ -626,6 +491,42 @@ function RoacsViewportExtraControls() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const handleHostKeyDown = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || !(e.ctrlKey || e.metaKey) || e.altKey) return;
+      const key = e.key.toLowerCase();
+      if (key !== "z" && key !== "y") return;
+      const target = e.target as HTMLElement | null;
+      if (target) {
+        if (target.closest("[role='dialog']")) return;
+        const tag = target.tagName;
+        if (
+          tag === "INPUT" ||
+          tag === "TEXTAREA" ||
+          tag === "SELECT" ||
+          target.isContentEditable
+        ) {
+          return;
+        }
+      }
+      const api = getPuck();
+      if (key === "z" && !e.shiftKey) {
+        if (api.history.hasPast) {
+          e.preventDefault();
+          api.history.back();
+        }
+      } else if (key === "y" || (key === "z" && e.shiftKey)) {
+        if (api.history.hasFuture) {
+          e.preventDefault();
+          api.history.forward();
+        }
+      }
+    };
+    window.document.addEventListener("keydown", handleHostKeyDown);
+    return () => window.document.removeEventListener("keydown", handleHostKeyDown);
+  }, [getPuck]);
+
   function toggleSidebar(side: "left" | "right") {
     const api = getPuck();
     const widerViewport =
@@ -714,8 +615,27 @@ function RoacsViewportExtraControls() {
   );
 }
 
+const PuckHistoryContext = React.createContext<{
+  undo: () => void;
+  redo: () => void;
+} | null>(null);
+
 function RoacsPuckStoreBridge({ children }: { children: React.ReactNode }) {
   const getPuck = useGetPuck();
+
+  const historyActions = useMemo(
+    () => ({
+      undo: () => {
+        const api = getPuck();
+        if (api.history.hasPast) api.history.back();
+      },
+      redo: () => {
+        const api = getPuck();
+        if (api.history.hasFuture) api.history.forward();
+      },
+    }),
+    [getPuck]
+  );
 
   const ctxValue = useMemo(
     () => ({
@@ -823,10 +743,12 @@ function RoacsPuckStoreBridge({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <CanvasImageUploadContext.Provider value={ctxValue}>
-      {children}
-      <RoacsViewportExtraControls />
-    </CanvasImageUploadContext.Provider>
+    <PuckHistoryContext.Provider value={historyActions}>
+      <CanvasImageUploadContext.Provider value={ctxValue}>
+        {children}
+        <RoacsViewportExtraControls />
+      </CanvasImageUploadContext.Provider>
+    </PuckHistoryContext.Provider>
   );
 }
 
@@ -837,6 +759,7 @@ function RoacsIframeBridge({
   document?: Document;
 }) {
   const { locale } = React.useContext(IframeSyncContext);
+  const puckHistory = React.useContext(PuckHistoryContext);
   const anchorRef = React.useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
@@ -864,7 +787,35 @@ function RoacsIframeBridge({
         targetDoc.head.appendChild(link);
       }
     }
-  }, [locale]);
+
+    const handleIframeKeyDown = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || !(e.ctrlKey || e.metaKey) || e.altKey) return;
+      const key = e.key.toLowerCase();
+      if (key !== "z" && key !== "y") return;
+      const target = e.target as HTMLElement | null;
+      if (target) {
+        const tag = target.tagName;
+        if (
+          tag === "INPUT" ||
+          tag === "TEXTAREA" ||
+          tag === "SELECT" ||
+          target.isContentEditable
+        ) {
+          return;
+        }
+      }
+      if (!puckHistory) return;
+      if (key === "z" && !e.shiftKey) {
+        e.preventDefault();
+        puckHistory.undo();
+      } else if (key === "y" || (key === "z" && e.shiftKey)) {
+        e.preventDefault();
+        puckHistory.redo();
+      }
+    };
+    targetDoc.addEventListener("keydown", handleIframeKeyDown);
+    return () => targetDoc.removeEventListener("keydown", handleIframeKeyDown);
+  }, [locale, puckHistory]);
 
   return (
     <>
@@ -877,9 +828,15 @@ function RoacsIframeBridge({
 export function PuckTestEditorClient({
   initialRecord,
   existingBlogs,
+  initialFix = null,
+  userName = "Admin",
+  userEmail = "admin@roacs.com",
 }: {
   initialRecord: InitialPuckTestRecord;
   existingBlogs: ExistingBlogOption[];
+  initialFix?: string | null;
+  userName?: string;
+  userEmail?: string;
 }) {
   const router = useRouter();
   const [contentId, setContentId] = useState<string | null>(initialRecord.id);
@@ -907,8 +864,50 @@ export function PuckTestEditorClient({
   const [saving, setSaving] = useState(false);
   const [loadingDraft, setLoadingDraft] = useState(false);
   const [translating, setTranslating] = useState(false);
-  const [railMode, setRailMode] = useState<AdminRailMode>("minimized");
   const [showMetaModal, setShowMetaModal] = useState(false);
+  const [showSeoModal, setShowSeoModal] = useState(Boolean(initialFix));
+  const [uploadingSeoCover, setUploadingSeoCover] = useState(false);
+
+  interface PuckSeoDraft {
+    title: string;
+    subtitle: string;
+    excerpt: string;
+    tagsCsv: string;
+    coverImage: string;
+    convertBodyH1ToH2: boolean;
+  }
+
+  const buildCurrentSeoDraft = (
+    dataOverride?: Data,
+    subtitleOverride?: string
+  ): PuckSeoDraft => {
+    const props = ((dataOverride ?? byLocale.en)?.root?.props ?? {}) as Record<
+      string,
+      unknown
+    >;
+    return {
+      title: String(props.title ?? ""),
+      subtitle: subtitleOverride ?? subtitlesByLocale.en ?? "",
+      excerpt: String(props.excerpt ?? ""),
+      tagsCsv: String(props.tagsCsv ?? ""),
+      coverImage: String(props.coverImage ?? ""),
+      convertBodyH1ToH2: false,
+    };
+  };
+
+  const [seoDraft, setSeoDraft] = useState<PuckSeoDraft>(() =>
+    buildCurrentSeoDraft(
+      initialRecord.byLocale.en,
+      initialRecord.subtitles?.en ?? initialRecord.subtitle ?? ""
+    )
+  );
+  const [seoUndoStack, setSeoUndoStack] = useState<PuckSeoDraft[]>([]);
+  const [seoRedoStack, setSeoRedoStack] = useState<PuckSeoDraft[]>([]);
+  const lastSeoEditRef = React.useRef<{ field: string; ts: number }>({
+    field: "",
+    ts: 0,
+  });
+
   const [showRenderModal, setShowRenderModal] = useState(false);
   const [overwritePrompt, setOverwritePrompt] = useState(false);
   const [statusBanner, setStatusBanner] = useState<{
@@ -924,6 +923,295 @@ export function PuckTestEditorClient({
 
   const currentData = byLocale[activeLocale];
   const currentRoot = (currentData.root?.props ?? {}) as Record<string, unknown>;
+
+  const enProps = (byLocale.en?.root?.props ?? {}) as Record<string, unknown>;
+  const enTitle = String(enProps.title ?? "");
+  const enExcerpt = String(enProps.excerpt ?? "");
+  const enCover = String(enProps.coverImage ?? "");
+  const enTagsCsv = String(enProps.tagsCsv ?? "");
+  const enCategory = String(enProps.category ?? "").trim();
+  const enTagList = enTagsCsv
+    .split(",")
+    .map((t) => t.trim())
+    .filter(Boolean);
+  const readyLocales = LOCALES.filter(({ code }) => {
+    if (code === "en") return Boolean(enTitle.trim());
+    const locTitle = String(
+      (byLocale[code]?.root?.props as Record<string, unknown> | undefined)
+        ?.title ?? ""
+    ).trim();
+    return Boolean(editedLocales[code] && locTitle);
+  }).map(({ code }) => code);
+
+  const seoStatus = computeItemSeoScore({
+    title: enTitle,
+    excerpt: enExcerpt,
+    coverImageKey: enCover || null,
+    tagsCount: enTagList.length,
+    locales: readyLocales,
+  });
+
+  const modalTagList = seoDraft.tagsCsv
+    .split(",")
+    .map((t) => t.trim())
+    .filter(Boolean);
+  const modalReadyLocales = LOCALES.filter(({ code }) => {
+    if (code === "en") return Boolean(seoDraft.title.trim());
+    const locTitle = String(
+      (byLocale[code]?.root?.props as Record<string, unknown> | undefined)
+        ?.title ?? ""
+    ).trim();
+    return Boolean(editedLocales[code] && locTitle);
+  }).map(({ code }) => code);
+  const modalSeoStatus = computeItemSeoScore({
+    title: seoDraft.title,
+    excerpt: seoDraft.excerpt,
+    coverImageKey: seoDraft.coverImage || null,
+    tagsCount: modalTagList.length,
+    locales: modalReadyLocales,
+  });
+  const bodyHeadingAudit = useMemo(
+    () => inspectArticleHeadings(byLocale.en?.content),
+    [byLocale.en]
+  );
+  const modalDuplicateH1Count = seoDraft.convertBodyH1ToH2
+    ? 0
+    : bodyHeadingAudit.duplicateH1Count;
+  const suggestedTitleFix = useMemo(
+    () =>
+      !modalSeoStatus.checks.hasGoodTitle
+        ? suggestTrimmedTitle(seoDraft.title)
+        : null,
+    [modalSeoStatus.checks.hasGoodTitle, seoDraft.title]
+  );
+  const suggestedSummaryFix = useMemo(
+    () =>
+      !modalSeoStatus.checks.hasSummary
+        ? suggestTrimmedSummary(seoDraft.excerpt)
+        : null,
+    [modalSeoStatus.checks.hasSummary, seoDraft.excerpt]
+  );
+  const modalAllIssues = useMemo(() => {
+    const list: { key: string; text: string }[] = [];
+    if (!modalSeoStatus.checks.hasGoodTitle) {
+      list.push({
+        key: "title",
+        text:
+          modalSeoStatus.titleLen === 0
+            ? "Google Heading (H1 Title) is missing — write 20–68 characters."
+            : modalSeoStatus.titleLen < 20
+              ? `Google Heading is too short (${modalSeoStatus.titleLen} chars) — expand to 20–68 characters.`
+              : `Google Heading is too long (${modalSeoStatus.titleLen} chars) — shorten under 68 characters so Google doesn't cut it off.`,
+      });
+    }
+    if (!modalSeoStatus.checks.hasSummary) {
+      list.push({
+        key: "summary",
+        text:
+          modalSeoStatus.excerptLen === 0
+            ? "2-Line Google Summary is missing — write 70–175 characters."
+            : modalSeoStatus.excerptLen < 70
+              ? `2-Line Summary is too short (${modalSeoStatus.excerptLen} chars) — aim for 70–175 characters.`
+              : `2-Line Summary is too long (${modalSeoStatus.excerptLen} chars) — trim under 175 characters.`,
+      });
+    }
+    if (modalDuplicateH1Count > 0) {
+      list.push({
+        key: "headings",
+        text: `Article body has ${modalDuplicateH1Count} H1 heading${modalDuplicateH1Count === 1 ? "" : "s"} — keep only 1 main H1 (Headline) and convert body headings to H2.`,
+      });
+    } else if (bodyHeadingAudit.headingCount === 0) {
+      list.push({
+        key: "headings",
+        text: "Article body has no H2/H3 section headings yet — adding 2+ clear subheadings helps Google rank your page.",
+      });
+    }
+    if (seoDraft.subtitle.trim().length > 0 && seoDraft.subtitle.trim().length < 15) {
+      list.push({
+        key: "subtitle",
+        text: `Hero Subtitle is very short (${seoDraft.subtitle.trim().length} chars) — make it a clear supporting phrase or leave blank.`,
+      });
+    }
+    if (!modalSeoStatus.checks.hasTags) {
+      list.push({
+        key: "tags",
+        text: `Topic Tags: ${modalTagList.length} added — add at least 2–3 relevant keywords.`,
+      });
+    }
+    if (!modalSeoStatus.checks.hasCoverImage) {
+      list.push({
+        key: "cover",
+        text: "Cover Photo is missing — upload a 16:9 image for Google & social sharing.",
+      });
+    }
+    if (!modalSeoStatus.checks.allLanguagesReady) {
+      list.push({
+        key: "langs",
+        text: `Languages: ${modalSeoStatus.missingLocales.map((l) => l.toUpperCase()).join(", ")} missing — clicking Save & Publish below auto-translates all 4 languages.`,
+      });
+    }
+    return list;
+  }, [
+    bodyHeadingAudit.headingCount,
+    modalDuplicateH1Count,
+    modalSeoStatus,
+    modalTagList.length,
+    seoDraft.subtitle,
+  ]);
+
+  function openSeoModal() {
+    setSeoDraft(buildCurrentSeoDraft());
+    setSeoUndoStack([]);
+    setSeoRedoStack([]);
+    lastSeoEditRef.current = { field: "", ts: 0 };
+    setShowSeoModal(true);
+  }
+
+  function updateSeoDraft(
+    patch: Partial<PuckSeoDraft>,
+    fieldKey: string,
+    forceSnapshot = false
+  ) {
+    const now = Date.now();
+    const shouldPushSnapshot =
+      forceSnapshot ||
+      lastSeoEditRef.current.field !== fieldKey ||
+      now - lastSeoEditRef.current.ts > 400;
+
+    if (shouldPushSnapshot) {
+      setSeoUndoStack((u) => [...u.slice(-39), seoDraft]);
+      setSeoRedoStack([]);
+    }
+    lastSeoEditRef.current = { field: fieldKey, ts: now };
+    setSeoDraft((prev) => ({ ...prev, ...patch }));
+  }
+
+  function undoSeoDraft() {
+    if (seoUndoStack.length === 0) return;
+    const previous = seoUndoStack[seoUndoStack.length - 1];
+    setSeoRedoStack((r) => [...r, seoDraft]);
+    setSeoUndoStack((u) => u.slice(0, -1));
+    setSeoDraft(previous);
+    lastSeoEditRef.current = { field: "", ts: 0 };
+  }
+
+  function redoSeoDraft() {
+    if (seoRedoStack.length === 0) return;
+    const next = seoRedoStack[seoRedoStack.length - 1];
+    setSeoUndoStack((u) => [...u, seoDraft]);
+    setSeoRedoStack((r) => r.slice(0, -1));
+    setSeoDraft(next);
+    lastSeoEditRef.current = { field: "", ts: 0 };
+  }
+
+  function buildCommittedEnFromDraft(): {
+    enData: Data;
+    enSubtitle: string;
+    changed: boolean;
+  } {
+    const currEn = byLocale.en;
+    const currProps = (currEn.root?.props ?? {}) as Record<string, unknown>;
+    const nextContent =
+      seoDraft.convertBodyH1ToH2 && Array.isArray(currEn.content)
+        ? currEn.content.map((block) => {
+            if (!block || typeof block !== "object") return block;
+            const b = block as { type?: string; props?: Record<string, unknown> };
+            const p = b.props ?? {};
+            if (b.type === "Heading" && String(p.level ?? "").toLowerCase() === "h1") {
+              return { ...block, props: { ...p, level: "h2" } };
+            }
+            if (
+              b.type === "HeadingAndText" &&
+              String(p.headingLevel ?? "").toLowerCase() === "h1"
+            ) {
+              return { ...block, props: { ...p, headingLevel: "h2" } };
+            }
+            return block;
+          })
+        : currEn.content;
+
+    const propsChanged =
+      String(currProps.title ?? "") !== seoDraft.title ||
+      String(currProps.excerpt ?? "") !== seoDraft.excerpt ||
+      String(currProps.tagsCsv ?? "") !== seoDraft.tagsCsv ||
+      String(currProps.coverImage ?? "") !== seoDraft.coverImage;
+    const subtitleChanged =
+      (subtitlesByLocale.en ?? "") !== seoDraft.subtitle;
+    const changed = propsChanged || subtitleChanged || seoDraft.convertBodyH1ToH2;
+
+    const enData: Data = {
+      ...currEn,
+      content: nextContent,
+      root: {
+        ...currEn.root,
+        props: {
+          ...currEn.root?.props,
+          title: seoDraft.title,
+          excerpt: seoDraft.excerpt,
+          tagsCsv: seoDraft.tagsCsv,
+          coverImage: seoDraft.coverImage,
+        } as NonNullable<Data["root"]["props"]>,
+      },
+    };
+    return { enData, enSubtitle: seoDraft.subtitle, changed };
+  }
+
+  function applySeoDraftToEditor(remountPuck: boolean) {
+    const { enData, enSubtitle, changed } = buildCommittedEnFromDraft();
+    if (!changed) return { enData, enSubtitle };
+
+    setByLocale((prev) => ({
+      ...prev,
+      en: enData,
+    }));
+    setSubtitlesByLocale((prev) => ({
+      ...prev,
+      en: enSubtitle,
+    }));
+    setEditedLocales((prev) => ({ ...prev, en: true }));
+    if (remountPuck) {
+      setPuckRevision((r) => r + 1);
+    }
+    return { enData, enSubtitle };
+  }
+
+  useEffect(() => {
+    if (!showSeoModal) return;
+    const onModalKeyDown = (e: KeyboardEvent) => {
+      if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+      const key = e.key.toLowerCase();
+      if (key === "z" && !e.shiftKey) {
+        if (seoUndoStack.length > 0) {
+          e.preventDefault();
+          undoSeoDraft();
+        }
+      } else if (key === "y" || (key === "z" && e.shiftKey)) {
+        if (seoRedoStack.length > 0) {
+          e.preventDefault();
+          redoSeoDraft();
+        }
+      }
+    };
+    window.addEventListener("keydown", onModalKeyDown);
+    return () => window.removeEventListener("keydown", onModalKeyDown);
+  });
+
+  async function handleSeoCoverUpload(file: File | undefined) {
+    if (!file) return;
+    setUploadingSeoCover(true);
+    try {
+      const url = await uploadMediaFile(file);
+      updateSeoDraft({ coverImage: url }, "coverImage", true);
+      setStatus("success", "Cover photo uploaded.");
+    } catch (err) {
+      setStatus(
+        "error",
+        err instanceof Error ? err.message : "Failed to upload cover photo."
+      );
+    } finally {
+      setUploadingSeoCover(false);
+    }
+  }
 
   function setStatus(kind: "success" | "error", text: string) {
     setStatusBanner({ id: Date.now(), kind, text });
@@ -1004,7 +1292,9 @@ export function PuckTestEditorClient({
 
   async function handleSave(
     targetStatus: "DRAFT" | "PUBLISHED",
-    explicitData?: Data
+    explicitData?: Data,
+    explicitEnData?: Data,
+    explicitEnSubtitle?: string
   ) {
     setSaving(true);
     setStatusBanner(null);
@@ -1012,11 +1302,13 @@ export function PuckTestEditorClient({
     try {
       const latestMap: Record<ContentLocale, Data> = {
         ...byLocale,
+        ...(explicitEnData ? { en: explicitEnData } : {}),
         ...(explicitData ? { [activeLocale]: explicitData } : {}),
       };
       const nextFlags: Record<ContentLocale, boolean> = { ...editedLocales };
       const nextSubtitles: Record<ContentLocale, string> = {
         ...subtitlesByLocale,
+        ...(explicitEnSubtitle !== undefined ? { en: explicitEnSubtitle } : {}),
       };
 
       const enData = latestMap.en;
@@ -1206,6 +1498,7 @@ export function PuckTestEditorClient({
         router.refresh();
         return;
       }
+      router.refresh();
       setStatus("success", "Draft saved.");
     } catch {
       setStatus("error", "Could not save article. Please try again.");
@@ -1422,28 +1715,17 @@ export function PuckTestEditorClient({
 
   return (
     <div className="roacs-puck-studio">
-      <RoacsLeftAdminRail mode={railMode} onChangeMode={setRailMode} />
+      <AdminSidebar
+        userName={userName}
+        userEmail={userEmail}
+        collapsible
+        defaultCollapsed
+      />
 
       <div className="roacs-puck-workspace">
         {/* Clean Single Top Studio Bar */}
         <div className="roacs-puck-topbar">
           <div className="roacs-puck-topbar-left">
-            {railMode === "closed" ? (
-              <button
-                type="button"
-                className="roacs-puck-topbar-reopen"
-                onClick={() => setRailMode("minimized")}
-                title="Open sidebar"
-                aria-label="Open sidebar"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/logos/roacs-favicon-tight/favicon-48x48.png"
-                  alt="Roacs"
-                  className="roacs-puck-rail-favicon"
-                />
-              </button>
-            ) : null}
             <strong className="roacs-puck-topbar-title">
               Blog Editor
             </strong>
@@ -1535,6 +1817,21 @@ export function PuckTestEditorClient({
             ) : null}
 
             <span className="roacs-puck-topbar-sep" aria-hidden="true" />
+
+            <button
+              type="button"
+              onClick={openSeoModal}
+              className="roacs-puck-tool-btn"
+              style={{
+                borderColor: seoStatus.seoScore < 100 ? "#f59e0b" : "#16a34a",
+                color: seoStatus.seoScore < 100 ? "#92400e" : "#166534",
+                background: seoStatus.seoScore < 100 ? "#fffbeb" : "#f0fdf4",
+                fontWeight: 700,
+              }}
+              title="Open SEO field guide & quick fix"
+            >
+              <span>SEO {seoStatus.seoScore}/100</span>
+            </button>
 
             <button
               type="button"
@@ -1833,6 +2130,460 @@ export function PuckTestEditorClient({
                 className="roacs-admin-btn roacs-admin-btn-primary roacs-admin-btn-sm"
               >
                 Done
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      {/* Quick SEO Fix Guide Modal */}
+      {showSeoModal ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Quick SEO Fix"
+          style={{
+            position: "fixed",
+            inset: 0,
+            background: "rgba(16, 29, 53, 0.52)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            zIndex: 92,
+            padding: 16,
+          }}
+        >
+          <div
+            style={{
+              width: "100%",
+              maxWidth: 640,
+              background: "#ffffff",
+              borderRadius: 14,
+              padding: 22,
+              boxShadow: "0 24px 60px rgba(0,0,0,0.28)",
+              display: "flex",
+              flexDirection: "column",
+              gap: 14,
+              maxHeight: "90vh",
+              overflowY: "auto",
+            }}
+          >
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12 }}>
+              <div>
+                <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                  <strong style={{ fontSize: 15.5, color: "#101d35" }}>
+                    Quick SEO Fix — Score: {modalSeoStatus.seoScore}/100
+                  </strong>
+                  <span
+                    style={{
+                      fontSize: 11,
+                      fontWeight: 700,
+                      padding: "2px 8px",
+                      borderRadius: 999,
+                      background: modalSeoStatus.seoScore === 100 ? "#f0fdf4" : "#fffbeb",
+                      color: modalSeoStatus.seoScore === 100 ? "#15803d" : "#b45309",
+                      border: `1px solid ${modalSeoStatus.seoScore === 100 ? "#bbf7d0" : "#fde68a"}`,
+                    }}
+                  >
+                    {modalAllIssues.length === 0
+                      ? "All Checks Pass"
+                      : `${modalAllIssues.length} issue${modalAllIssues.length === 1 ? "" : "s"} to review`}
+                  </span>
+                </div>
+                <div style={{ fontSize: 12, color: "#64748b", marginTop: 3 }}>
+                  Fix all headings, summary, tags &amp; photo right here. Supports <strong>Ctrl+Z</strong> undo cleanly.
+                </div>
+              </div>
+              <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
+                <button
+                  type="button"
+                  disabled={seoUndoStack.length === 0}
+                  onClick={undoSeoDraft}
+                  title="Undo (Ctrl+Z)"
+                  aria-label="Undo (Ctrl+Z)"
+                  className="roacs-admin-btn roacs-admin-btn-secondary roacs-admin-btn-sm"
+                  style={{ padding: "5px 8px", opacity: seoUndoStack.length === 0 ? 0.45 : 1 }}
+                >
+                  <Undo2 size={14} />
+                </button>
+                <button
+                  type="button"
+                  disabled={seoRedoStack.length === 0}
+                  onClick={redoSeoDraft}
+                  title="Redo (Ctrl+Y)"
+                  aria-label="Redo (Ctrl+Y)"
+                  className="roacs-admin-btn roacs-admin-btn-secondary roacs-admin-btn-sm"
+                  style={{ padding: "5px 8px", opacity: seoRedoStack.length === 0 ? 0.45 : 1 }}
+                >
+                  <Redo2 size={14} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowSeoModal(false)}
+                  style={{
+                    border: "none",
+                    background: "transparent",
+                    cursor: "pointer",
+                    color: "#64748b",
+                    padding: 6,
+                  }}
+                  aria-label="Close SEO guide"
+                >
+                  <X size={16} />
+                </button>
+              </div>
+            </div>
+
+            {/* All Issues Summary Box */}
+            {modalAllIssues.length > 0 ? (
+              <div
+                style={{
+                  padding: "10px 12px",
+                  borderRadius: 10,
+                  background: "#fffbeb",
+                  border: "1px solid #fde68a",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 5,
+                }}
+              >
+                <div style={{ fontSize: 11.5, fontWeight: 700, color: "#92400e", display: "flex", alignItems: "center", gap: 6 }}>
+                  <AlertCircle size={14} />
+                  <span>All Detected SEO &amp; Heading Issues ({modalAllIssues.length})</span>
+                </div>
+                <ul style={{ margin: 0, paddingLeft: 18, fontSize: 12, color: "#78350f", display: "flex", flexDirection: "column", gap: 3 }}>
+                  {modalAllIssues.map((iss) => (
+                    <li key={iss.key}>{iss.text}</li>
+                  ))}
+                </ul>
+              </div>
+            ) : (
+              <div
+                style={{
+                  padding: "10px 12px",
+                  borderRadius: 10,
+                  background: "#f0fdf4",
+                  border: "1px solid #bbf7d0",
+                  fontSize: 12,
+                  fontWeight: 600,
+                  color: "#15803d",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 6,
+                }}
+              >
+                <CheckCircle2 size={15} />
+                <span>All Google Title, Summary, Heading Hierarchy, Photo &amp; Language checks pass cleanly.</span>
+              </div>
+            )}
+
+            <label className="roacs-admin-field">
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <span className="roacs-admin-label">1. Headline (Google H1 Title)</span>
+                <span
+                  style={{
+                    fontSize: 11.5,
+                    fontWeight: 700,
+                    color: modalSeoStatus.checks.hasGoodTitle ? "#15803d" : "#b45309",
+                  }}
+                >
+                  {modalSeoStatus.titleLen} / 20–68 chars {modalSeoStatus.checks.hasGoodTitle ? "✓" : "— adjust length"}
+                </span>
+              </div>
+              <input
+                className="roacs-admin-input"
+                style={{
+                  borderColor: !modalSeoStatus.checks.hasGoodTitle ? "#d97706" : undefined,
+                  background: !modalSeoStatus.checks.hasGoodTitle ? "#fffdf5" : undefined,
+                }}
+                value={seoDraft.title}
+                onChange={(e) => updateSeoDraft({ title: e.target.value }, "title")}
+                placeholder="Write a clear 20–68 character headline for Google"
+              />
+              {!modalSeoStatus.checks.hasGoodTitle ? (
+                <div
+                  style={{
+                    marginTop: 6,
+                    padding: "7px 10px",
+                    borderRadius: 8,
+                    background: "#f8fafc",
+                    border: "1px solid #e2e8f0",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: 8,
+                    fontSize: 11.5,
+                  }}
+                >
+                  {suggestedTitleFix ? (
+                    <>
+                      <span style={{ color: "#334155" }}>
+                        <strong>Suggested fix:</strong> &ldquo;{suggestedTitleFix}&rdquo; ({suggestedTitleFix.length} chars)
+                      </span>
+                      <button
+                        type="button"
+                        className="roacs-admin-btn roacs-admin-btn-secondary roacs-admin-btn-sm"
+                        style={{ flexShrink: 0, padding: "4px 9px", fontSize: 11 }}
+                        onClick={() => updateSeoDraft({ title: suggestedTitleFix }, "title-suggest", true)}
+                      >
+                        Apply Suggestion
+                      </button>
+                    </>
+                  ) : (
+                    <span style={{ color: "#475569" }}>
+                      <strong>Tip:</strong> Start with the main topic{enCategory ? ` (${enCategory})` : ""} + clear outcome in 20–68 characters.
+                    </span>
+                  )}
+                </div>
+              ) : null}
+            </label>
+
+            <label className="roacs-admin-field">
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <span className="roacs-admin-label">2. Hero Subtitle (Supporting Heading)</span>
+                <span style={{ fontSize: 11.5, color: "#64748b" }}>
+                  {seoDraft.subtitle.trim().length} chars
+                </span>
+              </div>
+              <input
+                className="roacs-admin-input"
+                value={seoDraft.subtitle}
+                onChange={(e) => updateSeoDraft({ subtitle: e.target.value }, "subtitle")}
+                placeholder="Optional supporting line shown under the main headline"
+              />
+            </label>
+
+            <label className="roacs-admin-field">
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <span className="roacs-admin-label">3. Short Summary (2-Line Google Summary)</span>
+                <span
+                  style={{
+                    fontSize: 11.5,
+                    fontWeight: 700,
+                    color: modalSeoStatus.checks.hasSummary ? "#15803d" : "#b45309",
+                  }}
+                >
+                  {modalSeoStatus.excerptLen} / 70–175 chars {modalSeoStatus.checks.hasSummary ? "✓" : modalSeoStatus.excerptLen > 175 ? "— shorten" : "— add more detail"}
+                </span>
+              </div>
+              <textarea
+                rows={3}
+                className="roacs-admin-textarea"
+                style={{
+                  borderColor: !modalSeoStatus.checks.hasSummary ? "#d97706" : undefined,
+                  background: !modalSeoStatus.checks.hasSummary ? "#fffdf5" : undefined,
+                }}
+                value={seoDraft.excerpt}
+                onChange={(e) => updateSeoDraft({ excerpt: e.target.value }, "excerpt")}
+                placeholder="Write a concise 2-line summary (70–175 characters)"
+              />
+              {!modalSeoStatus.checks.hasSummary ? (
+                <div
+                  style={{
+                    marginTop: 6,
+                    padding: "7px 10px",
+                    borderRadius: 8,
+                    background: "#f8fafc",
+                    border: "1px solid #e2e8f0",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: 8,
+                    fontSize: 11.5,
+                  }}
+                >
+                  {suggestedSummaryFix ? (
+                    <>
+                      <span style={{ color: "#334155" }}>
+                        <strong>Suggested fix:</strong> &ldquo;{suggestedSummaryFix}&rdquo; ({suggestedSummaryFix.length} chars)
+                      </span>
+                      <button
+                        type="button"
+                        className="roacs-admin-btn roacs-admin-btn-secondary roacs-admin-btn-sm"
+                        style={{ flexShrink: 0, padding: "4px 9px", fontSize: 11 }}
+                        onClick={() => updateSeoDraft({ excerpt: suggestedSummaryFix }, "excerpt-suggest", true)}
+                      >
+                        Apply Suggestion
+                      </button>
+                    </>
+                  ) : (
+                    <span style={{ color: "#475569" }}>
+                      <strong>Tip:</strong> Summarize the key problem solved, audience, and business value in 70–175 characters.
+                    </span>
+                  )}
+                </div>
+              ) : null}
+            </label>
+
+            {/* Body Headings Audit */}
+            <div
+              style={{
+                padding: "9px 12px",
+                borderRadius: 9,
+                background: modalDuplicateH1Count > 0 ? "#fffbeb" : "#faf9f5",
+                border: `1px solid ${modalDuplicateH1Count > 0 ? "#fde68a" : "rgba(16, 29, 53, 0.08)"}`,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: 10,
+                fontSize: 12,
+              }}
+            >
+              <div>
+                <strong style={{ color: modalDuplicateH1Count > 0 ? "#b45309" : "#15803d" }}>
+                  4. Article Body Headings:{" "}
+                  {modalDuplicateH1Count > 0
+                    ? `${modalDuplicateH1Count} duplicate H1 found`
+                    : bodyHeadingAudit.headingCount > 0
+                      ? `Clean ✓ (${bodyHeadingAudit.headingCount} H2/H3 heading${bodyHeadingAudit.headingCount === 1 ? "" : "s"})`
+                      : "0 body headings"}
+                </strong>
+                <div style={{ color: "#64748b", marginTop: 2 }}>
+                  {modalDuplicateH1Count > 0
+                    ? "Keep only 1 main H1 (your Headline above). Convert extra H1 blocks in the article body to H2."
+                    : "Your article keeps 1 main H1 headline and clean H2/H3 subheadings for Google."}
+                </div>
+              </div>
+              {bodyHeadingAudit.duplicateH1Count > 0 ? (
+                <button
+                  type="button"
+                  className="roacs-admin-btn roacs-admin-btn-secondary roacs-admin-btn-sm"
+                  style={{ flexShrink: 0 }}
+                  onClick={() =>
+                    updateSeoDraft(
+                      { convertBodyH1ToH2: !seoDraft.convertBodyH1ToH2 },
+                      "headings-h1",
+                      true
+                    )
+                  }
+                >
+                  {seoDraft.convertBodyH1ToH2
+                    ? "H1 → H2 Queued ✓"
+                    : `Convert H1 → H2`}
+                </button>
+              ) : null}
+            </div>
+
+            <label className="roacs-admin-field">
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <span className="roacs-admin-label">5. Topic Tags (comma separated)</span>
+                <span
+                  style={{
+                    fontSize: 11.5,
+                    fontWeight: 700,
+                    color: modalSeoStatus.checks.hasTags ? "#15803d" : "#b45309",
+                  }}
+                >
+                  {modalTagList.length} tags (min 2) {modalSeoStatus.checks.hasTags ? "✓" : ""}
+                </span>
+              </div>
+              <input
+                className="roacs-admin-input"
+                style={{
+                  borderColor: !modalSeoStatus.checks.hasTags ? "#d97706" : undefined,
+                }}
+                value={seoDraft.tagsCsv}
+                onChange={(e) => updateSeoDraft({ tagsCsv: e.target.value }, "tagsCsv")}
+                placeholder="ai, cloud, software engineering"
+              />
+              {!modalSeoStatus.checks.hasTags && enCategory ? (
+                <div style={{ marginTop: 4, display: "flex", alignItems: "center", gap: 8, fontSize: 11.5, color: "#475569" }}>
+                  <span>Quick suggestion:</span>
+                  <button
+                    type="button"
+                    className="roacs-admin-btn roacs-admin-btn-secondary roacs-admin-btn-sm"
+                    style={{ padding: "3px 8px", fontSize: 11 }}
+                    onClick={() => {
+                      const nextTags = Array.from(
+                        new Set([...modalTagList, enCategory, "Software Engineering"])
+                      ).join(", ");
+                      updateSeoDraft({ tagsCsv: nextTags }, "tags-suggest", true);
+                    }}
+                  >
+                    + {enCategory}, Software Engineering
+                  </button>
+                </div>
+              ) : null}
+            </label>
+
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "1fr 1fr",
+                gap: 10,
+                fontSize: 12,
+                padding: 12,
+                borderRadius: 10,
+                background: "#faf9f5",
+                border: "1px solid rgba(16, 29, 53, 0.08)",
+              }}
+            >
+              <div>
+                <strong style={{ color: modalSeoStatus.checks.hasCoverImage ? "#15803d" : "#b45309" }}>
+                  6. Cover Photo: {modalSeoStatus.checks.hasCoverImage ? "Set ✓" : "Missing"}
+                </strong>
+                <div style={{ color: "#64748b", marginTop: 2 }}>
+                  Used for Google Discover &amp; social sharing cards.
+                </div>
+                <label
+                  className="roacs-admin-btn roacs-admin-btn-secondary roacs-admin-btn-sm"
+                  style={{ marginTop: 6, display: "inline-flex" }}
+                >
+                  {uploadingSeoCover ? "Uploading..." : modalSeoStatus.checks.hasCoverImage ? "Change Cover Photo" : "Upload Cover Photo"}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    style={{ display: "none" }}
+                    onChange={(e) => handleSeoCoverUpload(e.target.files?.[0])}
+                  />
+                </label>
+              </div>
+              <div>
+                <strong style={{ color: modalSeoStatus.checks.allLanguagesReady ? "#15803d" : "#b45309" }}>
+                  7. Languages: {modalReadyLocales.length}/4 Ready
+                </strong>
+                <div style={{ color: "#64748b", marginTop: 2 }}>
+                  {modalSeoStatus.checks.allLanguagesReady
+                    ? "EN, FR, ES & AR all translated."
+                    : `Save & Publish auto-translates ${modalSeoStatus.missingLocales.map((l) => l.toUpperCase()).join(", ")}.`}
+                </div>
+              </div>
+            </div>
+
+            <div style={{ display: "flex", justifyContent: "flex-end", gap: 8 }}>
+              <button
+                type="button"
+                onClick={() => setShowSeoModal(false)}
+                className="roacs-admin-btn roacs-admin-btn-secondary roacs-admin-btn-sm"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  applySeoDraftToEditor(true);
+                  setShowSeoModal(false);
+                }}
+                className="roacs-admin-btn roacs-admin-btn-secondary roacs-admin-btn-sm"
+              >
+                Apply to Editor
+              </button>
+              <button
+                type="button"
+                disabled={saving}
+                onClick={() => {
+                  const { enData, enSubtitle } = applySeoDraftToEditor(false);
+                  setShowSeoModal(false);
+                  void handleSave(
+                    itemStatus === "PUBLISHED" ? "PUBLISHED" : "DRAFT",
+                    undefined,
+                    enData,
+                    enSubtitle
+                  );
+                }}
+                className="roacs-admin-btn roacs-admin-btn-primary roacs-admin-btn-sm"
+              >
+                {saving ? "Saving..." : itemStatus === "PUBLISHED" ? "Save & Publish" : "Save Draft"}
               </button>
             </div>
           </div>

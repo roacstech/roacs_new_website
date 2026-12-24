@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { whitepapersData, getWhitepaperBySlug } from "@/data/whitepapers";
+import { getPublishedWhitepaperBySlug } from "@/lib/content/whitepapers";
 import { JsonLd } from "@/components/common/JsonLd";
 import {
   constructMetadata,
@@ -9,9 +9,7 @@ import {
 } from "@/lib/metadata";
 import { WhitepaperReader } from "@/components/whitepapers/WhitepaperReader";
 
-export function generateStaticParams() {
-  return whitepapersData.map((wp) => ({ slug: wp.slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
@@ -19,12 +17,16 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const paper = getWhitepaperBySlug(slug);
+  const { paper } = await getPublishedWhitepaperBySlug(slug);
   if (!paper) {
-    return constructMetadata({ title: "Whitepaper Not Found | Roacs Corporation", path: "/whitepapers" });
+    return constructMetadata({
+      title: "Whitepaper Not Found",
+      path: "/whitepapers",
+      noIndex: true,
+    });
   }
   return constructMetadata({
-    title: `${paper.title} | Whitepapers — Roacs Corporation`,
+    title: `${paper.title} | Whitepapers`,
     description: paper.abstract,
     path: `/whitepapers/${paper.slug}`,
   });
@@ -36,11 +38,8 @@ export default async function WhitepaperDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const index = whitepapersData.findIndex((wp) => wp.slug === slug);
-  if (index === -1) notFound();
-
-  const paper = whitepapersData[index];
-  const nextPaper = whitepapersData[(index + 1) % whitepapersData.length];
+  const { paper, nextPaper } = await getPublishedWhitepaperBySlug(slug);
+  if (!paper || !nextPaper) notFound();
 
   const jsonLd = [
     generateArticleSchema({
@@ -48,6 +47,7 @@ export default async function WhitepaperDetailPage({
       headline: paper.title,
       description: paper.abstract,
       path: `/whitepapers/${paper.slug}`,
+      dateModified: paper.updatedAtIso,
       articleSection: paper.category,
       keywords: [paper.category, paper.edition, "Whitepaper", "Roacs Corporation"],
     }),

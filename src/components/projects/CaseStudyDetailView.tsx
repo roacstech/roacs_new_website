@@ -5,15 +5,15 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowLeft, ArrowRight, ArrowUpLeft, ArrowUpRight } from "lucide-react";
-import type { AnonymousCaseStudy } from "@/data/caseStudiesMeta";
+import type { DbCaseStudy } from "@/lib/content/caseStudies";
 import { useLanguage } from "@/lib/i18n";
 import { CASE_STUDIES_TRANSLATIONS } from "@/lib/translations/caseStudiesPage";
 import "./CaseStudyDetailView.css";
 
 interface CaseStudyDetailViewProps {
-  study: AnonymousCaseStudy;
-  prevStudy: AnonymousCaseStudy;
-  nextStudy: AnonymousCaseStudy;
+  study: DbCaseStudy;
+  prevStudy: DbCaseStudy;
+  nextStudy: DbCaseStudy;
 }
 
 const CHAPTERS = [
@@ -31,9 +31,30 @@ export function CaseStudyDetailView({
   const [activeChapter, setActiveChapter] = useState(CHAPTERS[0].id);
   const { locale, isRTL } = useLanguage();
   const t = CASE_STUDIES_TRANSLATIONS[locale];
-  const localizedStudy = { ...study, ...(t.studies[study.slug] ?? {}) };
-  const localizedPrev = { ...prevStudy, ...(t.studies[prevStudy.slug] ?? {}) };
-  const localizedNext = { ...nextStudy, ...(t.studies[nextStudy.slug] ?? {}) };
+  const localizeCaseStudy = (cs: DbCaseStudy) => {
+    const dbLoc = cs.translations?.[locale];
+    const staticLoc = t.studies[cs.slug];
+    return {
+      ...cs,
+      ...(staticLoc ?? {}),
+      ...(locale === "en" && cs.translations
+        ? {
+            category: cs.category,
+            industry: cs.industry,
+            title: cs.title,
+            description: cs.description,
+            challenge: cs.challenge,
+            solution: cs.solution,
+            results: cs.results,
+            tags: cs.tags,
+          }
+        : {}),
+      ...(dbLoc ?? {}),
+    };
+  };
+  const localizedStudy = localizeCaseStudy(study);
+  const localizedPrev = localizeCaseStudy(prevStudy);
+  const localizedNext = localizeCaseStudy(nextStudy);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -241,7 +262,7 @@ export function CaseStudyDetailView({
         </header>
 
         <div className="csd-cover">
-          <img src={study.image} alt={study.title} />
+          <img src={study.image} alt={localizedStudy.title} />
         </div>
 
         {/* Sticky Chapter Narrative */}

@@ -128,62 +128,88 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  // Dynamic Case Study pages
-  const caseStudyRoutes: MetadataRoute.Sitemap = ANONYMOUS_CASE_STUDIES.map((cs) => ({
-    url: `${baseUrl}/case-studies/${cs.slug}`,
-    lastModified,
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }));
-
-  // Dynamic Insight pages
-  const insightRoutes: MetadataRoute.Sitemap = insightsData.map((i) => ({
-    url: `${baseUrl}/insights/${i.slug}`,
-    lastModified,
-    changeFrequency: "monthly",
-    priority: 0.6,
-  }));
-
-  // Dynamic Blog pages from PostgreSQL (falls back to static list if DB unavailable)
-  let blogRoutes: MetadataRoute.Sitemap = [];
+  // Dynamic Case Study, Insight, Blog, and Whitepaper routes from PostgreSQL (with static fallback)
+  let dbByType = new Map<string, { slug: string; lastModified: Date }[]>();
   try {
-    const dbRes = await query<{ slug: string; last_mod: string | null }>(
-      `SELECT slug, COALESCE(updated_at, published_at, created_at)::text AS last_mod
+    const dbRes = await query<{ type: string; slug: string; last_mod: string | null }>(
+      `SELECT type, slug, COALESCE(updated_at, published_at, created_at)::text AS last_mod
        FROM content_items
-       WHERE type = 'BLOG' AND status = 'PUBLISHED'
+       WHERE status = 'PUBLISHED'
        ORDER BY COALESCE(published_at, created_at) DESC`
     );
-    blogRoutes = dbRes.rows.map((row) => ({
-      url: `${baseUrl}/blog/${row.slug}`,
-      lastModified: row.last_mod ? new Date(row.last_mod) : lastModified,
-      changeFrequency: "weekly",
-      priority: 0.7,
-    }));
+    const map = new Map<string, { slug: string; lastModified: Date }[]>();
+    for (const row of dbRes.rows) {
+      const list = map.get(row.type) ?? [];
+      list.push({
+        slug: row.slug,
+        lastModified: row.last_mod ? new Date(row.last_mod) : lastModified,
+      });
+      map.set(row.type, list);
+    }
+    dbByType = map;
   } catch {
-    blogRoutes = blogPostsData.map((b) => ({
-      url: `${baseUrl}/blog/${b.slug}`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.6,
-    }));
+    // Fallback to static arrays if DB is unreachable
   }
 
-  if (blogRoutes.length === 0) {
-    blogRoutes = blogPostsData.map((b) => ({
-      url: `${baseUrl}/blog/${b.slug}`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.6,
-    }));
-  }
+  const mergeContentRoutes = (
+    type: string,
+    prefix: string,
+    fallbackSlugs: string[],
+    changeFrequency: "weekly" | "monthly",
+    priority: number
+  ): MetadataRoute.Sitemap => {
+    const dbRows = dbByType.get(type) ?? [];
+    const seen = new Set(dbRows.map((r) => r.slug));
+    const combined = [
+      ...dbRows.map((r) => ({
+        url: `${baseUrl}${prefix}/${r.slug}`,
+        lastModified: r.lastModified,
+        changeFrequency,
+        priority,
+      })),
+      ...fallbackSlugs
+        .filter((s) => !seen.has(s))
+        .map((s) => ({
+          url: `${baseUrl}${prefix}/${s}`,
+          lastModified,
+          changeFrequency,
+          priority,
+        })),
+    ];
+    return combined;
+  };
 
-  // Dynamic Whitepaper pages
-  const whitepaperRoutes: MetadataRoute.Sitemap = whitepapersData.map((w) => ({
-    url: `${baseUrl}/whitepapers/${w.slug}`,
-    lastModified,
-    changeFrequency: "monthly",
-    priority: 0.6,
-  }));
+  const caseStudyRoutes = mergeContentRoutes(
+    "CASE_STUDY",
+    "/case-studies",
+    ANONYMOUS_CASE_STUDIES.map((cs) => cs.slug),
+    "monthly",
+    0.7
+  );
+
+  const insightRoutes = mergeContentRoutes(
+    "INSIGHT",
+    "/insights",
+    insightsData.map((i) => i.slug),
+    "monthly",
+    0.6
+  );
+
+  const blogRoutes = mergeContentRoutes(
+    "BLOG",
+    "/blog",
+    blogPostsData.map((b) => b.slug),
+    "weekly",
+    0.7
+  );
+
+  const whitepaperRoutes = mergeContentRoutes(
+    "WHITEPAPER",
+    "/whitepapers",
+    whitepapersData.map((w) => w.slug),
+    "monthly",
+    0.6
+  );
 
   return [
     ...staticRoutes,

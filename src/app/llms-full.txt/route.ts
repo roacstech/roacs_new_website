@@ -2,11 +2,11 @@ import { siteConfig } from "@/lib/metadata";
 import { servicesData } from "@/data/services";
 import { productsData } from "@/data/products";
 import { industriesData } from "@/data/industries";
-import { ANONYMOUS_CASE_STUDIES } from "@/data/caseStudiesMeta";
 import { blogPostsData } from "@/data/blogs";
 import { getPublishedBlogs } from "@/lib/content/blogs";
-import { insightsData } from "@/data/insights";
-import { whitepapersData } from "@/data/whitepapers";
+import { getPublishedInsights } from "@/lib/content/insights";
+import { getPublishedCaseStudies } from "@/lib/content/caseStudies";
+import { getPublishedWhitepapers } from "@/lib/content/whitepapers";
 import { SITE_MISC_TRANSLATIONS } from "@/lib/translations/siteMisc";
 
 export const dynamic = "force-dynamic";
@@ -14,7 +14,12 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   const base = siteConfig.url;
   const faqItems = SITE_MISC_TRANSLATIONS.en.faqPage.items;
-  const dbBlogs = await getPublishedBlogs();
+  const [dbBlogs, insights, caseStudies, whitepapers] = await Promise.all([
+    getPublishedBlogs(),
+    getPublishedInsights(),
+    getPublishedCaseStudies(),
+    getPublishedWhitepapers(),
+  ]);
   const blogs = dbBlogs.length > 0 ? dbBlogs : blogPostsData;
 
   const lines: string[] = [
@@ -72,7 +77,7 @@ export async function GET() {
     "",
     "## Case Studies",
     "",
-    ...ANONYMOUS_CASE_STUDIES.flatMap((cs) => [
+    ...caseStudies.flatMap((cs) => [
       `### ${cs.title}`,
       `URL: ${base}/case-studies/${cs.slug}`,
       `Industry: ${cs.industry} | Category: ${cs.category}`,
@@ -106,7 +111,7 @@ export async function GET() {
     "",
     "## Engineering Insights",
     "",
-    ...insightsData.flatMap((i) => [
+    ...insights.flatMap((i) => [
       `### ${i.title}`,
       `URL: ${base}/insights/${i.slug}`,
       `Category: ${i.category} | Published: ${i.publishedDate}`,
@@ -117,7 +122,7 @@ export async function GET() {
     "",
     "## Whitepapers",
     "",
-    ...whitepapersData.flatMap((w) => [
+    ...whitepapers.flatMap((w) => [
       `### ${w.title} (${w.code})`,
       `URL: ${base}/whitepapers/${w.slug}`,
       `Category: ${w.category} | Edition: ${w.edition}`,

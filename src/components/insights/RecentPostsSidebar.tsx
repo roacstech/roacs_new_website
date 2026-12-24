@@ -4,13 +4,13 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, ArrowUpLeft, ArrowUpRight, Check, Link2, Mail } from "lucide-react";
-import type { InsightItem } from "@/data/insights";
+import type { DbInsightItem } from "@/lib/content/insights";
 import { useLanguage } from "@/lib/i18n";
 import { INSIGHTS_PAGE_TRANSLATIONS } from "@/lib/translations/insightsPage";
 import "./RecentPostsSidebar.css";
 
 interface RecentPostsSidebarProps {
-  recentPosts: InsightItem[];
+  recentPosts: DbInsightItem[];
   categories: { name: string; count: number }[];
   currentSlug?: string;
   /** CSS selector for the article body. Add data-article-body to your content wrapper. */
@@ -56,27 +56,30 @@ export function RecentPostsSidebar({
       null;
     contentRef.current = el;
 
-    setShareUrl(window.location.href.split("#")[0]);
-    if (!shareTitle) setTitle(document.title);
-    if (!el) return;
+    const frame = window.requestAnimationFrame(() => {
+      setShareUrl(window.location.href.split("#")[0]);
+      if (!shareTitle) setTitle(document.title);
+      if (!el) return;
 
-    const words = (el.innerText || "").trim().split(/\s+/).filter(Boolean).length;
-    setTotalMin(Math.max(1, Math.round(words / WORDS_PER_MIN)));
+      const words = (el.innerText || "").trim().split(/\s+/).filter(Boolean).length;
+      setTotalMin(Math.max(1, Math.round(words / WORDS_PER_MIN)));
 
-    const used = new Set<string>();
-    const found: Heading[] = Array.from(el.querySelectorAll<HTMLElement>("h2, h3"))
-      .filter((h) => h.innerText.trim())
-      .map((h) => {
-        if (!h.id) {
-          let id = slugify(h.innerText);
-          while (used.has(id) || document.getElementById(id)) id = `${id}-x`;
-          h.id = id;
-        }
-        used.add(h.id);
-        h.style.scrollMarginTop = "6.5rem";
-        return { id: h.id, text: h.innerText.trim(), level: h.tagName === "H3" ? 3 : 2 };
-      });
-    setHeadings(found);
+      const used = new Set<string>();
+      const found: Heading[] = Array.from(el.querySelectorAll<HTMLElement>("h2, h3"))
+        .filter((h) => h.innerText.trim())
+        .map((h) => {
+          if (!h.id) {
+            let id = slugify(h.innerText);
+            while (used.has(id) || document.getElementById(id)) id = `${id}-x`;
+            h.id = id;
+          }
+          used.add(h.id);
+          h.style.scrollMarginTop = "6.5rem";
+          return { id: h.id, text: h.innerText.trim(), level: h.tagName === "H3" ? 3 : 2 };
+        });
+      setHeadings(found);
+    });
+    return () => window.cancelAnimationFrame(frame);
   }, [contentSelector, shareTitle]);
 
   /* Highlight the section currently being read */
@@ -232,7 +235,19 @@ export function RecentPostsSidebar({
           </div>
           <ol className="rs-posts">
             {postsToShow.map((post, i) => {
-              const loc = t.items[post.slug];
+              const dbLoc = post.translations?.[locale];
+              const staticLoc = t.items[post.slug];
+              const loc = {
+                ...(staticLoc ?? {}),
+                ...(locale === "en" && post.translations
+                  ? {
+                      title: post.title,
+                      category: post.category,
+                      publishedDate: post.publishedDate,
+                    }
+                  : {}),
+                ...(dbLoc ?? {}),
+              };
               return (
                 <li key={post.id || post.slug}>
                   <Link href={`/insights/${post.slug}`} className="rs-post">
@@ -261,8 +276,13 @@ export function RecentPostsSidebar({
           <p className="rs-label">{t.sidebar.exploreTopics}</p>
           <ul className="rs-topics">
             {categories.map((cat) => {
-              const matchedSlug = recentPosts.find((p) => p.category === cat.name)?.slug;
-              const localizedCat = (matchedSlug && t.items[matchedSlug]?.category) || cat.name;
+              const matched = recentPosts.find((p) => p.category === cat.name);
+              const matchedSlug = matched?.slug;
+              const localizedCat =
+                matched?.translations?.[locale]?.category ||
+                (locale === "en" && matched?.translations ? matched.category : undefined) ||
+                (matchedSlug && t.items[matchedSlug]?.category) ||
+                cat.name;
               return (
                 <li key={cat.name}>
                   <Link href={`/insights#topic-${slugify(cat.name)}`}>

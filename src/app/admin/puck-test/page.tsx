@@ -22,7 +22,7 @@ const LOCALES: ContentLocale[] = ["en", "fr", "es", "ar"];
 export default async function AdminPuckTestPage({
   searchParams,
 }: {
-  searchParams: Promise<{ id?: string; new?: string }>;
+  searchParams: Promise<{ id?: string; new?: string; fix?: string }>;
 }) {
   const session = await getAdminSession();
   if (!session) {
@@ -32,6 +32,7 @@ export default async function AdminPuckTestPage({
   const sp = await searchParams;
   const requestedId = sp.id?.trim() || null;
   const isNew = sp.new === "1";
+  const initialFix = sp.fix?.trim() || null;
 
   let existingBlogs: ExistingBlogOption[] = [];
   let initialRecord: InitialPuckTestRecord = {
@@ -134,7 +135,7 @@ export default async function AdminPuckTestPage({
 
         for (const loc of LOCALES) {
           const found = trRes.rows.find((t) => t.locale === loc);
-          translatedFlag[loc] = Boolean(found);
+          translatedFlag[loc] = Boolean(found && found.title?.trim());
           subtitles[loc] = found?.subtitle ?? "";
           const source = found ?? enTr;
           const srcBody = (source?.body ?? {}) as Record<string, unknown>;
@@ -226,6 +227,9 @@ export default async function AdminPuckTestPage({
     <PuckTestEditorClient
       initialRecord={initialRecord}
       existingBlogs={existingBlogs}
+      initialFix={initialFix}
+      userName={session.name || "Admin"}
+      userEmail={session.email || "admin@roacs.com"}
     />
   );
 }

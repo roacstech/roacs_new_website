@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2, Lock, Mail } from "lucide-react";
+import { RoacsLogo3D } from "@/components/admin/RoacsLogo3D";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -42,13 +43,13 @@ export default function AdminLoginPage() {
     <div className="roacs-admin-login-page">
       <div className="roacs-admin-login-card">
         <div className="roacs-admin-login-brand">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/logos/roacs-logo.png"
-            alt="ROACS"
-            className="roacs-admin-login-logo"
-          />
+          <div style={{ display: "flex", justifyContent: "center", marginBottom: 14 }}>
+            <RoacsLogo3D size="lg" subtitle="" />
+          </div>
           <h1 className="roacs-admin-login-title">Admin Portal</h1>
+          <p className="roacs-admin-login-subtitle">
+            Sign in to manage content, analytics, and SEO health.
+          </p>
         </div>
 
         <form onSubmit={handleSubmit} className="roacs-admin-form-stack">
@@ -65,7 +66,7 @@ export default function AdminLoginPage() {
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@roacs.tech"
+                placeholder="admin@roacs.com"
                 className="roacs-admin-input with-icon"
               />
             </div>

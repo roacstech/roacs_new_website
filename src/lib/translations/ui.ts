@@ -140,7 +140,7 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
     },
     hero: {
       statements: [
-        "AI-Powered Enterprise Systems",
+        "Custom Software & AI Systems",
         "Building Autonomous AI Agents",
         "Scalable AI & Cloud Platforms",
         "Next-Gen AI Engineering",

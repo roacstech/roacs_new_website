@@ -9,7 +9,7 @@ import {
 import { SITE_MISC_TRANSLATIONS } from "@/lib/translations/siteMisc";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Frequently Asked Questions | Roacs Corporation",
+  title: "Frequently Asked Questions",
   description: "Find clear answers to common questions about Roacs Corporation software engineering services, web application timelines, pricing models, and cloud hosting.",
   path: "/faq",
 });

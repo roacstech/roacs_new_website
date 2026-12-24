@@ -2,17 +2,22 @@ import { siteConfig } from "@/lib/metadata";
 import { servicesData } from "@/data/services";
 import { productsData } from "@/data/products";
 import { industriesData } from "@/data/industries";
-import { ANONYMOUS_CASE_STUDIES } from "@/data/caseStudiesMeta";
 import { blogPostsData } from "@/data/blogs";
 import { getPublishedBlogs } from "@/lib/content/blogs";
-import { insightsData } from "@/data/insights";
-import { whitepapersData } from "@/data/whitepapers";
+import { getPublishedInsights } from "@/lib/content/insights";
+import { getPublishedCaseStudies } from "@/lib/content/caseStudies";
+import { getPublishedWhitepapers } from "@/lib/content/whitepapers";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
   const base = siteConfig.url;
-  const dbBlogs = await getPublishedBlogs();
+  const [dbBlogs, insights, caseStudies, whitepapers] = await Promise.all([
+    getPublishedBlogs(),
+    getPublishedInsights(),
+    getPublishedCaseStudies(),
+    getPublishedWhitepapers(),
+  ]);
   const blogs = dbBlogs.length > 0 ? dbBlogs : blogPostsData;
 
   const lines: string[] = [
@@ -49,7 +54,7 @@ export async function GET() {
     ),
     "",
     "## Case Studies",
-    ...ANONYMOUS_CASE_STUDIES.map(
+    ...caseStudies.map(
       (cs) => `- [${cs.title}](${base}/case-studies/${cs.slug}): ${cs.description}`
     ),
     "",
@@ -59,12 +64,12 @@ export async function GET() {
     ),
     "",
     "## Insights",
-    ...insightsData.map(
+    ...insights.map(
       (i) => `- [${i.title}](${base}/insights/${i.slug}): ${i.excerpt}`
     ),
     "",
     "## Whitepapers",
-    ...whitepapersData.map(
+    ...whitepapers.map(
       (w) => `- [${w.title}](${base}/whitepapers/${w.slug}): ${w.abstract}`
     ),
     "",

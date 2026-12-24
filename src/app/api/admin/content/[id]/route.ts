@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
 import { query } from "@/lib/db";
 import { getAdminSession } from "@/lib/admin/auth";
+import { revalidateContentPaths } from "@/lib/content/revalidate";
 import type { ContentLocale, ContentStatus } from "@/lib/content/types";
 
 export const runtime = "nodejs";
@@ -95,7 +95,7 @@ export async function PUT(
       return NextResponse.json({ error: "Slug is required" }, { status: 400 });
     }
 
-    const updated = await query(
+    const updated = await query<{ id: string; type: string }>(
       `UPDATE content_items SET
         slug = $1,
         status = $2,
@@ -111,7 +111,7 @@ export async function PUT(
         published_at = COALESCE($12, CASE WHEN $2 = 'PUBLISHED' AND status <> 'PUBLISHED' THEN NOW() WHEN $2 = 'PUBLISHED' THEN COALESCE(published_at, NOW()) ELSE published_at END),
         updated_at = NOW()
       WHERE id = $13
-      RETURNING id`,
+      RETURNING id, type`,
       [
         slug,
         status,
@@ -132,6 +132,7 @@ export async function PUT(
     if (updated.rows.length === 0) {
       return NextResponse.json({ error: "Not found" }, { status: 404 });
     }
+    const updatedType = updated.rows[0].type;
 
     if (Array.isArray(payload.translations)) {
       for (const tr of payload.translations) {
@@ -158,9 +159,7 @@ export async function PUT(
       }
     }
 
-    revalidatePath("/blog");
-    revalidatePath(`/blog/${slug}`);
-    revalidatePath("/sitemap.xml");
+    revalidateContentPaths(updatedType, slug);
     return NextResponse.json({ ok: true, id });
   } catch (err) {
     const pgErr = err as { code?: string };
@@ -189,8 +188,8 @@ export async function DELETE(
 
   try {
     const { id } = await context.params;
-    const deleted = await query(
-      `DELETE FROM content_items WHERE id = $1 RETURNING id`,
+    const deleted = await query<{ id: string; type: string; slug: string }>(
+      `DELETE FROM content_items WHERE id = $1 RETURNING id, type, slug`,
       [id]
     );
 
@@ -198,8 +197,7 @@ export async function DELETE(
       return NextResponse.json({ error: "Not found" }, { status: 404 });
     }
 
-    revalidatePath("/blog");
-    revalidatePath("/sitemap.xml");
+    revalidateContentPaths(deleted.rows[0].type, deleted.rows[0].slug);
     return NextResponse.json({ ok: true, id });
   } catch (err) {
     console.error("DELETE /api/admin/content/[id] error:", err);

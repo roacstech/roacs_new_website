@@ -40,8 +40,11 @@ export function constructMetadata({
   publishedTime?: string;
   noIndex?: boolean;
 } = {}): Metadata {
-  const fullTitle = title
-    ? `${title} | ${siteConfig.name}`
+  const cleanedTitle = title
+    ? title.replace(/\s*[|—-]\s*Roacs Corporation\s*$/i, "").trim()
+    : "";
+  const fullTitle = cleanedTitle
+    ? `${cleanedTitle} | ${siteConfig.name}`
     : `${siteConfig.name} — IT Consulting & Software Development`;
 
   const normalizedPath = path ? (path.startsWith("/") ? path : `/${path}`) : "";

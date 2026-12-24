@@ -56,6 +56,8 @@ function initializeGoogleAnalytics(consent: AnalyticsConsent) {
   if (!window.__roacsAnalyticsInitialized) {
     const dataLayer = (window.dataLayer = window.dataLayer || []);
     function gtag() {
+      // gtag.js expects the standard Arguments object pushed onto dataLayer
+      // eslint-disable-next-line prefer-rest-params
       dataLayer.push(arguments);
     }
     window.gtag = gtag;
@@ -120,6 +122,10 @@ export function GoogleAnalytics() {
 
   useEffect(() => {
     const checkConsent = () => {
+      if (pathname?.startsWith("/admin")) {
+        setAllowed(false);
+        return;
+      }
       const consent = readConsent();
       updateGoogleAnalyticsConsent(consent);
       setAllowed(consent.analytics);
@@ -133,9 +139,10 @@ export function GoogleAnalytics() {
       window.removeEventListener("storage", checkConsent);
       window.removeEventListener("roacs-consent-updated", checkConsent);
     };
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
+    if (pathname?.startsWith("/admin")) return;
     const consent = readConsent();
     if (
       !allowed ||

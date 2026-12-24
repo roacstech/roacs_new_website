@@ -146,7 +146,7 @@ export function IndustriesShowcaseStrip() {
           {t.eyebrow}
         </span>
 
-        <h2
+        <h1
           style={{
             fontFamily: 'var(--font-bona-nova), Georgia, serif',
             fontSize: "clamp(1.65rem, 3.2vw, 3rem)",
@@ -181,7 +181,7 @@ export function IndustriesShowcaseStrip() {
             </AnimatePresence>
           </span>{" "}
           {t.headingSuffix}
-        </h2>
+        </h1>
       </div>
 
       {/* Bottom Interactive 5-Column Industry Tabs */}

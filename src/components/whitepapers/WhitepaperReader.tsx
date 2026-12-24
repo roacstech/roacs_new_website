@@ -2,21 +2,44 @@
 
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, CheckSquare, Printer } from "lucide-react";
-import type { WhitepaperItem } from "@/data/whitepapers";
+import type { DbWhitepaperItem } from "@/lib/content/whitepapers";
 import { useLanguage } from "@/lib/i18n";
 import { WHITEPAPERS_PAGE_TRANSLATIONS } from "@/lib/translations/whitepapersPage";
 import "./WhitepaperReader.css";
 
 interface WhitepaperReaderProps {
-  paper: WhitepaperItem;
-  nextPaper: WhitepaperItem;
+  paper: DbWhitepaperItem;
+  nextPaper: DbWhitepaperItem;
 }
 
 export function WhitepaperReader({ paper, nextPaper }: WhitepaperReaderProps) {
   const { locale, isRTL } = useLanguage();
   const t = WHITEPAPERS_PAGE_TRANSLATIONS[locale];
-  const localizedPaper = { ...paper, ...(t.items[paper.slug] ?? {}) };
-  const localizedNext = { ...nextPaper, ...(t.items[nextPaper.slug] ?? {}) };
+  const localizePaper = (wp: DbWhitepaperItem) => {
+    const dbLoc = wp.translations?.[locale];
+    const staticLoc = t.items[wp.slug];
+    return {
+      ...wp,
+      ...(staticLoc ?? {}),
+      ...(locale === "en" && wp.translations
+        ? {
+            category: wp.category,
+            title: wp.title,
+            subtitle: wp.subtitle,
+            pages: wp.pages,
+            readTime: wp.readTime,
+            edition: wp.edition,
+            abstract: wp.abstract,
+            audience: wp.audience,
+            highlights: wp.highlights,
+            chapters: wp.chapters,
+          }
+        : {}),
+      ...(dbLoc ?? {}),
+    };
+  };
+  const localizedPaper = localizePaper(paper);
+  const localizedNext = localizePaper(nextPaper);
 
   return (
     <article className="wpr-page">

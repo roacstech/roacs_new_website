@@ -75,3 +75,12 @@ CREATE INDEX IF NOT EXISTS idx_content_items_type_status
 
 CREATE INDEX IF NOT EXISTS idx_content_translations_locale
   ON content_translations (content_id, locale);
+
+-- 4. Optional Google OAuth Connection (for Admin Analytics & Search Console)
+CREATE TABLE IF NOT EXISTS admin_google_oauth (
+  id              TEXT PRIMARY KEY DEFAULT 'default',
+  connected_email TEXT NOT NULL DEFAULT '',
+  refresh_token   TEXT NOT NULL,
+  scope           TEXT NOT NULL DEFAULT '',
+  updated_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);

@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpLeft, ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
+import type { DbCaseStudy } from "@/lib/content/caseStudies";
 import { CASE_STUDIES_TRANSLATIONS } from "@/lib/translations/caseStudiesPage";
 import "./CaseStudiesExperience.css";
 
@@ -109,16 +110,46 @@ const HERO_WORDS = [
   { text: "outcomes.", accent: true },
 ];
 
-export function CaseStudiesExperience() {
+interface CaseStudiesExperienceProps {
+  studies?: DbCaseStudy[];
+}
+
+export function CaseStudiesExperience({ studies }: CaseStudiesExperienceProps) {
   const pageRef = useRef<HTMLDivElement>(null);
   const [activeIdx, setActiveIdx] = useState(0);
 
   const { locale, isRTL } = useLanguage();
   const t = CASE_STUDIES_TRANSLATIONS[locale];
-  const localizedStudies = CASE_STUDIES.map((s) => ({
-    ...s,
-    ...(t.studies[s.slug] ?? {}),
-  }));
+  const sourceStudies: DbCaseStudy[] =
+    studies && studies.length > 0
+      ? studies
+      : CASE_STUDIES.map((s) => ({
+          ...s,
+          challenge: "",
+          solution: "",
+          results: [s.outcome],
+          tags: [],
+          bannerImage: s.image,
+        }));
+
+  const localizedStudies = sourceStudies.map((s) => {
+    const dbLoc = s.translations?.[locale];
+    const staticLoc = t.studies[s.slug];
+    return {
+      ...s,
+      ...(staticLoc ?? {}),
+      ...(locale === "en" && s.translations
+        ? {
+            category: s.category,
+            industry: s.industry,
+            title: s.title,
+            description: s.description,
+            outcome: s.outcome,
+          }
+        : {}),
+      ...(dbLoc ?? {}),
+    };
+  });
   const featuredPanels = localizedStudies.slice(0, 5);
   const heroWords = [
     ...t.experience.headingLine1.split(" ").map((text) => ({ text, accent: false })),

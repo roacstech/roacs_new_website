@@ -56,7 +56,7 @@ export default async function AdminNewContentPage({
 }) {
   const sp = await searchParams;
   const rawType = sp.type?.toUpperCase() as ContentType | undefined;
-  if (rawType === "BLOG") {
+  if (!rawType || rawType === "BLOG") {
     redirect("/admin/puck-test?new=1");
   }
   const type: ContentType = rawType && VALID_TYPES.has(rawType) ? rawType : "BLOG";

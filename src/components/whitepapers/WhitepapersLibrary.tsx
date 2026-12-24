@@ -7,13 +7,18 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion } from "framer-motion";
 import { ArrowUpLeft, ArrowUpRight, FileText } from "lucide-react";
 import { whitepapersData } from "@/data/whitepapers";
+import type { DbWhitepaperItem } from "@/lib/content/whitepapers";
 import { useLanguage } from "@/lib/i18n";
 import { WHITEPAPERS_PAGE_TRANSLATIONS } from "@/lib/translations/whitepapersPage";
 import "./WhitepapersLibrary.css";
 
 const ALL_CATEGORY = "All";
 
-export function WhitepapersLibrary() {
+interface WhitepapersLibraryProps {
+  papers?: DbWhitepaperItem[];
+}
+
+export function WhitepapersLibrary({ papers = whitepapersData }: WhitepapersLibraryProps) {
   const pageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [category, setCategory] = useState(ALL_CATEGORY);
@@ -22,17 +27,33 @@ export function WhitepapersLibrary() {
 
   const localizedPapers = useMemo(
     () =>
-      whitepapersData.map((w) => ({
-        ...w,
-        ...(t.items[w.slug] ?? {}),
-        rawCategory: w.category,
-      })),
-    [t]
+      papers.map((w) => {
+        const dbLoc = w.translations?.[locale];
+        const staticLoc = t.items[w.slug];
+        return {
+          ...w,
+          ...(staticLoc ?? {}),
+          ...(locale === "en" && w.translations
+            ? {
+                category: w.category,
+                title: w.title,
+                subtitle: w.subtitle,
+                pages: w.pages,
+                readTime: w.readTime,
+                edition: w.edition,
+                abstract: w.abstract,
+              }
+            : {}),
+          ...(dbLoc ?? {}),
+          rawCategory: w.category,
+        };
+      }),
+    [papers, locale, t]
   );
 
   const categories = useMemo(
-    () => [ALL_CATEGORY, ...Array.from(new Set(whitepapersData.map((w) => w.category)))],
-    []
+    () => [ALL_CATEGORY, ...Array.from(new Set(papers.map((w) => w.category)))],
+    [papers]
   );
 
   const filtered = useMemo(
@@ -54,7 +75,7 @@ export function WhitepapersLibrary() {
     let rafId = 0;
     let w = 0;
     let h = 0;
-    let angleX = 0.45;
+    const angleX = 0.45;
     let angleY = 0.6;
     const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
 
@@ -233,7 +254,7 @@ export function WhitepapersLibrary() {
 
             <div className="wpl-hero-stats wpl-hero-fade">
               <div>
-                <p className="wpl-stat-val">0{whitepapersData.length}</p>
+                <p className="wpl-stat-val">{String(papers.length).padStart(2, "0")}</p>
                 <p className="wpl-stat-label">{t.library.monographsLabel}</p>
               </div>
               <div>

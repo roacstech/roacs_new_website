@@ -6,6 +6,7 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { projectsData } from "@/data/projects";
+import type { DbCaseStudy } from "@/lib/content/caseStudies";
 import { useLanguage } from "@/lib/i18n";
 import { UI_TRANSLATIONS } from "@/lib/translations/ui";
 
@@ -18,18 +19,57 @@ const CLEAN_IMAGES = [
   "/images/case-studies/cs-safety.jpg",
 ];
 
-export function CaseStudiesSection() {
+interface CaseStudiesSectionProps {
+  studies?: DbCaseStudy[];
+}
+
+export function CaseStudiesSection({ studies }: CaseStudiesSectionProps) {
   const shouldReduceMotion = useReducedMotion();
   const { locale, isRTL } = useLanguage();
   const t = UI_TRANSLATIONS[locale].caseStudies;
 
-  const featuredSlug = projectsData[0]?.slug ?? "";
-  const featuredItem = t.items[0];
-  const secondaryItems = t.items.slice(1, 4).map((item, idx) => ({
-    ...item,
-    slug: projectsData[idx + 1]?.slug ?? "",
-    image: CLEAN_IMAGES[(idx + 1) % CLEAN_IMAGES.length],
-  }));
+  const mapStudyAt = (idx: number) => {
+    const dbStudy = studies && studies[idx];
+    if (dbStudy) {
+      const dbLoc = dbStudy.translations?.[locale];
+      const staticIdx = projectsData.findIndex((p) => p.slug === dbStudy.slug);
+      const staticHome = staticIdx >= 0 ? t.items[staticIdx] : undefined;
+      return {
+        slug: dbStudy.slug,
+        image: dbStudy.image || CLEAN_IMAGES[idx % CLEAN_IMAGES.length],
+        category:
+          dbLoc?.category ??
+          (locale === "en" && dbStudy.translations
+            ? dbStudy.category
+            : staticHome?.category ?? dbStudy.category),
+        title:
+          dbLoc?.title ??
+          (locale === "en" && dbStudy.translations
+            ? dbStudy.title
+            : staticHome?.title ?? dbStudy.title),
+        description:
+          dbLoc?.description ??
+          (locale === "en" && dbStudy.translations
+            ? dbStudy.description
+            : staticHome?.description ?? dbStudy.description),
+      };
+    }
+
+    const staticSlug = projectsData[idx]?.slug ?? "";
+    const staticItem = t.items[idx];
+    if (!staticSlug || !staticItem) return null;
+    return {
+      ...staticItem,
+      slug: staticSlug,
+      image: CLEAN_IMAGES[idx % CLEAN_IMAGES.length],
+    };
+  };
+
+  const featuredItem = mapStudyAt(0);
+  const featuredSlug = featuredItem?.slug ?? "";
+  const secondaryItems = [1, 2, 3]
+    .map(mapStudyAt)
+    .filter((item): item is NonNullable<typeof item> => Boolean(item && item.slug));
 
   if (!featuredSlug || !featuredItem) return null;
 
@@ -211,7 +251,7 @@ export function CaseStudiesSection() {
                 }}
               >
                 <Image
-                  src={CLEAN_IMAGES[0]}
+                  src={featuredItem.image}
                   alt={featuredItem.title}
                   fill
                   sizes="(max-width: 1023px) 100vw, 60vw"

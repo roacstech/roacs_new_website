@@ -19,10 +19,14 @@ interface TranslationDbRow {
 
 export default async function AdminEditContentPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ fix?: string }>;
 }) {
   const { id } = await params;
+  const sp = await searchParams;
+  const initialFix = sp.fix?.trim() || null;
 
   const itemRes = await query<ContentItemRecord>(
     `SELECT * FROM content_items WHERE id = $1 LIMIT 1`,
@@ -41,11 +45,9 @@ export default async function AdminEditContentPage({
     [id]
   );
 
-  if (
-    item.type === "BLOG" &&
-    trRes.rows.some((r) => r.body && (r.body as Record<string, unknown>).version === "puck-v1")
-  ) {
-    redirect(`/admin/puck-test?id=${item.id}`);
+  if (item.type === "BLOG") {
+    const fixQs = initialFix ? `&fix=${encodeURIComponent(initialFix)}` : "";
+    redirect(`/admin/puck-test?id=${item.id}${fixQs}`);
   }
 
   const byLocale = new Map<ContentLocale, TranslationDbRow>();
@@ -138,7 +140,7 @@ export default async function AdminEditContentPage({
 
   return (
     <AdminShell>
-      <ContentEditorClient mode="edit" initial={initial} />
+      <ContentEditorClient mode="edit" initial={initial} initialFix={initialFix} />
     </AdminShell>
   );
 }

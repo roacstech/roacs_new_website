@@ -1,70 +1,64 @@
-import Link from "next/link";
-import { BookOpen, Briefcase, FileText, Lightbulb } from "lucide-react";
 import { AdminShell } from "@/components/admin/AdminShell";
-import { ContentListClient } from "@/components/admin/ContentListClient";
-import { getAdminContentCounts, listAdminContent } from "@/lib/admin/queries";
+import { EditorialOverviewClient } from "@/components/admin/EditorialOverviewClient";
+import { listAdminContent } from "@/lib/admin/queries";
+import { fetchGa4Report, type Ga4ReportData } from "@/lib/admin/googleAnalytics";
+import {
+  runSiteSeoAudit,
+  type SiteSeoAuditSummary,
+} from "@/lib/admin/seoAudit";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminDashboardPage() {
-  const [counts, items] = await Promise.all([
-    getAdminContentCounts(),
+  const [itemsRes, ga4Res, auditRes] = await Promise.allSettled([
     listAdminContent(),
+    fetchGa4Report(7),
+    runSiteSeoAudit(),
   ]);
 
-  const cards = [
-    { label: "Blogs", count: counts.BLOG, href: "/admin/blogs", icon: BookOpen },
-    {
-      label: "Insights",
-      count: counts.INSIGHT,
-      href: "/admin/insights",
-      icon: Lightbulb,
-    },
-    {
-      label: "Case Studies",
-      count: counts.CASE_STUDY,
-      href: "/admin/case-studies",
-      icon: Briefcase,
-    },
-    {
-      label: "Whitepapers",
-      count: counts.WHITEPAPER,
-      href: "/admin/whitepapers",
-      icon: FileText,
-    },
-  ];
+  const items = itemsRes.status === "fulfilled" ? itemsRes.value : [];
+  const ga4: Ga4ReportData =
+    ga4Res.status === "fulfilled"
+      ? ga4Res.value
+      : {
+          configured: false,
+          days: 7,
+          liveActiveUsers: 0,
+          summary: {
+            activeUsers: 0,
+            pageViews: 0,
+            sessions: 0,
+            engagementRate: 0,
+            leadEvents: 0,
+            usersDeltaPct: null,
+            viewsDeltaPct: null,
+          },
+          daily: [],
+          topPages: [],
+          pageViewsByPath: {},
+          channels: [],
+          countries: [],
+          devices: [],
+        };
+  const audit: SiteSeoAuditSummary =
+    auditRes.status === "fulfilled"
+      ? auditRes.value
+      : {
+          overallScore: 0,
+          totalItems: 0,
+          publishedItems: 0,
+          sitemapHealthy: true,
+          robotsHealthy: true,
+          items: [],
+          fixes: [],
+        };
 
   return (
     <AdminShell>
-      <div style={{ marginBottom: 24 }}>
-        <h1 className="roacs-admin-page-title">Overview</h1>
-      </div>
-
-      <div className="roacs-admin-kpi-grid">
-        {cards.map((card) => {
-          const Icon = card.icon;
-          return (
-            <Link
-              key={card.href}
-              href={card.href}
-              className="roacs-admin-kpi-card"
-            >
-              <div>
-                <div className="roacs-admin-kpi-label">{card.label}</div>
-                <div className="roacs-admin-kpi-value">{card.count}</div>
-              </div>
-              <div className="roacs-admin-kpi-icon">
-                <Icon style={{ width: 20, height: 20 }} />
-              </div>
-            </Link>
-          );
-        })}
-      </div>
-
-      <ContentListClient
-        heading="All Content"
-        subtitle="Blogs, Insights, Case Studies & Whitepapers (latest updates first)"
+      <EditorialOverviewClient
         initialItems={items}
+        initialGa4={ga4}
+        initialAudit={audit}
       />
     </AdminShell>
   );

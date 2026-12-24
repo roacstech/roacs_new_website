@@ -3,14 +3,29 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, ChevronDown, Languages, Loader2, Save, Upload, X } from "lucide-react";
-import { BlogBodyBuilder } from "@/components/admin/BlogBodyBuilder";
+import {
+  AlertCircle,
+  ArrowLeft,
+  CheckCircle2,
+  Languages,
+  Loader2,
+  Redo2,
+  Save,
+  Undo2,
+  Upload,
+  X,
+} from "lucide-react";
 import { browserTranslateBlog } from "@/lib/admin/clientTranslate";
 import type {
   ContentLocale,
   ContentStatus,
   ContentType,
 } from "@/lib/content/types";
+import {
+  computeItemSeoScore,
+  suggestTrimmedSummary,
+  suggestTrimmedTitle,
+} from "@/lib/admin/seoScore";
 
 const LOCALES: { code: ContentLocale; label: string; dir: "ltr" | "rtl" }[] = [
   { code: "en", label: "EN", dir: "ltr" },
@@ -89,9 +104,11 @@ function getPreviewUrl(key: string): string {
 export function ContentEditorClient({
   mode,
   initial,
+  initialFix = null,
 }: {
   mode: "create" | "edit";
   initial: EditorInitialData;
+  initialFix?: string | null;
 }) {
   const router = useRouter();
   const [type, setType] = useState<ContentType>(initial.type);
@@ -102,26 +119,35 @@ export function ContentEditorClient({
   const [author, setAuthor] = useState(initial.author);
   const [authorRole, setAuthorRole] = useState(initial.author_role);
   const [readTime, setReadTime] = useState(initial.read_time);
-  const [displayDate] = useState<string>(() => {
-    try {
-      const m = JSON.parse(initial.metadataText || "{}") as Record<string, unknown>;
-      if (m.displayDate) return String(m.displayDate);
-    } catch {
-      // ignore
-    }
-    return new Date().toLocaleDateString("en-US", {
-      month: "short",
-      year: "numeric",
-    });
-  });
   const [coverImageKey, setCoverImageKey] = useState(initial.cover_image_key);
   const [pdfFileKey, setPdfFileKey] = useState(initial.pdf_file_key);
   const [metadataText, setMetadataText] = useState(initial.metadataText);
 
   const [activeLocale, setActiveLocale] = useState<ContentLocale>("en");
-  const [blogStep, setBlogStep] = useState<1 | 2>(1);
-  const [statusMenuOpen, setStatusMenuOpen] = useState(false);
+  const [showSeoModal, setShowSeoModal] = useState(Boolean(initialFix));
   const [translations, setTranslations] = useState(initial.translations);
+
+  interface ContentSeoDraft {
+    title: string;
+    subtitle: string;
+    excerpt: string;
+    tagsInput: string;
+    coverImageKey: string;
+  }
+
+  const [seoDraft, setSeoDraft] = useState<ContentSeoDraft>(() => ({
+    title: initial.translations.en.title,
+    subtitle: initial.translations.en.subtitle,
+    excerpt: initial.translations.en.excerpt,
+    tagsInput: initial.tags.join(", "),
+    coverImageKey: initial.cover_image_key,
+  }));
+  const [seoUndoStack, setSeoUndoStack] = useState<ContentSeoDraft[]>([]);
+  const [seoRedoStack, setSeoRedoStack] = useState<ContentSeoDraft[]>([]);
+  const lastSeoEditRef = React.useRef<{ field: string; ts: number }>({
+    field: "",
+    ts: 0,
+  });
 
   const [uploadingImage, setUploadingImage] = useState(false);
   const [uploadingPdf, setUploadingPdf] = useState(false);
@@ -142,6 +168,177 @@ export function ContentEditorClient({
   const currentTr = translations[activeLocale];
   const currentDir =
     LOCALES.find((l) => l.code === activeLocale)?.dir ?? "ltr";
+
+  const enTagsList = parseTagsCsv(tagsInput);
+  const readyLocales = LOCALES.filter((l) =>
+    Boolean(translations[l.code]?.title.trim())
+  ).map((l) => l.code);
+  const seoStatus = computeItemSeoScore({
+    title: translations.en.title,
+    excerpt: translations.en.excerpt,
+    coverImageKey: coverImageKey || null,
+    tagsCount: enTagsList.length,
+    locales: readyLocales,
+  });
+
+  const modalTagsList = parseTagsCsv(seoDraft.tagsInput);
+  const modalReadyLocales = LOCALES.filter((l) =>
+    l.code === "en"
+      ? Boolean(seoDraft.title.trim())
+      : Boolean(translations[l.code]?.title.trim())
+  ).map((l) => l.code);
+  const modalSeoStatus = computeItemSeoScore({
+    title: seoDraft.title,
+    excerpt: seoDraft.excerpt,
+    coverImageKey: seoDraft.coverImageKey || null,
+    tagsCount: modalTagsList.length,
+    locales: modalReadyLocales,
+  });
+  const suggestedTitleFix = !modalSeoStatus.checks.hasGoodTitle
+    ? suggestTrimmedTitle(seoDraft.title)
+    : null;
+  const suggestedSummaryFix = !modalSeoStatus.checks.hasSummary
+    ? suggestTrimmedSummary(seoDraft.excerpt)
+    : null;
+  const modalAllIssues = (() => {
+    const list: { key: string; text: string }[] = [];
+    if (!modalSeoStatus.checks.hasGoodTitle) {
+      list.push({
+        key: "title",
+        text:
+          modalSeoStatus.titleLen === 0
+            ? "Google Title is missing — write 20–68 characters."
+            : modalSeoStatus.titleLen < 20
+              ? `Google Title is too short (${modalSeoStatus.titleLen} chars) — expand to 20–68 characters.`
+              : `Google Title is too long (${modalSeoStatus.titleLen} chars) — shorten under 68 characters.`,
+      });
+    }
+    if (!modalSeoStatus.checks.hasSummary) {
+      list.push({
+        key: "summary",
+        text:
+          modalSeoStatus.excerptLen === 0
+            ? "2-Line Google Summary is missing — write 70–175 characters."
+            : modalSeoStatus.excerptLen < 70
+              ? `2-Line Summary is too short (${modalSeoStatus.excerptLen} chars) — aim for 70–175 characters.`
+              : `2-Line Summary is too long (${modalSeoStatus.excerptLen} chars) — shorten under 175 characters.`,
+      });
+    }
+    if (
+      seoDraft.subtitle.trim().length > 0 &&
+      seoDraft.subtitle.trim().length < 15
+    ) {
+      list.push({
+        key: "subtitle",
+        text: `Hero Subtitle is very short (${seoDraft.subtitle.trim().length} chars) — write a full supporting line or leave blank.`,
+      });
+    }
+    if (!modalSeoStatus.checks.hasTags) {
+      list.push({
+        key: "tags",
+        text: `Topic Tags: ${modalTagsList.length} added — add at least 2–3 relevant keywords.`,
+      });
+    }
+    if (!modalSeoStatus.checks.hasCoverImage) {
+      list.push({
+        key: "cover",
+        text: "Cover Image is missing — upload a clear 16:9 photo for Google & social sharing.",
+      });
+    }
+    if (!modalSeoStatus.checks.allLanguagesReady) {
+      list.push({
+        key: "langs",
+        text: `Languages: ${modalSeoStatus.missingLocales.map((l) => l.toUpperCase()).join(", ")} missing — use FR / ES / AR tabs + Auto-Translate below.`,
+      });
+    }
+    return list;
+  })();
+
+  function openSeoModal() {
+    setSeoDraft({
+      title: translations.en.title,
+      subtitle: translations.en.subtitle,
+      excerpt: translations.en.excerpt,
+      tagsInput,
+      coverImageKey,
+    });
+    setSeoUndoStack([]);
+    setSeoRedoStack([]);
+    lastSeoEditRef.current = { field: "", ts: 0 };
+    setShowSeoModal(true);
+  }
+
+  function updateSeoDraft(
+    patch: Partial<ContentSeoDraft>,
+    fieldKey: string,
+    forceSnapshot = false
+  ) {
+    const now = Date.now();
+    const shouldPushSnapshot =
+      forceSnapshot ||
+      lastSeoEditRef.current.field !== fieldKey ||
+      now - lastSeoEditRef.current.ts > 400;
+
+    if (shouldPushSnapshot) {
+      setSeoUndoStack((u) => [...u.slice(-39), seoDraft]);
+      setSeoRedoStack([]);
+    }
+    lastSeoEditRef.current = { field: fieldKey, ts: now };
+    setSeoDraft((prev) => ({ ...prev, ...patch }));
+  }
+
+  function undoSeoDraft() {
+    if (seoUndoStack.length === 0) return;
+    const previous = seoUndoStack[seoUndoStack.length - 1];
+    setSeoRedoStack((r) => [...r, seoDraft]);
+    setSeoUndoStack((u) => u.slice(0, -1));
+    setSeoDraft(previous);
+    lastSeoEditRef.current = { field: "", ts: 0 };
+  }
+
+  function redoSeoDraft() {
+    if (seoRedoStack.length === 0) return;
+    const next = seoRedoStack[seoRedoStack.length - 1];
+    setSeoUndoStack((u) => [...u, seoDraft]);
+    setSeoRedoStack((r) => r.slice(0, -1));
+    setSeoDraft(next);
+    lastSeoEditRef.current = { field: "", ts: 0 };
+  }
+
+  function applySeoDraftToForm() {
+    setTranslations((prev) => ({
+      ...prev,
+      en: {
+        ...prev.en,
+        title: seoDraft.title,
+        subtitle: seoDraft.subtitle,
+        excerpt: seoDraft.excerpt,
+      },
+    }));
+    setTagsInput(seoDraft.tagsInput);
+    setCoverImageKey(seoDraft.coverImageKey);
+  }
+
+  useEffect(() => {
+    if (!showSeoModal) return;
+    const onModalKeyDown = (e: KeyboardEvent) => {
+      if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+      const key = e.key.toLowerCase();
+      if (key === "z" && !e.shiftKey) {
+        if (seoUndoStack.length > 0) {
+          e.preventDefault();
+          undoSeoDraft();
+        }
+      } else if (key === "y" || (key === "z" && e.shiftKey)) {
+        if (seoRedoStack.length > 0) {
+          e.preventDefault();
+          redoSeoDraft();
+        }
+      }
+    };
+    window.addEventListener("keydown", onModalKeyDown);
+    return () => window.removeEventListener("keydown", onModalKeyDown);
+  });
 
   function updateTrField(
     field:
@@ -187,12 +384,15 @@ export function ContentEditorClient({
         enBody = {};
       }
 
-      const enCategory = translations.en.category ?? category;
-      const enDisplayDate = translations.en.displayDate ?? displayDate;
-      const enReadTime = translations.en.readTime ?? readTime;
-      const enAuthor = translations.en.author ?? author;
-      const enAuthorRole = translations.en.authorRole ?? authorRole;
-      const enTags = parseTagsCsv(translations.en.tagsInput ?? tagsInput);
+      const enCategory = category;
+      const enDisplayDate = new Date().toLocaleDateString("en-US", {
+        month: "short",
+        year: "numeric",
+      });
+      const enReadTime = readTime;
+      const enAuthor = author;
+      const enAuthorRole = authorRole;
+      const enTags = parseTagsCsv(tagsInput);
 
       let translated: {
         title?: string;
@@ -334,8 +534,12 @@ export function ContentEditorClient({
         return;
       }
 
-      if (target === "image") setCoverImageKey(data.key);
-      else setPdfFileKey(data.key);
+      if (target === "image") {
+        setCoverImageKey(data.key);
+        setSeoDraft((prev) => ({ ...prev, coverImageKey: data.key! }));
+      } else {
+        setPdfFileKey(data.key);
+      }
     } catch {
       setError("Network error while uploading file.");
     } finally {
@@ -344,10 +548,25 @@ export function ContentEditorClient({
     }
   }
 
-  async function handleSave(e: React.FormEvent) {
-    e.preventDefault();
+  async function submitContent(seoOverride?: ContentSeoDraft) {
     setError("");
     setSavedMessage("");
+
+    const effectiveTranslations = seoOverride
+      ? {
+          ...translations,
+          en: {
+            ...translations.en,
+            title: seoOverride.title,
+            subtitle: seoOverride.subtitle,
+            excerpt: seoOverride.excerpt,
+          },
+        }
+      : translations;
+    const effectiveTagsInput = seoOverride ? seoOverride.tagsInput : tagsInput;
+    const effectiveCoverKey = seoOverride
+      ? seoOverride.coverImageKey
+      : coverImageKey;
 
     let parsedMetadata: Record<string, unknown> = {};
     try {
@@ -359,11 +578,6 @@ export function ContentEditorClient({
       return;
     }
 
-    const enDisplayDate = (translations.en.displayDate ?? displayDate).trim();
-    if (type === "BLOG" && enDisplayDate) {
-      parsedMetadata.displayDate = enDisplayDate;
-    }
-
     const formattedTranslations: {
       locale: ContentLocale;
       title: string;
@@ -373,7 +587,7 @@ export function ContentEditorClient({
     }[] = [];
 
     for (const loc of LOCALES) {
-      const tr = translations[loc.code];
+      const tr = effectiveTranslations[loc.code];
       if (!tr.title.trim()) continue;
       let parsedBody: Record<string, unknown> = {};
       try {
@@ -386,24 +600,6 @@ export function ContentEditorClient({
         );
         return;
       }
-      if (type === "BLOG") {
-        const locCategory = (tr.category ?? "").trim();
-        const locDate = (tr.displayDate ?? "").trim();
-        const locReadTime = (tr.readTime ?? "").trim();
-        const locAuthor = (tr.author ?? "").trim();
-        const locAuthorRole = (tr.authorRole ?? "").trim();
-        const locTags = parseTagsCsv(tr.tagsInput ?? "");
-
-        parsedBody = {
-          ...parsedBody,
-          ...(locCategory ? { category: locCategory } : {}),
-          ...(locDate ? { displayDate: locDate } : {}),
-          ...(locReadTime ? { readTime: locReadTime } : {}),
-          ...(locAuthor ? { author: locAuthor } : {}),
-          ...(locAuthorRole ? { authorRole: locAuthorRole } : {}),
-          ...(locTags.length > 0 ? { tags: locTags } : {}),
-        };
-      }
       formattedTranslations.push({
         locale: loc.code,
         title: tr.title.trim(),
@@ -413,37 +609,11 @@ export function ContentEditorClient({
       });
     }
 
-    if (!translations.en.title.trim()) {
+    if (!effectiveTranslations.en.title.trim()) {
       setError("English (EN) title is required.");
       setActiveLocale("en");
       return;
     }
-
-    if (type === "BLOG") {
-      if (!coverImageKey.trim()) {
-        setError("Please upload a Cover Image in Step 1 before saving.");
-        setBlogStep(1);
-        return;
-      }
-      if (
-        !(translations.en.category ?? category).trim() ||
-        !(translations.en.displayDate ?? displayDate).trim() ||
-        !(translations.en.readTime ?? readTime).trim() ||
-        !translations.en.excerpt.trim() ||
-        !translations.en.subtitle.trim() ||
-        !slug.trim()
-      ) {
-        setError("Please complete all required (*) fields in Step 1 before saving.");
-        setBlogStep(1);
-        return;
-      }
-    }
-
-    const enCategory = (translations.en.category ?? category).trim();
-    const enTags = parseTagsCsv(translations.en.tagsInput ?? tagsInput);
-    const enAuthor = (translations.en.author ?? author).trim() || "Roacs Team";
-    const enAuthorRole = (translations.en.authorRole ?? authorRole).trim();
-    const enReadTime = (translations.en.readTime ?? readTime).trim();
 
     setSaving(true);
     try {
@@ -451,13 +621,13 @@ export function ContentEditorClient({
         type,
         slug: slug.trim().toLowerCase().replace(/\s+/g, "-"),
         status,
-        category: type === "BLOG" ? enCategory : category.trim(),
-        tags: type === "BLOG" ? enTags : parseTagsCsv(tagsInput),
-        author: type === "BLOG" ? enAuthor : author.trim() || "Roacs Team",
-        author_role: type === "BLOG" ? enAuthorRole : authorRole.trim(),
-        read_time: type === "BLOG" ? enReadTime : readTime.trim(),
-        cover_image_key: coverImageKey.trim() || null,
-        banner_image_key: coverImageKey.trim() || null,
+        category: category.trim(),
+        tags: parseTagsCsv(effectiveTagsInput),
+        author: author.trim() || "Roacs Team",
+        author_role: authorRole.trim(),
+        read_time: readTime.trim(),
+        cover_image_key: effectiveCoverKey.trim() || null,
+        banner_image_key: effectiveCoverKey.trim() || null,
         pdf_file_key: pdfFileKey.trim() || null,
         metadata: parsedMetadata,
         translations: formattedTranslations,
@@ -484,10 +654,16 @@ export function ContentEditorClient({
 
       setSavedMessage("Saved successfully!");
       router.push(`${BACK_HREF_BY_TYPE[type]}?saved=1`);
+      router.refresh();
     } catch {
       setError("Network error while saving.");
       setSaving(false);
     }
+  }
+
+  function handleSave(e: React.FormEvent) {
+    e.preventDefault();
+    void submitContent();
   }
 
   return (
@@ -509,7 +685,22 @@ export function ContentEditorClient({
           </div>
         </div>
 
-        {type !== "BLOG" ? (
+        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          {mode === "edit" ? (
+            <button
+              type="button"
+              onClick={openSeoModal}
+              className="roacs-admin-btn roacs-admin-btn-secondary"
+              style={{
+                borderColor: seoStatus.seoScore < 100 ? "#f59e0b" : "#16a34a",
+                color: seoStatus.seoScore < 100 ? "#92400e" : "#166534",
+                background: seoStatus.seoScore < 100 ? "#fffbeb" : "#f0fdf4",
+              }}
+            >
+              SEO {seoStatus.seoScore}/100
+            </button>
+          ) : null}
+
           <button
             type="submit"
             disabled={saving}
@@ -525,7 +716,7 @@ export function ContentEditorClient({
             )}
             {saving ? "Saving..." : "Save Changes"}
           </button>
-        ) : null}
+        </div>
       </div>
 
       {error ? (
@@ -582,305 +773,35 @@ export function ContentEditorClient({
         </div>
       ) : null}
 
-      {type === "BLOG" ? (
-        <div
+      {(mode === "edit" || initialFix) ? (
+        <section
+          className="roacs-editor-seo-guide"
           style={{
+            background: seoStatus.seoScore === 100 ? "#f0fdf4" : "#fffbeb",
+            borderColor: seoStatus.seoScore === 100 ? "#bbf7d0" : "#fde68a",
             display: "flex",
-            gap: 10,
-            marginBottom: 20,
             flexWrap: "wrap",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 10,
           }}
         >
+          <div>
+            <strong style={{ fontSize: 13.5, color: "#101d35" }}>
+              SEO Checkup: {seoStatus.seoScore}/100
+              {seoStatus.seoScore === 100 ? " — All Google checks pass ✓" : " — Click Quick SEO Fix for exact field suggestions"}
+            </strong>
+          </div>
           <button
             type="button"
-            onClick={() => setBlogStep(1)}
-            className={`roacs-admin-btn ${
-              blogStep === 1 ? "roacs-admin-btn-primary" : "roacs-admin-btn-secondary"
-            }`}
+            onClick={openSeoModal}
+            className="roacs-admin-btn roacs-admin-btn-secondary roacs-admin-btn-sm"
           >
-            1. Cover Image &amp; Headings
+            Quick SEO Fix
           </button>
-          <button
-            type="button"
-            onClick={() => setBlogStep(2)}
-            className={`roacs-admin-btn ${
-              blogStep === 2 ? "roacs-admin-btn-primary" : "roacs-admin-btn-secondary"
-            }`}
-          >
-            2. Inside Article Content
-          </button>
-        </div>
+        </section>
       ) : null}
 
-      {type === "BLOG" && blogStep === 1 ? (
-        (() => {
-          const isStep1Complete = Boolean(
-            coverImageKey.trim() &&
-              (translations.en.category ?? category).trim() &&
-              (translations.en.displayDate ?? displayDate).trim() &&
-              (translations.en.readTime ?? readTime).trim() &&
-              translations.en.title.trim() &&
-              translations.en.excerpt.trim() &&
-              translations.en.subtitle.trim() &&
-              slug.trim()
-          );
-
-          return (
-            <section className="roacs-admin-panel">
-              <div
-                style={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  gap: 12,
-                  marginBottom: 20,
-                }}
-              >
-                <h2 className="roacs-admin-panel-title" style={{ margin: 0 }}>
-                  Card &amp; Hero Setup
-                </h2>
-                <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-                  <button
-                    type="button"
-                    disabled={activeLocale === "en" || translating || !translations.en.title.trim()}
-                    aria-hidden={activeLocale === "en"}
-                    tabIndex={activeLocale === "en" ? -1 : 0}
-                    onClick={() => {
-                      if (activeLocale !== "en") handleAutoTranslate(activeLocale);
-                    }}
-                    className={`roacs-admin-btn roacs-admin-btn-secondary roacs-admin-btn-sm ${
-                      activeLocale === "en" ? "roacs-admin-translate-hidden" : ""
-                    }`}
-                    style={{
-                      minWidth: 184,
-                      visibility: activeLocale !== "en" ? "visible" : "hidden",
-                      pointerEvents: activeLocale !== "en" ? "auto" : "none",
-                    }}
-                  >
-                    {translating ? (
-                      <Loader2
-                        className="roacs-admin-spin"
-                        style={{ width: 14, height: 14 }}
-                      />
-                    ) : (
-                      <Languages style={{ width: 14, height: 14 }} />
-                    )}
-                    {translating
-                      ? `Translating...`
-                      : `Auto-Translate to ${(activeLocale === "en" ? "ES" : activeLocale).toUpperCase()}`}
-                  </button>
-                  <div className="roacs-admin-tabs">
-                    {LOCALES.map((loc) => (
-                      <button
-                        key={loc.code}
-                        type="button"
-                        onClick={() => setActiveLocale(loc.code)}
-                        className={`roacs-admin-tab ${
-                          activeLocale === loc.code ? "active" : ""
-                        }`}
-                      >
-                        {loc.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* Left: Cover Image | Right: Category / Date / Read Time + Heading + Summary */}
-              <div className="roacs-admin-editor-split">
-                <div className="roacs-admin-upload-box" style={{ background: "#ffffff" }}>
-                  <div className="roacs-admin-upload-top">
-                    <span className="roacs-admin-label">Cover Image *</span>
-                    <label className="roacs-admin-btn roacs-admin-btn-primary roacs-admin-btn-sm">
-                      {uploadingImage ? (
-                        <Loader2
-                          className="roacs-admin-spin"
-                          style={{ width: 13, height: 13 }}
-                        />
-                      ) : (
-                        <Upload style={{ width: 13, height: 13 }} />
-                      )}
-                      {uploadingImage ? "Uploading..." : "Upload Image"}
-                      <input
-                        type="file"
-                        accept="image/*"
-                        style={{ display: "none" }}
-                        onChange={(e) => handleUpload(e.target.files?.[0], "image")}
-                      />
-                    </label>
-                  </div>
-                  {coverImageKey ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={getPreviewUrl(coverImageKey)}
-                      alt="Blog cover preview"
-                      style={{
-                        width: "100%",
-                        height: 240,
-                        objectFit: "cover",
-                        border: "1px solid #e2e8f0",
-                        background: "#f3f5f7",
-                      }}
-                    />
-                  ) : (
-                    <div
-                      style={{
-                        width: "100%",
-                        height: 240,
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        border: "1px dashed #cbd5e1",
-                        background: "#f8fafc",
-                        color: "#64748b",
-                        fontSize: 13,
-                      }}
-                    >
-                      Click Upload Image to add cover photo
-                    </div>
-                  )}
-                </div>
-
-                <div dir={currentDir} className="roacs-admin-form-stack">
-                  <div className="roacs-admin-grid-3">
-                    <div className="roacs-admin-field">
-                      <label className="roacs-admin-label">Category *</label>
-                      <input
-                        type="text"
-                        required={activeLocale === "en"}
-                        value={currentTr.category ?? ""}
-                        onChange={(e) => updateTrField("category", e.target.value)}
-                        placeholder={translations.en.category || "Applied AI"}
-                        className="roacs-admin-input"
-                      />
-                    </div>
-                    <div className="roacs-admin-field">
-                      <label className="roacs-admin-label">Date *</label>
-                      <input
-                        type="text"
-                        required={activeLocale === "en"}
-                        value={currentTr.displayDate ?? ""}
-                        onChange={(e) => updateTrField("displayDate", e.target.value)}
-                        placeholder={translations.en.displayDate || "Dec 2026"}
-                        className="roacs-admin-input"
-                      />
-                    </div>
-                    <div className="roacs-admin-field">
-                      <label className="roacs-admin-label">Read Time *</label>
-                      <input
-                        type="text"
-                        required={activeLocale === "en"}
-                        value={currentTr.readTime ?? ""}
-                        onChange={(e) => updateTrField("readTime", e.target.value)}
-                        placeholder={translations.en.readTime || "7 min read"}
-                        className="roacs-admin-input"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="roacs-admin-field">
-                    <label className="roacs-admin-label">Main Heading *</label>
-                    <input
-                      type="text"
-                      required={activeLocale === "en"}
-                      value={currentTr.title}
-                      onChange={(e) => {
-                        const val = e.target.value;
-                        updateTrField("title", val);
-                        if (mode === "create" && activeLocale === "en" && !slug) {
-                          setSlug(
-                            val
-                              .toLowerCase()
-                              .replace(/[^a-z0-9\s-]/g, "")
-                              .trim()
-                              .replace(/\s+/g, "-")
-                          );
-                        }
-                      }}
-                      placeholder="Building a Private Enterprise RAG Copilot..."
-                      className="roacs-admin-input"
-                      style={{ fontSize: 16, fontWeight: 600, color: "#101d35" }}
-                    />
-                  </div>
-
-                  <div className="roacs-admin-field">
-                    <label className="roacs-admin-label">Summary *</label>
-                    <textarea
-                      rows={4}
-                      required={activeLocale === "en"}
-                      value={currentTr.excerpt}
-                      onChange={(e) => updateTrField("excerpt", e.target.value)}
-                      placeholder="Short summary (shows 3 lines with ... on the blog page)"
-                      className="roacs-admin-textarea"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              {/* Hero Subtitle & URL Slug on the same line */}
-              <div className="roacs-admin-grid-2" style={{ marginTop: 20 }}>
-                <div className="roacs-admin-field" dir={currentDir}>
-                  <label className="roacs-admin-label">Hero Subtitle *</label>
-                  <input
-                    type="text"
-                    required={activeLocale === "en"}
-                    value={currentTr.subtitle}
-                    onChange={(e) => updateTrField("subtitle", e.target.value)}
-                    placeholder="Shown under the title in the top Hero slider"
-                    className="roacs-admin-input"
-                  />
-                </div>
-                <div className="roacs-admin-field">
-                  <label className="roacs-admin-label">URL Slug *</label>
-                  <input
-                    type="text"
-                    required
-                    value={slug}
-                    onChange={(e) => setSlug(e.target.value)}
-                    placeholder="my-blog-url-slug"
-                    className="roacs-admin-input"
-                  />
-                </div>
-              </div>
-
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  gap: 12,
-                  flexWrap: "wrap",
-                  marginTop: 24,
-                  paddingTop: 18,
-                  borderTop: "1px solid #e2e8f0",
-                }}
-              >
-                <span style={{ fontSize: 12, color: isStep1Complete ? "#166534" : "#64748b" }}>
-                  {isStep1Complete
-                    ? "All required fields completed."
-                    : "Fill all required fields (*) to continue."}
-                </span>
-                <button
-                  type="button"
-                  disabled={!isStep1Complete}
-                  onClick={() => {
-                    if (!isStep1Complete) return;
-                    setError("");
-                    setBlogStep(2);
-                    window.scrollTo({ top: 0, behavior: "smooth" });
-                  }}
-                  className="roacs-admin-btn roacs-admin-btn-primary"
-                >
-                  Continue to Article Content →
-                </button>
-              </div>
-            </section>
-          );
-        })()
-      ) : null}
-
-      {type !== "BLOG" ? (
       <section className="roacs-admin-panel">
         <h2 className="roacs-admin-panel-title">
           Shared Settings (All Languages)
@@ -895,7 +816,6 @@ export function ContentEditorClient({
               onChange={(e) => setType(e.target.value as ContentType)}
               className="roacs-admin-select"
             >
-              <option value="BLOG">Blog</option>
               <option value="INSIGHT">Insight</option>
               <option value="CASE_STUDY">Case Study</option>
               <option value="WHITEPAPER">Whitepaper</option>
@@ -1067,9 +987,7 @@ export function ContentEditorClient({
           </div>
         </div>
       </section>
-      ) : null}
 
-      {type !== "BLOG" || blogStep === 2 ? (
       <section className="roacs-admin-panel">
         <div
           style={{
@@ -1082,7 +1000,7 @@ export function ContentEditorClient({
           }}
         >
           <h2 className="roacs-admin-panel-title" style={{ margin: 0 }}>
-            {type === "BLOG" ? "Article Content" : "Content Translations"}
+            Content Translations
           </h2>
           <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
             <button
@@ -1132,300 +1050,458 @@ export function ContentEditorClient({
         </div>
 
         <div dir={currentDir} className="roacs-admin-form-stack">
-          {type !== "BLOG" ? (
-            <>
-              <div className="roacs-admin-field">
-                <label className="roacs-admin-label">Title *</label>
-                <input
-                  type="text"
-                  value={currentTr.title}
-                  onChange={(e) => updateTrField("title", e.target.value)}
-                  className="roacs-admin-input"
-                />
-              </div>
-
-              <div className="roacs-admin-field">
-                <label className="roacs-admin-label">Subtitle</label>
-                <input
-                  type="text"
-                  value={currentTr.subtitle}
-                  onChange={(e) => updateTrField("subtitle", e.target.value)}
-                  className="roacs-admin-input"
-                />
-              </div>
-
-              <div className="roacs-admin-field">
-                <label className="roacs-admin-label">Excerpt / Summary</label>
-                <textarea
-                  rows={3}
-                  value={currentTr.excerpt}
-                  onChange={(e) => updateTrField("excerpt", e.target.value)}
-                  className="roacs-admin-textarea"
-                />
-              </div>
-            </>
-          ) : null}
-
-          {type === "BLOG" ? (
-            <>
-              <div
+          <div className="roacs-admin-field">
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+              <label className="roacs-admin-label">Title *</label>
+              <span
                 style={{
-                  border: "1px solid #e2e8f0",
-                  background: "#faf9f6",
-                  padding: "14px 16px 16px",
+                  fontSize: 11,
+                  fontWeight: 700,
+                  color: currentTr.title.trim().length >= 20 && currentTr.title.trim().length <= 68 ? "#15803d" : "#b45309",
                 }}
               >
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    marginBottom: 12,
-                  }}
-                >
+                {currentTr.title.trim().length} / 20–68 chars
+              </span>
+            </div>
+            <input
+              type="text"
+              value={currentTr.title}
+              onChange={(e) => updateTrField("title", e.target.value)}
+              className="roacs-admin-input"
+              style={
+                initialFix === "title" && activeLocale === "en"
+                  ? { borderColor: "#d97706", boxShadow: "0 0 0 3px rgba(217,119,6,0.14)" }
+                  : undefined
+              }
+            />
+          </div>
+
+          <div className="roacs-admin-field">
+            <label className="roacs-admin-label">Subtitle</label>
+            <input
+              type="text"
+              value={currentTr.subtitle}
+              onChange={(e) => updateTrField("subtitle", e.target.value)}
+              className="roacs-admin-input"
+            />
+          </div>
+
+          <div className="roacs-admin-field">
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+              <label className="roacs-admin-label">Excerpt / Summary</label>
+              <span
+                style={{
+                  fontSize: 11,
+                  fontWeight: 700,
+                  color: currentTr.excerpt.trim().length >= 70 && currentTr.excerpt.trim().length <= 175 ? "#15803d" : "#b45309",
+                }}
+              >
+                {currentTr.excerpt.trim().length} / 70–175 chars
+              </span>
+            </div>
+            <textarea
+              rows={3}
+              value={currentTr.excerpt}
+              onChange={(e) => updateTrField("excerpt", e.target.value)}
+              className="roacs-admin-textarea"
+              style={
+                initialFix === "summary" && activeLocale === "en"
+                  ? { borderColor: "#d97706", boxShadow: "0 0 0 3px rgba(217,119,6,0.14)" }
+                  : undefined
+              }
+            />
+          </div>
+
+          <div className="roacs-admin-field">
+            <label className="roacs-admin-label">Body Content (JSON)</label>
+            <textarea
+              rows={12}
+              dir="ltr"
+              value={currentTr.bodyText}
+              onChange={(e) => updateTrField("bodyText", e.target.value)}
+              className="roacs-admin-textarea mono"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className="roacs-admin-panel">
+        <label
+          className="roacs-admin-panel-title"
+          style={{ display: "block" }}
+        >
+          Extra Metadata (JSON)
+        </label>
+        <textarea
+          rows={4}
+          dir="ltr"
+          value={metadataText}
+          onChange={(e) => setMetadataText(e.target.value)}
+          className="roacs-admin-textarea mono"
+        />
+      </section>
+
+      {showSeoModal ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Quick SEO Fix"
+          style={{
+            position: "fixed",
+            inset: 0,
+            background: "rgba(16, 29, 53, 0.52)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            zIndex: 92,
+            padding: 16,
+          }}
+        >
+          <div
+            style={{
+              width: "100%",
+              maxWidth: 620,
+              background: "#ffffff",
+              borderRadius: 14,
+              padding: 22,
+              boxShadow: "0 24px 60px rgba(0,0,0,0.28)",
+              display: "flex",
+              flexDirection: "column",
+              gap: 14,
+              maxHeight: "90vh",
+              overflowY: "auto",
+            }}
+          >
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12 }}>
+              <div>
+                <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                  <strong style={{ fontSize: 15.5, color: "#101d35" }}>
+                    Quick SEO Fix — Score: {modalSeoStatus.seoScore}/100
+                  </strong>
                   <span
                     style={{
                       fontSize: 11,
                       fontWeight: 700,
-                      letterSpacing: "0.08em",
-                      textTransform: "uppercase",
-                      color: "#64748b",
+                      padding: "2px 8px",
+                      borderRadius: 999,
+                      background: modalSeoStatus.seoScore === 100 ? "#f0fdf4" : "#fffbeb",
+                      color: modalSeoStatus.seoScore === 100 ? "#15803d" : "#b45309",
+                      border: `1px solid ${modalSeoStatus.seoScore === 100 ? "#bbf7d0" : "#fde68a"}`,
                     }}
                   >
-                    Attribution &amp; Tags
+                    {modalAllIssues.length === 0
+                      ? "All Checks Pass"
+                      : `${modalAllIssues.length} issue${modalAllIssues.length === 1 ? "" : "s"} to review`}
                   </span>
                 </div>
-                <div className="roacs-admin-grid-3">
-                  <div className="roacs-admin-field">
-                    <label className="roacs-admin-label">Author *</label>
-                    <input
-                      type="text"
-                      value={currentTr.author ?? ""}
-                      onChange={(e) => updateTrField("author", e.target.value)}
-                      placeholder={translations.en.author || "Roacs Team"}
-                      className="roacs-admin-input"
-                    />
-                  </div>
-                  <div className="roacs-admin-field">
-                    <label className="roacs-admin-label">Author Role *</label>
-                    <input
-                      type="text"
-                      value={currentTr.authorRole ?? ""}
-                      onChange={(e) => updateTrField("authorRole", e.target.value)}
-                      placeholder={
-                        translations.en.authorRole || "Applied AI & Systems Engineering"
-                      }
-                      className="roacs-admin-input"
-                    />
-                  </div>
-                  <div className="roacs-admin-field">
-                    <label className="roacs-admin-label">
-                      Tags (comma separated)
-                    </label>
-                    <input
-                      type="text"
-                      value={currentTr.tagsInput ?? ""}
-                      onChange={(e) => updateTrField("tagsInput", e.target.value)}
-                      placeholder={translations.en.tagsInput || "RAG, Private LLM, RBAC"}
-                      className="roacs-admin-input"
-                    />
-                  </div>
+                <div style={{ fontSize: 12, color: "#64748b", marginTop: 3 }}>
+                  Fix all headings, summary, tags &amp; photo cleanly. Supports <strong>Ctrl+Z</strong> undo.
                 </div>
               </div>
-
-              <BlogBodyBuilder
-                locale={activeLocale}
-                jsonText={currentTr.bodyText}
-                dir={currentDir}
-                onChangeJson={(nextJson) => updateTrField("bodyText", nextJson)}
-              />
-            </>
-          ) : (
-            <div className="roacs-admin-field">
-              <label className="roacs-admin-label">Body Content (JSON)</label>
-              <textarea
-                rows={12}
-                dir="ltr"
-                value={currentTr.bodyText}
-                onChange={(e) => updateTrField("bodyText", e.target.value)}
-                className="roacs-admin-textarea mono"
-              />
+              <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
+                <button
+                  type="button"
+                  disabled={seoUndoStack.length === 0}
+                  onClick={undoSeoDraft}
+                  title="Undo (Ctrl+Z)"
+                  aria-label="Undo (Ctrl+Z)"
+                  className="roacs-admin-btn roacs-admin-btn-secondary roacs-admin-btn-sm"
+                  style={{ padding: "5px 8px", opacity: seoUndoStack.length === 0 ? 0.45 : 1 }}
+                >
+                  <Undo2 style={{ width: 14, height: 14 }} />
+                </button>
+                <button
+                  type="button"
+                  disabled={seoRedoStack.length === 0}
+                  onClick={redoSeoDraft}
+                  title="Redo (Ctrl+Y)"
+                  aria-label="Redo (Ctrl+Y)"
+                  className="roacs-admin-btn roacs-admin-btn-secondary roacs-admin-btn-sm"
+                  style={{ padding: "5px 8px", opacity: seoRedoStack.length === 0 ? 0.45 : 1 }}
+                >
+                  <Redo2 style={{ width: 14, height: 14 }} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowSeoModal(false)}
+                  style={{ border: "none", background: "transparent", cursor: "pointer", color: "#64748b", padding: 6 }}
+                  aria-label="Close SEO popup"
+                >
+                  <X style={{ width: 16, height: 16 }} />
+                </button>
+              </div>
             </div>
-          )}
-        </div>
 
-        {type === "BLOG" ? (
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              marginTop: 24,
-              paddingTop: 18,
-              borderTop: "1px solid #e2e8f0",
-              gap: 12,
-              flexWrap: "wrap",
-            }}
-          >
-            <button
-              type="button"
-              onClick={() => {
-                setBlogStep(1);
-                window.scrollTo({ top: 0, behavior: "smooth" });
-              }}
-              className="roacs-admin-btn roacs-admin-btn-secondary"
-            >
-              ← Back to Cover Image &amp; Headings
-            </button>
-            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-              {(() => {
-                let hasSection = false;
-                let hasTakeaway = false;
-                try {
-                  const parsed = JSON.parse(translations.en.bodyText || "{}") as {
-                    blocks?: { type?: string; heading?: string; html?: string; text?: string; image?: string; code?: string; title?: string; items?: unknown[] }[];
-                    sections?: { heading?: string; html?: string; paragraphs?: string[] }[];
-                    keyTakeaways?: string[];
-                  };
-                  const hasBlock =
-                    Array.isArray(parsed.blocks) &&
-                    parsed.blocks.some((b) => {
-                      if (b.type === "divider") return true;
-                      if (b.type === "image") return Boolean(String(b.image ?? "").trim());
-                      if (b.type === "code") return Boolean(String(b.code ?? "").trim());
-                      if (b.type === "callout") return Boolean(String(b.text ?? "").trim());
-                      if (b.type === "cta") return Boolean(String(b.title ?? "").trim());
-                      if (b.type === "stats") return Array.isArray(b.items) && b.items.length > 0;
-                      return Boolean(
-                        String(b.heading ?? "").trim() ||
-                          String(b.html ?? "").replace(/<[^>]*>/g, "").trim()
-                      );
-                    });
-                  hasSection =
-                    hasBlock ||
-                    (Array.isArray(parsed.sections) &&
-                      parsed.sections.some(
-                        (s) =>
-                          String(s.heading ?? "").trim() &&
-                          (String(s.html ?? "").replace(/<[^>]*>/g, "").trim() ||
-                            (Array.isArray(s.paragraphs) && s.paragraphs.length > 0))
-                      ));
-                  hasTakeaway =
-                    Array.isArray(parsed.keyTakeaways) &&
-                    parsed.keyTakeaways.some((k) => String(k).trim().length > 0);
-                } catch {
-                  // ignore
-                }
-                const isStep2Complete = Boolean(
-                  (translations.en.author ?? author).trim() &&
-                    (translations.en.authorRole ?? authorRole).trim() &&
-                    (translations.en.tagsInput ?? tagsInput).trim() &&
-                    hasSection &&
-                    hasTakeaway
-                );
+            {modalAllIssues.length > 0 ? (
+              <div
+                style={{
+                  padding: "10px 12px",
+                  borderRadius: 10,
+                  background: "#fffbeb",
+                  border: "1px solid #fde68a",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 5,
+                }}
+              >
+                <div style={{ fontSize: 11.5, fontWeight: 700, color: "#92400e", display: "flex", alignItems: "center", gap: 6 }}>
+                  <AlertCircle style={{ width: 14, height: 14 }} />
+                  <span>All Detected SEO Issues ({modalAllIssues.length})</span>
+                </div>
+                <ul style={{ margin: 0, paddingLeft: 18, fontSize: 12, color: "#78350f", display: "flex", flexDirection: "column", gap: 3 }}>
+                  {modalAllIssues.map((iss) => (
+                    <li key={iss.key}>{iss.text}</li>
+                  ))}
+                </ul>
+              </div>
+            ) : (
+              <div
+                style={{
+                  padding: "10px 12px",
+                  borderRadius: 10,
+                  background: "#f0fdf4",
+                  border: "1px solid #bbf7d0",
+                  fontSize: 12,
+                  fontWeight: 600,
+                  color: "#15803d",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 6,
+                }}
+              >
+                <CheckCircle2 style={{ width: 15, height: 15 }} />
+                <span>All Google Title, Summary, Tags, Cover Image &amp; Language checks pass cleanly.</span>
+              </div>
+            )}
 
-                return (
-                  <>
-                    <div style={{ position: "relative" }}>
+            <label className="roacs-admin-field">
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <span className="roacs-admin-label">1. Title (Google Heading)</span>
+                <span style={{ fontSize: 11.5, fontWeight: 700, color: modalSeoStatus.checks.hasGoodTitle ? "#15803d" : "#b45309" }}>
+                  {modalSeoStatus.titleLen} / 20–68 chars {modalSeoStatus.checks.hasGoodTitle ? "✓" : "— adjust length"}
+                </span>
+              </div>
+              <input
+                type="text"
+                className="roacs-admin-input"
+                style={!modalSeoStatus.checks.hasGoodTitle ? { borderColor: "#d97706", background: "#fffdf5" } : undefined}
+                value={seoDraft.title}
+                onChange={(e) => updateSeoDraft({ title: e.target.value }, "title")}
+              />
+              {!modalSeoStatus.checks.hasGoodTitle ? (
+                <div
+                  style={{
+                    marginTop: 6,
+                    padding: "7px 10px",
+                    borderRadius: 8,
+                    background: "#f8fafc",
+                    border: "1px solid #e2e8f0",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: 8,
+                    fontSize: 11.5,
+                  }}
+                >
+                  {suggestedTitleFix ? (
+                    <>
+                      <span style={{ color: "#334155" }}>
+                        <strong>Suggested fix:</strong> &ldquo;{suggestedTitleFix}&rdquo; ({suggestedTitleFix.length} chars)
+                      </span>
                       <button
                         type="button"
-                        onClick={() => setStatusMenuOpen((o) => !o)}
-                        className="roacs-admin-btn roacs-admin-btn-secondary"
-                        style={{
-                          minWidth: 140,
-                          justifyContent: "space-between",
-                          padding: "10px 14px",
-                        }}
+                        className="roacs-admin-btn roacs-admin-btn-secondary roacs-admin-btn-sm"
+                        style={{ flexShrink: 0, padding: "4px 9px", fontSize: 11 }}
+                        onClick={() => updateSeoDraft({ title: suggestedTitleFix }, "title-suggest", true)}
                       >
-                        <span>{status === "PUBLISHED" ? "Published" : "Draft"}</span>
-                        <ChevronDown style={{ width: 14, height: 14 }} />
+                        Apply Suggestion
                       </button>
-                      {statusMenuOpen ? (
-                        <div
-                          style={{
-                            position: "absolute",
-                            bottom: "calc(100% + 6px)",
-                            left: 0,
-                            right: 0,
-                            background: "#ffffff",
-                            border: "1px solid #e2e8f0",
-                            boxShadow: "0 10px 24px rgba(16, 29, 53, 0.12)",
-                            zIndex: 30,
-                          }}
-                        >
-                          {(["DRAFT", "PUBLISHED"] as const).map((opt) => (
-                            <button
-                              key={opt}
-                              type="button"
-                              onClick={() => {
-                                setStatus(opt);
-                                setStatusMenuOpen(false);
-                              }}
-                              style={{
-                                display: "block",
-                                width: "100%",
-                                textAlign: "left",
-                                padding: "9px 14px",
-                                fontSize: 13,
-                                fontWeight: status === opt ? 700 : 500,
-                                border: "none",
-                                cursor: "pointer",
-                                background:
-                                  status === opt ? "#101d35" : "#ffffff",
-                                color: status === opt ? "#ffffff" : "#101d35",
-                              }}
-                            >
-                              {opt === "PUBLISHED" ? "Published" : "Draft"}
-                            </button>
-                          ))}
-                        </div>
-                      ) : null}
-                    </div>
-                    <button
-                      type="submit"
-                      disabled={saving || !isStep2Complete}
-                      title={
-                        isStep2Complete
-                          ? "Save Blog"
-                          : "Fill Author, Author Role, Tags, 1+ Key Takeaway, and 1+ Section to save"
-                      }
-                      className="roacs-admin-btn roacs-admin-btn-primary"
-                    >
-                      {saving ? (
-                        <Loader2
-                          className="roacs-admin-spin"
-                          style={{ width: 16, height: 16 }}
-                        />
-                      ) : (
-                        <Save style={{ width: 16, height: 16 }} />
-                      )}
-                      {saving ? "Saving..." : "Save Blog"}
-                    </button>
-                  </>
-                );
-              })()}
+                    </>
+                  ) : (
+                    <span style={{ color: "#475569" }}>
+                      <strong>Tip:</strong> Write a descriptive headline in 20–68 characters{category ? ` covering ${category}` : ""}.
+                    </span>
+                  )}
+                </div>
+              ) : null}
+            </label>
+
+            <label className="roacs-admin-field">
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <span className="roacs-admin-label">2. Hero Subtitle (Supporting Heading)</span>
+                <span style={{ fontSize: 11.5, color: "#64748b" }}>
+                  {seoDraft.subtitle.trim().length} chars
+                </span>
+              </div>
+              <input
+                type="text"
+                className="roacs-admin-input"
+                value={seoDraft.subtitle}
+                onChange={(e) => updateSeoDraft({ subtitle: e.target.value }, "subtitle")}
+                placeholder="Optional supporting heading line"
+              />
+            </label>
+
+            <label className="roacs-admin-field">
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <span className="roacs-admin-label">3. Excerpt / Summary (2-Line Google Summary)</span>
+                <span style={{ fontSize: 11.5, fontWeight: 700, color: modalSeoStatus.checks.hasSummary ? "#15803d" : "#b45309" }}>
+                  {modalSeoStatus.excerptLen} / 70–175 chars {modalSeoStatus.checks.hasSummary ? "✓" : modalSeoStatus.excerptLen > 175 ? "— shorten" : "— add detail"}
+                </span>
+              </div>
+              <textarea
+                rows={3}
+                className="roacs-admin-textarea"
+                style={!modalSeoStatus.checks.hasSummary ? { borderColor: "#d97706", background: "#fffdf5" } : undefined}
+                value={seoDraft.excerpt}
+                onChange={(e) => updateSeoDraft({ excerpt: e.target.value }, "excerpt")}
+              />
+              {!modalSeoStatus.checks.hasSummary ? (
+                <div
+                  style={{
+                    marginTop: 6,
+                    padding: "7px 10px",
+                    borderRadius: 8,
+                    background: "#f8fafc",
+                    border: "1px solid #e2e8f0",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: 8,
+                    fontSize: 11.5,
+                  }}
+                >
+                  {suggestedSummaryFix ? (
+                    <>
+                      <span style={{ color: "#334155" }}>
+                        <strong>Suggested fix:</strong> &ldquo;{suggestedSummaryFix}&rdquo; ({suggestedSummaryFix.length} chars)
+                      </span>
+                      <button
+                        type="button"
+                        className="roacs-admin-btn roacs-admin-btn-secondary roacs-admin-btn-sm"
+                        style={{ flexShrink: 0, padding: "4px 9px", fontSize: 11 }}
+                        onClick={() => updateSeoDraft({ excerpt: suggestedSummaryFix }, "excerpt-suggest", true)}
+                      >
+                        Apply Suggestion
+                      </button>
+                    </>
+                  ) : (
+                    <span style={{ color: "#475569" }}>
+                      <strong>Tip:</strong> Summarize the key problem solved and outcome in 70–175 characters.
+                    </span>
+                  )}
+                </div>
+              ) : null}
+            </label>
+
+            <label className="roacs-admin-field">
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <span className="roacs-admin-label">4. Topic Tags (comma separated)</span>
+                <span style={{ fontSize: 11.5, fontWeight: 700, color: modalSeoStatus.checks.hasTags ? "#15803d" : "#b45309" }}>
+                  {modalTagsList.length} tags (min 2) {modalSeoStatus.checks.hasTags ? "✓" : ""}
+                </span>
+              </div>
+              <input
+                type="text"
+                className="roacs-admin-input"
+                style={!modalSeoStatus.checks.hasTags ? { borderColor: "#d97706" } : undefined}
+                value={seoDraft.tagsInput}
+                onChange={(e) => updateSeoDraft({ tagsInput: e.target.value }, "tagsInput")}
+              />
+              {!modalSeoStatus.checks.hasTags && category.trim() ? (
+                <div style={{ marginTop: 4, display: "flex", alignItems: "center", gap: 8, fontSize: 11.5, color: "#475569" }}>
+                  <span>Quick suggestion:</span>
+                  <button
+                    type="button"
+                    className="roacs-admin-btn roacs-admin-btn-secondary roacs-admin-btn-sm"
+                    style={{ padding: "3px 8px", fontSize: 11 }}
+                    onClick={() => {
+                      const nextTags = Array.from(
+                        new Set([...modalTagsList, category.trim(), "Software Engineering"])
+                      ).join(", ");
+                      updateSeoDraft({ tagsInput: nextTags }, "tags-suggest", true);
+                    }}
+                  >
+                    + {category.trim()}, Software Engineering
+                  </button>
+                </div>
+              ) : null}
+            </label>
+
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "1fr 1fr",
+                gap: 10,
+                fontSize: 12,
+                padding: 12,
+                borderRadius: 10,
+                background: "#faf9f5",
+                border: "1px solid rgba(16, 29, 53, 0.08)",
+              }}
+            >
+              <div>
+                <strong style={{ color: modalSeoStatus.checks.hasCoverImage ? "#15803d" : "#b45309" }}>
+                  5. Cover Image: {modalSeoStatus.checks.hasCoverImage ? "Set ✓" : "Missing"}
+                </strong>
+                <div style={{ color: "#64748b", marginTop: 2 }}>
+                  Used for Google Discover &amp; social sharing cards.
+                </div>
+                <label className="roacs-admin-btn roacs-admin-btn-secondary roacs-admin-btn-sm" style={{ marginTop: 6, display: "inline-flex" }}>
+                  {uploadingImage ? "Uploading..." : modalSeoStatus.checks.hasCoverImage ? "Change Image" : "Upload Image"}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    style={{ display: "none" }}
+                    onChange={(e) => handleUpload(e.target.files?.[0], "image")}
+                  />
+                </label>
+              </div>
+              <div>
+                <strong style={{ color: modalSeoStatus.checks.allLanguagesReady ? "#15803d" : "#b45309" }}>
+                  6. Languages: {modalReadyLocales.length}/4 Ready
+                </strong>
+                <div style={{ color: "#64748b", marginTop: 2 }}>
+                  {modalSeoStatus.checks.allLanguagesReady
+                    ? "EN, FR, ES & AR all translated."
+                    : `Use FR / ES / AR tabs + Auto-Translate below (${modalSeoStatus.missingLocales.map((l) => l.toUpperCase()).join(", ")}).`}
+                </div>
+              </div>
+            </div>
+
+            <div style={{ display: "flex", justifyContent: "flex-end", gap: 8 }}>
+              <button
+                type="button"
+                onClick={() => setShowSeoModal(false)}
+                className="roacs-admin-btn roacs-admin-btn-secondary roacs-admin-btn-sm"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  applySeoDraftToForm();
+                  setShowSeoModal(false);
+                }}
+                className="roacs-admin-btn roacs-admin-btn-secondary roacs-admin-btn-sm"
+              >
+                Apply to Form
+              </button>
+              <button
+                type="button"
+                disabled={saving}
+                onClick={() => {
+                  applySeoDraftToForm();
+                  setShowSeoModal(false);
+                  void submitContent(seoDraft);
+                }}
+                className="roacs-admin-btn roacs-admin-btn-primary roacs-admin-btn-sm"
+              >
+                {saving ? "Saving..." : "Save Changes"}
+              </button>
             </div>
           </div>
-        ) : null}
-      </section>
-      ) : null}
-
-      {type !== "BLOG" ? (
-        <section className="roacs-admin-panel">
-          <label
-            className="roacs-admin-panel-title"
-            style={{ display: "block" }}
-          >
-            Extra Metadata (JSON)
-          </label>
-          <textarea
-            rows={4}
-            dir="ltr"
-            value={metadataText}
-            onChange={(e) => setMetadataText(e.target.value)}
-            className="roacs-admin-textarea mono"
-          />
-        </section>
+        </div>
       ) : null}
     </form>
   );

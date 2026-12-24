@@ -1,0 +1,5 @@
+import { ContentListLoadingSkeleton } from "@/components/admin/AdminSkeletons";
+
+export default function AdminBlogsLoading() {
+  return <ContentListLoadingSkeleton />;
+}

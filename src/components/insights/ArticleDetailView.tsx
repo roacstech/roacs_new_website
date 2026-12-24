@@ -6,7 +6,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowLeft, ArrowRight, ArrowUpLeft, ArrowUpRight, Check } from "lucide-react";
-import type { InsightItem } from "@/data/insights";
+import type { DbInsightItem } from "@/lib/content/insights";
 import { ReadingProgress } from "./ReadingProgress";
 import { RecentPostsSidebar } from "./RecentPostsSidebar";
 import { getArticleDetails } from "./articleContent";
@@ -16,8 +16,8 @@ import { INSIGHT_ARTICLES_BODY } from "@/lib/translations/insightArticlesBody";
 import "./ArticleDetailView.css";
 
 interface ArticleDetailViewProps {
-  item: InsightItem;
-  recentPosts: InsightItem[];
+  item: DbInsightItem;
+  recentPosts: DbInsightItem[];
   categories: { name: string; count: number }[];
 }
 
@@ -36,9 +36,44 @@ export function ArticleDetailView({ item, recentPosts, categories }: ArticleDeta
   const [quoteCopied, setQuoteCopied] = useState(false);
   const { locale, isRTL } = useLanguage();
   const t = INSIGHTS_PAGE_TRANSLATIONS[locale];
-  const localizedItem = { ...item, ...(t.items[item.slug] ?? {}) };
+  const dbLoc = item.translations?.[locale];
+  const staticLoc = t.items[item.slug];
+  const localizedItem = {
+    ...item,
+    ...(staticLoc ?? {}),
+    ...(locale === "en" && item.translations
+      ? {
+          title: item.title,
+          excerpt: item.excerpt,
+          category: item.category,
+          readTime: item.readTime,
+          publishedDate: item.publishedDate,
+          author: item.author,
+          authorRole: item.authorRole,
+          tags: item.tags,
+        }
+      : {}),
+    ...(dbLoc ?? {}),
+  };
   const bodyOverride = locale === "en" ? undefined : INSIGHT_ARTICLES_BODY[item.slug]?.[locale];
-  const details = bodyOverride ? { ...rawDetails, ...bodyOverride } : rawDetails;
+  const dbDetails = dbLoc?.details ?? (locale === "en" ? item.translations?.en?.details : undefined);
+  const details = dbDetails
+    ? {
+        ...rawDetails,
+        ...(bodyOverride ?? {}),
+        ...dbDetails,
+        bullets:
+          dbDetails.bullets.length > 0
+            ? dbDetails.bullets
+            : (bodyOverride?.bullets ?? rawDetails.bullets),
+        sections:
+          dbDetails.sections.length > 0
+            ? dbDetails.sections
+            : (bodyOverride?.sections ?? rawDetails.sections),
+      }
+    : bodyOverride
+      ? { ...rawDetails, ...bodyOverride }
+      : rawDetails;
 
   /* Next article: the one after this in the list, wrapping round; never this article */
   const nextPost = (() => {
@@ -57,7 +92,7 @@ export function ArticleDetailView({ item, recentPosts, categories }: ArticleDeta
 
   const copyQuote = async () => {
     try {
-      await navigator.clipboard.writeText(`“${details.takeawayText}” — ${item.title}, Roacs Insights\n${window.location.href.split("#")[0]}`);
+      await navigator.clipboard.writeText(`“${details.takeawayText}” — ${localizedItem.title}, Roacs Insights\n${window.location.href.split("#")[0]}`);
       setQuoteCopied(true);
       window.setTimeout(() => setQuoteCopied(false), 2000);
     } catch {
@@ -179,11 +214,11 @@ export function ArticleDetailView({ item, recentPosts, categories }: ArticleDeta
             <div className="ad-meta">
               <div className="ad-meta-author">
                 <span className="ad-avatar" aria-hidden>
-                  {initials(item.author)}
+                  {initials(localizedItem.author)}
                 </span>
                 <div>
-                  <p className="ad-meta-name">{item.author}</p>
-                  {item.authorRole && <p className="ad-meta-role">{item.authorRole}</p>}
+                  <p className="ad-meta-name">{localizedItem.author}</p>
+                  {localizedItem.authorRole && <p className="ad-meta-role">{localizedItem.authorRole}</p>}
                 </div>
               </div>
               <dl className="ad-meta-facts">
@@ -209,7 +244,7 @@ export function ArticleDetailView({ item, recentPosts, categories }: ArticleDeta
           <div className="ad-hero-media">
             <Image
               src={item.heroImage || details.detailImage}
-              alt={item.title}
+              alt={localizedItem.title}
               fill
               priority
               sizes="(max-width: 1440px) 100vw, 1440px"
@@ -277,11 +312,11 @@ export function ArticleDetailView({ item, recentPosts, categories }: ArticleDeta
             </div>
 
             {/* Tags */}
-            {item.tags && item.tags.length > 0 && (
+            {localizedItem.tags && localizedItem.tags.length > 0 && (
               <div className="ad-tags">
                 <span className="ad-tags-label">{t.detail.topicsLabel}</span>
                 <ul>
-                  {item.tags.map((tag) => (
+                  {localizedItem.tags.map((tag) => (
                     <li key={tag}>{tag}</li>
                   ))}
                 </ul>
@@ -291,19 +326,27 @@ export function ArticleDetailView({ item, recentPosts, categories }: ArticleDeta
             {/* Author */}
             <div className="ad-author">
               <span className="ad-avatar is-lg" aria-hidden>
-                {initials(item.author)}
+                {initials(localizedItem.author)}
               </span>
               <div>
                 <p className="ad-author-kicker">{t.detail.writtenBy}</p>
-                <p className="ad-author-name">{item.author}</p>
-                {item.authorRole && <p className="ad-author-role">{item.authorRole}</p>}
+                <p className="ad-author-name">{localizedItem.author}</p>
+                {localizedItem.authorRole && <p className="ad-author-role">{localizedItem.authorRole}</p>}
                 <p className="ad-author-bio">{t.detail.authorBio}</p>
               </div>
             </div>
 
             {/* Up next */}
             {nextPost && (() => {
-              const locNext = t.items[nextPost.slug];
+              const nextDbLoc = nextPost.translations?.[locale];
+              const nextStaticLoc = t.items[nextPost.slug];
+              const locNext = {
+                ...(nextStaticLoc ?? {}),
+                ...(locale === "en" && nextPost.translations
+                  ? { title: nextPost.title, category: nextPost.category }
+                  : {}),
+                ...(nextDbLoc ?? {}),
+              };
               return (
                 <article className="ad-next">
                   <div className="ad-next-media">
@@ -357,7 +400,7 @@ export function ArticleDetailView({ item, recentPosts, categories }: ArticleDeta
               recentPosts={recentPosts}
               categories={categories}
               currentSlug={item.slug}
-              shareTitle={item.title}
+              shareTitle={localizedItem.title}
             />
           </div>
         </div>

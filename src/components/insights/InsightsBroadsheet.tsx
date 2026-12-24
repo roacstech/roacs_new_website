@@ -7,13 +7,18 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion } from "framer-motion";
 import { ArrowDown, ArrowUpLeft, ArrowUpRight } from "lucide-react";
 import { insightsData } from "@/data/insights";
+import type { DbInsightItem } from "@/lib/content/insights";
 import { useLanguage } from "@/lib/i18n";
 import { INSIGHTS_PAGE_TRANSLATIONS } from "@/lib/translations/insightsPage";
 import "./InsightsBroadsheet.css";
 
 const ALL_TOPIC = "All";
 
-export function InsightsBroadsheet() {
+interface InsightsBroadsheetProps {
+  items?: DbInsightItem[];
+}
+
+export function InsightsBroadsheet({ items = insightsData }: InsightsBroadsheetProps) {
   const pageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [topic, setTopic] = useState(ALL_TOPIC);
@@ -22,17 +27,31 @@ export function InsightsBroadsheet() {
 
   const localizedInsights = useMemo(
     () =>
-      insightsData.map((item) => ({
-        ...item,
-        ...(t.items[item.slug] ?? {}),
-        rawCategory: item.category,
-      })),
-    [t]
+      items.map((item) => {
+        const dbLoc = item.translations?.[locale];
+        const staticLoc = t.items[item.slug];
+        return {
+          ...item,
+          ...(staticLoc ?? {}),
+          ...(locale === "en" && item.translations
+            ? {
+                title: item.title,
+                excerpt: item.excerpt,
+                category: item.category,
+                readTime: item.readTime,
+                publishedDate: item.publishedDate,
+              }
+            : {}),
+          ...(dbLoc ?? {}),
+          rawCategory: item.category,
+        };
+      }),
+    [items, locale, t]
   );
 
   const topics = useMemo(
-    () => [ALL_TOPIC, ...Array.from(new Set(insightsData.map((i) => i.category)))],
-    []
+    () => [ALL_TOPIC, ...Array.from(new Set(items.map((i) => i.category)))],
+    [items]
   );
 
   const filtered = useMemo(
@@ -254,7 +273,7 @@ export function InsightsBroadsheet() {
                 <ArrowDown size={15} aria-hidden="true" />
               </a>
               <span className="ib-hero-meta">
-                {String(insightsData.length).padStart(2, "0")} {t.broadsheet.publishedSuffix}
+                {String(items.length).padStart(2, "0")} {t.broadsheet.publishedSuffix}
               </span>
             </div>
           </div>

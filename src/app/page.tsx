@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { constructMetadata } from "@/lib/metadata";
+import { constructMetadata, generateItemListSchema } from "@/lib/metadata";
+import { JsonLd } from "@/components/common/JsonLd";
+import { servicesData } from "@/data/services";
 import { Hero } from "@/components/home/Hero";
 import { ModernizeBusinessBanner } from "@/components/home/ModernizeBusinessBanner";
 import { LatestHighlightsSection } from "@/components/home/LatestHighlightsSection";
@@ -14,6 +16,10 @@ import { CaseStudiesSection } from "@/components/home/CaseStudiesSection";
 import { HomeInsightsSection } from "@/components/home/HomeInsightsSection";
 import { HomeCTACurtain } from "@/components/home/HomeCTACurtain";
 import { SectionScrollCurtain } from "@/components/home/SectionScrollCurtain";
+import { getPublishedInsights } from "@/lib/content/insights";
+import { getPublishedCaseStudies } from "@/lib/content/caseStudies";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = constructMetadata({
   description:
@@ -30,9 +36,23 @@ export const metadata: Metadata = constructMetadata({
   ],
 });
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [insights, caseStudies] = await Promise.all([
+    getPublishedInsights(),
+    getPublishedCaseStudies(),
+  ]);
+
+  const homeJsonLd = generateItemListSchema({
+    name: "Roacs Corporation Software Development & AI Services",
+    items: servicesData.slice(0, 8).map((s) => ({
+      name: s.title,
+      path: `/services/${s.slug}`,
+    })),
+  });
+
   return (
     <div data-home-page="true" style={{ display: "contents" }}>
+      <JsonLd data={homeJsonLd} />
       {/* 1 & 2. Hero + AI Digital Modernization Banner */}
       <div style={{ position: "relative" }}>
         <Hero />
@@ -56,7 +76,7 @@ export default function HomePage() {
         <SolutionsCurtainSection />
 
         <div style={{ position: "relative", zIndex: 4 }}>
-          <CaseStudiesSection />
+          <CaseStudiesSection studies={caseStudies} />
         </div>
       </div>
 
@@ -67,7 +87,7 @@ export default function HomePage() {
 
       {/* 6. Latest Insights (Editorial Asymmetric Layout) */}
       <div style={{ position: "relative", zIndex: 6 }}>
-        <HomeInsightsSection />
+        <HomeInsightsSection items={insights} />
       </div>
 
       {/* 6b. Engineering Split-Reveal Section */}

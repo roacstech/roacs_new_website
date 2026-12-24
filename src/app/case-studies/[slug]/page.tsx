@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ANONYMOUS_CASE_STUDIES, getAnonymousCaseStudy } from "@/data/caseStudiesMeta";
+import { getPublishedCaseStudyBySlug } from "@/lib/content/caseStudies";
 import { JsonLd } from "@/components/common/JsonLd";
 import {
   constructMetadata,
@@ -9,9 +9,7 @@ import {
 } from "@/lib/metadata";
 import { CaseStudyDetailView } from "@/components/projects/CaseStudyDetailView";
 
-export function generateStaticParams() {
-  return ANONYMOUS_CASE_STUDIES.map((study) => ({ slug: study.slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
@@ -19,7 +17,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const study = getAnonymousCaseStudy(slug);
+  const { study } = await getPublishedCaseStudyBySlug(slug);
   if (!study) {
     return constructMetadata({ title: "Case Study Not Found", path: "/case-studies", noIndex: true });
   }
@@ -37,13 +35,8 @@ export default async function CaseStudyDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const index = ANONYMOUS_CASE_STUDIES.findIndex((s) => s.slug === slug);
-  if (index === -1) notFound();
-
-  const study = ANONYMOUS_CASE_STUDIES[index];
-  const prevStudy =
-    ANONYMOUS_CASE_STUDIES[(index - 1 + ANONYMOUS_CASE_STUDIES.length) % ANONYMOUS_CASE_STUDIES.length];
-  const nextStudy = ANONYMOUS_CASE_STUDIES[(index + 1) % ANONYMOUS_CASE_STUDIES.length];
+  const { study, prevStudy, nextStudy } = await getPublishedCaseStudyBySlug(slug);
+  if (!study || !prevStudy || !nextStudy) notFound();
 
   const jsonLd = [
     generateArticleSchema({
@@ -52,6 +45,7 @@ export default async function CaseStudyDetailPage({
       description: study.description,
       path: `/case-studies/${study.slug}`,
       image: study.image,
+      dateModified: study.updatedAtIso,
       articleSection: study.industry,
       keywords: study.tags,
     }),

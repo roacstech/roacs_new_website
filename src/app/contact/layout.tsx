@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { constructMetadata } from "@/lib/metadata";
+import { constructMetadata, generateBreadcrumbSchema } from "@/lib/metadata";
+import { JsonLd } from "@/components/common/JsonLd";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Contact Us",
+  title: "Contact Us — Project Inquiries & Consulting",
   description:
     "Connect with Roacs Corporation's enterprise software architects, AI engineers, and cloud consultants in the US and India. Request a quote or schedule a consultation.",
   path: "/contact",
@@ -19,5 +20,15 @@ export default function ContactLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  const jsonLd = generateBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Contact Us", path: "/contact" },
+  ]);
+
+  return (
+    <>
+      <JsonLd data={jsonLd} />
+      {children}
+    </>
+  );
 }

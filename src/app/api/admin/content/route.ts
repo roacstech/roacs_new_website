@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
 import { query } from "@/lib/db";
 import { getAdminSession } from "@/lib/admin/auth";
+import { revalidateContentPaths } from "@/lib/content/revalidate";
 import type { ContentLocale, ContentStatus, ContentType } from "@/lib/content/types";
 
 export const runtime = "nodejs";
@@ -177,9 +177,7 @@ export async function POST(req: Request) {
       }
     }
 
-    revalidatePath("/blog");
-    revalidatePath(`/blog/${slug}`);
-    revalidatePath("/sitemap.xml");
+    revalidateContentPaths(type, slug);
     return NextResponse.json({ ok: true, id: contentId }, { status: 201 });
   } catch (err) {
     const pgErr = err as { code?: string; message?: string };

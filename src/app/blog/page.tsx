@@ -1,6 +1,11 @@
 import { Metadata } from "next";
 import { Bona_Nova } from "next/font/google";
-import { constructMetadata } from "@/lib/metadata";
+import {
+  constructMetadata,
+  generateBreadcrumbSchema,
+  generateItemListSchema,
+} from "@/lib/metadata";
+import { JsonLd } from "@/components/common/JsonLd";
 import { getPublishedBlogs } from "@/lib/content/blogs";
 import { BlogHeroSlider } from "@/components/blog/BlogHeroSlider";
 import { BlogBentoMagazine } from "@/components/blog/BlogBentoMagazine";
@@ -15,7 +20,7 @@ const bonaNova = Bona_Nova({
 });
 
 export const metadata: Metadata = constructMetadata({
-  title: "Engineering Blog | Roacs Corporation",
+  title: "Engineering Blog — Architecture & AI",
   description:
     "Practical engineering guides, architecture notes, and developer perspectives from the Roacs Corporation engineering team.",
   path: "/blog",
@@ -25,6 +30,19 @@ export default async function BlogPage() {
   const posts = await getPublishedBlogs();
   // Hero slider shows only the latest 5 published blogs
   const latestFive = posts.slice(0, 5);
+  const jsonLd = [
+    generateItemListSchema({
+      name: "Roacs Engineering Blog",
+      items: posts.slice(0, 20).map((p) => ({
+        name: p.title,
+        path: `/blog/${p.slug}`,
+      })),
+    }),
+    generateBreadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Blog", path: "/blog" },
+    ]),
+  ];
 
   return (
     <main
@@ -37,6 +55,7 @@ export default async function BlogPage() {
         } as React.CSSProperties
       }
     >
+      <JsonLd data={jsonLd} />
       <BlogHeroSlider posts={latestFive} />
       <BlogBentoMagazine posts={posts} />
     </main>

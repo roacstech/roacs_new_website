@@ -61,7 +61,7 @@ export async function generateMetadata({ params }: ServiceDetailPageProps) {
   const service = servicesData.find((s) => s.slug === slug);
   if (!service) return {};
   return constructMetadata({
-    title: `${service.title} | Roacs Corporation`,
+    title: service.title,
     description: service.shortDescription,
     path: `/services/${service.slug}`,
   });
