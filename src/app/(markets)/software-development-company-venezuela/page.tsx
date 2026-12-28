@@ -10,6 +10,12 @@ export const metadata: Metadata = constructMetadata({
   description: pageConfig.metaDescription,
   path: pageConfig.path,
   keywords: pageConfig.keywords,
+  languages: {
+    en: pageConfig.path,
+    "es-VE": "/es/software-development-company-venezuela",
+    es: "/es/software-development-company-venezuela",
+    "x-default": pageConfig.path,
+  },
 });
 
 export default function SoftwareDevelopmentCompanyVenezuelaPage() {

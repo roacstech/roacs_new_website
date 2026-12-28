@@ -20,14 +20,15 @@ export function StaffingLandingView({
   config,
   parentBreadcrumb = { name: "Staff Augmentation", path: "/staff-augmentation" },
 }: StaffingLandingViewProps) {
+  const homeLabel = config.homeBreadcrumbLabel ?? "Home";
   const breadcrumbs =
     config.path === parentBreadcrumb.path
       ? [
-          { name: "Home", path: "/" },
+          { name: homeLabel, path: "/" },
           { name: config.h1, path: config.path },
         ]
       : [
-          { name: "Home", path: "/" },
+          { name: homeLabel, path: "/" },
           parentBreadcrumb,
           { name: config.h1, path: config.path },
         ];
@@ -55,7 +56,7 @@ export function StaffingLandingView({
   ];
 
   return (
-    <div className="stf-page">
+    <div className="stf-page" dir={config.dir ?? "ltr"} lang={config.lang}>
       <JsonLd data={jsonLd} />
 
       <section className="stf-hero">
@@ -69,7 +70,7 @@ export function StaffingLandingView({
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
             <Link href="/case-studies" className="stf-btn-ghost">
-              <span>See Client Outcomes</span>
+              <span>{config.secondaryCtaLabel ?? "See Client Outcomes"}</span>
               <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
           </div>

@@ -10,6 +10,11 @@ export const metadata: Metadata = constructMetadata({
   description: PAGE_CONFIG.metaDescription,
   path: PAGE_CONFIG.path,
   keywords: PAGE_CONFIG.keywords,
+  languages: {
+    en: PAGE_CONFIG.path,
+    ar: "/ar/travel-software-development",
+    "x-default": PAGE_CONFIG.path,
+  },
 });
 
 export default function TravelSoftwareDevelopmentPage() {

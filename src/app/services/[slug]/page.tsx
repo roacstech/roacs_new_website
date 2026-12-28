@@ -65,6 +65,16 @@ export async function generateMetadata({ params }: ServiceDetailPageProps) {
     title: service.seoTitle || service.title,
     description: service.metaDescription || service.shortDescription,
     path: `/services/${service.slug}`,
+    ...(service.slug === "custom-software-development"
+      ? {
+          languages: {
+            en: "/services/custom-software-development",
+            es: "/es/custom-software-development",
+            "fr-CA": "/fr-ca/custom-software-development",
+            "x-default": "/services/custom-software-development",
+          },
+        }
+      : {}),
   });
 }
 

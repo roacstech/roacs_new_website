@@ -67,7 +67,9 @@ export function constructMetadata({
   keywords,
   type = "website",
   publishedTime,
-  noIndex = false
+  noIndex = false,
+  languages,
+  ogLocale = "en_US",
 }: {
   title?: string;
   description?: string;
@@ -77,6 +79,8 @@ export function constructMetadata({
   type?: "website" | "article";
   publishedTime?: string;
   noIndex?: boolean;
+  languages?: Record<string, string>;
+  ogLocale?: string;
 } = {}): Metadata {
   const cleanedTitle = title
     ? title.replace(/\s*[|—-]\s*Roacs Corporation\s*$/i, "").trim()
@@ -93,6 +97,17 @@ export function constructMetadata({
     ? image
     : `${siteConfig.url}${image.startsWith("/") ? image : `/${image}`}`;
 
+  const normalizedLanguages = languages
+    ? Object.fromEntries(
+        Object.entries(languages).map(([code, href]) => [
+          code,
+          href.startsWith("http")
+            ? href
+            : `${siteConfig.url}${href.startsWith("/") ? href : `/${href}`}`,
+        ])
+      )
+    : undefined;
+
   return {
     title: fullTitle,
     description,
@@ -100,6 +115,7 @@ export function constructMetadata({
     metadataBase: new URL(siteConfig.url),
     alternates: {
       canonical: canonicalUrl,
+      ...(normalizedLanguages ? { languages: normalizedLanguages } : {}),
     },
     openGraph: {
       title: fullTitle,
@@ -116,7 +132,7 @@ export function constructMetadata({
       ],
       type,
       ...(type === "article" && publishedTime ? { publishedTime } : {}),
-      locale: "en_US",
+      locale: ogLocale,
     },
     twitter: {
       card: "summary_large_image",

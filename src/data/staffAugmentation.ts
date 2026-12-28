@@ -37,6 +37,10 @@ export interface StaffingPageConfig {
   relatedLinks: { label: string; href: string; type: string }[];
   schemaType?: "Service" | "SoftwareApplication";
   schemaCategory?: string;
+  dir?: "ltr" | "rtl";
+  lang?: string;
+  secondaryCtaLabel?: string;
+  homeBreadcrumbLabel?: string;
   isFlutterService?: boolean;
   flutterSections?: {
     whenFlutterFits: { title: string; desc: string }[];
