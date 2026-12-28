@@ -243,7 +243,7 @@ export function ArticleDetailView({ item, recentPosts, categories }: ArticleDeta
         <div className="ad-wrap">
           <div className="ad-hero-media">
             <Image
-              src={item.heroImage || details.detailImage}
+              src={item.heroImage || details.detailImage || "/images/services/web-app-development.jpg"}
               alt={localizedItem.title}
               fill
               priority
@@ -260,26 +260,28 @@ export function ArticleDetailView({ item, recentPosts, categories }: ArticleDeta
           <main className="ad-main">
             <div data-article-body className="ad-article">
               {/* Executive summary */}
-              <aside className="ad-summary" aria-labelledby="ad-summary-title">
-                <p id="ad-summary-title" className="ad-summary-title">
-                  {t.detail.executiveSummary}
-                </p>
-                <ol>
-                  {details.bullets.map((b, i) => (
-                    <li key={i}>
-                      <span className="ad-summary-n" aria-hidden>
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <span>{b}</span>
-                    </li>
-                  ))}
-                </ol>
-              </aside>
+              {details.bullets.length > 0 && (
+                <aside className="ad-summary" aria-labelledby="ad-summary-title">
+                  <p id="ad-summary-title" className="ad-summary-title">
+                    {t.detail.executiveSummary}
+                  </p>
+                  <ol>
+                    {details.bullets.map((b, i) => (
+                      <li key={i}>
+                        <span className="ad-summary-n" aria-hidden>
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </aside>
+              )}
 
               {/* Sections */}
               {details.sections.map((section, sIdx) => (
-                <Fragment key={section.title}>
-                  <h2>{section.title}</h2>
+                <Fragment key={`${sIdx}-${section.title}`}>
+                  {section.title ? <h2>{section.title}</h2> : null}
                   {section.paragraphs.map((p, pIdx) => (
                     <p key={pIdx} className={sIdx === 0 && pIdx === 0 ? "ad-dropcap" : undefined}>
                       {p}
@@ -287,20 +289,20 @@ export function ArticleDetailView({ item, recentPosts, categories }: ArticleDeta
                   ))}
 
                   {/* Supporting image after the first section */}
-                  {sIdx === 0 && (
+                  {sIdx === 0 && details.detailImage && (
                     <figure className="ad-figure">
                       <div className="ad-figure-media">
                         <Image src={details.detailImage} alt={details.imageCaption || item.title} fill sizes="(max-width: 1024px) 100vw, 760px" className="ad-img" />
                       </div>
-                      <figcaption>{details.imageCaption}</figcaption>
+                      {details.imageCaption ? <figcaption>{details.imageCaption}</figcaption> : null}
                     </figure>
                   )}
 
                   {/* Key takeaway */}
-                  {sIdx === takeawayAfter && (
+                  {sIdx === takeawayAfter && (details.takeawayTitle || details.takeawayText) && (
                     <blockquote className="ad-quote">
-                      <p className="ad-quote-label">{details.takeawayTitle}</p>
-                      <p className="ad-quote-text">{details.takeawayText}</p>
+                      {details.takeawayTitle ? <p className="ad-quote-label">{details.takeawayTitle}</p> : null}
+                      {details.takeawayText ? <p className="ad-quote-text">{details.takeawayText}</p> : null}
                       <button type="button" className="ad-quote-copy" onClick={copyQuote}>
                         {quoteCopied ? <Check size={15} aria-hidden /> : null}
                         {quoteCopied ? t.detail.quoteCopied : t.detail.copyQuote}

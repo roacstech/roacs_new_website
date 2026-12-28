@@ -49,7 +49,12 @@ interface InsightDbRow {
       imageCaption?: string;
       bullets?: unknown[];
       keyTakeaways?: unknown[];
-      sections?: { title?: string; heading?: string; paragraphs?: unknown[] }[];
+      sections?: {
+        title?: string;
+        heading?: string;
+        paragraphs?: unknown[];
+        html?: string;
+      }[];
       takeawayTitle?: string;
       takeawayText?: string;
     } | null;
@@ -68,40 +73,114 @@ function formatDate(iso: string | null, fallback?: string): string {
   });
 }
 
+function htmlToPlainParagraphs(html: string): string[] {
+  const cleaned = html.trim();
+  if (!cleaned) return [];
+  const blockMatches = Array.from(cleaned.matchAll(/<(?:p|li|blockquote)[^>]*>([\s\S]*?)<\/(?:p|li|blockquote)>/gi))
+    .map((m) => m[1].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim())
+    .filter(Boolean);
+  if (blockMatches.length > 0) return blockMatches;
+  const stripped = cleaned.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  return stripped ? [stripped] : [];
+}
+
 function parseDetailsFromBody(
   body: InsightDbRow["translations"][number]["body"],
-  fallback: ArticleDetails
+  fallback: ArticleDetails,
+  useFallbackForMissing = true
 ): ArticleDetails {
-  if (!body || typeof body !== "object") return fallback;
+  if (!body || typeof body !== "object") {
+    return useFallbackForMissing
+      ? fallback
+      : {
+          detailImage: "",
+          imageCaption: "",
+          bullets: [],
+          sections: [],
+          takeawayTitle: "",
+          takeawayText: "",
+        };
+  }
 
-  const bullets = Array.isArray(body.bullets)
+  const hasExplicitBullets =
+    Array.isArray(body.bullets) || Array.isArray(body.keyTakeaways);
+  const parsedBullets = Array.isArray(body.bullets)
     ? body.bullets.map((b) => String(b)).filter(Boolean)
     : Array.isArray(body.keyTakeaways)
       ? body.keyTakeaways.map((b) => String(b)).filter(Boolean)
-      : fallback.bullets;
+      : [];
 
-  const sections = Array.isArray(body.sections)
+  const hasExplicitSections = Array.isArray(body.sections);
+  const parsedSections = Array.isArray(body.sections)
     ? body.sections
-        .map((s) => ({
-          title: String(s.title ?? s.heading ?? "").trim(),
-          paragraphs: Array.isArray(s.paragraphs)
+        .map((s) => {
+          const explicitParas = Array.isArray(s.paragraphs)
             ? s.paragraphs.map((p) => String(p)).filter(Boolean)
-            : [],
-        }))
+            : [];
+          const paras =
+            explicitParas.length > 0
+              ? explicitParas
+              : typeof s.html === "string"
+                ? htmlToPlainParagraphs(s.html)
+                : [];
+          return {
+            title: String(s.title ?? s.heading ?? "").trim(),
+            paragraphs: paras,
+          };
+        })
         .filter((s) => s.title || s.paragraphs.length > 0)
-    : fallback.sections;
+    : [];
 
-  const detailImg = body.detailImage
-    ? getMediaPublicUrl(String(body.detailImage).trim())
-    : fallback.detailImage;
+  const hasDetailImgKey = "detailImage" in body;
+  const rawDetailImg =
+    typeof body.detailImage === "string" ? body.detailImage.trim() : "";
+  const detailImg = hasDetailImgKey
+    ? rawDetailImg
+      ? getMediaPublicUrl(rawDetailImg)
+      : ""
+    : useFallbackForMissing
+      ? fallback.detailImage
+      : "";
+
+  const hasCaptionKey = "imageCaption" in body;
+  const imageCaption = hasCaptionKey
+    ? String(body.imageCaption ?? "").trim()
+    : useFallbackForMissing
+      ? fallback.imageCaption
+      : "";
+
+  const hasTakeawayTitleKey = "takeawayTitle" in body;
+  const takeawayTitle = hasTakeawayTitleKey
+    ? String(body.takeawayTitle ?? "").trim()
+    : useFallbackForMissing
+      ? fallback.takeawayTitle
+      : "";
+
+  const hasTakeawayTextKey = "takeawayText" in body;
+  const takeawayText = hasTakeawayTextKey
+    ? String(body.takeawayText ?? "").trim()
+    : useFallbackForMissing
+      ? fallback.takeawayText
+      : "";
 
   return {
-    detailImage: detailImg || fallback.detailImage,
-    imageCaption: body.imageCaption?.trim() || fallback.imageCaption,
-    bullets: bullets.length > 0 ? bullets : fallback.bullets,
-    sections: sections.length > 0 ? sections : fallback.sections,
-    takeawayTitle: body.takeawayTitle?.trim() || fallback.takeawayTitle,
-    takeawayText: body.takeawayText?.trim() || fallback.takeawayText,
+    detailImage: detailImg,
+    imageCaption,
+    bullets: hasExplicitBullets
+      ? parsedBullets
+      : useFallbackForMissing
+        ? fallback.bullets
+        : [],
+    sections:
+      hasExplicitSections && parsedSections.length > 0
+        ? parsedSections
+        : hasExplicitSections
+          ? []
+          : useFallbackForMissing
+            ? fallback.sections
+            : [],
+    takeawayTitle,
+    takeawayText,
   };
 }
 
@@ -172,7 +251,7 @@ export async function getPublishedInsights(): Promise<DbInsightItem[]> {
               : Array.isArray(row.tags) && row.tags.length > 0
                 ? row.tags
                 : staticItem?.tags ?? [],
-          details: parseDetailsFromBody(b, fallbackDetails),
+          details: parseDetailsFromBody(b, fallbackDetails, Boolean(staticItem)),
         };
       }
 

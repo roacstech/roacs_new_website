@@ -49,6 +49,10 @@ export default async function AdminEditContentPage({
     const fixQs = initialFix ? `&fix=${encodeURIComponent(initialFix)}` : "";
     redirect(`/admin/puck-test?id=${item.id}${fixQs}`);
   }
+  if (item.type === "INSIGHT") {
+    const fixQs = initialFix ? `&fix=${encodeURIComponent(initialFix)}` : "";
+    redirect(`/admin/insights/editor?id=${item.id}${fixQs}`);
+  }
 
   const byLocale = new Map<ContentLocale, TranslationDbRow>();
   for (const row of trRes.rows) {

@@ -1,0 +1,542 @@
+/* Visual Insight Editor Studio — Matches Public ArticleDetailView UI + Clean Blogs Studio Controls */
+
+.roacs-insight-studio {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background: #f3f5f7;
+  color: #101d35;
+}
+
+/* Sans-serif crisp typography for studio chrome, topbar, buttons, and modals */
+.roacs-insight-studio .roacs-puck-topbar,
+.roacs-insight-studio .roacs-insight-ed-bar,
+.roacs-insight-studio .roacs-insight-ed-btn,
+.roacs-insight-studio .roacs-insight-modal,
+.roacs-insight-studio .roacs-insight-modal input,
+.roacs-insight-studio .roacs-insight-modal textarea,
+.roacs-insight-studio .roacs-insight-modal select,
+.roacs-insight-studio .roacs-insight-modal button,
+.roacs-insight-studio .roacs-insight-modal label,
+.roacs-insight-studio .roacs-insight-modal span,
+.roacs-insight-studio .roacs-puck-toast {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.roacs-insight-workspace {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.roacs-insight-canvas-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #ffffff;
+  scroll-behavior: smooth;
+}
+
+/* Inside the canvas, preserve exact public Insights editorial typography (Bona Nova) */
+.roacs-insight-canvas .ad {
+  --font-display: var(--font-bona-nova), Georgia, serif;
+  --font-body: var(--font-bona-nova), Georgia, serif;
+  overflow: visible;
+}
+
+/* Stick the right sidebar gracefully below top of the editor scroll container */
+.roacs-insight-canvas .rs {
+  top: 1.5rem;
+}
+
+/* Clean inline input styling matching ArticleDetailView typography seamlessly */
+.roacs-in-inline-input,
+.roacs-in-inline-area {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  background: transparent;
+  border: 1.5px solid transparent;
+  border-radius: 6px;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-align: inherit;
+  padding: 3px 6px;
+  margin: 0;
+  resize: none;
+  overflow: hidden;
+  transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.roacs-insight-canvas:not(.is-preview) .roacs-in-inline-input:hover,
+.roacs-insight-canvas:not(.is-preview) .roacs-in-inline-area:hover {
+  border-color: rgba(30, 58, 138, 0.22);
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.roacs-insight-canvas:not(.is-preview) .roacs-in-inline-input:focus,
+.roacs-insight-canvas:not(.is-preview) .roacs-in-inline-area:focus {
+  outline: none;
+  border-color: #1e3a8a;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12);
+}
+
+.roacs-in-inline-input::placeholder,
+.roacs-in-inline-area::placeholder {
+  color: rgba(107, 116, 137, 0.6);
+  font-weight: 400;
+}
+
+.roacs-in-kicker-input {
+  max-width: 320px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #a81010;
+}
+
+.roacs-in-title-area {
+  font-family: var(--font-bona-nova), Georgia, serif !important;
+  font-weight: 800;
+  font-size: clamp(2.1rem, 3.8vw, 3.45rem);
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  color: #0b1020;
+}
+
+.roacs-in-dek-area {
+  margin-top: 1.4rem;
+  max-width: 60ch;
+  font-size: clamp(1.08rem, 1.4vw, 1.25rem);
+  line-height: 1.6;
+  color: #3f4a5e;
+}
+
+.roacs-in-h2-area {
+  font-family: var(--font-bona-nova), Georgia, serif !important;
+  font-weight: 800;
+  font-size: clamp(1.55rem, 2.4vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  color: #0b1020;
+}
+
+.roacs-in-para-area {
+  font-size: 1.1rem;
+  line-height: 1.85;
+  color: #3f4a5e;
+}
+
+.roacs-in-bullet-area {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #3f4a5e;
+}
+
+.roacs-in-quote-label-input {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #a81010;
+  margin-bottom: 0.65rem;
+}
+
+.roacs-in-quote-area {
+  font-family: var(--font-bona-nova), Georgia, serif !important;
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  color: #0b1020;
+}
+
+/* Editable helper bars & section frames */
+.roacs-in-section-card {
+  position: relative;
+  margin-top: 2.25rem;
+  padding: 1.15rem 1.25rem;
+  border: 1.5px dashed rgba(11, 16, 32, 0.14);
+  border-radius: 10px;
+  background: rgba(246, 245, 241, 0.28);
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.roacs-in-section-card:hover,
+.roacs-in-section-card:focus-within {
+  border-color: rgba(30, 58, 138, 0.35);
+  background: rgba(248, 250, 252, 0.65);
+}
+
+.roacs-in-section-headbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 0.75rem;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.roacs-in-section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #a81010;
+  background: rgba(168, 16, 16, 0.08);
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.roacs-in-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 8px;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  background: #ffffff;
+  color: #334155;
+  cursor: pointer;
+  transition: all 120ms ease;
+}
+
+.roacs-in-mini-btn:hover:not(:disabled) {
+  border-color: #101d35;
+  color: #101d35;
+  background: #f8fafc;
+}
+
+.roacs-in-mini-btn.is-danger:hover:not(:disabled) {
+  border-color: #dc2626;
+  color: #dc2626;
+  background: #fef2f2;
+}
+
+.roacs-in-mini-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.roacs-in-para-wrap {
+  position: relative;
+  margin-top: 1.05rem;
+}
+
+.roacs-in-para-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-bottom: 4px;
+  opacity: 0.65;
+  transition: opacity 120ms ease;
+}
+
+.roacs-in-para-wrap:hover .roacs-in-para-actions,
+.roacs-in-para-wrap:focus-within .roacs-in-para-actions {
+  opacity: 1;
+}
+
+.roacs-in-section-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px dashed rgba(11, 16, 32, 0.14);
+}
+
+.roacs-in-add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px dashed #94a3b8;
+  background: #ffffff;
+  color: #101d35;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 140ms ease;
+}
+
+.roacs-in-add-btn:hover {
+  border-style: solid;
+  border-color: #101d35;
+  background: #f8fafc;
+}
+
+.roacs-in-add-section-box {
+  margin-top: 1.75rem;
+  padding: 16px;
+  border: 1.5px dashed rgba(168, 16, 16, 0.35);
+  border-radius: 10px;
+  background: rgba(168, 16, 16, 0.03);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.roacs-in-add-section-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 6px;
+  border: none;
+  background: #101d35;
+  color: #ffffff;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 140ms ease;
+}
+
+.roacs-in-add-section-primary:hover {
+  background: #a81010;
+}
+
+/* Cover & Supporting Image upload overlay controls */
+.roacs-in-media-toolbar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 6;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  background: rgba(11, 16, 32, 0.78);
+  backdrop-filter: blur(8px);
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.roacs-in-media-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  border: none;
+  background: #ffffff;
+  color: #0b1020;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+
+.roacs-in-media-pill:hover {
+  background: #f1f5f9;
+}
+
+.roacs-in-media-pill.is-danger {
+  background: rgba(168, 16, 16, 0.92);
+  color: #ffffff;
+}
+
+.roacs-in-media-pill.is-danger:hover {
+  background: #8c0d0d;
+}
+
+.roacs-in-media-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+  background: linear-gradient(180deg, #eef2f6 0%, #e4e9f0 100%);
+  border: 2px dashed rgba(30, 58, 138, 0.25);
+  color: #334155;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.roacs-in-bullet-row {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  align-items: start;
+  padding: 0.85rem 0;
+  border-top: 1px solid rgba(11, 16, 32, 0.12);
+}
+
+.roacs-in-static-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #475569;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.roacs-in-slug-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(11, 16, 32, 0.16);
+  background: rgba(255, 255, 255, 0.85);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 11.5px;
+  color: #475569;
+}
+
+.roacs-in-tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid rgba(11, 16, 32, 0.15);
+  background: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #3f4a5e;
+}
+
+.roacs-in-tag-remove {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
+.roacs-in-tag-remove:hover {
+  color: #a81010;
+}
+
+.roacs-in-modal-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.roacs-in-modal-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.roacs-in-lang-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+  display: inline-block;
+  margin-inline-start: 4px;
+  vertical-align: middle;
+}
+
+@media (max-width: 1120px) {
+  .roacs-insight-studio .roacs-puck-topbar {
+    flex-wrap: wrap;
+    padding: 8px 12px;
+    gap: 8px;
+  }
+  .roacs-insight-studio .roacs-puck-topbar-left,
+  .roacs-insight-studio .roacs-puck-topbar-right {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+}
+
+@media (max-width: 900px) {
+  .roacs-insight-studio {
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+  .roacs-insight-workspace {
+    height: auto;
+    overflow: visible;
+  }
+  .roacs-insight-canvas-scroll {
+    overflow: visible;
+    height: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .roacs-insight-studio .roacs-puck-topbar-sep {
+    display: none;
+  }
+  .roacs-insight-studio .roacs-puck-select {
+    max-width: 100%;
+    flex: 1 1 140px;
+  }
+  .roacs-in-section-card {
+    padding: 0.85rem;
+    margin-top: 1.5rem;
+  }
+  .roacs-in-bullet-row {
+    grid-template-columns: 1.85rem minmax(0, 1fr);
+    gap: 0.45rem;
+  }
+  .roacs-in-bullet-row > div {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 2px;
+  }
+  .roacs-insight-canvas:not(.is-preview) .ad-hero-media,
+  .roacs-insight-canvas:not(.is-preview) .ad-figure-media {
+    min-height: 215px;
+  }
+  .roacs-in-media-empty {
+    padding: 46px 14px 16px;
+    gap: 6px;
+  }
+  .roacs-in-media-toolbar {
+    top: 8px;
+    right: 8px;
+    padding: 4px 6px;
+    gap: 4px;
+  }
+  .roacs-in-add-section-box {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .roacs-in-add-section-primary {
+    justify-content: center;
+    width: 100%;
+  }
+  .roacs-in-modal-grid-2,
+  .roacs-in-modal-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}

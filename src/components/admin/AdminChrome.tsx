@@ -17,7 +17,8 @@ export function AdminChrome({
   const isFullscreenRoute =
     !userEmail ||
     pathname === "/admin/login" ||
-    pathname.startsWith("/admin/puck-test");
+    pathname.startsWith("/admin/puck-test") ||
+    pathname.startsWith("/admin/insights/editor");
 
   if (isFullscreenRoute) {
     return <>{children}</>;
