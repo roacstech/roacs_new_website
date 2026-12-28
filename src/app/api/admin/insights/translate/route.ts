@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { GoogleGenAI } from "@google/genai";
 import { getAdminSession } from "@/lib/admin/auth";
 import type { InsightLocaleDraft } from "@/lib/admin/insightTypes";
+import { INSIGHT_CATEGORY_TRANSLATIONS } from "@/lib/translations/insightsPage";
 
 export const runtime = "nodejs";
 
@@ -35,6 +36,72 @@ function restoreBrand(text: string, tokens: string[]): string {
   return fixBrand(
     text.replace(/ZXROACS(\d+)XZ/gi, (_m, idx) => tokens[Number(idx)] ?? "Roacs")
   );
+}
+
+const KNOWN_UNCHANGED_TECH_TERMS =
+  /\b(Roacs|ROACS|roacs|DevOps|CI\/CD|API|APIs|LLM|LLMs|ERP|SaaS|GDS|PNR|VPC|EHS|PPE|BOM|MRP|UI|UX|Flutter|React|Node\.js|Next\.js|TypeScript|PDF|URL|HTML|AWS)\b/g;
+
+function needsTranslationRetry(
+  original: string | undefined,
+  translated: string | undefined,
+  target: TargetLocale
+): boolean {
+  const orig = (original ?? "").trim();
+  if (!orig || !/[a-zA-Z]/.test(orig)) return false;
+
+  const strippedOrig = orig
+    .replace(KNOWN_UNCHANGED_TECH_TERMS, "")
+    .replace(/[^a-zA-Z]/g, "")
+    .trim();
+  if (!strippedOrig) return false;
+
+  const out = (translated ?? "").trim();
+  if (!out) return true;
+
+  if (target === "ar") {
+    return !/[\u0600-\u06FF]/.test(out);
+  }
+
+  return strippedOrig.length > 3 && out.toLowerCase() === orig.toLowerCase();
+}
+
+function expandForRetry(text: string): string {
+  return text
+    .replace(/-/g, " ")
+    .replace(/\bAI\b/g, "Artificial Intelligence")
+    .replace(/\bIT\b/g, "Information Technology")
+    .replace(/\bML\b/g, "Machine Learning")
+    .replace(/\bROI\b/g, "Return on Investment");
+}
+
+async function googleGtxRetryIfNeeded(
+  original: string,
+  translated: string,
+  target: TargetLocale
+): Promise<string> {
+  if (!needsTranslationRetry(original, translated, target)) {
+    return translated.trim() || original;
+  }
+
+  const normalizedOrig = original.includes("-")
+    ? original.replace(/-/g, " ")
+    : original;
+  try {
+    const first = await googleGtxOne(normalizedOrig, target);
+    if (!needsTranslationRetry(normalizedOrig, first, target)) {
+      return first.trim();
+    }
+    const expanded = expandForRetry(normalizedOrig);
+    if (expanded !== normalizedOrig) {
+      const second = await googleGtxOne(expanded, target);
+      if (!needsTranslationRetry(expanded, second, target)) {
+        return second.trim();
+      }
+    }
+    return first.trim() || translated.trim() || original;
+  } catch {
+    return translated.trim() || original;
+  }
 }
 
 async function googleGtxOne(text: string, target: TargetLocale): Promise<string> {
@@ -83,8 +150,8 @@ async function translateBatch(
     const prompt = `Translate every string in the JSON array below into natural ${LANG_NAMES[target]} ("${target}").
 Rules:
 1. Return ONLY valid JSON: { "items": string[] } with exact length ${protectedItems.length} in the exact same order.
-2. Translate ALL fields including categories (e.g., "Applied AI", "Custom Web Application", "Cloud Solutions"), dates (month name), reading times (e.g., "5 min read"), author roles, headings, bullets, paragraphs, captions, and takeaway quotes.
-3. Preserve tokens like "ZXROACS0XZ" untouched in place. Never transliterate Roacs/ROACS.
+2. NEVER leave any English sentence, phrase, heading, paragraph, category name, role, date month, reading time, or tag untranslated. Even short categories ("Applied AI", "Staff Augmentation", "Mobile Engineering", "Web Security"), dates ("28 Mar, 2026"), reading times ("5 min read"), and author roles MUST be translated into natural ${LANG_NAMES[target]}.
+3. Preserve tokens like "ZXROACS0XZ" untouched in place, and DO translate surrounding words like "Team" or "Practice" (for example in Arabic: "ZXROACS0XZ Team" -> "فريق ZXROACS0XZ", in French: "Équipe ZXROACS0XZ", in Spanish: "Equipo de ZXROACS0XZ"). Never transliterate Roacs/ROACS.
 4. Keep editorial clarity.
 
 Input:
@@ -247,7 +314,7 @@ export async function POST(req: Request) {
     const bullets = Array.isArray(source.bullets) ? source.bullets : [];
     const bulletIndices = bullets.map((b) => pushStr(b));
     const tags = Array.isArray(source.tags) ? source.tags : [];
-    const tagIndices = tags.map((t) => pushStr(t));
+    const tagIndices = tags.map((t) => pushStr(String(t ?? "").replace(/-/g, " ")));
     const sections = Array.isArray(source.sections) ? source.sections : [];
     const secPlans = sections.map((sec) => ({
       id: sec.id,
@@ -259,29 +326,45 @@ export async function POST(req: Request) {
 
     const out = await translateBatch(strings, target);
 
+    // Retry any single field/string left untranslated
+    const verifiedOut = await Promise.all(
+      strings.map((orig, idx) =>
+        orig.trim()
+          ? googleGtxRetryIfNeeded(orig, out[idx] ?? "", target)
+          : Promise.resolve("")
+      )
+    );
+
+    const catKey = (source.category ?? "").trim().toLowerCase();
+    const mappedCategory = INSIGHT_CATEGORY_TRANSLATIONS[catKey]?.[target];
+
     const translation: InsightLocaleDraft = {
       locale: target,
-      title: fixBrand(out[titleIdx] || source.title),
-      subtitle: fixBrand(out[subtitleIdx] || source.subtitle),
-      excerpt: fixBrand(out[excerptIdx] || source.excerpt),
-      category: fixBrand(out[categoryIdx] || source.category),
-      displayDate: fixBrand(out[dateIdx] || source.displayDate),
-      readTime: fixBrand(out[readTimeIdx] || source.readTime),
-      author: fixBrand(out[authorIdx] || source.author),
-      authorRole: fixBrand(out[roleIdx] || source.authorRole),
+      title: fixBrand(verifiedOut[titleIdx] || source.title),
+      subtitle: fixBrand(verifiedOut[subtitleIdx] || source.subtitle),
+      excerpt: fixBrand(verifiedOut[excerptIdx] || source.excerpt),
+      category: fixBrand(
+        mappedCategory || verifiedOut[categoryIdx] || source.category
+      ),
+      displayDate: fixBrand(verifiedOut[dateIdx] || source.displayDate),
+      readTime: fixBrand(verifiedOut[readTimeIdx] || source.readTime),
+      author: fixBrand(verifiedOut[authorIdx] || source.author),
+      authorRole: fixBrand(verifiedOut[roleIdx] || source.authorRole),
       tags: tagIndices
-        .map((idx, i) => fixBrand(out[idx] || tags[i] || ""))
+        .map((idx, i) => fixBrand(verifiedOut[idx] || tags[i] || ""))
         .filter(Boolean),
-      bullets: bulletIndices.map((idx) => fixBrand(out[idx] ?? "")),
+      bullets: bulletIndices.map((idx) => fixBrand(verifiedOut[idx] ?? "")),
       sections: secPlans.map((sp) => ({
         id: sp.id,
-        title: fixBrand(out[sp.titleIdx] ?? ""),
-        paragraphs: sp.paraIndices.map((idx) => fixBrand(out[idx] ?? "")),
+        title: fixBrand(verifiedOut[sp.titleIdx] ?? ""),
+        paragraphs: sp.paraIndices.map((idx) => fixBrand(verifiedOut[idx] ?? "")),
       })),
       detailImage: source.detailImage || "",
-      imageCaption: fixBrand(out[captionIdx] || source.imageCaption),
-      takeawayTitle: fixBrand(out[takeawayTitleIdx] || source.takeawayTitle),
-      takeawayText: fixBrand(out[takeawayTextIdx] || source.takeawayText),
+      imageCaption: fixBrand(verifiedOut[captionIdx] || source.imageCaption),
+      takeawayTitle: fixBrand(
+        verifiedOut[takeawayTitleIdx] || source.takeawayTitle
+      ),
+      takeawayText: fixBrand(verifiedOut[takeawayTextIdx] || source.takeawayText),
     };
 
     return NextResponse.json({ ok: true, translation });

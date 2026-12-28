@@ -6,7 +6,10 @@ import Image from "next/image";
 import { ArrowLeft, ArrowRight, ArrowUpLeft, ArrowUpRight, Check, Link2, Mail } from "lucide-react";
 import type { DbInsightItem } from "@/lib/content/insights";
 import { useLanguage } from "@/lib/i18n";
-import { INSIGHTS_PAGE_TRANSLATIONS } from "@/lib/translations/insightsPage";
+import {
+  INSIGHTS_PAGE_TRANSLATIONS,
+  translateInsightCategory,
+} from "@/lib/translations/insightsPage";
 import "./RecentPostsSidebar.css";
 
 interface RecentPostsSidebarProps {
@@ -282,7 +285,7 @@ export function RecentPostsSidebar({
                 matched?.translations?.[locale]?.category ||
                 (locale === "en" && matched?.translations ? matched.category : undefined) ||
                 (matchedSlug && t.items[matchedSlug]?.category) ||
-                cat.name;
+                translateInsightCategory(cat.name, locale);
               return (
                 <li key={cat.name}>
                   <Link href={`/insights#topic-${slugify(cat.name)}`}>

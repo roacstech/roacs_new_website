@@ -34,7 +34,10 @@ import {
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import { BlogShareMenu } from "@/components/blog/BlogShareMenu";
 import type { DbInsightItem } from "@/lib/content/insights";
-import { INSIGHTS_PAGE_TRANSLATIONS } from "@/lib/translations/insightsPage";
+import {
+  INSIGHTS_PAGE_TRANSLATIONS,
+  translateInsightCategory,
+} from "@/lib/translations/insightsPage";
 import {
   browserTranslateInsight,
   createStarterInsightLocaleDraft,
@@ -2455,8 +2458,14 @@ export function InsightVisualEditorClient({
                     {upNextPost ? (() => {
                       const nextDb = upNextPost.translations?.[activeLocale];
                       const nextStatic = t.items[upNextPost.slug];
-                      const nextTitle = nextDb?.title || nextStatic?.title || upNextPost.title;
-                      const nextCat = nextDb?.category || nextStatic?.category || upNextPost.category;
+                              const nextTitle = nextDb?.title || nextStatic?.title || upNextPost.title;
+                              const nextCat =
+                                nextDb?.category ||
+                                nextStatic?.category ||
+                                translateInsightCategory(
+                                  upNextPost.category,
+                                  activeLocale
+                                );
                       return (
                         <article className="ad-next" aria-label="Up next preview">
                           <div className="ad-next-media">
@@ -2633,7 +2642,10 @@ export function InsightVisualEditorClient({
                               const locCat =
                                 dbLoc?.category ||
                                 staticLoc?.category ||
-                                post.category;
+                                translateInsightCategory(
+                                  post.category,
+                                  activeLocale
+                                );
                               const locDate =
                                 dbLoc?.publishedDate ||
                                 staticLoc?.publishedDate ||
@@ -2682,7 +2694,7 @@ export function InsightVisualEditorClient({
                               const localizedCat =
                                 matched?.translations?.[activeLocale]?.category ||
                                 (matched?.slug && t.items[matched.slug]?.category) ||
-                                cat.name;
+                                translateInsightCategory(cat.name, activeLocale);
                               return (
                                 <li key={cat.name}>
                                   <span

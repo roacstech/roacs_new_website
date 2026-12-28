@@ -56,6 +56,83 @@ export interface InsightsPageTranslation {
   items: Record<string, LocalizedInsightMeta>;
 }
 
+export const INSIGHT_CATEGORY_TRANSLATIONS: Record<
+  string,
+  Record<Exclude<Locale, "en">, string>
+> = {
+  "custom web application": {
+    fr: "Application Web Sur Mesure",
+    es: "Aplicación Web a Medida",
+    ar: "تطبيقات الويب المخصصة",
+  },
+  "applied ai": {
+    fr: "IA Appliquée",
+    es: "IA Aplicada",
+    ar: "الذكاء الاصطناعي التطبيقي",
+  },
+  "cloud solutions": {
+    fr: "Solutions Cloud",
+    es: "Soluciones Cloud",
+    ar: "الحلول السحابية",
+  },
+  "web security": {
+    fr: "Sécurité Web",
+    es: "Seguridad Web",
+    ar: "أمان الويب",
+  },
+  "devops & ci/cd": {
+    fr: "DevOps & CI/CD",
+    es: "DevOps y CI/CD",
+    ar: "DevOps و CI/CD",
+  },
+  "it consultancy": {
+    fr: "Conseil IT",
+    es: "Consultoría TI",
+    ar: "استشارات تقنية المعلومات",
+  },
+  "engineering & ai": {
+    fr: "Ingénierie & IA",
+    es: "Ingeniería e IA",
+    ar: "الهندسة والذكاء الاصطناعي",
+  },
+  "staff augmentation": {
+    fr: "Renforcement d'équipes",
+    es: "Ampliación de equipos",
+    ar: "تعزيز الكوادر التقنية",
+  },
+  "travel technology": {
+    fr: "Technologie du voyage",
+    es: "Tecnología de viajes",
+    ar: "تقنيات السفر",
+  },
+  "products - towing": {
+    fr: "Produits - Remorquage",
+    es: "Productos - Grúas",
+    ar: "المنتجات - إدارة السحب",
+  },
+  "ehs & safety ai": {
+    fr: "IA Santé, Sécurité & Environnement",
+    es: "IA de Seguridad y EHS",
+    ar: "الذكاء الاصطناعي للسلامة والبيئة",
+  },
+  "material management": {
+    fr: "Gestion des matériaux",
+    es: "Gestión de materiales",
+    ar: "إدارة المواد",
+  },
+  "mobile engineering": {
+    fr: "Ingénierie Mobile",
+    es: "Ingeniería Móvil",
+    ar: "هندسة تطبيقات الجوال",
+  },
+};
+
+export function translateInsightCategory(category: string, locale: Locale): string {
+  if (locale === "en" || !category.trim()) return category;
+  const hit = INSIGHT_CATEGORY_TRANSLATIONS[category.trim().toLowerCase()];
+  return hit ? hit[locale] : category;
+}
+
 export const INSIGHTS_PAGE_TRANSLATIONS: Record<Locale, InsightsPageTranslation> = {
   en: {
     broadsheet: {
@@ -204,6 +281,102 @@ export const INSIGHTS_PAGE_TRANSLATIONS: Record<Locale, InsightsPageTranslation>
         readTime: "6 min de lecture",
         publishedDate: "20 fév. 2026",
       },
+      "staff-augmentation-vs-outsourcing": {
+        title: "Renforcement d'équipes vs Externalisation : quel modèle choisir ?",
+        excerpt:
+          "Comparez le renforcement d'équipes IT et l'externalisation de projets en termes de contrôle, propriété intellectuelle, rapidité et charge de gestion.",
+        category: "Renforcement d'équipes",
+        readTime: "6 min de lecture",
+        publishedDate: "28 mars 2026",
+      },
+      "cost-of-hiring-developers-india": {
+        title: "Combien coûte réellement le recrutement de développeurs en Inde",
+        excerpt:
+          "Analyse transparente des tarifs mensuels, coûts cachés, chevauchement horaire et coût total lors du recrutement d'équipes dédiées en Inde.",
+        category: "Renforcement d'équipes",
+        readTime: "7 min de lecture",
+        publishedDate: "27 mars 2026",
+      },
+      "amadeus-vs-galileo": {
+        title: "Amadeus vs Galileo : quel GDS choisir pour votre portail voyage ?",
+        excerpt:
+          "Comparez les API Amadeus et Travelport Galileo : recherche tarifaire, PNR, couverture régionale, certification et architecture de portail.",
+        category: "Technologie du voyage",
+        readTime: "7 min de lecture",
+        publishedDate: "26 mars 2026",
+      },
+      "gds-integration-checklist": {
+        title: "Checklist d'intégration GDS : des contrats à la certification",
+        excerpt:
+          "Liste de contrôle technique et commerciale couvrant l'approvisionnement PCC, la mise en cache, l'émission PNR, les remboursements et la certification.",
+        category: "Technologie du voyage",
+        readTime: "6 min de lecture",
+        publishedDate: "25 mars 2026",
+      },
+      "how-flight-booking-engines-work": {
+        title: "Comment fonctionnent les moteurs de réservation de vols de bout en bout",
+        excerpt:
+          "Au cœur des moteurs B2B et B2C : agrégation de recherche, règles de marge, paiement/portefeuille, création de PNR et émission de billets.",
+        category: "Technologie du voyage",
+        readTime: "7 min de lecture",
+        publishedDate: "24 mars 2026",
+      },
+      "towing-dispatch-efficiency": {
+        title: "Comment les entreprises de remorquage réduisent le temps d'intervention",
+        excerpt:
+          "Améliorations concrètes du dispatch, de l'application chauffeur et du GPS pour réduire le délai d'attelage et supprimer les goulots radio.",
+        category: "Produits - Remorquage",
+        readTime: "5 min de lecture",
+        publishedDate: "23 mars 2026",
+      },
+      "ppe-detection-accuracy": {
+        title: "Précision de détection EPI : caméras, angles et alertes",
+        excerpt:
+          "Ce qui détermine la fiabilité réelle de la détection EPI par vision par ordinateur : placement caméra, éclairage, GPU edge et filtrage d'alertes.",
+        category: "IA Santé, Sécurité & Environnement",
+        readTime: "6 min de lecture",
+        publishedDate: "22 mars 2026",
+      },
+      "ehs-software-buying-guide": {
+        title: "Guide d'achat logiciel HSE pour dirigeants d'usines et de chantiers",
+        excerpt:
+          "Comment évaluer les plateformes HSE industrielles et BTP : inspections hors ligne, permis/LOTO, suivi CAPA et IA vision.",
+        category: "IA Santé, Sécurité & Environnement",
+        readTime: "6 min de lecture",
+        publishedDate: "21 mars 2026",
+      },
+      "construction-material-wastage": {
+        title: "Réduire le gaspillage de matériaux BTP grâce au suivi de chantier",
+        excerpt:
+          "Comment les entrepreneurs évitent les achats en double, les pertes entre dépôt et chantier et les dépassements BOQ par réception mobile.",
+        category: "Gestion des matériaux",
+        readTime: "6 min de lecture",
+        publishedDate: "20 mars 2026",
+      },
+      "bom-material-planning": {
+        title: "Planification des nomenclatures (BOM) sans chaos Excel",
+        excerpt:
+          "Passez des feuilles MRP fragiles au calcul multi-niveaux en temps réel, seuils de sécurité, traçabilité des lots et synchronisation ERP.",
+        category: "Gestion des matériaux",
+        readTime: "6 min de lecture",
+        publishedDate: "19 mars 2026",
+      },
+      "private-llm-vs-public-ai": {
+        title: "LLM privé vs outils d'IA publics pour l'entreprise",
+        excerpt:
+          "Quand les chats publics exposent votre PI et conformité — et comment les LLM privés sur VPC ou sur site garantissent permissions et traçabilité.",
+        category: "IA Appliquée",
+        readTime: "6 min de lecture",
+        publishedDate: "18 mars 2026",
+      },
+      "flutter-vs-react-native-vs-native": {
+        title: "Flutter vs React Native vs Natif : choisir votre stack mobile",
+        excerpt:
+          "Comparaison d'ingénierie entre Flutter, React Native et iOS/Android natif sur la cohérence UI, la synchro hors ligne et la vélocité.",
+        category: "Ingénierie Mobile",
+        readTime: "7 min de lecture",
+        publishedDate: "17 mars 2026",
+      },
     },
   },
   es: {
@@ -303,6 +476,102 @@ export const INSIGHTS_PAGE_TRANSLATIONS: Record<Locale, InsightsPageTranslation>
         readTime: "6 min de lectura",
         publishedDate: "20 feb 2026",
       },
+      "staff-augmentation-vs-outsourcing": {
+        title: "Ampliación de equipos vs Outsourcing: ¿qué modelo encaja mejor?",
+        excerpt:
+          "Compara la ampliación de equipos de TI y la externalización en control técnico, propiedad intelectual, velocidad y gestión diaria.",
+        category: "Ampliación de equipos",
+        readTime: "6 min de lectura",
+        publishedDate: "28 mar 2026",
+      },
+      "cost-of-hiring-developers-india": {
+        title: "Cuánto cuesta realmente contratar desarrolladores en la India",
+        excerpt:
+          "Desglose transparente de tarifas mensuales, costes ocultos, solapamiento horario y coste total al contratar desarrolladores dedicados.",
+        category: "Ampliación de equipos",
+        readTime: "7 min de lectura",
+        publishedDate: "27 mar 2026",
+      },
+      "amadeus-vs-galileo": {
+        title: "Amadeus vs Galileo: ¿qué GDS se adapta mejor a tu portal de viajes?",
+        excerpt:
+          "Compara las API de Amadeus y Travelport Galileo en búsqueda de tarifas, emisión PNR, cobertura regional y certificación.",
+        category: "Tecnología de viajes",
+        readTime: "7 min de lectura",
+        publishedDate: "26 mar 2026",
+      },
+      "gds-integration-checklist": {
+        title: "Checklist de integración GDS: de los contratos a la certificación",
+        excerpt:
+          "Lista técnica y comercial paso a paso sobre provisión de PCC, caché, emisión PNR, reembolsos y certificación oficial GDS.",
+        category: "Tecnología de viajes",
+        readTime: "6 min de lectura",
+        publishedDate: "25 mar 2026",
+      },
+      "how-flight-booking-engines-work": {
+        title: "Cómo funcionan los motores de reserva de vuelos de principio a fin",
+        excerpt:
+          "Dentro de la arquitectura B2B y B2C: agregación paralela, reglas de margen, billeteras/pagos, creación de PNR y emisión electrónica.",
+        category: "Tecnología de viajes",
+        readTime: "7 min de lectura",
+        publishedDate: "24 mar 2026",
+      },
+      "towing-dispatch-efficiency": {
+        title: "Cómo las empresas de grúas reducen el tiempo de despacho",
+        excerpt:
+          "Mejoras prácticas en despacho, app del conductor y flujo GPS que reducen tiempos de respuesta y eliminan cuellos de radio.",
+        category: "Productos - Grúas",
+        readTime: "5 min de lectura",
+        publishedDate: "23 mar 2026",
+      },
+      "ppe-detection-accuracy": {
+        title: "Precisión en detección de EPP: cámaras, ángulos y alertas",
+        excerpt:
+          "Qué determina la precisión real en visión artificial para EPP: ubicación de cámaras, iluminación, GPU en borde y ajuste de alertas.",
+        category: "IA de Seguridad y EHS",
+        readTime: "6 min de lectura",
+        publishedDate: "22 mar 2026",
+      },
+      "ehs-software-buying-guide": {
+        title: "Guía de compra de software EHS para líderes de planta y obra",
+        excerpt:
+          "Cómo evaluar plataformas EHS industriales y de construcción: inspecciones sin conexión, permisos LOTO, cierre CAPA e IA visual.",
+        category: "IA de Seguridad y EHS",
+        readTime: "6 min de lectura",
+        publishedDate: "21 mar 2026",
+      },
+      "construction-material-wastage": {
+        title: "Cómo reducir el desperdicio de material en obra con control móvil",
+        excerpt:
+          "Cómo evitan los contratistas compras duplicadas, mermas entre patio y obra y sobrecostes BOQ con recepciones móviles.",
+        category: "Gestión de materiales",
+        readTime: "6 min de lectura",
+        publishedDate: "20 mar 2026",
+      },
+      "bom-material-planning": {
+        title: "Planificación de materiales BOM sin el caos de hojas de cálculo",
+        excerpt:
+          "Pasa de hojas MRP frágiles a planificación multinivel en tiempo real, stock de seguridad, trazabilidad por lote y sincronización ERP.",
+        category: "Gestión de materiales",
+        readTime: "6 min de lectura",
+        publishedDate: "19 mar 2026",
+      },
+      "private-llm-vs-public-ai": {
+        title: "LLM privado vs herramientas públicas de IA para empresas",
+        excerpt:
+          "Cuándo los chats públicos generan riesgo de PI y cumplimiento — y cómo los LLM privados en VPC o local garantizan permisos y auditoría.",
+        category: "IA Aplicada",
+        readTime: "6 min de lectura",
+        publishedDate: "18 mar 2026",
+      },
+      "flutter-vs-react-native-vs-native": {
+        title: "Flutter vs React Native vs Nativo: elegir tu stack móvil",
+        excerpt:
+          "Comparativa de ingeniería entre Flutter, React Native y desarrollo nativo iOS/Android en UI, sincronización offline y API de hardware.",
+        category: "Ingeniería Móvil",
+        readTime: "7 min de lectura",
+        publishedDate: "17 mar 2026",
+      },
     },
   },
   ar: {
@@ -401,6 +670,102 @@ export const INSIGHTS_PAGE_TRANSLATIONS: Record<Locale, InsightsPageTranslation>
         category: "استشارات تقنية المعلومات",
         readTime: "6 دقائق قراءة",
         publishedDate: "20 فبراير 2026",
+      },
+      "staff-augmentation-vs-outsourcing": {
+        title: "تعزيز الكوادر التقنية مقابل الاستعانة بمصادر خارجية: أي نموذج يناسبك؟",
+        excerpt:
+          "قارن بين تعزيز الفرق الهندسية وإسناد المشاريع الكاملة من حيث التحكم، وملكية الشفرة البرمجية، وسرعة التسليم، والإدارة.",
+        category: "تعزيز الكوادر التقنية",
+        readTime: "6 دقائق قراءة",
+        publishedDate: "28 مارس 2026",
+      },
+      "cost-of-hiring-developers-india": {
+        title: "التكلفة الحقيقية لتوظيف المطورين في الهند",
+        excerpt:
+          "تفصيل شفاف للتكاليف الشهرية، والمصاريف الخفية، وتداخل المناطق الزمنية، وإجمالي تكلفة الملكية عند بناء فرق تطوير متخصصة.",
+        category: "تعزيز الكوادر التقنية",
+        readTime: "7 دقائق قراءة",
+        publishedDate: "27 مارس 2026",
+      },
+      "amadeus-vs-galileo": {
+        title: "Amadeus مقابل Galileo: أي نظام GDS يناسب بوابة السفر الخاصة بك؟",
+        excerpt:
+          "قارن بين واجهات Amadeus و Travelport Galileo في البحث عن الأسعار، وإدارة حجوزات PNR، وتغطية الطيران الإقليمية، والاعتماد.",
+        category: "تقنيات السفر",
+        readTime: "7 دقائق قراءة",
+        publishedDate: "26 مارس 2026",
+      },
+      "gds-integration-checklist": {
+        title: "قائمة التحقق لتكامل GDS: من العقود إلى الاعتماد",
+        excerpt:
+          "قائمة جاهزية تقنية وتجارية خطوة بخطوة تغطي تهيئة PCC، والتخزين المؤقت، وإصدار تذاكر PNR، والاسترداد، واعتماد GDS.",
+        category: "تقنيات السفر",
+        readTime: "6 دقائق قراءة",
+        publishedDate: "25 مارس 2026",
+      },
+      "how-flight-booking-engines-work": {
+        title: "كيف تعمل محركات حجز الطيران من البداية إلى النهاية",
+        excerpt:
+          "داخل بنية محركات حجز الطيران للشركات والأفراد: تجميع البحث المتوازي، وقواعد الهامش، والمحافظ والمدفوعات، وإصدار التذاكر.",
+        category: "تقنيات السفر",
+        readTime: "7 دقائق قراءة",
+        publishedDate: "24 مارس 2026",
+      },
+      "towing-dispatch-efficiency": {
+        title: "كيف تقلل شركات السحب والإنقاذ وقت الإرسال والتوجيه",
+        excerpt:
+          "تحسينات عملية في التوجيه، وتطبيق السائق، وتدفقات GPS لتقليص زمن الوصول وإزالة اختناقات الاتصال اللاسلكي.",
+        category: "المنتجات - إدارة السحب",
+        readTime: "5 دقائق قراءة",
+        publishedDate: "23 مارس 2026",
+      },
+      "ppe-detection-accuracy": {
+        title: "دقة اكتشاف معدات السلامة (PPE): الكاميرات والزوايا والتنبيهات",
+        excerpt:
+          "العوامل المؤثرة في دقة الرؤية الحاسوبية لمعدات الحماية الشخصية — مواقع الكاميرات، والإضاءة، والمعالجة الطرفية، وضبط التنبيهات.",
+        category: "الذكاء الاصطناعي للسلامة والبيئة",
+        readTime: "6 دقائق قراءة",
+        publishedDate: "22 مارس 2026",
+      },
+      "ehs-software-buying-guide": {
+        title: "دليل شراء برمجيات السلامة والبيئة (EHS) لقادة المصانع والمواقع",
+        excerpt:
+          "كيفية تقييم منصات السلامة المهنية للمصانع ومشاريع الإنشاءات — الفحص دون إنترنت، وتصاريح العمل، وإغلاق الإجراءات التصحيحية.",
+        category: "الذكاء الاصطناعي للسلامة والبيئة",
+        readTime: "6 دقائق قراءة",
+        publishedDate: "21 مارس 2026",
+      },
+      "construction-material-wastage": {
+        title: "تقليل هدر مواد البناء عبر التتبع الميداني في المواقع",
+        excerpt:
+          "كيف توقف شركات المقاولات المشتريات المكررة، والفاقد بين المستودع والموقع، وتجاوزات جداول الكميات عبر سندات الاستلام المحمولة.",
+        category: "إدارة المواد",
+        readTime: "6 دقائق قراءة",
+        publishedDate: "20 مارس 2026",
+      },
+      "bom-material-planning": {
+        title: "تخطيط قوائم المواد (BOM) دون فوضى جداول البيانات",
+        excerpt:
+          "انتقل من جداول Excel الهشة إلى التخطيط متعدد المستويات بالزمن الحقيقي، وتنبيهات مخزون الأمان، وتتبع التشغيلات، وتكامل ERP.",
+        category: "إدارة المواد",
+        readTime: "6 دقائق قراءة",
+        publishedDate: "19 مارس 2026",
+      },
+      "private-llm-vs-public-ai": {
+        title: "النماذج اللغوية الخاصة مقابل أدوات الذكاء الاصطناعي العامة للمؤسسات",
+        excerpt:
+          "متى تشكّل أدوات الدردشة العامة خطراً على الملكية الفكرية والامتثال — وكيف تحل النماذج الخاصة الصلاحيات والمراجعة.",
+        category: "الذكاء الاصطناعي التطبيقي",
+        readTime: "6 دقائق قراءة",
+        publishedDate: "18 مارس 2026",
+      },
+      "flutter-vs-react-native-vs-native": {
+        title: "Flutter مقابل React Native مقابل البرمجة الأصيلة: اختيار بنية تطبيقات الجوال",
+        excerpt:
+          "مقارنة هندسية شاملة بين Flutter و React Native وتطوير iOS/Android الأصيل في تناسق الواجهة والعمل دون إنترنت والأداء.",
+        category: "هندسة تطبيقات الجوال",
+        readTime: "7 دقائق قراءة",
+        publishedDate: "17 مارس 2026",
       },
     },
   },

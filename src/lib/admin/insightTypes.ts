@@ -1,3 +1,5 @@
+import { translateInsightCategory } from "@/lib/translations/insightsPage";
+
 export type InsightLocale = "en" | "fr" | "es" | "ar";
 
 export interface InsightSectionDraft {
@@ -212,6 +214,52 @@ async function googleBrowserOne(
   );
 }
 
+const KNOWN_TECH_TERMS =
+  /\b(Roacs|ROACS|roacs|DevOps|CI\/CD|API|APIs|LLM|LLMs|ERP|SaaS|GDS|PNR|VPC|EHS|PPE|BOM|MRP|UI|UX|Flutter|React|Node\.js|Next\.js|TypeScript|PDF|URL|HTML|AWS)\b/g;
+
+function needsClientRetry(
+  original: string | undefined,
+  translated: string | undefined,
+  target: "fr" | "es" | "ar"
+): boolean {
+  const orig = (original ?? "").trim();
+  if (!orig || !/[a-zA-Z]/.test(orig)) return false;
+  const stripped = orig
+    .replace(KNOWN_TECH_TERMS, "")
+    .replace(/[^a-zA-Z]/g, "")
+    .trim();
+  if (!stripped) return false;
+  const out = (translated ?? "").trim();
+  if (!out) return true;
+  if (target === "ar") return !/[\u0600-\u06FF]/.test(out);
+  return stripped.length > 3 && out.toLowerCase() === orig.toLowerCase();
+}
+
+async function retryClientField(
+  original: string,
+  translated: string,
+  target: "fr" | "es" | "ar"
+): Promise<string> {
+  if (!needsClientRetry(original, translated, target)) {
+    return translated.trim() || original;
+  }
+  const cleanOrig = original.includes("-") ? original.replace(/-/g, " ") : original;
+  try {
+    const first = await googleBrowserOne(cleanOrig, target);
+    if (!needsClientRetry(cleanOrig, first, target)) return first.trim();
+    const expanded = cleanOrig
+      .replace(/\bAI\b/g, "Artificial Intelligence")
+      .replace(/\bIT\b/g, "Information Technology");
+    if (expanded !== cleanOrig) {
+      const second = await googleBrowserOne(expanded, target);
+      if (!needsClientRetry(expanded, second, target)) return second.trim();
+    }
+    return first.trim() || translated.trim() || original;
+  } catch {
+    return translated.trim() || original;
+  }
+}
+
 export async function browserTranslateInsight(
   source: InsightLocaleDraft,
   target: "fr" | "es" | "ar"
@@ -235,7 +283,7 @@ export async function browserTranslateInsight(
   const takeawayTitleIdx = pushStr(source.takeawayTitle);
   const takeawayTextIdx = pushStr(source.takeawayText);
   const bulletIndices = source.bullets.map((b) => pushStr(b));
-  const tagIndices = source.tags.map((t) => pushStr(t));
+  const tagIndices = source.tags.map((t) => pushStr(t.replace(/-/g, " ")));
   const secPlans = source.sections.map((s) => ({
     id: s.id,
     titleIdx: pushStr(s.title),
@@ -285,26 +333,45 @@ export async function browserTranslateInsight(
     }
   }
 
+  const verifiedOut = await Promise.all(
+    strings.map((orig, idx) =>
+      orig.trim()
+        ? retryClientField(orig, out[idx] ?? "", target)
+        : Promise.resolve("")
+    )
+  );
+
+  const mappedCat = translateInsightCategory(source.category, target);
+  const finalCategory =
+    mappedCat !== source.category
+      ? mappedCat
+      : verifiedOut[categoryIdx] || source.category;
+
   return {
     locale: target,
-    title: out[titleIdx] || source.title,
-    subtitle: out[subtitleIdx] || source.subtitle,
-    excerpt: out[excerptIdx] || source.excerpt,
-    category: out[categoryIdx] || source.category,
-    displayDate: out[dateIdx] || source.displayDate,
-    readTime: out[readTimeIdx] || source.readTime,
-    author: (out[authorIdx] || source.author).replace(ARABIC_ROACS_REGEX, "Roacs"),
-    authorRole: out[roleIdx] || source.authorRole,
-    tags: tagIndices.map((idx, i) => out[idx] || source.tags[i]).filter(Boolean),
-    bullets: bulletIndices.map((idx) => out[idx] ?? ""),
+    title: verifiedOut[titleIdx] || source.title,
+    subtitle: verifiedOut[subtitleIdx] || source.subtitle,
+    excerpt: verifiedOut[excerptIdx] || source.excerpt,
+    category: finalCategory,
+    displayDate: verifiedOut[dateIdx] || source.displayDate,
+    readTime: verifiedOut[readTimeIdx] || source.readTime,
+    author: (verifiedOut[authorIdx] || source.author).replace(
+      ARABIC_ROACS_REGEX,
+      "Roacs"
+    ),
+    authorRole: verifiedOut[roleIdx] || source.authorRole,
+    tags: tagIndices
+      .map((idx, i) => verifiedOut[idx] || source.tags[i])
+      .filter(Boolean),
+    bullets: bulletIndices.map((idx) => verifiedOut[idx] ?? ""),
     sections: secPlans.map((sp) => ({
       id: sp.id,
-      title: out[sp.titleIdx] ?? "",
-      paragraphs: sp.paraIndices.map((idx) => out[idx] ?? ""),
+      title: verifiedOut[sp.titleIdx] ?? "",
+      paragraphs: sp.paraIndices.map((idx) => verifiedOut[idx] ?? ""),
     })),
     detailImage: source.detailImage,
-    imageCaption: out[captionIdx] || source.imageCaption,
-    takeawayTitle: out[takeawayTitleIdx] || source.takeawayTitle,
-    takeawayText: out[takeawayTextIdx] || source.takeawayText,
+    imageCaption: verifiedOut[captionIdx] || source.imageCaption,
+    takeawayTitle: verifiedOut[takeawayTitleIdx] || source.takeawayTitle,
+    takeawayText: verifiedOut[takeawayTextIdx] || source.takeawayText,
   };
 }
