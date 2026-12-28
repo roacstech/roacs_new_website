@@ -31,6 +31,8 @@ export interface ProductItem {
   category: string;
   tagline: string;
   shortDescription: string;
+  seoTitle?: string;
+  metaDescription?: string;
   overview: string;
   icon: ProductIconName;
   badge: string;
@@ -55,6 +57,9 @@ export const productsData: ProductItem[] = [
     tagline: "Private enterprise LLM, semantic search & cited Q&A",
     shortDescription:
       "Deploy a private, permission-aware AI copilot over your SOPs, engineering docs, contracts, and internal wikis with verifiable source citations.",
+    seoTitle: "Enterprise Knowledge AI Software",
+    metaDescription:
+      "Enterprise knowledge AI software that answers from your documents with citations, permissions and audit trails for support, sales and operations teams.",
     overview:
       "Roacs Knowledge AI connects securely to your SharePoint, Google Drive, Confluence, Notion, and SQL databases. Teams get instant, citation-backed answers without exposing proprietary data to public foundation models.",
     icon: "sparkles",
@@ -65,7 +70,7 @@ export const productsData: ProductItem[] = [
     heroImage: "/images/services/genai/private-models.jpg",
     accentColor: "#A81010",
     metrics: [
-      { label: "Search Time Saved", value: "-74%", detail: "Instant answers across internal docs" },
+      { label: "Search Retrieval", value: "Instant", detail: "Cited answers across internal docs" },
       { label: "Data Privacy", value: "100%", detail: "VPC / on-prem deployment with RBAC" },
       { label: "Answer Grounding", value: "Cited", detail: "Page-level source links on every reply" },
     ],
@@ -108,14 +113,17 @@ export const productsData: ProductItem[] = [
     idealFor: ["Engineering & Ops Teams", "Legal & Compliance", "Customer Support", "Enterprise IT"],
   },
   {
-    slug: "ppe-detection",
+    slug: "ppe-detection-software",
     name: "AI PPE Detection System",
     shortName: "PPE Detection",
-    href: "/products/ppe-detection",
+    href: "/products/ppe-detection-software",
     category: "Computer Vision Safety AI",
     tagline: "Real-time AI detection for helmets, vests, gloves & zones",
     shortDescription:
       "Real-time computer-vision monitoring across site cameras to detect missing helmets, safety vests, goggles, gloves, and restricted-zone breaches.",
+    seoTitle: "PPE Detection Software",
+    metaDescription:
+      "PPE detection software using computer vision to spot missing helmets, vests and gloves in real time, with alerts, evidence clips and safety analytics.",
     overview:
       "Roacs AI PPE Detection transforms existing CCTV and edge camera feeds into continuous workplace safety guardians. Automatically verify hard hats, high-visibility vests, eye protection, gloves, safety boots, and restricted danger-zone boundaries in real time.",
     icon: "scan-eye",
@@ -126,8 +134,8 @@ export const productsData: ProductItem[] = [
     heroImage: "/images/industries/ind-manufacturing-v2.jpg",
     accentColor: "#A81010",
     metrics: [
-      { label: "Detection Accuracy", value: "99.1%", detail: "Multi-class helmet, vest & gear inference" },
-      { label: "PPE Violations", value: "-74%", detail: "Real-time gate & floor compliance nudges" },
+      { label: "Detection Scope", value: "Multi-Class", detail: "Helmet, vest, gloves & zone inference" },
+      { label: "Safety Alerts", value: "Real-Time", detail: "Automated gate & floor nudges" },
       { label: "Inference Latency", value: "< 45ms", detail: "On-premise RTSP & edge GPU ready" },
     ],
     modules: [
@@ -169,14 +177,17 @@ export const productsData: ProductItem[] = [
     idealFor: ["Factories & Assembly Lines", "Construction Sites", "Ports & Logistics Yards", "Mining & Heavy Industry"],
   },
   {
-    slug: "accupose",
+    slug: "posture-ai",
     name: "Posture AI — Clinical Posture & Alignment",
     shortName: "Posture AI",
-    href: "/products/accupose",
+    href: "/products/posture-ai",
     category: "Wellness & Biomechanics AI",
     tagline: "AI-guided alignment & clinical posture analytics",
     shortDescription:
       "Real-time computer-vision pose alignment, biomechanical joint angle tracking, guided mobility flows, and longitudinal recovery insights.",
+    seoTitle: "Posture Detection AI Software",
+    metaDescription:
+      "Posture detection AI software for workplace ergonomics and wellness, with privacy-conscious camera analytics and actionable posture insights.",
     overview:
       "Posture AI combines vision-based skeletal pose estimation with intuitive yoga and physical wellness coaching. Practitioners, yoga studios, and physiotherapy clinics receive instant posture alignment cues, symmetry scoring, and multi-week mobility progress analytics.",
     icon: "activity",
@@ -248,7 +259,7 @@ export const productsData: ProductItem[] = [
     heroImage: "/images/products/material-management-o2.1.jpg",
     accentColor: "#A81010",
     metrics: [
-      { label: "Inventory Accuracy", value: "99.4%", detail: "Bin-level RFID & barcode parity" },
+      { label: "Inventory Tracking", value: "Live Parity", detail: "Bin-level RFID & barcode visibility" },
       { label: "Stock-Out Reduction", value: "64%", detail: "Predictive minimum threshold alerts" },
       { label: "Procurement Speed", value: "3.2x", detail: "Automated multi-tier PO sign-off" },
     ],
@@ -372,7 +383,7 @@ export const productsData: ProductItem[] = [
     metrics: [
       { label: "Unplanned Downtime", value: "-42%", detail: "Preventive maintenance calendars" },
       { label: "Audit Cycle Time", value: "5x Faster", detail: "Mobile QR & RFID physical verification" },
-      { label: "Asset Recovery", value: "99.1%", detail: "Chain-of-custody assignment logs" },
+      { label: "Asset Custody", value: "Audited", detail: "Chain-of-custody assignment logs" },
     ],
     modules: [
       {
@@ -431,7 +442,7 @@ export const productsData: ProductItem[] = [
     heroImage: "/images/services/rag/multimodal-ingestion.jpg",
     accentColor: "#A81010",
     metrics: [
-      { label: "Extraction Accuracy", value: "99.2%", detail: "Layout-aware vision & LLM verification" },
+      { label: "Data Extraction", value: "Verified", detail: "Layout-aware vision & human review" },
       { label: "Processing Speed", value: "10x Faster", detail: "Sub-3s per multi-page document" },
       { label: "Manual Entry Cut", value: "-85%", detail: "Confidence-scored auto-approval" },
     ],

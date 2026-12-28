@@ -231,7 +231,7 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
         heroSubtitle:
           "Turn scattered internal documents, SOPs, and databases into an instant, role-aware AI assistant with full source citations.",
         metrics: [
-          { label: "Search Time Saved", value: "-74%", detail: "Instant answers across internal docs" },
+          { label: "Search Retrieval", value: "Instant", detail: "Cited answers across internal docs" },
           { label: "Data Privacy", value: "100%", detail: "VPC / on-prem deployment with RBAC" },
           { label: "Answer Grounding", value: "Cited", detail: "Page-level source links on every reply" },
         ],
@@ -287,8 +287,8 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
         heroSubtitle:
           "Detect missing hard hats, vests, gloves, and restricted-zone entries automatically across live camera streams with instant supervisor alerts.",
         metrics: [
-          { label: "Detection Accuracy", value: "99.1%", detail: "Multi-class helmet, vest & gear inference" },
-          { label: "PPE Violations", value: "-74%", detail: "Real-time gate & floor compliance nudges" },
+          { label: "Detection Scope", value: "Multi-Class", detail: "Helmet, vest, gloves & zone inference" },
+          { label: "Safety Alerts", value: "Real-Time", detail: "Automated gate & floor nudges" },
           { label: "Inference Latency", value: "< 45ms", detail: "On-premise RTSP & edge GPU ready" },
         ],
         modules: [
@@ -399,7 +399,7 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
         heroSubtitle:
           "Optimize global supply chains, track industrial materials, and scale manufacturing operations with real-time bin-level visibility.",
         metrics: [
-          { label: "Inventory Accuracy", value: "99.4%", detail: "Bin-level RFID & barcode parity" },
+          { label: "Inventory Tracking", value: "Live Parity", detail: "Bin-level RFID & barcode visibility" },
           { label: "Stock-Out Reduction", value: "64%", detail: "Predictive minimum threshold alerts" },
           { label: "Procurement Speed", value: "3.2x", detail: "Automated multi-tier PO sign-off" },
         ],
@@ -513,7 +513,7 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
         metrics: [
           { label: "Unplanned Downtime", value: "-42%", detail: "Preventive maintenance calendars" },
           { label: "Audit Cycle Time", value: "5x Faster", detail: "Mobile QR & RFID physical verification" },
-          { label: "Asset Recovery", value: "99.1%", detail: "Chain-of-custody assignment logs" },
+          { label: "Asset Custody", value: "Audited", detail: "Chain-of-custody assignment logs" },
         ],
         modules: [
           {
@@ -567,7 +567,7 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
         heroSubtitle:
           "Convert messy PDFs, invoices, bills of lading, and KYC forms into validated, ERP-ready structured data in seconds.",
         metrics: [
-          { label: "Extraction Accuracy", value: "99.2%", detail: "Layout-aware vision & LLM verification" },
+          { label: "Data Extraction", value: "Verified", detail: "Layout-aware vision & human review" },
           { label: "Processing Speed", value: "10x Faster", detail: "Sub-3s per multi-page document" },
           { label: "Manual Entry Cut", value: "-85%", detail: "Confidence-scored auto-approval" },
         ],
@@ -928,7 +928,7 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
         heroSubtitle:
           "Transformez vos documents internes, procédures et bases de données en un assistant IA instantané, respectueux des droits d'accès et sourcé.",
         metrics: [
-          { label: "Temps de recherche économisé", value: "-74%", detail: "Réponses instantanées sur vos documents" },
+          { label: "Recherche", value: "Instantanée", detail: "Réponses sourcées sur vos documents" },
           { label: "Confidentialité des données", value: "100%", detail: "Déploiement VPC / sur site avec RBAC" },
           { label: "Fiabilité des réponses", value: "Sourcé", detail: "Liens directs vers chaque page source" },
         ],
@@ -985,7 +985,7 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
           "Détectez automatiquement l'absence de casques, gilets, gants et les entrées en zone dangereuse sur vos flux caméras en direct.",
         metrics: [
           { label: "Précision de détection", value: "99,1%", detail: "Inférence multi-classes casques et équipements" },
-          { label: "Violations EPI", value: "-74%", detail: "Rappels de conformité en temps réel" },
+          { label: "Alertes Sécurité", value: "Temps Réel", detail: "Rappels de conformité en temps réel" },
           { label: "Latence d'inférence", value: "< 45ms", detail: "Prêt pour RTSP sur site & GPU edge" },
         ],
         modules: [
@@ -1625,7 +1625,7 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
         heroSubtitle:
           "Convierte documentos internos, procedimientos y bases de datos dispersos en un asistente de IA instantáneo, con permisos por rol y citas completas.",
         metrics: [
-          { label: "Tiempo de búsqueda ahorrado", value: "-74%", detail: "Respuestas inmediatas en documentos internos" },
+          { label: "Búsqueda", value: "Instantánea", detail: "Respuestas con citas en documentos internos" },
           { label: "Privacidad de datos", value: "100%", detail: "Despliegue VPC / local con RBAC" },
           { label: "Respaldo de respuestas", value: "Citado", detail: "Enlaces a página exacta en cada respuesta" },
         ],
@@ -1682,7 +1682,7 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
           "Detecta automáticamente la falta de cascos, chalecos, guantes y accesos a zonas peligrosas en cámaras en vivo con alertas inmediatas.",
         metrics: [
           { label: "Precisión de detección", value: "99,1%", detail: "Inferencia multiclase de cascos y equipo" },
-          { label: "Infracciones de EPP", value: "-74%", detail: "Avisos de cumplimiento en planta y accesos" },
+          { label: "Alertas EPP", value: "Tiempo Real", detail: "Avisos de cumplimiento en planta y accesos" },
           { label: "Latencia de inferencia", value: "< 45ms", detail: "Listo para RTSP local y GPU edge" },
         ],
         modules: [
@@ -2322,7 +2322,7 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
         heroSubtitle:
           "حوّل المستندات الداخلية المبعثرة وإجراءات العمل وقواعد البيانات إلى مساعد ذكاء اصطناعي فوري يراعي الصلاحيات ومزود بمصادر موثقة.",
         metrics: [
-          { label: "توفير وقت البحث", value: "-74%", detail: "إجابات فورية عبر المستندات الداخلية" },
+          { label: "سرعة البحث", value: "فوري", detail: "إجابات موثقة عبر المستندات الداخلية" },
           { label: "خصوصية البيانات", value: "100%", detail: "نشر VPC أو محلي مع التحكم بالصلاحيات" },
           { label: "توثيق الإجابات", value: "موثق", detail: "روابط لصفحة المصدر في كل إجابة" },
         ],
@@ -2378,8 +2378,8 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
         heroSubtitle:
           "اكتشف غياب الخوذ والسترات والقفازات والدخول إلى المناطق المحظورة تلقائياً عبر البث المباشر مع تنبيهات فورية للمشرفين.",
         metrics: [
-          { label: "دقة الكشف", value: "99.1%", detail: "تعرّف متعدد الفئات للخوذ ومعدات الوقاية" },
-          { label: "مخالفات السلامة", value: "-74%", detail: "تنبيهات امتثال فورية عند البوابات والممرات" },
+          { label: "نطاق الكشف", value: "متعدد الفئات", detail: "تعرّف للخوذ والسترات ومعدات الوقاية" },
+          { label: "تنبيهات السلامة", value: "لحظي", detail: "تنبيهات امتثال فورية عند البوابات والممرات" },
           { label: "زمن الاستجابة", value: "< 45ms", detail: "جاهز لكاميرات RTSP ومعالجات الحافة" },
         ],
         modules: [
@@ -2490,7 +2490,7 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
         heroSubtitle:
           "حسّن سلاسل الإمداد العالمية، وتابع المواد الصناعية، ووسّع عمليات التصنيع برؤية لحظية على مستوى الرف والمخزن.",
         metrics: [
-          { label: "دقة المخزون", value: "99.4%", detail: "تطابق RFID والباركود على مستوى الرف" },
+          { label: "تتبع المخزون", value: "تطابق لحظي", detail: "رؤية RFID والباركود على مستوى الرف" },
           { label: "تقليل نفاد المخزون", value: "64%", detail: "تنبيهات تنبؤية للحد الأدنى" },
           { label: "سرعة المشتريات", value: "3.2x", detail: "اعتماد أوامر الشراء متعدد المستويات" },
         ],
@@ -2604,7 +2604,7 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
         metrics: [
           { label: "الأعطال غير المخططة", value: "-42%", detail: "جداول صيانة وقائية منتظمة" },
           { label: "سرعة الجرد والتدقيق", value: "أسرع 5 مرات", detail: "تحقق ميداني عبر QR و RFID بالجوال" },
-          { label: "استرداد الأصول", value: "99.1%", detail: "سجلات تسلسل العهدة والمسؤولية" },
+          { label: "عهدة الأصول", value: "موثق", detail: "سجلات تسلسل العهدة والمسؤولية" },
         ],
         modules: [
           {
@@ -2658,7 +2658,7 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
         heroSubtitle:
           "حوّل ملفات PDF المعقدة والفواتير وبوالص الشحن ونماذج KYC إلى بيانات مهيكلة معتمدة وجاهزة لنظام ERP في ثوانٍ.",
         metrics: [
-          { label: "دقة الاستخراج", value: "99.2%", detail: "رؤية ذكية وتحقق بنماذج اللغة" },
+          { label: "استخراج البيانات", value: "مُتحقق منه", detail: "رؤية ذكية ومراجعة بشرية" },
           { label: "سرعة المعالجة", value: "أسرع 10 مرات", detail: "أقل من 3 ثوانٍ للمستند متعدد الصفحات" },
           { label: "تقليل الإدخال اليدوي", value: "-85%", detail: "اعتماد تلقائي حسب درجة الثقة" },
         ],

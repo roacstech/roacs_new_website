@@ -42,7 +42,12 @@ export function ProductDetailClient({
   const { locale, isRTL } = useLanguage();
   const pt = PRODUCTS_TRANSLATIONS[locale] || PRODUCTS_TRANSLATIONS.en;
   const ui = pt.detailUi;
-  const lp = pt.products[product.slug];
+  const slugAlias: Record<string, string> = {
+    "posture-ai": "accupose",
+    "ppe-detection-software": "ppe-detection",
+  };
+  const lp =
+    pt.products[product.slug] ?? pt.products[slugAlias[product.slug] ?? ""];
 
   const displayProduct = {
     ...product,

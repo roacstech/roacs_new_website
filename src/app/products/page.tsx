@@ -9,9 +9,9 @@ import {
 } from "@/lib/metadata";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Enterprise Software Products & AI Platforms",
+  title: "Enterprise AI Products & Platforms | Roacs Corporation",
   description:
-    "Explore Roacs enterprise software products and AI platforms: Knowledge AI, PPE Detection, Posture AI, Material Management, Leave Management (LMS), Asset Management (EAM), AI Document & OCR, AI Agent Studio, and Predictive BI.",
+    "Nine production platforms from Roacs: Knowledge AI, PPE Detection, Posture AI and modular operations software for enterprise teams.",
   path: "/products",
 });
 

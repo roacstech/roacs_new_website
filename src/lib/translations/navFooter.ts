@@ -77,7 +77,7 @@ export const NAV_FOOTER_TRANSLATIONS: Record<Locale, NavFooterTranslations> = {
     industryItems: {
       "Healthcare & Wellness": {
         label: "Healthcare & Wellness",
-        desc: "Clinical portals, telemedicine & HIPAA workflows",
+        desc: "Clinical portals, telemedicine & privacy-first workflows",
       },
       "FinTech & Banking": {
         label: "FinTech & Banking",
@@ -179,7 +179,7 @@ export const NAV_FOOTER_TRANSLATIONS: Record<Locale, NavFooterTranslations> = {
     industryItems: {
       "Healthcare & Wellness": {
         label: "Santé & Bien-être",
-        desc: "Portails cliniques, télémédecine et conformité HIPAA",
+        desc: "Portails cliniques, télémédecine et confidentialité",
       },
       "FinTech & Banking": {
         label: "FinTech & Banque",
@@ -287,7 +287,7 @@ export const NAV_FOOTER_TRANSLATIONS: Record<Locale, NavFooterTranslations> = {
     industryItems: {
       "Healthcare & Wellness": {
         label: "Salud y Bienestar",
-        desc: "Portales clínicos, telemedicina y flujos HIPAA",
+        desc: "Portales clínicos, telemedicina y flujos seguros",
       },
       "FinTech & Banking": {
         label: "FinTech y Banca",
@@ -393,7 +393,7 @@ export const NAV_FOOTER_TRANSLATIONS: Record<Locale, NavFooterTranslations> = {
     industryItems: {
       "Healthcare & Wellness": {
         label: "الرعاية الصحية والعافية",
-        desc: "بوابات العيادات والتطبيب عن بُعد وتدفقات HIPAA",
+        desc: "بوابات العيادات والتطبيب عن بُعد وحماية الخصوصية",
       },
       "FinTech & Banking": {
         label: "التقنية المالية والمصارف",

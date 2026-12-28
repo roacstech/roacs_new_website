@@ -50,7 +50,7 @@ const ORBIT_TILES: OrbitTile[] = [
   {
     id: "healthcare",
     label: "Healthcare",
-    sector: "Clinical & HIPAA Systems",
+    sector: "Clinical & Privacy-First Systems",
     bg: "#FFFFFF",
     fg: "#101D35",
     renderMark: (color) => <HeartPulse size={34} strokeWidth={2} color={color} />,

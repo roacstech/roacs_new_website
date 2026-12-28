@@ -29,8 +29,8 @@ export async function generateMetadata({ params }: ProductDetailPageProps): Prom
   if (!product) return {};
 
   return constructMetadata({
-    title: product.name,
-    description: product.shortDescription,
+    title: product.seoTitle || product.name,
+    description: product.metaDescription || product.shortDescription,
     image: product.heroImage,
     path: `/products/${product.slug}`,
   });

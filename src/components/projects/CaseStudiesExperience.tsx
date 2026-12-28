@@ -75,7 +75,7 @@ const CASE_STUDIES: CaseStudyEntry[] = [
     title: "Clinical Posture & Biomechanical Analytics",
     description:
       "Biomechanical angle charts, longitudinal recovery tracking, and encrypted clinician reporting workflows.",
-    outcome: "Cut clinical documentation time by 45% with HIPAA-conscious data isolation.",
+    outcome: "Accelerated clinical documentation workflows with strict tenant data isolation.",
     image: "/images/industries/ind-ai-v2.jpg",
   },
   {

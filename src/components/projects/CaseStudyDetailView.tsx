@@ -22,6 +22,56 @@ const CHAPTERS = [
   { id: "chapter-stack", num: "03", label: "Capabilities" },
 ];
 
+interface RelatedMoneyLink {
+  type: "Service" | "Product" | "Industry";
+  label: string;
+  href: string;
+}
+
+const CASE_STUDY_RELATED_LINKS: Record<string, RelatedMoneyLink[]> = {
+  "cazanoo-prefab-smart-housing": [
+    { type: "Service", label: "Web Application Development", href: "/services/web-development" },
+    { type: "Service", label: "UI/UX & Product Design", href: "/services/ui-ux-design" },
+    { type: "Industry", label: "Prefab & Smart Housing", href: "/industries/smart-housing" },
+  ],
+  "a-and-b-impex-global-trade": [
+    { type: "Service", label: "AI & Intelligent Automation", href: "/services/ai-solutions" },
+    { type: "Service", label: "Custom Software Development", href: "/services/custom-software-development" },
+    { type: "Industry", label: "Global Trade & Export", href: "/industries/global-trade" },
+  ],
+  "ambit-triangle-industrial-safety": [
+    { type: "Product", label: "PPE Detection & Safety AI", href: "/products/ppe-detection" },
+    { type: "Service", label: "Custom Software Development", href: "/services/custom-software-development" },
+    { type: "Industry", label: "Industrial Safety & EHS", href: "/industries/industrial-safety" },
+  ],
+  "bec-global-corporate-platform": [
+    { type: "Service", label: "Custom Software Development", href: "/services/custom-software-development" },
+    { type: "Service", label: "Cloud Architecture & DevOps", href: "/services/cloud-devops" },
+    { type: "Industry", label: "Enterprise SaaS Platforms", href: "/industries/enterprise-saas" },
+  ],
+  "clinical-posture-analytics-healthtech": [
+    { type: "Product", label: "Accupose Posture AI", href: "/products/accupose" },
+    { type: "Service", label: "Computer Vision & OCR", href: "/services/computer-vision-ocr" },
+    { type: "Industry", label: "Healthcare & Wellness", href: "/industries/healthcare-wellness" },
+  ],
+  "abir-ayurveda-wellness-tech": [
+    { type: "Service", label: "Web Application Development", href: "/services/web-development" },
+    { type: "Service", label: "Mobile App Development", href: "/services/mobile-development" },
+    { type: "Industry", label: "Healthcare & Wellness", href: "/industries/healthcare-wellness" },
+  ],
+  "tetas-podcast-media-streaming": [
+    { type: "Service", label: "Web Application Development", href: "/services/web-development" },
+    { type: "Service", label: "Cloud Architecture & DevOps", href: "/services/cloud-devops" },
+    { type: "Industry", label: "Media & Streaming", href: "/industries/media-streaming" },
+  ],
+};
+
+const DEFAULT_RELATED_LINKS: RelatedMoneyLink[] = [
+  { type: "Service", label: "Custom Software Development", href: "/services/custom-software-development" },
+  { type: "Service", label: "AI & Intelligent Automation", href: "/services/ai-solutions" },
+  { type: "Product", label: "Enterprise AI Platforms", href: "/products" },
+];
+
 export function CaseStudyDetailView({
   study,
   prevStudy,
@@ -376,6 +426,24 @@ export function CaseStudyDetailView({
                   <ArrowUpRight size={16} />
                 </span>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Related Services, Products & Industries (SEO internal linking) */}
+      <section className="csd-related" aria-label="Related services and platforms">
+        <div className="csd-wrap">
+          <p className="csd-related-eyebrow">Related Capabilities</p>
+          <div className="csd-related-grid">
+            {(CASE_STUDY_RELATED_LINKS[study.slug] ?? DEFAULT_RELATED_LINKS).map((item) => (
+              <Link key={item.href} href={item.href} className="csd-related-card">
+                <span className="csd-related-type">{item.type}</span>
+                <span className="csd-related-title">
+                  <span>{item.label}</span>
+                  {isRTL ? <ArrowUpLeft size={15} aria-hidden="true" /> : <ArrowUpRight size={15} aria-hidden="true" />}
+                </span>
+              </Link>
             ))}
           </div>
         </div>

@@ -185,8 +185,8 @@ export const INDUSTRY_DETAIL_TRANSLATIONS: Record<Locale, IndustryDetailTranslat
     industries: {
       "healthcare-wellness": {
         name: "Santé & Bien-être",
-        shortDescription: "Portails cliniques, télémédecine, analyse biomécanique de la posture et parcours patients conformes HIPAA.",
-        focusAreas: ["Télémédecine & Portails Cliniques", "Pipelines de Données HIPAA", "Automatisation de l'Accueil Patient"],
+        shortDescription: "Portails cliniques, télémédecine, analyse biomécanique de la posture et parcours patients axés sur la confidentialité.",
+        focusAreas: ["Télémédecine & Portails Cliniques", "Pipelines de Données Sécurisés", "Automatisation de l'Accueil Patient"],
       },
       "fintech-banking": {
         name: "FinTech & Banque",
@@ -326,8 +326,8 @@ export const INDUSTRY_DETAIL_TRANSLATIONS: Record<Locale, IndustryDetailTranslat
     industries: {
       "healthcare-wellness": {
         name: "Salud y Bienestar",
-        shortDescription: "Portales clínicos, telemedicina, analítica biomecánica de postura y flujos HIPAA.",
-        focusAreas: ["Telemedicina y Portales Clínicos", "Pipelines de Datos HIPAA", "Automatización de Admisión"],
+        shortDescription: "Portales clínicos, telemedicina, analítica biomecánica de postura y flujos orientados a la privacidad.",
+        focusAreas: ["Telemedicina y Portales Clínicos", "Pipelines de Datos Seguros", "Automatización de Admisión"],
       },
       "fintech-banking": {
         name: "FinTech y Banca",
@@ -467,8 +467,8 @@ export const INDUSTRY_DETAIL_TRANSLATIONS: Record<Locale, IndustryDetailTranslat
     industries: {
       "healthcare-wellness": {
         name: "الرعاية الصحية والعافية",
-        shortDescription: "بوابات سريرية، وتطبيب عن بُعد، وتحليلات حيوية للقوام، ومسارات مرضى متوافقة مع HIPAA.",
-        focusAreas: ["التطبيب عن بُعد والبوابات السريرية", "خطوط بيانات متوافقة مع HIPAA", "أتمتة استقبال المرضى"],
+        shortDescription: "بوابات سريرية، وتطبيب عن بُعد، وتحليلات حيوية للقوام، ومسارات مرضى مصممة لحماية الخصوصية.",
+        focusAreas: ["التطبيب عن بُعد والبوابات السريرية", "خطوط بيانات محمية للخصوصية", "أتمتة استقبال المرضى"],
       },
       "fintech-banking": {
         name: "التقنية المالية والبنوك",

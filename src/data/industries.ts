@@ -14,9 +14,9 @@ export const industriesData: IndustryItem[] = [
     id: "healthcare-wellness",
     name: "Healthcare & Wellness",
     shortDescription:
-      "Clinical portals, telemedicine, biomechanical posture analytics, and HIPAA-compliant patient workflows.",
+      "Clinical portals, telemedicine, biomechanical posture analytics, and privacy-first patient workflows.",
     focusAreas: [
-      "HIPAA-Conscious Data Pipelines",
+      "Privacy-First Data Pipelines",
       "Telemedicine & Clinical Portals",
       "Patient Intake Automation",
     ],
@@ -150,7 +150,7 @@ export const industriesData: IndustryItem[] = [
       "AI PPE detection, occupational safety audits, regulatory compliance dashboards, and incident reporting.",
     focusAreas: [
       "AI PPE Detection",
-      "OSHA Compliance Governance",
+      "EHS & Safety Compliance Governance",
       "Incident Reporting Portals",
     ],
     iconName: "ShieldAlert",

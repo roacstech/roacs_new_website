@@ -10,6 +10,14 @@ import {
   Award, 
   ArrowUpRight
 } from "lucide-react";
+import { useLanguage } from "@/lib/i18n";
+
+const SHOWCASE_BADGE: Record<string, { title: string; subtitle: string }> = {
+  en: { title: "120+ Deployments Completed", subtitle: "99.98% Production SLA Uptime" },
+  fr: { title: "120+ Déploiements Réalisés", subtitle: "SLA de production à 99,98 %" },
+  es: { title: "120+ Despliegues Completados", subtitle: "SLA de producción del 99,98 %" },
+  ar: { title: "+120 عملية نشر مكتملة", subtitle: "اتفاقية مستوى خدمة 99.98%" },
+};
 
 interface ShowcaseSlide {
   id: string;
@@ -88,6 +96,8 @@ const SHOWCASE_SLIDES: ShowcaseSlide[] = [
 const AUTOPLAY_INTERVAL = 4500;
 
 export function HeroImageShowcase() {
+  const { locale } = useLanguage();
+  const badgeCopy = SHOWCASE_BADGE[locale] ?? SHOWCASE_BADGE.en;
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [direction, setDirection] = useState<1 | -1>(1);
@@ -633,7 +643,7 @@ export function HeroImageShowcase() {
               lineHeight: 1.2,
             }}
           >
-            120+ Deployments Completed
+            {badgeCopy.title}
           </div>
           <div
             style={{
@@ -642,7 +652,7 @@ export function HeroImageShowcase() {
               fontWeight: 500,
             }}
           >
-            99.98% Production SLA Uptime
+            {badgeCopy.subtitle}
           </div>
         </div>
       </div>

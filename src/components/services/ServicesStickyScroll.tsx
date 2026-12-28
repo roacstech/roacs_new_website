@@ -141,11 +141,11 @@ const servicesList: ServiceDetail[] = [
     title: "Travel & Healthcare Platforms",
     category: "Industry Vertical Solutions",
     overview:
-      "Mission-critical industry solutions built to handle complex vertical logic, HIPAA/regulatory requirements, and heavy global concurrency.",
+      "Mission-critical industry solutions built to handle complex vertical logic, strict privacy/regulatory controls, and heavy global concurrency.",
     points: [
       "Posture AI: AI-Powered Computer Vision Posture Coaching",
       "Yazi Travels: Global Flight & Dynamic Hotel Booking Engine",
-      "HIPAA-Compliant Encrypted Telehealth Data Storage",
+      "Privacy-First Encrypted Telehealth Data Storage",
       "Real-Time Itinerary Generation & Multi-Currency Processing",
     ],
     link: "/case-studies",

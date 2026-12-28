@@ -230,7 +230,7 @@ export const CASE_STUDIES_TRANSLATIONS: Record<Locale, CaseStudiesPageTranslatio
         results: [
           "Réduction de 45 % du temps de documentation clinique",
           "Retour visuel clair sur l'amélioration posturale pour les patients",
-          "Isolation des données conforme HIPAA et contrôle d'accès par rôle",
+          "Isolation des données orientée confidentialité et contrôle d'accès par rôle",
         ],
         tags: ["HealthTech", "Analyse Biomécanique", "Visualisation de Données", "RBAC"],
       },
@@ -401,7 +401,7 @@ export const CASE_STUDIES_TRANSLATIONS: Record<Locale, CaseStudiesPageTranslatio
         results: [
           "Reducción del 45 % en el tiempo de documentación clínica",
           "Retroalimentación visual clara de mejora postural para pacientes",
-          "Aislamiento de datos alineado con HIPAA y control de acceso por roles",
+          "Aislamiento de datos orientado a la privacidad y control de acceso por roles",
         ],
         tags: ["HealthTech", "Analítica Biomecánica", "Visualización de Datos", "RBAC"],
       },
@@ -572,7 +572,7 @@ export const CASE_STUDIES_TRANSLATIONS: Record<Locale, CaseStudiesPageTranslatio
         results: [
           "تسريع وقت التوثيق السريري بنسبة 45%",
           "تغذية راجعة بصرية واضحة لتحسن القوام للمرضى",
-          "عزل البيانات المتوافق مع HIPAA والتحكم بالوصول عبر RBAC",
+          "عزل البيانات المصمم للخصوصية والتحكم بالوصول عبر RBAC",
         ],
         tags: ["HealthTech", "التحليل الحيوي", "تصور البيانات", "RBAC"],
       },

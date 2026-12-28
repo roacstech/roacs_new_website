@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Container } from "@/components/common/Container";
 import { servicesData } from "@/data/services";
+import { getServiceFaqs } from "@/data/serviceFaqs";
 import { JsonLd } from "@/components/common/JsonLd";
 import {
   constructMetadata,
@@ -61,8 +62,8 @@ export async function generateMetadata({ params }: ServiceDetailPageProps) {
   const service = servicesData.find((s) => s.slug === slug);
   if (!service) return {};
   return constructMetadata({
-    title: service.title,
-    description: service.shortDescription,
+    title: service.seoTitle || service.title,
+    description: service.metaDescription || service.shortDescription,
     path: `/services/${service.slug}`,
   });
 }
@@ -92,14 +93,6 @@ const stages: Stage[] = [
     does: ["Staged, reversible production rollout", "Monitoring, alerting and logging", "Infrastructure tuned to scale with demand"],
     output: "A live system, runbooks and a handover",
   },
-];
-
-const faqs = [
-  { q: "How does an engagement start?", a: "We begin with a short discovery conversation, then propose an approach, team and timeline for your review. Nothing starts until the scope is agreed." },
-  { q: "Who owns the code?", a: "You do. Source code, documentation and infrastructure definitions live in your repositories and are handed over in full." },
-  { q: "How long will my project take?", a: "It depends on scope and integrations. After discovery we give a phased plan with milestones, so you can see what ships and when." },
-  { q: "How do you handle security and compliance?", a: "Security is built into design, code review and deployment, with automated scans in the pipeline. We work to your compliance requirements from day one." },
-  { q: "Do you support the system after launch?", a: "Yes. We can continue with monitoring, maintenance and new features, or hand over to your own team with full documentation." },
 ];
 
 const pillars = [
@@ -399,6 +392,19 @@ html[dir="rtl"] .sd-hero h1{letter-spacing:0;line-height:1.25;max-width:none}
 .sd-rel-go{margin-top:auto;display:inline-flex;align-items:center;gap:.4rem;font-weight:700;font-size:.92rem;color:var(--ink);transition:color .3s,gap .3s}
 .sd-rel-card:hover .sd-rel-go{color:var(--brand);gap:.7rem}
 
+/* Service FAQs */
+.sd-faq{padding:clamp(3.5rem,6vw,5rem) 0 clamp(4rem,7vw,5.5rem);border-top:1px solid var(--line)}
+.sd-faq-head{max-width:720px;margin-bottom:2rem}
+.sd-faq-kicker{display:inline-block;font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);margin-bottom:.65rem}
+.sd-faq-title{font-family:var(--font-bona-nova),Georgia,serif;font-size:clamp(1.75rem,3.2vw,2.65rem);font-weight:700;line-height:1.15;color:var(--ink);margin:0}
+.sd-faq-list{border-top:1px solid var(--line);max-width:960px}
+.sd-faq-item{border-bottom:1px solid var(--line)}
+.sd-faq-q{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:1.25rem;padding:1.35rem 0;font-size:1.08rem;font-weight:700;color:var(--ink);line-height:1.4}
+.sd-faq-q::-webkit-details-marker{display:none}
+.sd-faq-icon{flex-shrink:0;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:1.05rem;font-weight:500;color:var(--ink);transition:transform .25s ease,background-color .25s ease,color .25s ease}
+.sd-faq-item[open] .sd-faq-icon{transform:rotate(45deg);background-color:var(--brand);border-color:var(--brand);color:#fff}
+.sd-faq-a{margin:0 0 1.4rem;color:var(--ink-2);font-size:.98rem;line-height:1.7;max-width:72ch}
+
 @media(prefers-reduced-motion:reduce){
   .sd *,.sd *:before,.sd *:after{animation:none!important;transition:none!important}
   .sd-reveal{opacity:1;transform:none}
@@ -515,6 +521,8 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
           img: mosaicImages[idx % mosaicImages.length],
         }));
 
+  const serviceFaqs = getServiceFaqs(service.slug, displayTitle);
+
   const serviceJsonLd = [
     generateServiceSchema({
       name: service.title,
@@ -523,7 +531,7 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
       image: service.image,
       features: service.features,
     }),
-    generateFaqSchema(faqs.map((f) => ({ question: f.q, answer: f.a }))),
+    generateFaqSchema(serviceFaqs.map((f) => ({ question: f.q, answer: f.a }))),
     generateBreadcrumbSchema([
       { name: "Home", path: "/" },
       { name: "Services", path: "/services" },
@@ -819,6 +827,30 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
         description={displayWhyChooseDesc}
         slides={whyChooseSlides}
       />
+
+      {/* Section 5: Service-Specific FAQs (matches FAQPage schema 1:1) */}
+      <section className="sd-faq" aria-labelledby="sd-faq-heading">
+        <Container wide>
+          <div className="sd-faq-head">
+            <span className="sd-faq-kicker">Frequently Asked Questions</span>
+            <h2 id="sd-faq-heading" className="sd-faq-title">
+              {displayTitle} — Common Questions
+            </h2>
+          </div>
+
+          <div className="sd-faq-list">
+            {serviceFaqs.map((item) => (
+              <details key={item.q} className="sd-faq-item">
+                <summary className="sd-faq-q">
+                  <span>{item.q}</span>
+                  <span className="sd-faq-icon" aria-hidden="true">+</span>
+                </summary>
+                <p className="sd-faq-a">{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </Container>
+      </section>
     </div>
   );
 }

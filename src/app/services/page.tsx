@@ -13,8 +13,9 @@ import {
 } from "@/lib/metadata";
 
 export const metadata: Metadata = constructMetadata({
-  title: "IT Services & Software Development",
-  description: "Explore enterprise software development, web application engineering, mobile apps, AI solutions, cloud DevOps, and strategic IT consultancy.",
+  title: "Software Development Services | Roacs Corporation",
+  description:
+    "Custom software, web and mobile apps, cloud, DevOps and AI services from Roacs Corporation — one accountable engineering partner.",
   path: "/services",
   keywords: [
     "Software Development Company",

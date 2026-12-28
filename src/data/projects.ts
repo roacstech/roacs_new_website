@@ -99,7 +99,7 @@ export const projectsData: ProjectItem[] = [
     challenge: "Navigating strict occupational health compliance required structured procedural distribution and transparent training verifications.",
     solution: "Built a compliance resource center with categorized protocol libraries, quick reference emergency sheets, and client inspection tracking.",
     results: [
-      "Rapid retrieval of OSHA and factory safety documentation",
+      "Rapid retrieval of EHS and factory safety documentation",
       "Standardized compliance audits across client job sites",
       "Zero downtime during critical operational shifts"
     ],
@@ -170,7 +170,7 @@ export const projectsData: ProjectItem[] = [
     results: [
       "Accelerated clinical documentation time by 45%",
       "Clear visual posture improvement feedback for patients",
-      "HIPAA-conscious data isolation and role-based clinician access"
+      "Privacy-first clinical data isolation and role-based clinician access"
     ],
     image: "/images/industries/ind-ai-v2.jpg",
     bannerImage: "/images/industries/ind-healthcare-v2.jpg",

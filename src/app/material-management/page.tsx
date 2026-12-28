@@ -8,9 +8,9 @@ import {
 import { MaterialManagementClient } from "@/components/material-management/MaterialManagementClient";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Material Management Software Platform",
+  title: "Material Management Software | Roacs Corporation",
   description:
-    "Enterprise material management and inventory control software engineered by Roacs. Streamline multi-warehouse inventory, procurement flows, and supplier logistics.",
+    "Material management software for requests, approvals, purchase orders, GRN, stock issue, transfers and audit-ready inventory across sites and warehouses.",
   path: "/material-management",
 });
 

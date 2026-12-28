@@ -55,6 +55,7 @@ export interface UiTranslations {
     allCaseStudies: string;
     impactLabel: string;
     metricLabel: string;
+    metricValue: string;
     items: { category: string; title: string; description: string }[];
   };
   whyChooseUs: {
@@ -140,7 +141,7 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
     },
     hero: {
       statements: [
-        "Custom Software & AI Systems",
+        "Custom Software and AI Systems for Growing Enterprises",
         "Building Autonomous AI Agents",
         "Scalable AI & Cloud Platforms",
         "Next-Gen AI Engineering",
@@ -219,7 +220,8 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
       heading: "Software that delivers real outcomes.",
       allCaseStudies: "All case studies",
       impactLabel: "Impact",
-      metricLabel: "Conversion Lift · Smart Housing Platform",
+      metricLabel: "Live Platform · Smart Housing",
+      metricValue: "Production",
       items: [
         {
           category: "Web & Digital Platform",
@@ -249,9 +251,9 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
     },
     whyChooseUs: {
       eyebrow: "Why Us",
-      heading: "We Deal With The Aspects Of Professional IT Services",
+      heading: "Custom Software, Enterprise AI & Cloud Systems Built for Scale",
       description:
-        "We deliver top-notch quality assistance for all IT services. A dedicated and inquisitive team of engineers gives you the confidence to focus on running your business, backed by 24/7 support and scalable architecture.",
+        "From private LLMs and Knowledge AI copilots to Flutter mobile apps, travel portals, and multi-warehouse operations software, our engineering team delivers production systems with full code ownership and 24/7 reliability.",
       partnerLabel: "Enterprise Partner",
       testimonials: [
         {
@@ -486,7 +488,8 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
       heading: "Des logiciels qui produisent des résultats concrets.",
       allCaseStudies: "Toutes les études de cas",
       impactLabel: "Impact",
-      metricLabel: "Hausse de Conversion · Habitat Modulaire",
+      metricLabel: "En Production · Habitat Modulaire",
+      metricValue: "En production",
       items: [
         {
           category: "Plateforme Web & Numérique",
@@ -771,7 +774,8 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
       heading: "Software que genera resultados reales.",
       allCaseStudies: "Todos los casos de estudio",
       impactLabel: "Impacto",
-      metricLabel: "Aumento de Conversión · Vivienda Modular",
+      metricLabel: "En Producción · Vivienda Modular",
+      metricValue: "En producción",
       items: [
         {
           category: "Plataforma Web y Digital",
@@ -1056,7 +1060,8 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
       heading: "برمجيات تحقق نتائج حقيقية وملموسة.",
       allCaseStudies: "جميع دراسات الحالة",
       impactLabel: "الأثر",
-      metricLabel: "نمو التحويل · منصة الإسكان الذكي",
+      metricLabel: "منصة إنتاجية · الإسكان الذكي",
+      metricValue: "قيد الإنتاج",
       items: [
         {
           category: "منصة ويب ورقمية",

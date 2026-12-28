@@ -17,6 +17,8 @@ export interface ServiceItem {
   id: string;
   slug: string;
   title: string;
+  seoTitle?: string;
+  metaDescription?: string;
   shortDescription: string;
   fullDescription: string;
   iconName: string;
@@ -36,6 +38,9 @@ export const servicesData: ServiceItem[] = [
     id: "custom-software-development",
     slug: "custom-software-development",
     title: "Custom Software Development",
+    seoTitle: "Custom Software Development Company",
+    metaDescription:
+      "Custom software development company building secure enterprise platforms, ERP, CRM and SaaS products with transparent delivery and full code ownership.",
     shortDescription: "Dependable backend systems, internal tools, and core software built around your operations.",
     fullDescription: "Off-the-shelf software works until your business outgrows its rigid workflows and expensive per-seat licenses. Custom software gives you full ownership of your data model, integrations, and roadmap—engineered cleanly so your team can adapt faster, eliminate manual workarounds, and scale without replatforming every two years.",
     iconName: "Code2",
@@ -177,6 +182,9 @@ export const servicesData: ServiceItem[] = [
     id: "web-development",
     slug: "web-development",
     title: "Web Application Development",
+    seoTitle: "Web Application Development Company",
+    metaDescription:
+      "Web application development company building fast, secure enterprise portals and customer platforms with modern frameworks and cloud architecture.",
     shortDescription: "Server-first React and Next.js web applications built for speed, security, and maintainability.",
     fullDescription: "Modern web applications no longer ship bloated JavaScript bundles to every browser. Using React 19, Next.js App Router, Server Components, Partial Prerendering, and end-to-end TypeScript, we build fast, accessible web platforms that render heavy logic on the server, stream dynamic views smoothly, and enforce security boundaries from the database up to the UI.",
     iconName: "Globe",
@@ -337,6 +345,9 @@ export const servicesData: ServiceItem[] = [
     id: "mobile-development",
     slug: "mobile-development",
     title: "Mobile App Development",
+    seoTitle: "Mobile App Development Company",
+    metaDescription:
+      "Mobile app development company for iOS, Android and cross-platform enterprise apps with secure APIs, offline sync and app-store release support.",
     shortDescription: "Cross-platform and native mobile apps engineered with on-device AI, offline-first sync, and passkeys.",
     fullDescription: "Modern mobile engineering has moved past slow cross-platform bridges and cloud-only workflows. Using React Native's Fabric/JSI architecture, Flutter's Impeller engine, and Kotlin Multiplatform (KMP), we ship responsive iOS and Android apps built offline-first, secured with hardware-bound FIDO2 passkeys, and ready for on-device AI execution.",
     iconName: "Smartphone",
@@ -478,6 +489,9 @@ export const servicesData: ServiceItem[] = [
     id: "ai-solutions",
     slug: "ai-solutions",
     title: "AI & Intelligent Automation",
+    seoTitle: "AI Development Company",
+    metaDescription:
+      "AI development company building enterprise AI, intelligent automation, private LLMs and computer vision systems with human oversight and measurable ROI.",
     shortDescription: "Automated workflows, document processing, and smart routing built for daily operations.",
     fullDescription: "AI and intelligent automation removes repetitive manual work from your core business processes. By combining rules-based automation with language models, document extraction, and decision routing, your team spends less time copying data between tools and more time handling exceptions and serving customers.",
     iconName: "Cpu",
@@ -606,6 +620,9 @@ export const servicesData: ServiceItem[] = [
     id: "cloud-devops",
     slug: "cloud-devops",
     title: "Cloud Architecture & Migration",
+    seoTitle: "Cloud And DevOps Consulting Services",
+    metaDescription:
+      "Cloud and DevOps consulting for AWS migration, Kubernetes, CI/CD, observability and cost optimisation with security built into every release.",
     shortDescription: "Sovereign cloud topologies, zero-downtime migrations, AI-ready infrastructure, and shift-left FinOps.",
     fullDescription: "Cloud migration has moved far past lift-and-shift data-center exits. Modern cloud architecture aligns workload placement with sovereign data residency rules, designs low-latency topologies for AI inference and RAG pipelines, embeds FinOps unit economics before provisioning, and executes zero-downtime cutovers using Change Data Capture (CDC) and phased migration waves.",
     iconName: "Cloud",
@@ -742,6 +759,9 @@ export const servicesData: ServiceItem[] = [
     id: "ui-ux-design",
     slug: "ui-ux-design",
     title: "UI/UX & Product Design",
+    seoTitle: "UI UX Design Services For Software Products | Roacs",
+    metaDescription:
+      "UI/UX design services for enterprise software and SaaS products: research, wireframes, design systems and developer-ready prototypes.",
     shortDescription: "AI-native interfaces, token-driven design systems, and WCAG 2.2 AA product experiences.",
     fullDescription: "Modern product design goes beyond static screens. Today's best interfaces combine token-driven design systems that sync straight into code, WCAG 2.2 AA accessibility enforced from day one, and agentic UX patterns—clear source attribution, reviewable drafts, and safe undo flows—that help users stay in control of AI-powered software.",
     iconName: "Palette",

@@ -11,9 +11,9 @@ import { InsightsBroadsheet } from "@/components/insights/InsightsBroadsheet";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Engineering Insights & Executive Research",
+  title: "Insights on Software, AI & Automation | Roacs Corporation",
   description:
-    "Executive briefings and engineering viewpoints on distributed systems, cloud economics, security, and enterprise AI.",
+    "Practical insights from Roacs engineers on enterprise AI, private LLMs, Flutter apps, automation and industry software.",
   path: "/insights",
 });
 

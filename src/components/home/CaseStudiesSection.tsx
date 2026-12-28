@@ -270,18 +270,17 @@ export function CaseStudiesSection({ studies }: CaseStudiesSectionProps) {
                 transition={{ duration: 0.9, ease: [0.25, 0.46, 0.45, 0.94] }}
               >
                 <div
-                  dir="ltr"
                   style={{
                     fontFamily: 'var(--font-bona-nova), Georgia, serif',
-                    fontSize: "clamp(3.25rem, 5.2vw, 4.75rem)",
+                    fontSize: "clamp(2.4rem, 3.8vw, 3.5rem)",
                     fontWeight: 400,
-                    lineHeight: 1,
+                    lineHeight: 1.05,
                     color: "#101D35",
                     marginBottom: "0.45rem",
                     textAlign: isRTL ? "right" : "left",
                   }}
                 >
-                  +44%
+                  {t.metricValue}
                 </div>
                 <div
                   className="cs-meta-label"

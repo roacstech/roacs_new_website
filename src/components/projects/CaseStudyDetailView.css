@@ -632,3 +632,66 @@
     gap: 0.4rem;
   }
 }
+
+/* ---------- RELATED SERVICES & PLATFORMS ---------- */
+.csd-related {
+  width: 100%;
+  background: #f6f5f1;
+  padding: clamp(2rem, 3.5vw, 2.75rem) 0 0;
+}
+
+.csd-related-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin: 0 0 1rem;
+}
+
+.csd-related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.csd-related-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.15rem 1.25rem;
+  background: #ffffff;
+  border: 1px solid rgba(11, 21, 40, 0.14);
+  text-decoration: none;
+  color: #0b1528;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.csd-related-card:hover {
+  border-color: #A81010;
+  transform: translateY(-2px);
+}
+
+.csd-related-type {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #A81010;
+}
+
+.csd-related-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+@media (max-width: 820px) {
+  .csd-related-grid {
+    grid-template-columns: 1fr;
+  }
+}

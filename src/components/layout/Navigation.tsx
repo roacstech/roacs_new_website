@@ -76,7 +76,7 @@ const INDUSTRY_MEGA_COLUMNS = [
   {
     title: "Essential Sectors",
     items: [
-      { label: "Healthcare & Wellness", desc: "Clinical portals, telemedicine & HIPAA workflows", href: "/industries/healthcare-wellness" },
+      { label: "Healthcare & Wellness", desc: "Clinical portals, telemedicine & privacy-first workflows", href: "/industries/healthcare-wellness" },
       { label: "FinTech & Banking", desc: "Secure payment rails & compliance systems", href: "/industries/fintech-banking" },
       { label: "eCommerce & Retail", desc: "High-volume storefronts & omnichannel ERP", href: "/industries/ecommerce-retail" },
       { label: "Global Logistics", desc: "Fleet tracking & supply chain automation", href: "/industries/global-logistics" },

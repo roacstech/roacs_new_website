@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { RoacsMascot } from "@/components/common/RoacsMascot";
+import { useLanguage } from "@/lib/i18n";
 import {
   RoacsHistoryPopover,
   formatLocalDateKey,
@@ -69,6 +70,76 @@ const THEME_KEY = "roacs-chat:theme";
 const TEASER_KEY = "roacs-chat:teased";
 const MAX_LEN = 1000;
 
+const CHATBOT_I18N: Record<
+  string,
+  {
+    teasers: readonly [string, string, string];
+    greetings: { morning: string; afternoon: string; evening: string; night: string };
+    initialWelcome: string;
+    placeholder: string;
+    ctaTitle: string;
+    ctaSub: string;
+    filters: { today: string; yesterday: string; last7: string; last30: string; custom: string };
+  }
+> = {
+  en: {
+    teasers: ["Hi, I'm Roxy!", "Questions about Roacs?", "How can I help you today?"],
+    greetings: {
+      morning: "Good morning, ready to explore Roacs?",
+      afternoon: "Good afternoon, how can I help today?",
+      evening: "Good evening, what are we building?",
+      night: "Good evening, how can I assist you?",
+    },
+    initialWelcome: "Ask about our platforms, AI solutions, or industries.",
+    placeholder: "Write your answer...",
+    ctaTitle: "Book an architecture consultation",
+    ctaSub: "Speak with a Roacs solutions architect",
+    filters: { today: "Today", yesterday: "Yesterday", last7: "Last 7 Days", last30: "Last 30 Days", custom: "Custom" },
+  },
+  fr: {
+    teasers: ["Bonjour, je suis Roxy !", "Des questions sur Roacs ?", "Comment puis-je vous aider ?"],
+    greetings: {
+      morning: "Bonjour, prêt à découvrir Roacs ?",
+      afternoon: "Bon après-midi, comment puis-je vous aider ?",
+      evening: "Bonsoir, quel projet construisons-nous ?",
+      night: "Bonsoir, comment puis-je vous assister ?",
+    },
+    initialWelcome: "Posez vos questions sur nos plateformes, solutions IA ou secteurs.",
+    placeholder: "Écrivez votre message...",
+    ctaTitle: "Réserver une consultation d'architecture",
+    ctaSub: "Parlez à un architecte solutions Roacs",
+    filters: { today: "Aujourd'hui", yesterday: "Hier", last7: "7 derniers jours", last30: "30 derniers jours", custom: "Personnalisé" },
+  },
+  es: {
+    teasers: ["¡Hola, soy Roxy!", "¿Preguntas sobre Roacs?", "¿Cómo puedo ayudarte hoy?"],
+    greetings: {
+      morning: "Buenos días, ¿listo para explorar Roacs?",
+      afternoon: "Buenas tardes, ¿cómo puedo ayudarte hoy?",
+      evening: "Buenas tardes, ¿qué vamos a construir?",
+      night: "Buenas noches, ¿en qué puedo ayudarte?",
+    },
+    initialWelcome: "Pregunta sobre nuestras plataformas, soluciones de IA o industrias.",
+    placeholder: "Escribe tu mensaje...",
+    ctaTitle: "Reservar una consulta de arquitectura",
+    ctaSub: "Habla con un arquitecto de soluciones Roacs",
+    filters: { today: "Hoy", yesterday: "Ayer", last7: "Últimos 7 días", last30: "Últimos 30 días", custom: "Personalizado" },
+  },
+  ar: {
+    teasers: ["مرحباً، أنا Roxy!", "هل لديك أسئلة حول Roacs؟", "كيف يمكنني مساعدتك اليوم؟"],
+    greetings: {
+      morning: "صباح الخير، هل أنت مستعد لاستكشاف Roacs؟",
+      afternoon: "مساء الخير، كيف يمكنني مساعدتك اليوم؟",
+      evening: "مساء الخير، ما المشروع الذي نبنيه؟",
+      night: "مساء الخير، كيف يمكنني خدمتك؟",
+    },
+    initialWelcome: "اسأل عن منصاتنا أو حلول الذكاء الاصطناعي أو القطاعات التي نخدمها.",
+    placeholder: "اكتب رسالتك هنا...",
+    ctaTitle: "احجز استشارة معمارية",
+    ctaSub: "تحدث مع مهندس حلول في Roacs",
+    filters: { today: "اليوم", yesterday: "أمس", last7: "آخر 7 أيام", last30: "آخر 30 يوماً", custom: "مخصص" },
+  },
+};
+
 const TEASER_MESSAGES = [
   "Hi, I'm Roxy!",
   "Questions about Roacs?",
@@ -103,36 +174,6 @@ function getFilterButtonLabel(filter: HistoryFilter, customDate: string): string
       return "Custom";
     }
   }
-}
-
-const SUGGESTIONS = [
-  {
-    title: "Explore our products",
-    prompt: "What products does Roacs offer?",
-    hint: "Enterprise platforms and the AI suite",
-  },
-  {
-    title: "Knowledge AI",
-    prompt: "Tell me about Knowledge AI",
-    hint: "How it works and where it fits",
-  },
-  {
-    title: "Industries we serve",
-    prompt: "What industries do you serve?",
-    hint: "Sector expertise and use cases",
-  },
-  {
-    title: "Book a demo",
-    prompt: "How can I schedule a demo?",
-    hint: "Talk to a solutions architect",
-  },
-];
-
-function getLocalGreeting(hour: number): string {
-  if (hour >= 5 && hour < 12) return "Good morning, ready to explore Roacs?";
-  if (hour >= 12 && hour < 17) return "Good afternoon, how can I help today?";
-  if (hour >= 17 && hour < 21) return "Good evening, what are we building?";
-  return "Good evening, how can I assist you?";
 }
 
 const INITIAL_MESSAGE: ChatMessage = {
@@ -337,6 +378,8 @@ export function RoacsChatbot({
   supportEmail = "info@roacs.com",
   onFeedback,
 }: RoacsChatbotProps) {
+  const { locale, isRTL } = useLanguage();
+  const ui = CHATBOT_I18N[locale] ?? CHATBOT_I18N.en;
   const reduceMotion = useReducedMotion();
 
   const [open, setOpen] = useState(false);
@@ -864,7 +907,13 @@ export function RoacsChatbot({
     setLocalNow(new Date());
   }, [hydrated, open]);
 
-  const dynamicGreeting = getLocalGreeting(localNow.getHours());
+  const dynamicGreeting = (() => {
+    const h = localNow.getHours();
+    if (h >= 5 && h < 12) return ui.greetings.morning;
+    if (h >= 12 && h < 17) return ui.greetings.afternoon;
+    if (h >= 17 && h < 21) return ui.greetings.evening;
+    return ui.greetings.night;
+  })();
   const localClock = localNow.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false });
 
   /* ---------------------------------------------------------------------- */
@@ -881,6 +930,7 @@ export function RoacsChatbot({
             className={`rcb-window${expanded ? " is-expanded" : ""}`}
             role="dialog"
             aria-label="Roxy"
+            dir={isRTL ? "rtl" : "ltr"}
             data-lenis-prevent
             onWheel={(e) => e.stopPropagation()}
             initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 14, scale: 0.98 }}
@@ -908,7 +958,17 @@ export function RoacsChatbot({
                   aria-expanded={historyOpen}
                 >
                   <Calendar size={13} />
-                  <span>{getFilterButtonLabel(historyFilter, customDate)}</span>
+                  <span>
+                    {historyFilter === "today"
+                      ? ui.filters.today
+                      : historyFilter === "yesterday"
+                        ? ui.filters.yesterday
+                        : historyFilter === "last7"
+                          ? ui.filters.last7
+                          : historyFilter === "last30"
+                            ? ui.filters.last30
+                            : getFilterButtonLabel(historyFilter, customDate)}
+                  </span>
                 </button>
 
                 <button
@@ -1077,8 +1137,8 @@ export function RoacsChatbot({
                         <Link href={demoHref} className="rcb-cta" onClick={closeChat}>
                           <CalendarCheck size={18} />
                           <span className="rcb-cta-text">
-                            <span className="rcb-cta-title">Book an architecture consultation</span>
-                            <span className="rcb-cta-sub">Speak with a Roacs solutions architect</span>
+                            <span className="rcb-cta-title">{ui.ctaTitle}</span>
+                            <span className="rcb-cta-sub">{ui.ctaSub}</span>
                           </span>
                           <ArrowUpRight size={16} />
                         </Link>
@@ -1171,7 +1231,7 @@ export function RoacsChatbot({
                       sendMessage(input);
                     }
                   }}
-                  placeholder="Write your answer..."
+                  placeholder={ui.placeholder}
                   aria-label="Message Roxy"
                   dir="auto"
                   className="rcb-input"
@@ -1205,6 +1265,7 @@ export function RoacsChatbot({
         {teaser && !open && teaserVisible && (
           <motion.div
             key={teaserIndex}
+            dir={isRTL ? "rtl" : "ltr"}
             className={`rcb-teaser${teaserOnDarkBg ? " is-on-dark" : " is-on-light"}`}
             initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.95 }}
             animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
@@ -1212,7 +1273,7 @@ export function RoacsChatbot({
             transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
           >
             <button type="button" className="rcb-teaser-body" onClick={openChat}>
-              <span>{TEASER_MESSAGES[teaserIndex]}</span>
+              <span>{ui.teasers[teaserIndex]}</span>
             </button>
             <span className="rcb-teaser-dot-1" aria-hidden="true" />
             <span className="rcb-teaser-dot-2" aria-hidden="true" />

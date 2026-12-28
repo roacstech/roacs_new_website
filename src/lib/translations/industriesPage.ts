@@ -81,7 +81,7 @@ export const INDUSTRIES_PAGE_TRANSLATIONS: Record<
       tiles: {
         "ai-core": { label: "AI Systems", sector: "LLM & Computer Vision" },
         "material-mgmt": { label: "Material Mgmt", sector: "Supply Chain Control" },
-        healthcare: { label: "Healthcare", sector: "Clinical & HIPAA Systems" },
+        healthcare: { label: "Healthcare", sector: "Clinical & Privacy Systems" },
         manufacturing: { label: "Manufacturing", sector: "Industrial IoT & ERP" },
         "saas-cloud": { label: "Cloud SaaS", sector: "Multi-Tenant Platforms" },
         logistics: { label: "Logistics", sector: "Global Freight & Fleet" },
@@ -149,7 +149,7 @@ export const INDUSTRIES_PAGE_TRANSLATIONS: Record<
       tiles: {
         "ai-core": { label: "Systèmes IA", sector: "LLM & Vision par ordinateur" },
         "material-mgmt": { label: "Matériaux", sector: "Contrôle Supply Chain" },
-        healthcare: { label: "Santé", sector: "Systèmes Cliniques & HIPAA" },
+        healthcare: { label: "Santé", sector: "Systèmes Cliniques & Confidentialité" },
         manufacturing: { label: "Industrie", sector: "IoT Industriel & ERP" },
         "saas-cloud": { label: "Cloud SaaS", sector: "Plateformes Multi-Locataires" },
         logistics: { label: "Logistique", sector: "Fret Mondial & Flottes" },
@@ -217,7 +217,7 @@ export const INDUSTRIES_PAGE_TRANSLATIONS: Record<
       tiles: {
         "ai-core": { label: "Sistemas IA", sector: "LLM y Visión Artificial" },
         "material-mgmt": { label: "Materiales", sector: "Cadena de Suministro" },
-        healthcare: { label: "Salud", sector: "Sistemas Clínicos y HIPAA" },
+        healthcare: { label: "Salud", sector: "Sistemas Clínicos y Privacidad" },
         manufacturing: { label: "Manufactura", sector: "IoT Industrial y ERP" },
         "saas-cloud": { label: "Cloud SaaS", sector: "Plataformas Multi-Inquilino" },
         logistics: { label: "Logística", sector: "Carga Global y Flotas" },
@@ -285,7 +285,7 @@ export const INDUSTRIES_PAGE_TRANSLATIONS: Record<
       tiles: {
         "ai-core": { label: "الذكاء الاصطناعي", sector: "LLM والرؤية الحاسوبية" },
         "material-mgmt": { label: "إدارة المواد", sector: "التحكم بسلسلة الإمداد" },
-        healthcare: { label: "الصحة", sector: "الأنظمة السريرية و HIPAA" },
+        healthcare: { label: "الصحة", sector: "الأنظمة السريرية والخصوصية" },
         manufacturing: { label: "التصنيع", sector: "IoT الصناعي و ERP" },
         "saas-cloud": { label: "سحابة SaaS", sector: "منصات متعددة المستأجرين" },
         logistics: { label: "اللوجستيات", sector: "الشحن العالمي والأسطول" },

@@ -94,6 +94,36 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/products/material-management-software",
+        destination: "/material-management",
+        permanent: true,
+      },
+      {
+        source: "/products/accupose",
+        destination: "/products/posture-ai",
+        permanent: true,
+      },
+      {
+        source: "/products/ppe-detection",
+        destination: "/products/ppe-detection-software",
+        permanent: true,
+      },
+      {
+        source: "/services/web-application-development",
+        destination: "/services/web-development",
+        permanent: true,
+      },
+      {
+        source: "/services/mobile-app-development",
+        destination: "/services/mobile-development",
+        permanent: true,
+      },
+      {
+        source: "/services/cloud-devops-solutions",
+        destination: "/services/cloud-devops",
+        permanent: true,
+      },
+      {
         source: "/contact.html",
         destination: "/contact",
         permanent: true,

@@ -12,14 +12,81 @@ import {
   CheckCircle2, 
   Award
 } from "lucide-react";
+import { useLanguage } from "@/lib/i18n";
+
+const ABOUT_PREVIEW_COPY: Record<
+  string,
+  {
+    clientsLabel: string;
+    clientsSub: string;
+    eyebrow: string;
+    title: string;
+    description: string;
+    highlights: { title: string; desc: string }[];
+  }
+> = {
+  en: {
+    clientsLabel: "Clients",
+    clientsSub: "Global Enterprise Deployments & Production Support",
+    eyebrow: "About Roacs Corporation",
+    title: "We Strive To Offer Intelligent Business Solutions.",
+    description:
+      "At Roacs Corporation, we deliver intelligent software solutions tailored to your business needs, ensuring quality, scalability, and seamless user experiences across every digital touchpoint.",
+    highlights: [
+      { title: "Technology Consultancy", desc: "Expert technical roadmaps, architectural evaluation, and vendor selection." },
+      { title: "120+ Successful Deployments", desc: "Proven track record delivering mission-critical web, mobile, and SaaS platforms." },
+      { title: "Elite Engineering Talent", desc: "Senior full-stack developers, cloud architects, and UX specialists." },
+      { title: "Continuous Maintenance & SLAs", desc: "Proactive uptime monitoring, security patching, and ongoing feature evolution." },
+    ],
+  },
+  fr: {
+    clientsLabel: "Clients",
+    clientsSub: "Déploiements mondiaux et support en production",
+    eyebrow: "À propos de Roacs Corporation",
+    title: "Des solutions logicielles intelligentes pour votre entreprise.",
+    description:
+      "Chez Roacs Corporation, nous concevons des logiciels sur mesure alliant qualité, évolutivité et expérience utilisateur fluide sur chaque point de contact.",
+    highlights: [
+      { title: "Conseil technologique", desc: "Feuilles de route techniques, audits d'architecture et choix technologiques." },
+      { title: "120+ déploiements réussis", desc: "Expérience éprouvée sur des plateformes web, mobiles et SaaS critiques." },
+      { title: "Ingénieurs seniors dédiés", desc: "Développeurs full-stack, architectes cloud et spécialistes UX." },
+      { title: "Maintenance & SLA continus", desc: "Surveillance proactive, correctifs de sécurité et évolution produit." },
+    ],
+  },
+  es: {
+    clientsLabel: "Clientes",
+    clientsSub: "Despliegues empresariales globales y soporte en producción",
+    eyebrow: "Sobre Roacs Corporation",
+    title: "Soluciones tecnológicas inteligentes para su negocio.",
+    description:
+      "En Roacs Corporation desarrollamos software inteligente a medida, garantizando calidad, escalabilidad y experiencias digitales fluidas.",
+    highlights: [
+      { title: "Consultoría tecnológica", desc: "Hojas de ruta técnicas, evaluación arquitectónica y selección tecnológica." },
+      { title: "120+ despliegues exitosos", desc: "Trayectoria probada entregando plataformas web, móviles y SaaS críticas." },
+      { title: "Talento de ingeniería senior", desc: "Desarrolladores full-stack, arquitectos cloud y especialistas UX." },
+      { title: "Mantenimiento y SLA continuos", desc: "Monitoreo proactivo, parches de seguridad y evolución continua." },
+    ],
+  },
+  ar: {
+    clientsLabel: "عميل",
+    clientsSub: "عمليات نشر عالمية ودعم مستمر في بيئة الإنتاج",
+    eyebrow: "عن Roacs Corporation",
+    title: "نسعى لتقديم حلول برمجية ذكية للأعمال.",
+    description:
+      "في Roacs Corporation نقدم حلولاً برمجية ذكية مصممة خصيصاً لاحتياجات عملك مع ضمان الجودة وقابلية التوسع وتجربة مستخدم سلسة.",
+    highlights: [
+      { title: "الاستشارات التقنية", desc: "خرائط طريق تقنية دقيقة وتقييم المعمارية واختيار التقنيات." },
+      { title: "+120 عملية نشر ناجحة", desc: "سجل مثبت في تسليم منصات الويب والجوال و SaaS الحيوية." },
+      { title: "كفاءات هندسية متقدمة", desc: "مطورون متكاملون ومهندسو سحابة ومختصو تجربة المستخدم." },
+      { title: "صيانة مستمرة واتفاقيات SLA", desc: "مراقبة استباقية للتشغيل وتحديثات أمنية وتطوير مستمر." },
+    ],
+  },
+};
 
 export function AboutPreview() {
-  const highlights = [
-    { title: "Technology Consultancy", desc: "Expert technical roadmaps, architectural evaluation, and vendor selection." },
-    { title: "120+ Successful Deployments", desc: "Proven track record delivering mission-critical web, mobile, and SaaS platforms." },
-    { title: "Elite Engineering Talent", desc: "Senior full-stack developers, cloud architects, and UX specialists." },
-    { title: "Continuous Maintenance & SLAs", desc: "Proactive uptime monitoring, security patching, and ongoing feature evolution." },
-  ];
+  const { locale } = useLanguage();
+  const copy = ABOUT_PREVIEW_COPY[locale] ?? ABOUT_PREVIEW_COPY.en;
+  const highlights = copy.highlights;
 
   return (
     <section className="section section-light" id="about">
@@ -114,11 +181,11 @@ export function AboutPreview() {
                         lineHeight: 1,
                       }}
                     >
-                      <Counter value="50+" /> <span style={{ fontSize: "1.1rem", color: "var(--color-brand-accent)" }}>Clients</span>
+                      <Counter value="50+" /> <span style={{ fontSize: "1.1rem", color: "var(--color-brand-accent)" }}>{copy.clientsLabel}</span>
                     </span>
                   </div>
                   <div style={{ fontSize: "0.85rem", fontWeight: 600, color: "var(--color-muted-blue)", lineHeight: 1.35 }}>
-                    Global Enterprise Deployments & Production Support
+                    {copy.clientsSub}
                   </div>
                 </div>
               </div>
@@ -129,10 +196,10 @@ export function AboutPreview() {
           <div style={{ width: "100%", maxWidth: "100%" }}>
             <Reveal delay={0.2}>
               <SectionHeading
-                eyebrow="About Roacs Corporation"
+                eyebrow={copy.eyebrow}
                 eyebrowVariant="accent"
-                title="We Strive To Offer Intelligent Business Solutions."
-                description="At Roacs Corporation, we deliver intelligent software solutions tailored to your business needs, ensuring quality, scalability, and seamless user experiences across every digital touchpoint."
+                title={copy.title}
+                description={copy.description}
               />
             </Reveal>
 

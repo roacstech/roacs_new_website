@@ -41,7 +41,7 @@ const RIBBON_INDUSTRIES: RibbonIndustryItem[] = [
     number: 3,
     name: "Industrial Safety & Ops",
     description:
-      "Compliance dashboards, OSHA audit workflows, and preventative maintenance tracking portals.",
+      "Compliance dashboards, EHS safety audit workflows, and preventative maintenance tracking portals.",
     icon: "safety",
   },
   {
@@ -49,7 +49,7 @@ const RIBBON_INDUSTRIES: RibbonIndustryItem[] = [
     number: 4,
     name: "Healthcare & Clinical Tech",
     description:
-      "Secure patient portals, biomechanical posture analytics, and HIPAA-conscious clinical data flows.",
+      "Secure patient portals, biomechanical posture analytics, and privacy-first clinical data flows.",
     icon: "health",
   },
   {

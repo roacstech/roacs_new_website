@@ -148,8 +148,15 @@ export function CoreTechnologiesSection() {
           display: flex;
           align-items: center;
           width: max-content;
-          gap: clamp(3rem, 6vw, 5.5rem);
           will-change: transform;
+        }
+        .tech-marquee-group {
+          display: flex;
+          align-items: center;
+          justify-content: space-around;
+          min-width: 100vw;
+          gap: clamp(2.5rem, 5vw, 4.5rem);
+          padding-inline-end: clamp(2.5rem, 5vw, 4.5rem);
         }
         .tech-marquee-track.left {
           animation: tech-marquee-left 32s linear infinite;
@@ -198,9 +205,7 @@ export function CoreTechnologiesSection() {
       </div>
 
       <div style={{ display: "flex", flexDirection: "column", gap: "2.25rem" }}>
-        {TECH_ROWS.map((row, rowIdx) => {
-          const repeated = [...row.items, ...row.items, ...row.items, ...row.items];
-          return (
+        {TECH_ROWS.map((row, rowIdx) => (
             <div key={row.category}>
               <div
                 style={{
@@ -233,51 +238,61 @@ export function CoreTechnologiesSection() {
                 <div
                   className={`tech-marquee-track ${row.reverse ? "right" : "left"}`}
                 >
-                  {repeated.map((tech, idx) => (
+                  {[0, 1].map((copyIdx) => (
                     <div
-                      key={`${row.category}-${tech.name}-${idx}`}
-                      title={tech.name}
-                      style={{
-                        display: "inline-flex",
-                        flexDirection: "column",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        gap: "0.5rem",
-                        backgroundColor: "transparent",
-                        padding: "0.35rem 0",
-                      }}
+                      key={`${row.category}-copy-${copyIdx}`}
+                      className="tech-marquee-group"
+                      aria-hidden={copyIdx === 1 ? true : undefined}
                     >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={tech.iconUrl}
-                        alt={tech.name}
-                        loading="lazy"
-                        style={{
-                          height: "44px",
-                          width: "auto",
-                          objectFit: "contain",
-                          display: "block",
-                        }}
-                      />
-                      <span
-                        style={{
-                          fontFamily: "var(--font-sans)",
-                          fontSize: "0.82rem",
-                          fontWeight: 500,
-                          color: "#334155",
-                          letterSpacing: "0.02em",
-                          whiteSpace: "nowrap",
-                        }}
-                      >
-                        {tech.name}
-                      </span>
+                      {row.items.map((tech) => (
+                        <div
+                          key={`${row.category}-${copyIdx}-${tech.name}`}
+                          title={tech.name}
+                          style={{
+                            display: "inline-flex",
+                            flexDirection: "column",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            gap: "0.5rem",
+                            backgroundColor: "transparent",
+                            padding: "0.35rem 0",
+                          }}
+                        >
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={tech.iconUrl}
+                            alt={copyIdx === 1 ? "" : tech.name}
+                            width={44}
+                            height={44}
+                            loading="lazy"
+                            decoding="async"
+                            style={{
+                              height: "44px",
+                              width: "44px",
+                              objectFit: "contain",
+                              display: "block",
+                            }}
+                          />
+                          <span
+                            style={{
+                              fontFamily: "var(--font-sans)",
+                              fontSize: "0.82rem",
+                              fontWeight: 500,
+                              color: "#334155",
+                              letterSpacing: "0.02em",
+                              whiteSpace: "nowrap",
+                            }}
+                          >
+                            {tech.name}
+                          </span>
+                        </div>
+                      ))}
                     </div>
                   ))}
                 </div>
               </div>
             </div>
-          );
-        })}
+        ))}
       </div>
     </section>
   );

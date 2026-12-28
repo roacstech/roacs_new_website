@@ -10,7 +10,61 @@ const HEADLINE_LINES = [
   "your business runs on.",
 ];
 
+import { useLanguage } from "@/lib/i18n";
+
+const HERO_BENTO_I18N: Record<
+  string,
+  {
+    globalTag: string;
+    clientsTitle: string;
+    clientsDesc: string;
+    scaleTag: string;
+    deploymentsTitle: string;
+    reliabilityTag: string;
+    slaTitle: string;
+  }
+> = {
+  en: {
+    globalTag: "Global Delivery",
+    clientsTitle: "Enterprise Clients",
+    clientsDesc: "Trusted by organizations across India, North America, and Europe.",
+    scaleTag: "Scale",
+    deploymentsTitle: "Deployments",
+    reliabilityTag: "Reliability",
+    slaTitle: "Uptime SLA",
+  },
+  fr: {
+    globalTag: "Livraison mondiale",
+    clientsTitle: "Clients d'entreprise",
+    clientsDesc: "La confiance d'organisations en Inde, Amérique du Nord et Europe.",
+    scaleTag: "Échelle",
+    deploymentsTitle: "Déploiements",
+    reliabilityTag: "Fiabilité",
+    slaTitle: "Disponibilité SLA",
+  },
+  es: {
+    globalTag: "Entrega global",
+    clientsTitle: "Clientes empresariales",
+    clientsDesc: "Elegidos por organizaciones en India, Norteamérica y Europa.",
+    scaleTag: "Escala",
+    deploymentsTitle: "Despliegues",
+    reliabilityTag: "Fiabilidad",
+    slaTitle: "Disponibilidad SLA",
+  },
+  ar: {
+    globalTag: "تسليم عالمي",
+    clientsTitle: "عملاء المؤسسات",
+    clientsDesc: "موثوق من مؤسسات في الهند وأمريكا الشمالية وأوروبا.",
+    scaleTag: "النطاق",
+    deploymentsTitle: "عملية نشر",
+    reliabilityTag: "الموثوقية",
+    slaTitle: "اتفاقية التوافر SLA",
+  },
+};
+
 export function AboutHeroSection() {
+  const { locale } = useLanguage();
+  const bento = HERO_BENTO_I18N[locale] ?? HERO_BENTO_I18N.en;
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -99,32 +153,32 @@ export function AboutHeroSection() {
         <div className="ab-bento">
           <div className="ab-bento-card ab-bento-wide" data-ab-bento>
             <div className="ab-bento-top">
-              <span className="ab-bento-tag">Global Delivery</span>
+              <span className="ab-bento-tag">{bento.globalTag}</span>
               <Globe2 size={18} className="ab-bento-ico" />
             </div>
             <div className="ab-bento-stat">50+</div>
-            <div className="ab-bento-title">Enterprise Clients</div>
+            <div className="ab-bento-title">{bento.clientsTitle}</div>
             <p className="ab-bento-desc">
-              Trusted by organizations across India, North America, and Europe.
+              {bento.clientsDesc}
             </p>
           </div>
 
           <div className="ab-bento-card" data-ab-bento>
             <div className="ab-bento-top">
-              <span className="ab-bento-tag">Scale</span>
+              <span className="ab-bento-tag">{bento.scaleTag}</span>
               <Cpu size={18} className="ab-bento-ico" />
             </div>
             <div className="ab-bento-stat">120+</div>
-            <div className="ab-bento-title">Deployments</div>
+            <div className="ab-bento-title">{bento.deploymentsTitle}</div>
           </div>
 
           <div className="ab-bento-card ab-bento-accent" data-ab-bento>
             <div className="ab-bento-top">
-              <span className="ab-bento-tag">Reliability</span>
+              <span className="ab-bento-tag">{bento.reliabilityTag}</span>
               <ShieldCheck size={18} className="ab-bento-ico" />
             </div>
             <div className="ab-bento-stat">99.98%</div>
-            <div className="ab-bento-title">Uptime SLA</div>
+            <div className="ab-bento-title">{bento.slaTitle}</div>
           </div>
 
           <div className="ab-bento-card ab-bento-wide ab-bento-footer" data-ab-bento>

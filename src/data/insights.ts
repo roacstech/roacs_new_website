@@ -1,3 +1,5 @@
+import { CONTENT_PLAN_INSIGHTS } from "./contentPlanArticles";
+
 export interface InsightItem {
   id: string;
   slug: string;
@@ -98,5 +100,6 @@ export const insightsData: InsightItem[] = [
     image: "/images/services/it-strategy-consultancy.jpg",
     heroImage: "/images/services/it-strategy-consultancy.jpg",
     tags: ["consultancy", "project-management", "it-strategy"]
-  }
+  },
+  ...CONTENT_PLAN_INSIGHTS
 ];

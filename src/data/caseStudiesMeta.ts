@@ -113,7 +113,7 @@ export const ANONYMOUS_CASE_STUDIES: AnonymousCaseStudy[] = [
     results: [
       "Accelerated clinical documentation time by 45%",
       "Clear visual posture improvement feedback for patients",
-      "HIPAA-conscious data isolation and role-based access",
+      "Privacy-first clinical data isolation and role-based access",
     ],
     tags: ["HealthTech", "Biomechanical Analytics", "Data Visualization", "RBAC"],
     image: "/images/industries/ind-ai-v2.jpg",

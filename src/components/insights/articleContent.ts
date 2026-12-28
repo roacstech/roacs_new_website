@@ -1,5 +1,7 @@
 /* Article body content, keyed by slug. Moved out of the view so content and layout stay separate. */
 
+import { CONTENT_PLAN_DETAILS_MAP } from "@/data/contentPlanArticles";
+
 export type ArticleDetails = {
   detailImage: string;
   imageCaption: string;
@@ -10,6 +12,9 @@ export type ArticleDetails = {
 };
 
 export function getArticleDetails(slug: string): ArticleDetails {
+  if (CONTENT_PLAN_DETAILS_MAP[slug]) {
+    return CONTENT_PLAN_DETAILS_MAP[slug];
+  }
   switch (slug) {
     case "why-your-business-needs-a-custom-web-application-in-2026":
       return {

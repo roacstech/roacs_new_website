@@ -5,7 +5,12 @@ import { usePathname } from "next/navigation";
 import { CheckCircle2, Send } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import { NAV_FOOTER_TRANSLATIONS } from "@/lib/translations/navFooter";
-import { getContactHoneypot, submitContactForm } from "@/lib/contact-form";
+import {
+  ENQUIRY_PLACEHOLDER,
+  getContactHoneypot,
+  getLocalizedEnquiryOptions,
+  submitContactForm,
+} from "@/lib/contact-form";
 import { trackGenerateLead } from "@/components/common/GoogleAnalytics";
 import { ContactHoneypot } from "@/components/common/ContactHoneypot";
 
@@ -16,6 +21,7 @@ export function PreFooterContact() {
   const [formData, setFormData] = useState({
     name: "",
     company: "",
+    enquiryType: "",
     email: "",
     phone: "",
     message: "",
@@ -37,7 +43,12 @@ export function PreFooterContact() {
     setIsSending(true);
     try {
       await submitContactForm({
-        ...formData,
+        name: formData.name,
+        company: formData.company,
+        email: formData.email,
+        phone: formData.phone,
+        message: formData.message,
+        subject: formData.enquiryType || undefined,
         source: "pre-footer",
         website: getContactHoneypot(e.currentTarget),
       });
@@ -107,6 +118,7 @@ export function PreFooterContact() {
                     setFormData({
                       name: "",
                       company: "",
+                      enquiryType: "",
                       email: "",
                       phone: "",
                       message: "",
@@ -176,6 +188,29 @@ export function PreFooterContact() {
                     className="prefooter-contact-input"
                   />
                 </div>
+
+                <select
+                  aria-label="Service or Enquiry Type"
+                  value={formData.enquiryType}
+                  onChange={(e) =>
+                    setFormData((prev) => ({
+                      ...prev,
+                      enquiryType: e.target.value,
+                    }))
+                  }
+                  className="prefooter-contact-input"
+                  style={{
+                    width: "100%",
+                    cursor: "pointer",
+                  }}
+                >
+                  <option value="">{ENQUIRY_PLACEHOLDER[locale] ?? ENQUIRY_PLACEHOLDER.en}</option>
+                  {getLocalizedEnquiryOptions(locale).map((opt) => (
+                    <option key={opt.value} value={opt.value}>
+                      {opt.label}
+                    </option>
+                  ))}
+                </select>
 
                 <textarea
                   required

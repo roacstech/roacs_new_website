@@ -7,7 +7,13 @@ import { ContactInteractiveMap } from "@/components/contact/ContactInteractiveMa
 import { CheckCircle2, AlertCircle } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import { CONTACT_PAGE_TRANSLATIONS } from "@/lib/translations/contactPage";
-import { getContactHoneypot, submitContactForm } from "@/lib/contact-form";
+import {
+  CONTACT_PAGE_H1,
+  ENQUIRY_PLACEHOLDER,
+  getContactHoneypot,
+  getLocalizedEnquiryOptions,
+  submitContactForm,
+} from "@/lib/contact-form";
 import { trackGenerateLead } from "@/components/common/GoogleAnalytics";
 import { ContactHoneypot } from "@/components/common/ContactHoneypot";
 
@@ -21,6 +27,7 @@ export default function ContactPage() {
     firstName: "",
     lastName: "",
     company: "",
+    enquiryType: "",
     email: "",
     phone: "",
     message: "",
@@ -62,7 +69,9 @@ export default function ContactPage() {
         company: formData.company,
         phone: formData.phone,
         message: formData.message,
-        subject: t.mailSubjectPrefix,
+        subject: formData.enquiryType
+          ? `${t.mailSubjectPrefix} — ${formData.enquiryType}`
+          : t.mailSubjectPrefix,
         source: "contact-page",
         website: getContactHoneypot(e.currentTarget),
       });
@@ -99,10 +108,9 @@ export default function ContactPage() {
             <div className="roacs-contact-left-inner">
               <h1
                 className="roacs-contact-brand"
-                dir="ltr"
                 style={{ textAlign: isRTL ? "right" : "left" }}
               >
-                ROACS CORPORATION
+                {CONTACT_PAGE_H1[locale] ?? CONTACT_PAGE_H1.en}
               </h1>
 
               <div className="roacs-contact-details">
@@ -258,6 +266,7 @@ export default function ContactPage() {
                       firstName: "",
                       lastName: "",
                       company: "",
+                      enquiryType: "",
                       email: "",
                       phone: "",
                       message: "",
@@ -305,16 +314,37 @@ export default function ContactPage() {
                   />
                 </div>
 
-                <input
-                  type="text"
-                  placeholder={t.company}
-                  aria-label={t.company}
-                  value={formData.company}
-                  onChange={(e) =>
-                    setFormData({ ...formData, company: e.target.value })
-                  }
-                  className="roacs-line-input"
-                />
+                <div className="roacs-form-row-2">
+                  <input
+                    type="text"
+                    placeholder={t.company}
+                    aria-label={t.company}
+                    value={formData.company}
+                    onChange={(e) =>
+                      setFormData({ ...formData, company: e.target.value })
+                    }
+                    className="roacs-line-input"
+                  />
+                  <select
+                    aria-label="Service or Enquiry Type"
+                    value={formData.enquiryType}
+                    onChange={(e) =>
+                      setFormData({ ...formData, enquiryType: e.target.value })
+                    }
+                    className="roacs-line-input"
+                    style={{
+                      color: formData.enquiryType ? "#0f172a" : "#94a3b8",
+                      cursor: "pointer",
+                    }}
+                  >
+                    <option value="">{ENQUIRY_PLACEHOLDER[locale] ?? ENQUIRY_PLACEHOLDER.en}</option>
+                    {getLocalizedEnquiryOptions(locale).map((opt) => (
+                      <option key={opt.value} value={opt.value} style={{ color: "#0f172a" }}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
 
                 <div className="roacs-form-row-2">
                   <input

@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
-import { constructMetadata, generateItemListSchema } from "@/lib/metadata";
+import {
+  constructMetadata,
+  generateItemListSchema,
+  generateLocalBusinessSchema,
+} from "@/lib/metadata";
 import { JsonLd } from "@/components/common/JsonLd";
 import { servicesData } from "@/data/services";
 import { Hero } from "@/components/home/Hero";
@@ -22,17 +26,17 @@ import { getPublishedCaseStudies } from "@/lib/content/caseStudies";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = constructMetadata({
+  title: "Custom Software & AI Development Company | Roacs Corporation",
   description:
-    "Roacs Corporation delivers enterprise AI solutions, custom software development, cloud engineering, and modular operations platforms across India, the US, and globally.",
+    "Roacs Corporation builds custom software, AI systems and Flutter apps for clients across the USA, Canada, Latin America, UAE, Africa, Singapore and Malaysia.",
   path: "/",
   keywords: [
-    "Roacs Corporation",
+    "Custom Software Development Company",
+    "AI Development Company",
     "Enterprise AI Solutions",
-    "Custom Software Development",
-    "Cloud Engineering",
-    "IT Consulting",
-    "Material Management ERP",
-    "Knowledge AI",
+    "Flutter App Development",
+    "IT Staff Augmentation India",
+    "Roacs Corporation",
   ],
 });
 
@@ -49,10 +53,12 @@ export default async function HomePage() {
       path: `/services/${s.slug}`,
     })),
   });
+  const professionalServiceJsonLd = generateLocalBusinessSchema();
 
   return (
     <div data-home-page="true" style={{ display: "contents" }}>
       <JsonLd data={homeJsonLd} />
+      <JsonLd data={professionalServiceJsonLd} />
       {/* 1 & 2. Hero + AI Digital Modernization Banner */}
       <div style={{ position: "relative" }}>
         <Hero />
