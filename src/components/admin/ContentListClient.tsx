@@ -219,9 +219,11 @@ export function ContentListClient({
       ? "/admin/puck-test?new=1"
       : typeFilter === "INSIGHT"
         ? "/admin/insights/editor?new=1"
-        : typeFilter
-          ? `/admin/new?type=${typeFilter}`
-          : "/admin/puck-test?new=1";
+        : typeFilter === "CASE_STUDY"
+          ? "/admin/case-studies/editor?new=1"
+          : typeFilter === "WHITEPAPER"
+            ? "/admin/whitepapers/editor?new=1"
+            : "/admin/puck-test?new=1";
 
   return (
     <div>

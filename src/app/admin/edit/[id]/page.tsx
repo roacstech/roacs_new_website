@@ -53,6 +53,14 @@ export default async function AdminEditContentPage({
     const fixQs = initialFix ? `&fix=${encodeURIComponent(initialFix)}` : "";
     redirect(`/admin/insights/editor?id=${item.id}${fixQs}`);
   }
+  if (item.type === "CASE_STUDY") {
+    const fixQs = initialFix ? `&fix=${encodeURIComponent(initialFix)}` : "";
+    redirect(`/admin/case-studies/editor?id=${item.id}${fixQs}`);
+  }
+  if (item.type === "WHITEPAPER") {
+    const fixQs = initialFix ? `&fix=${encodeURIComponent(initialFix)}` : "";
+    redirect(`/admin/whitepapers/editor?id=${item.id}${fixQs}`);
+  }
 
   const byLocale = new Map<ContentLocale, TranslationDbRow>();
   for (const row of trRes.rows) {

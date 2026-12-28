@@ -2,7 +2,6 @@ import { siteConfig } from "@/lib/metadata";
 import { servicesData } from "@/data/services";
 import { productsData } from "@/data/products";
 import { industriesData } from "@/data/industries";
-import { blogPostsData } from "@/data/blogs";
 import { getPublishedBlogs } from "@/lib/content/blogs";
 import { getPublishedInsights } from "@/lib/content/insights";
 import { getPublishedCaseStudies } from "@/lib/content/caseStudies";
@@ -14,13 +13,12 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   const base = siteConfig.url;
   const faqItems = SITE_MISC_TRANSLATIONS.en.faqPage.items;
-  const [dbBlogs, insights, caseStudies, whitepapers] = await Promise.all([
+  const [blogs, insights, caseStudies, whitepapers] = await Promise.all([
     getPublishedBlogs(),
     getPublishedInsights(),
     getPublishedCaseStudies(),
     getPublishedWhitepapers(),
   ]);
-  const blogs = dbBlogs.length > 0 ? dbBlogs : blogPostsData;
 
   const lines: string[] = [
     `# ${siteConfig.name} — Full Knowledge Base`,

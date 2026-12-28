@@ -6,7 +6,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion } from "framer-motion";
 import { ArrowUpLeft, ArrowUpRight, FileText } from "lucide-react";
-import { whitepapersData } from "@/data/whitepapers";
 import type { DbWhitepaperItem } from "@/lib/content/whitepapers";
 import { useLanguage } from "@/lib/i18n";
 import { WHITEPAPERS_PAGE_TRANSLATIONS } from "@/lib/translations/whitepapersPage";
@@ -18,7 +17,7 @@ interface WhitepapersLibraryProps {
   papers?: DbWhitepaperItem[];
 }
 
-export function WhitepapersLibrary({ papers = whitepapersData }: WhitepapersLibraryProps) {
+export function WhitepapersLibrary({ papers = [] }: WhitepapersLibraryProps) {
   const pageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [category, setCategory] = useState(ALL_CATEGORY);

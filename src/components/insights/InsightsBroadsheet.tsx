@@ -6,7 +6,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion } from "framer-motion";
 import { ArrowDown, ArrowUpLeft, ArrowUpRight } from "lucide-react";
-import { insightsData } from "@/data/insights";
 import type { DbInsightItem } from "@/lib/content/insights";
 import { useLanguage } from "@/lib/i18n";
 import { INSIGHTS_PAGE_TRANSLATIONS } from "@/lib/translations/insightsPage";
@@ -18,7 +17,7 @@ interface InsightsBroadsheetProps {
   items?: DbInsightItem[];
 }
 
-export function InsightsBroadsheet({ items = insightsData }: InsightsBroadsheetProps) {
+export function InsightsBroadsheet({ items = [] }: InsightsBroadsheetProps) {
   const pageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [topic, setTopic] = useState(ALL_TOPIC);

@@ -536,8 +536,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  // Dynamic Case Study, Insight, Blog, and Whitepaper routes from PostgreSQL (with static fallback)
+  // Dynamic Case Study, Insight, Blog, and Whitepaper routes from PostgreSQL (static fallback only if DB is unreachable)
   let dbByType = new Map<string, { slug: string; lastModified: Date }[]>();
+  let dbLoaded = false;
   try {
     const dbRes = await query<{ type: string; slug: string; last_mod: string | null }>(
       `SELECT type, slug, COALESCE(updated_at, published_at, created_at)::text AS last_mod
@@ -555,8 +556,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       map.set(row.type, list);
     }
     dbByType = map;
+    dbLoaded = true;
   } catch {
-    // Fallback to static arrays if DB is unreachable
+    // Fallback to static arrays only if DB is unreachable
   }
 
   const mergeContentRoutes = (
@@ -567,24 +569,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: number
   ): MetadataRoute.Sitemap => {
     const dbRows = dbByType.get(type) ?? [];
-    const seen = new Set(dbRows.map((r) => r.slug));
-    const combined = [
-      ...dbRows.map((r) => ({
+    if (dbLoaded) {
+      return dbRows.map((r) => ({
         url: `${baseUrl}${prefix}/${r.slug}`,
         lastModified: r.lastModified,
         changeFrequency,
         priority,
-      })),
-      ...fallbackSlugs
-        .filter((s) => !seen.has(s))
-        .map((s) => ({
-          url: `${baseUrl}${prefix}/${s}`,
-          lastModified,
-          changeFrequency,
-          priority,
-        })),
-    ];
-    return combined;
+      }));
+    }
+    return fallbackSlugs.map((s) => ({
+      url: `${baseUrl}${prefix}/${s}`,
+      lastModified,
+      changeFrequency,
+      priority,
+    }));
   };
 
   const caseStudyRoutes = mergeContentRoutes(

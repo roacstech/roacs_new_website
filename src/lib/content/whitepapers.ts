@@ -88,13 +88,7 @@ export async function getPublishedWhitepapers(): Promise<DbWhitepaperItem[]> {
       ORDER BY COALESCE(ci.published_at, ci.created_at) ASC, ci.created_at ASC`
     );
 
-    if (res.rows.length === 0) {
-      return whitepapersData;
-    }
-
-    const dbSlugs = new Set<string>();
-    const dbItems: DbWhitepaperItem[] = res.rows.map((row, idx) => {
-      dbSlugs.add(row.slug);
+    return res.rows.map((row, idx) => {
       const st = staticBySlug.get(row.slug);
       const meta = row.metadata ?? {};
       const code = String(meta.code ?? st?.code ?? `WP-0${idx + 1}`);
@@ -167,12 +161,9 @@ export async function getPublishedWhitepapers(): Promise<DbWhitepaperItem[]> {
         translations: trMap,
       };
     });
-
-    const remainingStatic = whitepapersData.filter((w) => !dbSlugs.has(w.slug));
-    return [...dbItems, ...remainingStatic];
   } catch (err) {
     console.error("Failed to fetch whitepapers from DB:", err);
-    return whitepapersData;
+    return [];
   }
 }
 

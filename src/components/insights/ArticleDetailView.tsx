@@ -9,10 +9,8 @@ import { ArrowLeft, ArrowRight, ArrowUpLeft, ArrowUpRight, Check } from "lucide-
 import type { DbInsightItem } from "@/lib/content/insights";
 import { ReadingProgress } from "./ReadingProgress";
 import { RecentPostsSidebar } from "./RecentPostsSidebar";
-import { getArticleDetails } from "./articleContent";
 import { useLanguage } from "@/lib/i18n";
 import { INSIGHTS_PAGE_TRANSLATIONS } from "@/lib/translations/insightsPage";
-import { INSIGHT_ARTICLES_BODY } from "@/lib/translations/insightArticlesBody";
 import "./ArticleDetailView.css";
 
 interface ArticleDetailViewProps {
@@ -32,7 +30,6 @@ const initials = (name?: string) =>
 
 export function ArticleDetailView({ item, recentPosts, categories }: ArticleDetailViewProps) {
   const rootRef = useRef<HTMLDivElement>(null);
-  const rawDetails = getArticleDetails(item.slug);
   const [quoteCopied, setQuoteCopied] = useState(false);
   const { locale, isRTL } = useLanguage();
   const t = INSIGHTS_PAGE_TRANSLATIONS[locale];
@@ -55,25 +52,15 @@ export function ArticleDetailView({ item, recentPosts, categories }: ArticleDeta
       : {}),
     ...(dbLoc ?? {}),
   };
-  const bodyOverride = locale === "en" ? undefined : INSIGHT_ARTICLES_BODY[item.slug]?.[locale];
-  const dbDetails = dbLoc?.details ?? (locale === "en" ? item.translations?.en?.details : undefined);
-  const details = dbDetails
-    ? {
-        ...rawDetails,
-        ...(bodyOverride ?? {}),
-        ...dbDetails,
-        bullets:
-          dbDetails.bullets.length > 0
-            ? dbDetails.bullets
-            : (bodyOverride?.bullets ?? rawDetails.bullets),
-        sections:
-          dbDetails.sections.length > 0
-            ? dbDetails.sections
-            : (bodyOverride?.sections ?? rawDetails.sections),
-      }
-    : bodyOverride
-      ? { ...rawDetails, ...bodyOverride }
-      : rawDetails;
+  const dbDetails = dbLoc?.details ?? item.translations?.en?.details;
+  const details = dbDetails ?? {
+    detailImage: "",
+    imageCaption: "",
+    bullets: [],
+    sections: [],
+    takeawayTitle: "",
+    takeawayText: "",
+  };
 
   /* Next article: the one after this in the list, wrapping round; never this article */
   const nextPost = (() => {

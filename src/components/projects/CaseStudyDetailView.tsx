@@ -343,7 +343,10 @@ export function CaseStudyDetailView({
               </h2>
               <p className="csd-text">{localizedStudy.challenge}</p>
               <ul className="csd-points">
-                {t.detail.challengePoints.map((pt, idx) => (
+                {(localizedStudy.challengePoints && localizedStudy.challengePoints.length > 0
+                  ? localizedStudy.challengePoints
+                  : t.detail.challengePoints
+                ).map((pt, idx) => (
                   <li key={idx}>{pt}</li>
                 ))}
               </ul>
@@ -360,7 +363,10 @@ export function CaseStudyDetailView({
               </h2>
               <p className="csd-text">{localizedStudy.solution}</p>
               <ul className="csd-points">
-                {t.detail.solutionPoints.map((pt, idx) => (
+                {(localizedStudy.solutionPoints && localizedStudy.solutionPoints.length > 0
+                  ? localizedStudy.solutionPoints
+                  : t.detail.solutionPoints
+                ).map((pt, idx) => (
                   <li key={idx}>{pt}</li>
                 ))}
               </ul>
@@ -376,10 +382,13 @@ export function CaseStudyDetailView({
                 ))}
               </h2>
               <p className="csd-text">
-                {t.detail.capabilitiesText}
+                {localizedStudy.capabilitiesText || t.detail.capabilitiesText}
               </p>
               <ul className="csd-points">
-                {t.detail.capabilitiesPoints.map((pt, idx) => (
+                {(localizedStudy.capabilitiesPoints && localizedStudy.capabilitiesPoints.length > 0
+                  ? localizedStudy.capabilitiesPoints
+                  : t.detail.capabilitiesPoints
+                ).map((pt, idx) => (
                   <li key={idx}>{pt}</li>
                 ))}
               </ul>

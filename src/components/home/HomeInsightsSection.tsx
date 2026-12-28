@@ -5,10 +5,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { insightsData } from "@/data/insights";
 import type { DbInsightItem } from "@/lib/content/insights";
 import { useLanguage } from "@/lib/i18n";
 import { UI_TRANSLATIONS } from "@/lib/translations/ui";
+import { translateInsightCategory } from "@/lib/translations/insightsPage";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -16,7 +16,7 @@ interface HomeInsightsSectionProps {
   items?: DbInsightItem[];
 }
 
-export function HomeInsightsSection({ items = insightsData }: HomeInsightsSectionProps) {
+export function HomeInsightsSection({ items = [] }: HomeInsightsSectionProps) {
   const shouldReduceMotion = useReducedMotion();
   const { locale, isRTL } = useLanguage();
   const t = UI_TRANSLATIONS[locale].homeInsights;
@@ -26,14 +26,13 @@ export function HomeInsightsSection({ items = insightsData }: HomeInsightsSectio
 
   const localizeHomeItem = (item: DbInsightItem, idx: number) => {
     const dbLoc = item.translations?.[locale];
-    const staticIdx = insightsData.findIndex((s) => s.slug === item.slug);
-    const staticHome = staticIdx >= 0 ? t.items[staticIdx] : undefined;
     return {
       ...item,
-      ...(staticHome ?? {}),
       ...(locale === "en" && item.translations
         ? { title: item.title, category: item.category }
-        : {}),
+        : {
+            category: translateInsightCategory(item.category, locale),
+          }),
       ...(dbLoc ? { title: dbLoc.title, category: dbLoc.category } : {}),
       key: `${item.slug}-${idx}`,
     };

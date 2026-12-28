@@ -1,7 +1,7 @@
 import { query } from "@/lib/db";
 import { getMediaPublicUrl } from "@/lib/storage";
-import { insightsData, type InsightItem } from "@/data/insights";
-import { getArticleDetails, type ArticleDetails } from "@/components/insights/articleContent";
+import type { InsightItem } from "@/data/insights";
+import type { ArticleDetails } from "@/components/insights/articleContent";
 import type { ContentLocale } from "@/lib/content/types";
 
 export interface LocalizedInsightFields {
@@ -76,7 +76,9 @@ function formatDate(iso: string | null, fallback?: string): string {
 function htmlToPlainParagraphs(html: string): string[] {
   const cleaned = html.trim();
   if (!cleaned) return [];
-  const blockMatches = Array.from(cleaned.matchAll(/<(?:p|li|blockquote)[^>]*>([\s\S]*?)<\/(?:p|li|blockquote)>/gi))
+  const blockMatches = Array.from(
+    cleaned.matchAll(/<(?:p|li|blockquote)[^>]*>([\s\S]*?)<\/(?:p|li|blockquote)>/gi)
+  )
     .map((m) => m[1].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim())
     .filter(Boolean);
   if (blockMatches.length > 0) return blockMatches;
@@ -85,32 +87,25 @@ function htmlToPlainParagraphs(html: string): string[] {
 }
 
 function parseDetailsFromBody(
-  body: InsightDbRow["translations"][number]["body"],
-  fallback: ArticleDetails,
-  useFallbackForMissing = true
+  body: InsightDbRow["translations"][number]["body"]
 ): ArticleDetails {
   if (!body || typeof body !== "object") {
-    return useFallbackForMissing
-      ? fallback
-      : {
-          detailImage: "",
-          imageCaption: "",
-          bullets: [],
-          sections: [],
-          takeawayTitle: "",
-          takeawayText: "",
-        };
+    return {
+      detailImage: "",
+      imageCaption: "",
+      bullets: [],
+      sections: [],
+      takeawayTitle: "",
+      takeawayText: "",
+    };
   }
 
-  const hasExplicitBullets =
-    Array.isArray(body.bullets) || Array.isArray(body.keyTakeaways);
   const parsedBullets = Array.isArray(body.bullets)
     ? body.bullets.map((b) => String(b)).filter(Boolean)
     : Array.isArray(body.keyTakeaways)
       ? body.keyTakeaways.map((b) => String(b)).filter(Boolean)
       : [];
 
-  const hasExplicitSections = Array.isArray(body.sections);
   const parsedSections = Array.isArray(body.sections)
     ? body.sections
         .map((s) => {
@@ -131,64 +126,20 @@ function parseDetailsFromBody(
         .filter((s) => s.title || s.paragraphs.length > 0)
     : [];
 
-  const hasDetailImgKey = "detailImage" in body;
   const rawDetailImg =
     typeof body.detailImage === "string" ? body.detailImage.trim() : "";
-  const detailImg = hasDetailImgKey
-    ? rawDetailImg
-      ? getMediaPublicUrl(rawDetailImg)
-      : ""
-    : useFallbackForMissing
-      ? fallback.detailImage
-      : "";
-
-  const hasCaptionKey = "imageCaption" in body;
-  const imageCaption = hasCaptionKey
-    ? String(body.imageCaption ?? "").trim()
-    : useFallbackForMissing
-      ? fallback.imageCaption
-      : "";
-
-  const hasTakeawayTitleKey = "takeawayTitle" in body;
-  const takeawayTitle = hasTakeawayTitleKey
-    ? String(body.takeawayTitle ?? "").trim()
-    : useFallbackForMissing
-      ? fallback.takeawayTitle
-      : "";
-
-  const hasTakeawayTextKey = "takeawayText" in body;
-  const takeawayText = hasTakeawayTextKey
-    ? String(body.takeawayText ?? "").trim()
-    : useFallbackForMissing
-      ? fallback.takeawayText
-      : "";
 
   return {
-    detailImage: detailImg,
-    imageCaption,
-    bullets: hasExplicitBullets
-      ? parsedBullets
-      : useFallbackForMissing
-        ? fallback.bullets
-        : [],
-    sections:
-      hasExplicitSections && parsedSections.length > 0
-        ? parsedSections
-        : hasExplicitSections
-          ? []
-          : useFallbackForMissing
-            ? fallback.sections
-            : [],
-    takeawayTitle,
-    takeawayText,
+    detailImage: rawDetailImg ? getMediaPublicUrl(rawDetailImg) : "",
+    imageCaption: String(body.imageCaption ?? "").trim(),
+    bullets: parsedBullets,
+    sections: parsedSections,
+    takeawayTitle: String(body.takeawayTitle ?? "").trim(),
+    takeawayText: String(body.takeawayText ?? "").trim(),
   };
 }
 
 export async function getPublishedInsights(): Promise<DbInsightItem[]> {
-  const staticBySlug = new Map<string, InsightItem>(
-    insightsData.map((it) => [it.slug, it])
-  );
-
   try {
     const res = await query<InsightDbRow>(
       `SELECT
@@ -217,41 +168,32 @@ export async function getPublishedInsights(): Promise<DbInsightItem[]> {
       ORDER BY COALESCE(ci.published_at, ci.created_at) DESC, ci.created_at DESC`
     );
 
-    if (res.rows.length === 0) {
-      return insightsData;
-    }
-
-    const dbSlugs = new Set<string>();
-    const dbItems: DbInsightItem[] = res.rows.map((row) => {
-      dbSlugs.add(row.slug);
-      const staticItem = staticBySlug.get(row.slug);
-      const fallbackDetails = getArticleDetails(row.slug);
+    return res.rows.map((row) => {
       const meta = row.metadata ?? {};
       const resolvedImage =
         (row.cover_image_key ? getMediaPublicUrl(row.cover_image_key) : "") ||
-        staticItem?.image ||
         "/images/services/web-app-development.jpg";
 
       const trMap: Partial<Record<ContentLocale, LocalizedInsightFields>> = {};
       for (const tr of row.translations ?? []) {
         const b = tr.body ?? {};
         trMap[tr.locale] = {
-          title: tr.title?.trim() || staticItem?.title || row.slug,
-          excerpt: tr.excerpt?.trim() || staticItem?.excerpt || "",
-          category: b.category?.trim() || row.category || staticItem?.category || "",
-          readTime: b.readTime?.trim() || row.read_time || staticItem?.readTime || "5 min read",
+          title: tr.title?.trim() || row.slug,
+          excerpt: tr.excerpt?.trim() || "",
+          category: b.category?.trim() || row.category || "",
+          readTime: b.readTime?.trim() || row.read_time || "5 min read",
           publishedDate:
             b.displayDate?.trim() ||
-            formatDate(row.published_at, String(meta.displayDate ?? staticItem?.publishedDate ?? "")),
-          author: b.author?.trim() || row.author || staticItem?.author || "Roacs Team",
-          authorRole: b.authorRole?.trim() || row.author_role || staticItem?.authorRole || "",
+            formatDate(row.published_at, String(meta.displayDate ?? "")),
+          author: b.author?.trim() || row.author || "Roacs Team",
+          authorRole: b.authorRole?.trim() || row.author_role || "",
           tags:
             Array.isArray(b.tags) && b.tags.length > 0
               ? b.tags.map((t) => String(t).trim()).filter(Boolean)
-              : Array.isArray(row.tags) && row.tags.length > 0
+              : Array.isArray(row.tags)
                 ? row.tags
-                : staticItem?.tags ?? [],
-          details: parseDetailsFromBody(b, fallbackDetails, Boolean(staticItem)),
+                : [],
+          details: parseDetailsFromBody(b),
         };
       }
 
@@ -259,30 +201,24 @@ export async function getPublishedInsights(): Promise<DbInsightItem[]> {
       return {
         id: row.id,
         slug: row.slug,
-        title: en?.title || staticItem?.title || row.slug,
-        excerpt: en?.excerpt || staticItem?.excerpt || "",
-        category: en?.category || row.category || staticItem?.category || "Insights",
-        readTime: en?.readTime || row.read_time || staticItem?.readTime || "5 min read",
-        publishedDate:
-          en?.publishedDate ||
-          formatDate(row.published_at, staticItem?.publishedDate),
-        author: en?.author || row.author || staticItem?.author || "Roacs Team",
-        authorRole: en?.authorRole || row.author_role || staticItem?.authorRole || "",
+        title: en?.title || row.slug,
+        excerpt: en?.excerpt || "",
+        category: en?.category || row.category || "Insights",
+        readTime: en?.readTime || row.read_time || "5 min read",
+        publishedDate: en?.publishedDate || formatDate(row.published_at),
+        author: en?.author || row.author || "Roacs Team",
+        authorRole: en?.authorRole || row.author_role || "",
         image: resolvedImage,
         heroImage: resolvedImage,
-        tags: en?.tags ?? staticItem?.tags ?? [],
+        tags: en?.tags ?? row.tags ?? [],
         kind: "insight",
         updatedAtIso: row.updated_at ?? undefined,
         translations: trMap,
       };
     });
-
-    // Keep any static fallback slugs that were not yet imported into DB
-    const remainingStatic = insightsData.filter((s) => !dbSlugs.has(s.slug));
-    return [...dbItems, ...remainingStatic];
   } catch (err) {
     console.error("Failed to fetch insights from DB:", err);
-    return insightsData;
+    return [];
   }
 }
 

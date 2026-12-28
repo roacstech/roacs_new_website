@@ -13,6 +13,7 @@ export default async function AdminInsightsPage() {
         subtitle="Manage insight briefings in EN, FR, ES & AR"
         typeFilter="INSIGHT"
         initialItems={items}
+        pageSize={25}
       />
     </AdminShell>
   );

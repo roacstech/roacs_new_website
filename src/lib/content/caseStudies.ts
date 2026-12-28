@@ -13,6 +13,10 @@ export interface LocalizedCaseStudyFields {
   description: string;
   challenge: string;
   solution: string;
+  challengePoints?: string[];
+  solutionPoints?: string[];
+  capabilitiesText?: string;
+  capabilitiesPoints?: string[];
   results: string[];
   outcome: string;
   tags: string[];
@@ -20,6 +24,10 @@ export interface LocalizedCaseStudyFields {
 
 export interface DbCaseStudy extends AnonymousCaseStudy {
   outcome: string;
+  challengePoints?: string[];
+  solutionPoints?: string[];
+  capabilitiesText?: string;
+  capabilitiesPoints?: string[];
   updatedAtIso?: string;
   translations?: Partial<Record<ContentLocale, LocalizedCaseStudyFields>>;
 }
@@ -43,6 +51,10 @@ interface CaseStudyDbRow {
       industry?: string;
       challenge?: string;
       solution?: string;
+      challengePoints?: unknown[];
+      solutionPoints?: unknown[];
+      capabilitiesText?: string;
+      capabilitiesPoints?: unknown[];
       results?: unknown[];
       outcome?: string;
       tags?: string[];
@@ -54,11 +66,6 @@ export async function getPublishedCaseStudies(): Promise<DbCaseStudy[]> {
   const staticBySlug = new Map<string, AnonymousCaseStudy>(
     ANONYMOUS_CASE_STUDIES.map((cs) => [cs.slug, cs])
   );
-
-  const staticDefaults: DbCaseStudy[] = ANONYMOUS_CASE_STUDIES.map((cs) => ({
-    ...cs,
-    outcome: cs.results[0] ?? cs.description,
-  }));
 
   try {
     const res = await query<CaseStudyDbRow>(
@@ -87,13 +94,7 @@ export async function getPublishedCaseStudies(): Promise<DbCaseStudy[]> {
       ORDER BY COALESCE(ci.published_at, ci.created_at) ASC, ci.created_at ASC`
     );
 
-    if (res.rows.length === 0) {
-      return staticDefaults;
-    }
-
-    const dbSlugs = new Set<string>();
-    const dbStudies: DbCaseStudy[] = res.rows.map((row, idx) => {
-      dbSlugs.add(row.slug);
+    return res.rows.map((row, idx) => {
       const st = staticBySlug.get(row.slug);
       const meta = row.metadata ?? {};
       const num = String(meta.num ?? st?.num ?? String(idx + 1).padStart(2, "0"));
@@ -113,6 +114,19 @@ export async function getPublishedCaseStudies(): Promise<DbCaseStudy[]> {
         const results = Array.isArray(b.results)
           ? b.results.map((r) => String(r)).filter(Boolean)
           : st?.results ?? [];
+        const challengePoints = Array.isArray(b.challengePoints)
+          ? b.challengePoints.map((x) => String(x)).filter(Boolean)
+          : undefined;
+        const solutionPoints = Array.isArray(b.solutionPoints)
+          ? b.solutionPoints.map((x) => String(x)).filter(Boolean)
+          : undefined;
+        const capabilitiesPoints = Array.isArray(b.capabilitiesPoints)
+          ? b.capabilitiesPoints.map((x) => String(x)).filter(Boolean)
+          : undefined;
+        const capabilitiesText =
+          typeof b.capabilitiesText === "string" && b.capabilitiesText.trim()
+            ? b.capabilitiesText.trim()
+            : undefined;
 
         trMap[tr.locale] = {
           category: b.category?.trim() || row.category || st?.category || "Case Study",
@@ -121,6 +135,10 @@ export async function getPublishedCaseStudies(): Promise<DbCaseStudy[]> {
           description: tr.excerpt?.trim() || st?.description || "",
           challenge: b.challenge?.trim() || st?.challenge || "",
           solution: b.solution?.trim() || st?.solution || "",
+          ...(challengePoints ? { challengePoints } : {}),
+          ...(solutionPoints ? { solutionPoints } : {}),
+          ...(capabilitiesText ? { capabilitiesText } : {}),
+          ...(capabilitiesPoints ? { capabilitiesPoints } : {}),
           results,
           outcome: b.outcome?.trim() || results[0] || tr.excerpt?.trim() || st?.description || "",
           tags:
@@ -142,6 +160,10 @@ export async function getPublishedCaseStudies(): Promise<DbCaseStudy[]> {
         description: en?.description || st?.description || "",
         challenge: en?.challenge || st?.challenge || "",
         solution: en?.solution || st?.solution || "",
+        ...(en?.challengePoints ? { challengePoints: en.challengePoints } : {}),
+        ...(en?.solutionPoints ? { solutionPoints: en.solutionPoints } : {}),
+        ...(en?.capabilitiesText ? { capabilitiesText: en.capabilitiesText } : {}),
+        ...(en?.capabilitiesPoints ? { capabilitiesPoints: en.capabilitiesPoints } : {}),
         results: en?.results ?? st?.results ?? [],
         outcome: en?.outcome || en?.results?.[0] || en?.description || "",
         tags: en?.tags ?? st?.tags ?? [],
@@ -151,12 +173,9 @@ export async function getPublishedCaseStudies(): Promise<DbCaseStudy[]> {
         translations: trMap,
       };
     });
-
-    const remainingStatic = staticDefaults.filter((s) => !dbSlugs.has(s.slug));
-    return [...dbStudies, ...remainingStatic];
   } catch (err) {
     console.error("Failed to fetch case studies from DB:", err);
-    return staticDefaults;
+    return [];
   }
 }
 

@@ -2,12 +2,98 @@ import { NextResponse } from "next/server";
 import { query } from "@/lib/db";
 import { getAdminSession } from "@/lib/admin/auth";
 import { revalidateContentPaths } from "@/lib/content/revalidate";
+import { deleteStoredFile, sanitizeStorageKey } from "@/lib/storage";
 import type { ContentLocale, ContentStatus } from "@/lib/content/types";
 
 export const runtime = "nodejs";
 
 const VALID_STATUSES = new Set<ContentStatus>(["DRAFT", "PUBLISHED", "ARCHIVED"]);
 const VALID_LOCALES = new Set<ContentLocale>(["en", "fr", "es", "ar"]);
+const UPLOAD_FOLDERS = new Set([
+  "blogs",
+  "insights",
+  "case-studies",
+  "whitepapers",
+]);
+
+function extractLocalUploadKey(raw: unknown): string | null {
+  if (typeof raw !== "string") return null;
+  const trimmed = raw.trim();
+  if (!trimmed || trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
+    return null;
+  }
+  const stripped = trimmed.startsWith("/api/media/")
+    ? trimmed.slice("/api/media/".length)
+    : trimmed.startsWith("/")
+      ? ""
+      : trimmed;
+  if (!stripped) return null;
+  try {
+    const clean = sanitizeStorageKey(stripped);
+    const topFolder = clean.split("/")[0];
+    return UPLOAD_FOLDERS.has(topFolder) ? clean : null;
+  } catch {
+    return null;
+  }
+}
+
+function collectMediaKeys(
+  fields: (string | null | undefined)[],
+  translations?: { body?: Record<string, unknown> | null }[]
+): Set<string> {
+  const keys = new Set<string>();
+  for (const val of fields) {
+    const k = extractLocalUploadKey(val);
+    if (k) keys.add(k);
+  }
+  if (Array.isArray(translations)) {
+    for (const tr of translations) {
+      const b = tr?.body;
+      if (!b || typeof b !== "object") continue;
+      const detailImg = extractLocalUploadKey(
+        (b as Record<string, unknown>).detailImage
+      );
+      if (detailImg) keys.add(detailImg);
+    }
+  }
+  return keys;
+}
+
+async function cleanupOrphanedUploads(
+  excludeContentId: string,
+  oldKeys: Set<string>,
+  keepKeys: Set<string>
+) {
+  for (const key of oldKeys) {
+    if (keepKeys.has(key)) continue;
+    try {
+      const refRes = await query<{ exists: boolean }>(
+        `SELECT EXISTS (
+          SELECT 1 FROM content_items
+          WHERE id <> $1
+            AND (
+              cover_image_key = $2
+              OR banner_image_key = $2
+              OR pdf_file_key = $2
+            )
+          UNION ALL
+          SELECT 1 FROM content_translations
+          WHERE content_id <> $1
+            AND (
+              body->>'detailImage' = $2
+              OR body->>'detailImage' = $3
+            )
+        ) AS exists`,
+        [excludeContentId, key, `/api/media/${key}`]
+      );
+      if (!refRes.rows[0]?.exists) {
+        await deleteStoredFile(key);
+      }
+    } catch {
+      // ignore missing/locked file during cleanup
+    }
+  }
+}
 
 export async function GET(
   _req: Request,
@@ -95,6 +181,30 @@ export async function PUT(
       return NextResponse.json({ error: "Slug is required" }, { status: 400 });
     }
 
+    const prevItemRes = await query<{
+      cover_image_key: string | null;
+      banner_image_key: string | null;
+      pdf_file_key: string | null;
+    }>(
+      `SELECT cover_image_key, banner_image_key, pdf_file_key FROM content_items WHERE id = $1 LIMIT 1`,
+      [id]
+    );
+    const prevTrRes = await query<{ body: Record<string, unknown> | null }>(
+      `SELECT body FROM content_translations WHERE content_id = $1`,
+      [id]
+    );
+    const prevItem = prevItemRes.rows[0];
+    const oldKeys = prevItem
+      ? collectMediaKeys(
+          [
+            prevItem.cover_image_key,
+            prevItem.banner_image_key,
+            prevItem.pdf_file_key,
+          ],
+          prevTrRes.rows
+        )
+      : new Set<string>();
+
     const updated = await query<{ id: string; type: string }>(
       `UPDATE content_items SET
         slug = $1,
@@ -159,6 +269,16 @@ export async function PUT(
       }
     }
 
+    const nextKeys = collectMediaKeys(
+      [
+        payload.cover_image_key,
+        payload.banner_image_key,
+        payload.pdf_file_key,
+      ],
+      payload.translations
+    );
+    await cleanupOrphanedUploads(id, oldKeys, nextKeys);
+
     revalidateContentPaths(updatedType, slug);
     return NextResponse.json({ ok: true, id });
   } catch (err) {
@@ -188,6 +308,30 @@ export async function DELETE(
 
   try {
     const { id } = await context.params;
+    const prevItemRes = await query<{
+      cover_image_key: string | null;
+      banner_image_key: string | null;
+      pdf_file_key: string | null;
+    }>(
+      `SELECT cover_image_key, banner_image_key, pdf_file_key FROM content_items WHERE id = $1 LIMIT 1`,
+      [id]
+    );
+    const prevTrRes = await query<{ body: Record<string, unknown> | null }>(
+      `SELECT body FROM content_translations WHERE content_id = $1`,
+      [id]
+    );
+    const prevItem = prevItemRes.rows[0];
+    const oldKeys = prevItem
+      ? collectMediaKeys(
+          [
+            prevItem.cover_image_key,
+            prevItem.banner_image_key,
+            prevItem.pdf_file_key,
+          ],
+          prevTrRes.rows
+        )
+      : new Set<string>();
+
     const deleted = await query<{ id: string; type: string; slug: string }>(
       `DELETE FROM content_items WHERE id = $1 RETURNING id, type, slug`,
       [id]
@@ -197,6 +341,7 @@ export async function DELETE(
       return NextResponse.json({ error: "Not found" }, { status: 404 });
     }
 
+    await cleanupOrphanedUploads(id, oldKeys, new Set<string>());
     revalidateContentPaths(deleted.rows[0].type, deleted.rows[0].slug);
     return NextResponse.json({ ok: true, id });
   } catch (err) {

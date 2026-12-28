@@ -3,8 +3,10 @@ import path from "node:path";
 import pg from "pg";
 import { blogPostsData } from "../src/data/blogs";
 import { insightsData } from "../src/data/insights";
+import { CONTENT_PLAN_DETAILS_MAP } from "../src/data/contentPlanArticles";
 import { ANONYMOUS_CASE_STUDIES } from "../src/data/caseStudiesMeta";
 import { whitepapersData } from "../src/data/whitepapers";
+import { getArticleDetails } from "../src/components/insights/articleContent";
 import { INSIGHTS_PAGE_TRANSLATIONS } from "../src/lib/translations/insightsPage";
 import { INSIGHT_ARTICLES_BODY } from "../src/lib/translations/insightArticlesBody";
 import { CASE_STUDIES_TRANSLATIONS } from "../src/lib/translations/caseStudiesPage";
@@ -238,19 +240,12 @@ async function main() {
       }
     }
 
-    // 2. INSIGHTS
+    // 2. INSIGHTS (all 18 items, preserving full details + clean /images/ paths)
     console.log("Migrating Insights...");
     for (const item of insightsData) {
-      const cover = copyImageToUploads(item.image, "insights", uploadRoot);
-      const banner = copyImageToUploads(
-        item.heroImage ?? item.image,
-        "insights",
-        uploadRoot
-      );
-      if (cover.copied) stats.imagesCopied++;
-      if (banner.copied && item.heroImage && item.heroImage !== item.image) {
-        stats.imagesCopied++;
-      }
+      const publicImg = item.image || "/images/services/web-app-development.jpg";
+      const publicHero = item.heroImage ?? publicImg;
+      const enDetails = CONTENT_PLAN_DETAILS_MAP[item.slug] ?? getArticleDetails(item.slug);
 
       const contentId = await upsertContentItem(client, {
         type: "INSIGHT",
@@ -260,13 +255,14 @@ async function main() {
         author: item.author,
         authorRole: item.authorRole,
         readTime: item.readTime,
-        coverImageKey: cover.key,
-        bannerImageKey: banner.key,
+        coverImageKey: publicImg,
+        bannerImageKey: publicHero,
         pdfFileKey: null,
         metadata: {
           legacyId: item.id,
           kind: item.kind ?? "insight",
           displayDate: item.publishedDate,
+          insightVisualEditor: true,
         },
         publishedAt: parseLooseDate(item.publishedDate),
       });
@@ -276,6 +272,7 @@ async function main() {
         const meta = INSIGHTS_PAGE_TRANSLATIONS[locale]?.items?.[item.slug];
         const locBody =
           locale === "en" ? undefined : INSIGHT_ARTICLES_BODY[item.slug]?.[locale];
+        const resolvedDetails = locBody ?? enDetails;
 
         await upsertTranslation(client, {
           contentId,
@@ -287,7 +284,20 @@ async function main() {
             category: meta?.category ?? item.category,
             readTime: meta?.readTime ?? item.readTime,
             displayDate: meta?.publishedDate ?? item.publishedDate,
-            ...(locBody ? locBody : {}),
+            author: item.author,
+            authorRole: item.authorRole,
+            tags: item.tags ?? [],
+            detailImage: enDetails.detailImage || publicImg,
+            imageCaption: resolvedDetails.imageCaption,
+            bullets: resolvedDetails.bullets,
+            keyTakeaways: resolvedDetails.bullets,
+            sections: resolvedDetails.sections.map((s) => ({
+              title: s.title,
+              heading: s.title,
+              paragraphs: s.paragraphs,
+            })),
+            takeawayTitle: resolvedDetails.takeawayTitle,
+            takeawayText: resolvedDetails.takeawayText,
           },
         });
         stats.translations++;

@@ -62,6 +62,12 @@ export default async function AdminNewContentPage({
   if (rawType === "INSIGHT") {
     redirect("/admin/insights/editor?new=1");
   }
+  if (rawType === "CASE_STUDY") {
+    redirect("/admin/case-studies/editor?new=1");
+  }
+  if (rawType === "WHITEPAPER") {
+    redirect("/admin/whitepapers/editor?new=1");
+  }
   const type: ContentType = rawType && VALID_TYPES.has(rawType) ? rawType : "BLOG";
   const defaultBody = getDefaultBody(type);
 

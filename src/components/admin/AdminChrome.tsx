@@ -18,7 +18,9 @@ export function AdminChrome({
     !userEmail ||
     pathname === "/admin/login" ||
     pathname.startsWith("/admin/puck-test") ||
-    pathname.startsWith("/admin/insights/editor");
+    pathname.startsWith("/admin/insights/editor") ||
+    pathname.startsWith("/admin/case-studies/editor") ||
+    pathname.startsWith("/admin/whitepapers/editor");
 
   if (isFullscreenRoute) {
     return <>{children}</>;
