@@ -47,7 +47,7 @@ const SHOWCASE_SLIDES: ShowcaseSlide[] = [
     id: "bec-global",
     title: "BEC Global Engineering Solutions",
     category: "Industrial Cloud & Integration",
-    metric: "99.9% Production SLA Infrastructure",
+    metric: "99.98% Production SLA Infrastructure",
     highlight: "Zero Downtime Deployments",
     image: "/images/case-studies/bec.jpg",
     link: "https://becglobal.in",
@@ -78,7 +78,7 @@ const SHOWCASE_SLIDES: ShowcaseSlide[] = [
     title: "Roacs Enterprise Technology Suite",
     category: "Full-Stack Custom Architecture",
     metric: "Scalable Microservices & Cloud DevOps",
-    highlight: "300+ Verified Projects",
+    highlight: "120+ Verified Deployments",
     image: "/images/banner.webp",
     link: "/services",
     isExternal: false,
@@ -588,7 +588,7 @@ export function HeroImageShowcase() {
         </span>
       </div>
 
-      {/* Floating Animated Badge 2: Bottom-Right "300+ Projects & Reliability" */}
+      {/* Floating Animated Badge 2: Bottom-Right "120+ Deployments & Reliability" */}
       <div
         className="hero-float-badge-2"
         style={{
@@ -633,7 +633,7 @@ export function HeroImageShowcase() {
               lineHeight: 1.2,
             }}
           >
-            300+ Projects Completed
+            120+ Deployments Completed
           </div>
           <div
             style={{
@@ -642,7 +642,7 @@ export function HeroImageShowcase() {
               fontWeight: 500,
             }}
           >
-            99.9% Production SLA Uptime
+            99.98% Production SLA Uptime
           </div>
         </div>
       </div>

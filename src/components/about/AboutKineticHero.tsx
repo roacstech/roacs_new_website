@@ -75,8 +75,8 @@ export function AboutKineticHero() {
 
   return (
     <section ref={sectionRef} className="ab-khero" aria-label={kh.ariaLabel}>
-      <video className="ab-khero-video" autoPlay muted loop playsInline>
-        <source src="https://cdn.zajno.com/dev/codepen/fossil/fossil.mp4" type="video/mp4" />
+      <video className="ab-khero-video" autoPlay muted loop playsInline preload="metadata">
+        <source src="/video/about-hero.mp4" type="video/mp4" />
       </video>
       <div className="ab-khero-scrim" aria-hidden="true" />
 

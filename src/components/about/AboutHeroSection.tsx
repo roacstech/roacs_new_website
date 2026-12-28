@@ -114,8 +114,8 @@ export function AboutHeroSection() {
               <span className="ab-bento-tag">Scale</span>
               <Cpu size={18} className="ab-bento-ico" />
             </div>
-            <div className="ab-bento-stat">100+</div>
-            <div className="ab-bento-title">Production Systems</div>
+            <div className="ab-bento-stat">120+</div>
+            <div className="ab-bento-title">Deployments</div>
           </div>
 
           <div className="ab-bento-card ab-bento-accent" data-ab-bento>
@@ -123,7 +123,7 @@ export function AboutHeroSection() {
               <span className="ab-bento-tag">Reliability</span>
               <ShieldCheck size={18} className="ab-bento-ico" />
             </div>
-            <div className="ab-bento-stat">99.9%</div>
+            <div className="ab-bento-stat">99.98%</div>
             <div className="ab-bento-title">Uptime SLA</div>
           </div>
 

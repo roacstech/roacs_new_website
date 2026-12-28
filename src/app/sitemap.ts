@@ -11,7 +11,7 @@ import { whitepapersData } from "@/data/whitepapers";
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = "https://roacs.com";
+  const baseUrl = "https://www.roacs.com";
   const lastModified = new Date();
 
   // Core static pages

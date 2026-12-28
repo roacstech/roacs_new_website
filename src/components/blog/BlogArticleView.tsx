@@ -219,7 +219,7 @@ export function BlogArticleView({ post, prevPost, nextPost }: BlogArticleViewPro
 
   const shareMenuNode = (
     <BlogShareMenu
-      url={`https://roacs.com/blog/${post.slug}`}
+      url={`https://www.roacs.com/blog/${post.slug}`}
       title={localizedPost.title}
       summary={localizedPost.excerpt}
       buttonLabel={t.shareArticle}
@@ -313,7 +313,7 @@ export function BlogArticleView({ post, prevPost, nextPost }: BlogArticleViewPro
                   ))}
                 </div>
                 <BlogShareMenu
-                  url={`https://roacs.com/blog/${post.slug}`}
+                  url={`https://www.roacs.com/blog/${post.slug}`}
                   title={localizedPost.title}
                   summary={localizedPost.excerpt}
                   buttonLabel={t.shareArticle}

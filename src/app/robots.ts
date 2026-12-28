@@ -5,6 +5,7 @@ const AI_CRAWLERS = [
   "OAI-SearchBot",
   "ChatGPT-User",
   "ClaudeBot",
+  "Claude-SearchBot",
   "Claude-Web",
   "anthropic-ai",
   "PerplexityBot",
@@ -28,7 +29,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/admin/", "/api/admin/", "/api/chat/", "/api/contact/"],
       })),
     ],
-    host: "https://roacs.com",
-    sitemap: "https://roacs.com/sitemap.xml",
+    host: "https://www.roacs.com",
+    sitemap: "https://www.roacs.com/sitemap.xml",
   };
 }

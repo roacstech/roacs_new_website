@@ -1,3 +1,4 @@
+import { siteConfig } from "@/lib/metadata";
 import { productsData } from "@/data/products";
 import { industriesData } from "@/data/industries";
 import { servicesData } from "@/data/services";
@@ -52,10 +53,10 @@ export function buildRoacsSystemInstruction(): string {
 ## Company & Contact Info
 - Company: Roacs Corporation
 - Email: info@roacs.com
-- Phone (US): +1 (415) 890-4320
-- Phone (India): +91 80 4123 8900
+- Phone (India): ${siteConfig.contact.phoneIndia}
+- Phone (US): ${siteConfig.contact.phoneUSA}
 - Key Pages: Home (/), About (/about), Services (/services), Products (/products), Material Management (/material-management), Industries (/industries), Projects (/projects), Insights (/insights), FAQ (/faq), Contact (/contact).
-- Scale: 50+ enterprise clients, 100+ production deployments, 40+ senior engineers, 99.9%–99.98% system reliability.
+- Scale: 50+ enterprise clients, 120+ production deployments, 100% on-time delivery, 99.98% SLA reliability.
 
 ## Enterprise Products & Platforms
 ${productsSection}

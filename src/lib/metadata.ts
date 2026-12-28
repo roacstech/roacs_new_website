@@ -4,8 +4,8 @@ export const siteConfig = {
   name: "Roacs Corporation",
   legalName: "Roacs Corporation",
   description: "Enterprise IT consulting, custom software development, cloud infrastructure, AI solutions, and high-performance digital engineering.",
-  url: "https://roacs.com",
-  ogImage: "https://roacs.com/logos/roacs-logo.png",
+  url: "https://www.roacs.com",
+  ogImage: "https://www.roacs.com/logos/roacs-logo.png",
   contact: {
     email: "info@roacs.com",
     phoneIndia: "+91 93632 82216",
@@ -17,6 +17,44 @@ export const siteConfig = {
       postalCode: "641107",
       addressCountry: "IN"
     },
+    offices: [
+      {
+        label: "India (HQ)",
+        streetAddress: "82, KRM Residency, Sarcarsamakulam, Kovilpalayam",
+        addressLocality: "Coimbatore",
+        addressRegion: "Tamil Nadu",
+        postalCode: "641107",
+        addressCountry: "IN",
+        telephone: "+91 93632 82216",
+      },
+      {
+        label: "USA",
+        streetAddress: "3417 3rd St N",
+        addressLocality: "Saint Cloud",
+        addressRegion: "MN",
+        postalCode: "56303",
+        addressCountry: "US",
+        telephone: "+1 320-316-2929",
+      },
+      {
+        label: "Chile",
+        streetAddress: "860, Santiago",
+        addressLocality: "Santiago",
+        addressRegion: "Región Metropolitana de Santiago",
+        postalCode: "",
+        addressCountry: "CL",
+        telephone: "+1 320-316-2929",
+      },
+      {
+        label: "Réunion",
+        streetAddress: "670, chemin Lagourgue",
+        addressLocality: "Saint-André",
+        addressRegion: "Réunion",
+        postalCode: "97440",
+        addressCountry: "RE",
+        telephone: "+1 320-316-2929",
+      },
+    ],
     businessHours: "Mon - Sat: 10:00 AM - 4:00 PM IST"
   }
 };
@@ -44,7 +82,9 @@ export function constructMetadata({
     ? title.replace(/\s*[|—-]\s*Roacs Corporation\s*$/i, "").trim()
     : "";
   const fullTitle = cleanedTitle
-    ? `${cleanedTitle} | ${siteConfig.name}`
+    ? /\bRoacs Corporation\b/i.test(cleanedTitle)
+      ? cleanedTitle
+      : `${cleanedTitle} | ${siteConfig.name}`
     : `${siteConfig.name} — IT Consulting & Software Development`;
 
   const normalizedPath = path ? (path.startsWith("/") ? path : `/${path}`) : "";
@@ -136,7 +176,7 @@ export function generateOrganizationSchema() {
     "logo": `${siteConfig.url}/logos/roacs-logo.png`,
     "description": siteConfig.description,
     "email": siteConfig.contact.email,
-    "areaServed": ["IN", "US", "GB", "AE", "EU"],
+    "areaServed": ["IN", "US", "CL", "RE", "GB", "AE", "EU"],
     "knowsAbout": [
       "Custom Software Development",
       "Enterprise Web Application Development",
@@ -157,6 +197,19 @@ export function generateOrganizationSchema() {
       "postalCode": siteConfig.contact.address.postalCode,
       "addressCountry": siteConfig.contact.address.addressCountry
     },
+    "location": siteConfig.contact.offices.map((office) => ({
+      "@type": "Place",
+      "name": `${siteConfig.name} — ${office.label}`,
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": office.streetAddress,
+        "addressLocality": office.addressLocality,
+        "addressRegion": office.addressRegion,
+        ...(office.postalCode ? { "postalCode": office.postalCode } : {}),
+        "addressCountry": office.addressCountry,
+      },
+      "telephone": office.telephone,
+    })),
     "contactPoint": [
       {
         "@type": "ContactPoint",
@@ -367,6 +420,80 @@ export function generateArticleSchema({
     },
     "publisher": {
       "@id": `${siteConfig.url}/#organization`,
+    },
+  };
+}
+
+export function generateLocalBusinessSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": ["LocalBusiness", "ProfessionalService"],
+    "@id": `${siteConfig.url}/#localbusiness`,
+    "name": siteConfig.name,
+    "url": siteConfig.url,
+    "logo": `${siteConfig.url}/logos/roacs-logo.png`,
+    "image": siteConfig.ogImage,
+    "email": siteConfig.contact.email,
+    "telephone": siteConfig.contact.phoneIndia,
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": siteConfig.contact.address.streetAddress,
+      "addressLocality": siteConfig.contact.address.addressLocality,
+      "addressRegion": siteConfig.contact.address.addressRegion,
+      "postalCode": siteConfig.contact.address.postalCode,
+      "addressCountry": siteConfig.contact.address.addressCountry,
+    },
+    "contactPoint": [
+      {
+        "@type": "ContactPoint",
+        "telephone": siteConfig.contact.phoneIndia,
+        "contactType": "customer service",
+        "areaServed": "IN",
+        "availableLanguage": ["English", "Tamil", "Hindi"],
+      },
+      {
+        "@type": "ContactPoint",
+        "telephone": siteConfig.contact.phoneUSA,
+        "contactType": "sales",
+        "areaServed": "US",
+        "availableLanguage": ["English"],
+      },
+    ],
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+        ],
+        "opens": "10:00",
+        "closes": "16:00",
+      },
+    ],
+    "parentOrganization": {
+      "@id": `${siteConfig.url}/#organization`,
+    },
+    "sameAs": [
+      "https://www.linkedin.com/company/roacs",
+    ],
+  };
+}
+
+export function generateContactPageSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "@id": `${siteConfig.url}/contact#webpage`,
+    "url": `${siteConfig.url}/contact`,
+    "name": `Contact ${siteConfig.name}`,
+    "description":
+      "Contact Roacs Corporation for custom software, enterprise AI, cloud platforms, and IT consulting across our global offices.",
+    "mainEntity": {
+      "@id": `${siteConfig.url}/#localbusiness`,
     },
   };
 }

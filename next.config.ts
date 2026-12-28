@@ -9,8 +9,35 @@ const nextConfig: NextConfig = {
   experimental: {
     cpus: 1,
   },
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          {
+            key: "Strict-Transport-Security",
+            value: "max-age=63072000; includeSubDomains; preload",
+          },
+          {
+            key: "X-Content-Type-Options",
+            value: "nosniff",
+          },
+          {
+            key: "Referrer-Policy",
+            value: "strict-origin-when-cross-origin",
+          },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "roacs.com" }],
+        destination: "https://www.roacs.com/:path*",
+        permanent: true,
+      },
       {
         source: "/about.html",
         destination: "/about",
@@ -22,8 +49,48 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/products.html",
+        destination: "/products",
+        permanent: true,
+      },
+      {
+        source: "/industries.html",
+        destination: "/industries",
+        permanent: true,
+      },
+      {
         source: "/projects.html",
-        destination: "/projects",
+        destination: "/case-studies",
+        permanent: true,
+      },
+      {
+        source: "/projects",
+        destination: "/case-studies",
+        permanent: true,
+      },
+      {
+        source: "/projects/:slug",
+        destination: "/case-studies/:slug",
+        permanent: true,
+      },
+      {
+        source: "/case-studies.html",
+        destination: "/case-studies",
+        permanent: true,
+      },
+      {
+        source: "/insights.html",
+        destination: "/insights",
+        permanent: true,
+      },
+      {
+        source: "/blog.html",
+        destination: "/blog",
+        permanent: true,
+      },
+      {
+        source: "/products/material-management",
+        destination: "/material-management",
         permanent: true,
       },
       {

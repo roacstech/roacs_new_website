@@ -353,7 +353,18 @@ export function ContactCTA() {
                           textDecoration: "none",
                         }}
                       >
-                        +91 93632 82216
+                        IN: +91 93632 82216
+                      </a>
+                      <span style={{ color: "#64748B" }} aria-hidden="true">|</span>
+                      <a
+                        href="tel:+13203162929"
+                        style={{
+                          color: "#FFFFFF",
+                          fontWeight: 600,
+                          textDecoration: "none",
+                        }}
+                      >
+                        US: +1 320-316-2929
                       </a>
                     </div>
                   </div>

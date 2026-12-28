@@ -135,8 +135,20 @@ export default function ContactPage() {
                   unicodeBidi: "isolate",
                 }}
               >
-                <span>P</span> +1 (415) 890-4320 &nbsp;|&nbsp; <span>IN</span>{" "}
-                +91 80 4123 8900
+                <span>IN</span>{" "}
+                <a
+                  href="tel:+919363282216"
+                  style={{ color: "inherit", textDecoration: "none", whiteSpace: "nowrap" }}
+                >
+                  +91 93632 82216
+                </a>
+                {" "}&nbsp;|&nbsp; <span>US</span>{" "}
+                <a
+                  href="tel:+13203162929"
+                  style={{ color: "inherit", textDecoration: "none", whiteSpace: "nowrap" }}
+                >
+                  +1 320-316-2929
+                </a>
               </p>
 
               <div className="roacs-contact-socials" aria-label="Social Links">
@@ -164,10 +176,10 @@ export default function ContactPage() {
                   </svg>
                 </a>
                 <a
-                  href="https://linkedin.com"
+                  href="https://www.linkedin.com/company/roacs"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="LinkedIn"
+                  aria-label="Roacs Corporation on LinkedIn"
                   className="roacs-social-link"
                 >
                   <svg

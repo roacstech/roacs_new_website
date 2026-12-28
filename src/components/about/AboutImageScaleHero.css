@@ -61,9 +61,9 @@
 
 .image-scale__section .box--one {
   top: 0;
-  left: 50%;
+  left: calc(50% - 1px);
   height: 44.5%;
-  width: 50.5%;
+  width: calc(50% + 2px);
   padding-top: clamp(4.75rem, 8vh, 5.75rem);
   align-items: flex-end;
   clip-path: inset(0% 0% 100% 0%);
@@ -76,24 +76,24 @@
 .image-scale__section .box--two {
   top: 44%;
   left: 74.8%;
-  width: 25.2%;
-  height: 56%;
+  width: 25.4%;
+  height: 56.5%;
   clip-path: inset(0% 0% 0% 100%);
 }
 
 .image-scale__section .box--three {
   top: 68.5%;
-  left: 50%;
-  width: 25.2%;
-  height: 31.5%;
+  left: calc(50% - 1px);
+  width: calc(25.2% + 1px);
+  height: 32%;
   padding: clamp(0.85rem, 1.8vw, 1.75rem) clamp(1rem, 2.2vw, 2.5rem);
   clip-path: inset(100% 0% 0% 0%);
 }
 
 .image-scale__section .box--four {
   top: 44%;
-  left: 50%;
-  width: calc(25% + 2px);
+  left: calc(50% - 1px);
+  width: calc(25% + 3px);
   height: calc(25% + 2px);
   padding-block: clamp(0.75rem, 1.4vw, 1.35rem);
   padding-inline-start: clamp(1rem, 2.2vw, 2.5rem);
@@ -198,7 +198,8 @@
   overflow: hidden;
   height: 100%;
   width: 100%;
-  border-left: 2px solid #f8f7f3;
+  border-left: none;
+  backface-visibility: hidden;
   will-change: transform;
 }
 
@@ -207,35 +208,39 @@
   object-fit: cover;
   height: 100%;
   width: 100%;
+  backface-visibility: hidden;
   will-change: transform;
 }
 
 html[dir="rtl"] .image-scale__section .box--one {
-  left: 0;
-  width: 50.5%;
+  left: -1px;
+  right: auto;
+  width: calc(50% + 2px);
 }
 
 html[dir="rtl"] .image-scale__section .box--two {
   left: 0;
-  width: 25.2%;
+  width: 25.4%;
   clip-path: inset(0% 100% 0% 0%);
 }
 
 html[dir="rtl"] .image-scale__section .box--three {
   left: 24.8%;
-  width: 25.2%;
+  width: calc(25.2% + 1px);
 }
 
 html[dir="rtl"] .image-scale__section .box--four {
-  left: 25%;
-  width: calc(25% + 2px);
+  left: 24.8%;
+  width: calc(25.2% + 2px);
   clip-path: inset(0% 0% 0% 100%);
 }
 
 html[dir="rtl"] .image-scale__right {
   transform-origin: center left;
+  left: auto;
+  right: 0;
   border-left: 0;
-  border-right: 2px solid #f8f7f3;
+  border-right: none;
 }
 
 /* Compact desktop / short laptop screens */

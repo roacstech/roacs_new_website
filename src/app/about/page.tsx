@@ -9,9 +9,9 @@ import { AiShowcaseSection } from "@/components/home/AiShowcaseSection";
 import "./about.css";
 
 export const metadata: Metadata = constructMetadata({
-  title: "About Us — Custom Software & IT Consulting",
+  title: "About Roacs Corporation | Software & AI Company",
   description:
-    "Roacs Corporation is a team of senior engineers delivering custom software development, cloud services, and IT consulting in India, the US, and worldwide.",
+    "About Roacs Corporation: our engineering team, delivery principles, products and enterprise software and AI work for clients in India and global markets.",
   path: "/about",
   keywords: [
     "About Roacs Corporation",
@@ -24,7 +24,7 @@ export const metadata: Metadata = constructMetadata({
 export default function AboutPage() {
   const jsonLd = generateBreadcrumbSchema([
     { name: "Home", path: "/" },
-    { name: "About Us", path: "/about" },
+    { name: "About Roacs Corporation", path: "/about" },
   ]);
 
   return (

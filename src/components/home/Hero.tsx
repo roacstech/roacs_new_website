@@ -79,7 +79,7 @@ export function Hero() {
           muted
           loop
           playsInline
-          preload="auto"
+          preload="metadata"
           poster="/images/hero-mesh-gradient.jpg"
           style={{
             width: "100%",
@@ -90,7 +90,7 @@ export function Hero() {
             backfaceVisibility: "hidden",
           }}
         >
-          <source src="/video/hero.mp4" type="video/mp4" />
+          <source src="/video/home-hero.mp4" type="video/mp4" />
         </video>
       </div>
 

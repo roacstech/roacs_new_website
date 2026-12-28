@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
-import { constructMetadata, generateBreadcrumbSchema } from "@/lib/metadata";
+import {
+  constructMetadata,
+  generateBreadcrumbSchema,
+  generateContactPageSchema,
+  generateLocalBusinessSchema,
+} from "@/lib/metadata";
 import { JsonLd } from "@/components/common/JsonLd";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Contact Us — Project Inquiries & Consulting",
+  title: "Contact Roacs Corporation | Software & AI Inquiries",
   description:
-    "Connect with Roacs Corporation's enterprise software architects, AI engineers, and cloud consultants in the US and India. Request a quote or schedule a consultation.",
+    "Contact Roacs Corporation to discuss custom software, Flutter apps, AI systems, staff augmentation, travel technology or product demos with our engineering team.",
   path: "/contact",
   keywords: [
     "Contact Roacs Corporation",
@@ -20,14 +25,18 @@ export default function ContactLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const jsonLd = generateBreadcrumbSchema([
+  const breadcrumbJsonLd = generateBreadcrumbSchema([
     { name: "Home", path: "/" },
     { name: "Contact Us", path: "/contact" },
   ]);
+  const localBusinessJsonLd = generateLocalBusinessSchema();
+  const contactPageJsonLd = generateContactPageSchema();
 
   return (
     <>
-      <JsonLd data={jsonLd} />
+      <JsonLd data={breadcrumbJsonLd} />
+      <JsonLd data={localBusinessJsonLd} />
+      <JsonLd data={contactPageJsonLd} />
       {children}
     </>
   );

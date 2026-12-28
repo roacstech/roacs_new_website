@@ -310,26 +310,6 @@ export function ContactOverlay({ isOpen, onClose }: ContactOverlayProps) {
                   >
                     <div>
                       <div style={{ color: "rgba(255, 255, 255, 0.85)" }}>
-                        3417 3rd St N
-                        <br />
-                        Saint Cloud, MN 56303
-                      </div>
-                      <a
-                        href="tel:+13203162929"
-                        style={{
-                          display: "inline-block",
-                          marginTop: "0.5rem",
-                          color: "#FFFFFF",
-                          textDecoration: "underline",
-                          textUnderlineOffset: "4px",
-                        }}
-                      >
-                        (+1) 320-316-2929
-                      </a>
-                    </div>
-
-                    <div>
-                      <div style={{ color: "rgba(255, 255, 255, 0.85)" }}>
                         82, KRM Residency, Kovilpalayam
                         <br />
                         Coimbatore, TN 641107
@@ -344,7 +324,27 @@ export function ContactOverlay({ isOpen, onClose }: ContactOverlayProps) {
                           textUnderlineOffset: "4px",
                         }}
                       >
-                        (+91) 93632 82216
+                        +91 93632 82216
+                      </a>
+                    </div>
+
+                    <div>
+                      <div style={{ color: "rgba(255, 255, 255, 0.85)" }}>
+                        3417 3rd St N
+                        <br />
+                        Saint Cloud, MN 56303
+                      </div>
+                      <a
+                        href="tel:+13203162929"
+                        style={{
+                          display: "inline-block",
+                          marginTop: "0.5rem",
+                          color: "#FFFFFF",
+                          textDecoration: "underline",
+                          textUnderlineOffset: "4px",
+                        }}
+                      >
+                        +1 320-316-2929
                       </a>
                     </div>
                   </div>
@@ -539,7 +539,7 @@ export function ContactOverlay({ isOpen, onClose }: ContactOverlayProps) {
                         <span style={labelTextStyle}>Phone</span>
                         <input
                           type="tel"
-                          placeholder="+1 (555) 000-0000"
+                          placeholder="+91 93632 82216 / +1 320-316-2929"
                           value={formData.phone}
                           onChange={(e) =>
                             setFormData({ ...formData, phone: e.target.value })

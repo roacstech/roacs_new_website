@@ -542,11 +542,15 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", fontSize: "0.85rem", color: "#94A3B8" }}>
             <Phone size={15} color="#2EC4B6" />
-            <span>USA: +1 320-316-2929</span>
+            <a href="tel:+919363282216" style={{ color: "inherit", textDecoration: "none" }}>
+              IND: +91 93632 82216
+            </a>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", fontSize: "0.85rem", color: "#94A3B8" }}>
             <Phone size={15} color="#2EC4B6" />
-            <span>IND: +91 98765 43210</span>
+            <a href="tel:+13203162929" style={{ color: "inherit", textDecoration: "none" }}>
+              USA: +1 320-316-2929
+            </a>
           </div>
 
           <Link

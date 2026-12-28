@@ -796,7 +796,7 @@ export function LegalGovernanceClient({ initialDoc }: { initialDoc: LegalDocKey 
                         info@roacs.com
                       </a>
                     </span>
-                    <span>US Office: +1 (415) 890-4320 · India Office: +91 80 4123 8900</span>
+                    <span>India: +91 93632 82216 · US: +1 320-316-2929</span>
                     <div style={{ marginTop: "0.35rem" }}>
                       <Link
                         href="/contact"

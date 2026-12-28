@@ -59,16 +59,18 @@ export function AboutImageScaleHero() {
       });
 
       const revealed = boxConfigs.map(() => false);
-      numSpan.textContent = "0";
 
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: wrapper,
           start: "top top",
           end: "bottom bottom",
-          scrub: 0.4,
+          scrub: true,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
+            if (self.progress === 0) {
+              numSpan.textContent = "100";
+            }
             boxConfigs.forEach(({ threshold }, i) => {
               const shouldShow = self.progress >= threshold;
               if (shouldShow !== revealed[i]) {
@@ -91,13 +93,19 @@ export function AboutImageScaleHero() {
           duration: 18,
           ease: "power2.out",
         },
-        6
+        3
       )
-        .to(numSpan, {
-          duration: 90,
-          textContent: "100",
-          snap: { textContent: 1 },
-        }, 0)
+        .fromTo(
+          numSpan,
+          { textContent: "0" },
+          {
+            duration: 90,
+            textContent: "100",
+            snap: { textContent: 1 },
+            immediateRender: false,
+          },
+          0.5
+        )
         .to(
           heading,
           {
@@ -141,7 +149,7 @@ export function AboutImageScaleHero() {
         .to(".box--two", { clipPath: "inset(0% 0% 0% 0%)", duration: 15, ease: "none" }, 50)
         .to(".box--three", { clipPath: "inset(0% 0% 0% 0%)", duration: 15, ease: "none" }, 70)
         .to(".box--four", { clipPath: "inset(0% 0% 0% 0%)", duration: 15, ease: "none" }, 90)
-        .to(imageWrapper, { opacity: 0, duration: 20, ease: "none" }, 110);
+        .to(imageWrapper, { opacity: 0, duration: 15, ease: "none" }, 102);
     }, section);
 
     mm.add("(max-width: 1023px)", () => {
@@ -158,6 +166,7 @@ export function AboutImageScaleHero() {
           duration: 1.4,
           ease: "power2.out",
           snap: { textContent: 1 },
+          immediateRender: false,
           scrollTrigger: {
             trigger: leftCol,
             start: "top 85%",
@@ -205,8 +214,8 @@ export function AboutImageScaleHero() {
       <div className="image-scale__container">
         <div className="image-scale__left">
           <span className="image-scale__topline">{isCopy.topline}</span>
-          <h2>
-            <span>0</span>% <br />
+          <h2 aria-label={`100% ${isCopy.headingSuffix}`}>
+            <span>100</span>% <br />
             {isCopy.headingSuffix}
           </h2>
           <p>{isCopy.body}</p>

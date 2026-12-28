@@ -16,7 +16,7 @@ import {
 export function AboutPreview() {
   const highlights = [
     { title: "Technology Consultancy", desc: "Expert technical roadmaps, architectural evaluation, and vendor selection." },
-    { title: "300+ Successful Projects", desc: "Proven track record delivering mission-critical web, mobile, and SaaS platforms." },
+    { title: "120+ Successful Deployments", desc: "Proven track record delivering mission-critical web, mobile, and SaaS platforms." },
     { title: "Elite Engineering Talent", desc: "Senior full-stack developers, cloud architects, and UX specialists." },
     { title: "Continuous Maintenance & SLAs", desc: "Proactive uptime monitoring, security patching, and ongoing feature evolution." },
   ];
