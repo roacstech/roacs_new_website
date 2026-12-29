@@ -880,7 +880,7 @@ export const PRODUCT_SEO_PAGES: Record<string, StaffingPageConfig> = {
       },
       {
         label: "Manufacturing Industry Solutions",
-        href: "/industries/manufacturing",
+        href: "/industries/manufacturing-iot",
         type: "Industry",
       },
     ],
@@ -1057,7 +1057,7 @@ export const PRODUCT_SEO_PAGES: Record<string, StaffingPageConfig> = {
       },
       {
         label: "Construction Industry Solutions",
-        href: "/industries/construction",
+        href: "/industries/construction-software-development",
         type: "Industry",
       },
     ],
@@ -1234,7 +1234,7 @@ export const PRODUCT_SEO_PAGES: Record<string, StaffingPageConfig> = {
       },
       {
         label: "Construction Industry Solutions",
-        href: "/industries/construction",
+        href: "/industries/construction-software-development",
         type: "Industry",
       },
     ],
@@ -1411,7 +1411,7 @@ export const PRODUCT_SEO_PAGES: Record<string, StaffingPageConfig> = {
       },
       {
         label: "Manufacturing Industry Solutions",
-        href: "/industries/manufacturing",
+        href: "/industries/manufacturing-iot",
         type: "Industry",
       },
     ],

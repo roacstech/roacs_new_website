@@ -22,6 +22,7 @@ import {
   Zap,
 } from "lucide-react";
 import type { ProductItem } from "@/data/products";
+import type { ProductFaqItem } from "@/data/productFaqs";
 import { ProductIcon } from "@/components/products/ProductIcon";
 import { ProductsCtaThree } from "@/components/products/ProductsCtaThree";
 import { ProductContactPopup } from "@/components/products/ProductContactPopup";
@@ -33,11 +34,13 @@ import "@/app/products/[slug]/product-detail.css";
 interface ProductDetailClientProps {
   product: ProductItem;
   otherProducts: ProductItem[];
+  faqs?: ProductFaqItem[];
 }
 
 export function ProductDetailClient({
   product,
   otherProducts,
+  faqs = [],
 }: ProductDetailClientProps) {
   const { locale, isRTL } = useLanguage();
   const pt = PRODUCTS_TRANSLATIONS[locale] || PRODUCTS_TRANSLATIONS.en;
@@ -601,6 +604,62 @@ export function ProductDetailClient({
           </div>
         </div>
       </section>
+
+      {/* 5.5 Frequently Asked Questions */}
+      {faqs.length > 0 && (
+        <section id="faq" className="pd-sec" aria-labelledby="pd-faq-title">
+          <div className="pd-wrap">
+            <div className="pd-label">FAQ</div>
+            <h2 id="pd-faq-title" className="pd-h2" style={{ marginBottom: "1.75rem" }}>
+              {displayProduct.shortName} — Frequently Asked Questions
+            </h2>
+            <div
+              style={{
+                borderTop: "1px solid rgba(11, 21, 40, 0.14)",
+                maxWidth: "880px",
+              }}
+            >
+              {faqs.map((item) => (
+                <details
+                  key={item.q}
+                  style={{
+                    borderBottom: "1px solid rgba(11, 21, 40, 0.14)",
+                  }}
+                >
+                  <summary
+                    style={{
+                      listStyle: "none",
+                      cursor: "pointer",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      gap: "1rem",
+                      padding: "1.15rem 0",
+                      fontSize: "1.02rem",
+                      fontWeight: 700,
+                      color: "#0B1528",
+                    }}
+                  >
+                    <span>{item.q}</span>
+                    <span aria-hidden="true">+</span>
+                  </summary>
+                  <p
+                    style={{
+                      margin: "0 0 1.15rem",
+                      fontSize: "0.94rem",
+                      lineHeight: 1.65,
+                      color: "#334155",
+                      maxWidth: "70ch",
+                    }}
+                  >
+                    {item.a}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* 6. Other Platforms + Three.js CTA */}
       <section id="other-platforms" className="pd-sec pd-sec-alt">

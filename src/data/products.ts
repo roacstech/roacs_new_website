@@ -198,8 +198,8 @@ export const productsData: ProductItem[] = [
     heroImage: "/images/industries/ind-ai-v2.jpg",
     accentColor: "#A81010",
     metrics: [
-      { label: "Pose Alignment Accuracy", value: "98.2%", detail: "33-point skeletal landmark tracking" },
-      { label: "Assessment Speed", value: "45% Faster", detail: "Automated biomechanical session reports" },
+      { label: "Pose Alignment Tracking", value: "33-Point", detail: "Skeletal landmark tracking" },
+      { label: "Assessment Reports", value: "Automated", detail: "Biomechanical session summaries" },
       { label: "Practice Adherence", value: "2.4x", detail: "Visual progress & posture streaks" },
     ],
     modules: [
@@ -260,7 +260,7 @@ export const productsData: ProductItem[] = [
     accentColor: "#A81010",
     metrics: [
       { label: "Inventory Tracking", value: "Live Parity", detail: "Bin-level RFID & barcode visibility" },
-      { label: "Stock-Out Reduction", value: "64%", detail: "Predictive minimum threshold alerts" },
+      { label: "Stock-Out Prevention", value: "Proactive", detail: "Minimum threshold & reorder alerts" },
       { label: "Procurement Speed", value: "3.2x", detail: "Automated multi-tier PO sign-off" },
     ],
     modules: [
@@ -322,7 +322,7 @@ export const productsData: ProductItem[] = [
     metrics: [
       { label: "Approval Turnaround", value: "< 2 Hrs", detail: "Instant mobile, web & email sign-offs" },
       { label: "Policy Compliance", value: "100%", detail: "Automated accruals & carry-forward rules" },
-      { label: "Payroll Sync Accuracy", value: "99.9%", detail: "Zero manual LOP or balance errors" },
+      { label: "Payroll Sync", value: "Real-Time", detail: "Automated LOP and balance updates" },
     ],
     modules: [
       {
@@ -381,7 +381,7 @@ export const productsData: ProductItem[] = [
     heroImage: "/images/solutions/services-real.png",
     accentColor: "#A81010",
     metrics: [
-      { label: "Unplanned Downtime", value: "-42%", detail: "Preventive maintenance calendars" },
+      { label: "Preventive Maintenance", value: "Scheduled", detail: "Calendar and usage-based service alerts" },
       { label: "Audit Cycle Time", value: "5x Faster", detail: "Mobile QR & RFID physical verification" },
       { label: "Asset Custody", value: "Audited", detail: "Chain-of-custody assignment logs" },
     ],
@@ -444,7 +444,7 @@ export const productsData: ProductItem[] = [
     metrics: [
       { label: "Data Extraction", value: "Verified", detail: "Layout-aware vision & human review" },
       { label: "Processing Speed", value: "10x Faster", detail: "Sub-3s per multi-page document" },
-      { label: "Manual Entry Cut", value: "-85%", detail: "Confidence-scored auto-approval" },
+      { label: "Data Extraction", value: "Automated", detail: "Confidence-scored review queues" },
     ],
     modules: [
       {
@@ -503,7 +503,7 @@ export const productsData: ProductItem[] = [
     heroImage: "/images/services/genai/mcp-tools.jpg",
     accentColor: "#A81010",
     metrics: [
-      { label: "Ticket Auto-Resolution", value: "68%", detail: "Tier-1 support & IT requests" },
+      { label: "Tier-1 Routing", value: "Automated", detail: "Scoped IT & support workflows" },
       { label: "Response SLA", value: "< 5s", detail: "24/7 omnichannel triage" },
       { label: "Auditability", value: "100%", detail: "Step-by-step tool call traces" },
     ],
@@ -564,7 +564,7 @@ export const productsData: ProductItem[] = [
     heroImage: "/images/about/ai-cloud-solutions.jpg",
     accentColor: "#A81010",
     metrics: [
-      { label: "Forecast Accuracy", value: "94%", detail: "Time-series ML demand models" },
+      { label: "Demand Forecasting", value: "ML-Driven", detail: "Time-series models across SKUs" },
       { label: "Anomaly Detection", value: "Real-Time", detail: "Automated KPI drift alerts" },
       { label: "Reporting Speed", value: "Instant", detail: "Natural-language SQL & charts" },
     ],

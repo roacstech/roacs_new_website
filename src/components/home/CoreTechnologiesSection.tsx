@@ -15,39 +15,39 @@ const TECH_ROWS: { category: string; items: TechItem[]; reverse?: boolean }[] = 
     items: [
       {
         name: "Next.js",
-        iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg",
+        iconUrl: "/images/tech/nextjs.svg",
       },
       {
         name: "React",
-        iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg",
+        iconUrl: "/images/tech/react.svg",
       },
       {
         name: "Node.js",
-        iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original-wordmark.svg",
+        iconUrl: "/images/tech/nodejs.svg",
       },
       {
         name: "Express",
-        iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg",
+        iconUrl: "/images/tech/express.svg",
       },
       {
         name: "JavaScript",
-        iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg",
+        iconUrl: "/images/tech/javascript.svg",
       },
       {
         name: "TypeScript",
-        iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg",
+        iconUrl: "/images/tech/typescript.svg",
       },
       {
         name: "PostgreSQL",
-        iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg",
+        iconUrl: "/images/tech/postgresql.svg",
       },
       {
         name: "MongoDB",
-        iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg",
+        iconUrl: "/images/tech/mongodb.svg",
       },
       {
         name: "GraphQL",
-        iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/graphql/graphql-plain.svg",
+        iconUrl: "/images/tech/graphql.svg",
       },
     ],
   },
@@ -57,27 +57,27 @@ const TECH_ROWS: { category: string; items: TechItem[]; reverse?: boolean }[] = 
     items: [
       {
         name: "React Native",
-        iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg",
+        iconUrl: "/images/tech/react.svg",
       },
       {
         name: "Flutter",
-        iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg",
+        iconUrl: "/images/tech/flutter.svg",
       },
       {
         name: "Swift",
-        iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/swift/swift-original.svg",
+        iconUrl: "/images/tech/swift.svg",
       },
       {
         name: "Kotlin",
-        iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kotlin/kotlin-original.svg",
+        iconUrl: "/images/tech/kotlin.svg",
       },
       {
         name: "Android",
-        iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/android/android-original.svg",
+        iconUrl: "/images/tech/android.svg",
       },
       {
         name: "Firebase",
-        iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-plain.svg",
+        iconUrl: "/images/tech/firebase.svg",
       },
     ],
   },
@@ -86,35 +86,35 @@ const TECH_ROWS: { category: string; items: TechItem[]; reverse?: boolean }[] = 
     items: [
       {
         name: "Python",
-        iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg",
+        iconUrl: "/images/tech/python.svg",
       },
       {
         name: "FastAPI",
-        iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg",
+        iconUrl: "/images/tech/fastapi.svg",
       },
       {
         name: "PyTorch",
-        iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pytorch/pytorch-original.svg",
+        iconUrl: "/images/tech/pytorch.svg",
       },
       {
         name: "TensorFlow",
-        iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tensorflow/tensorflow-original.svg",
+        iconUrl: "/images/tech/tensorflow.svg",
       },
       {
         name: "AWS",
-        iconUrl: "https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg",
+        iconUrl: "/images/tech/aws.svg",
       },
       {
         name: "Kubernetes",
-        iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kubernetes/kubernetes-plain.svg",
+        iconUrl: "/images/tech/kubernetes.svg",
       },
       {
         name: "Docker",
-        iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg",
+        iconUrl: "/images/tech/docker.svg",
       },
       {
         name: "Redis",
-        iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg",
+        iconUrl: "/images/tech/redis.svg",
       },
     ],
   },

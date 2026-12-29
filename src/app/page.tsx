@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import {
   constructMetadata,
+  generateFaqSchema,
   generateItemListSchema,
   generateLocalBusinessSchema,
 } from "@/lib/metadata";
@@ -15,6 +16,7 @@ import {
 } from "@/components/home/SolutionsCurtainSection";
 import { EngineeringSplitSection } from "@/components/home/EngineeringSplitSection";
 import { GlobalPresenceSection } from "@/components/home/GlobalPresenceSection";
+import { HOME_SEO_FAQS, HomeSeoFaqSection } from "@/components/home/HomeSeoFaqSection";
 import { WhyChooseUsSection } from "@/components/home/WhyChooseUsSection";
 import { CaseStudiesSection } from "@/components/home/CaseStudiesSection";
 import { HomeInsightsSection } from "@/components/home/HomeInsightsSection";
@@ -54,11 +56,13 @@ export default async function HomePage() {
     })),
   });
   const professionalServiceJsonLd = generateLocalBusinessSchema();
+  const homeFaqJsonLd = generateFaqSchema(HOME_SEO_FAQS);
 
   return (
     <div data-home-page="true" style={{ display: "contents" }}>
       <JsonLd data={homeJsonLd} />
       <JsonLd data={professionalServiceJsonLd} />
+      <JsonLd data={homeFaqJsonLd} />
       {/* 1 & 2. Hero + AI Digital Modernization Banner */}
       <div style={{ position: "relative" }}>
         <Hero />
@@ -109,6 +113,7 @@ export default async function HomePage() {
         }}
       >
         <GlobalPresenceSection />
+        <HomeSeoFaqSection />
       </div>
 
       {/* 7. Bottom CTA Curtain (only image sticky, text scrolls normally, closed by Contact Us) */}

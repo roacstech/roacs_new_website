@@ -111,7 +111,7 @@ export const ANONYMOUS_CASE_STUDIES: AnonymousCaseStudy[] = [
     solution:
       "Developed an ergonomic clinical portal featuring biomechanical angle charts, longitudinal recovery tracking, and encrypted reporting.",
     results: [
-      "Accelerated clinical documentation time by 45%",
+      "Streamlined clinical documentation and patient reporting",
       "Clear visual posture improvement feedback for patients",
       "Privacy-first clinical data isolation and role-based access",
     ],

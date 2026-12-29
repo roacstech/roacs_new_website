@@ -418,6 +418,348 @@ export const SERVICE_FAQS_BY_SLUG: Record<string, ServiceFaqItem[]> = {
       a: "We run shadow traffic and staged department/canary rollouts with familiar exports and side-by-side validation before retiring old screens.",
     },
   ],
+  "private-llm-development": [
+    {
+      q: "Will our company documents or prompts ever train public AI models?",
+      a: "No. We deploy private VPC or on-premise open-weight models with zero external data retention so your files, code, and queries never leave your security boundary.",
+    },
+    {
+      q: "How do you enforce document-level permissions in enterprise RAG?",
+      a: "We index ACLs alongside document chunks from SharePoint, Google Drive, or SQL databases and filter retrieval at query time based on each user's verified role.",
+    },
+    {
+      q: "How do users verify that an AI answer is accurate?",
+      a: "Every synthesized response includes inline page-level citations linking directly back to the exact source document and passage.",
+    },
+    {
+      q: "Can you deploy LLMs on-premise or in air-gapped environments?",
+      a: "Yes. We package vLLM/TGI inference stacks, vector stores, and UI gateways for private cloud VPCs or on-premise GPU servers.",
+    },
+  ],
+  "ai-automation": [
+    {
+      q: "What processes benefit most from AI automation?",
+      a: "High-volume workflows involving unstructured PDFs, emails, invoices, support triage, or manual data entry between disconnected systems.",
+    },
+    {
+      q: "How do you prevent AI automation from making costly errors?",
+      a: "We enforce strict JSON schema validation, deterministic business rules, confidence thresholds, and human-in-the-loop approval queues for exceptions.",
+    },
+    {
+      q: "Can it integrate with older ERPs or systems without modern APIs?",
+      a: "Yes. We build clean adapters using REST APIs, database views, SFTP batch drops, or webhook bridges depending on your existing infrastructure.",
+    },
+    {
+      q: "How quickly can we see results from a first automation?",
+      a: "Focused pilots such as invoice extraction or ticket triage typically go live in 4 to 6 weeks.",
+    },
+  ],
+  "enterprise-software-development": [
+    {
+      q: "Do we retain full source code and IP ownership?",
+      a: "Yes. All code is committed directly to your repositories, and you retain 100% intellectual property ownership with zero proprietary lock-in.",
+    },
+    {
+      q: "How do you modernize legacy enterprise software without halting operations?",
+      a: "We use incremental strangler-fig patterns and Change Data Capture (CDC) synchronization so new modules run alongside legacy systems and cut over safely.",
+    },
+    {
+      q: "Can you integrate custom enterprise software with SAP, Tally, Salesforce, or internal ERPs?",
+      a: "Yes. We build resilient API bridges, webhook consumers, and batch reconciliation pipelines to keep existing enterprise systems in sync.",
+    },
+    {
+      q: "Which backend technologies do you recommend for enterprise platforms?",
+      a: "Depending on your team and ecosystem, we commonly engineer enterprise backends in Java Spring Boot, .NET Core, Node.js/TypeScript, or Python with PostgreSQL.",
+    },
+  ],
+  "saas-product-development": [
+    {
+      q: "How long does it take to build a SaaS MVP?",
+      a: "A focused B2B or B2C SaaS MVP typically launches in 6 to 10 weeks, depending on third-party integrations and domain complexity.",
+    },
+    {
+      q: "How do you handle multi-tenant data isolation?",
+      a: "We design tenant isolation intentionally—using PostgreSQL row-level security, scoped query middleware, or per-tenant schemas depending on enterprise compliance needs.",
+    },
+    {
+      q: "Can you add AI features to an existing SaaS product?",
+      a: "Yes. We integrate private RAG search, document extraction, and workflow copilots with per-tenant permission checks and token cost controls.",
+    },
+    {
+      q: "Do you support ongoing product development after launch?",
+      a: "Yes. Most clients continue with a dedicated product engineering pod or transition cleanly to their internal team with full documentation.",
+    },
+  ],
+  "flutter-app-development": [
+    {
+      q: "When should we choose Flutter over React Native or native iOS/Android?",
+      a: "Choose Flutter when you want pixel-consistent UI across iOS and Android from one Dart codebase, smooth 60/120fps rendering via Impeller, and lower long-term maintenance cost than maintaining two separate native apps.",
+    },
+    {
+      q: "Can a Flutter app integrate with our existing REST, GraphQL, or ERP backend?",
+      a: "Yes. We connect Flutter apps cleanly to existing Next.js, Node, Java, .NET, Python, or legacy ERP APIs with typed contracts and secure OAuth2/JWT auth.",
+    },
+    {
+      q: "Do you handle Google Play Store and Apple App Store publishing?",
+      a: "Yes. We manage store screenshots, metadata, privacy disclosures, TestFlight/internal testing tracks, review responses, and automated CI/CD release pipelines.",
+    },
+    {
+      q: "Can we also hire dedicated Flutter developers from Roacs after launch?",
+      a: "Yes. You can either keep Roacs on a managed support/feature retainer or augment your team directly through our Hire Flutter Developers engagement model.",
+    },
+  ],
+  "multilingual-ecommerce-development": [
+    {
+      q: "Do we need separate websites for every country and language?",
+      a: "No. We build a single manageable platform using clean locale subdirectories (like /en/, /es/, /ar/) with centralized catalog, inventory, and order operations.",
+    },
+    {
+      q: "Do you support full Arabic RTL layouts and regional payment gateways?",
+      a: "Yes. We engineer true bidirectional (LTR/RTL) UI layouts and integrate regional payment providers alongside Stripe and PayPal.",
+    },
+    {
+      q: "How do you protect SEO when launching multiple language versions?",
+      a: "We implement reciprocal hreflang tags, locale-specific canonical URLs, translated metadata, and separate XML sitemap entries so search engines index each market cleanly.",
+    },
+    {
+      q: "Can our ERP manage stock across all countries in one place?",
+      a: "Yes. We connect storefronts to your ERP or Roacs Material Management so warehouse stock, pricing, and orders stay synchronized.",
+    },
+  ],
+  "ecommerce-development": [
+    {
+      q: "When should we choose custom or headless e-commerce over a basic template?",
+      a: "Custom or headless builds pay off when you have complex B2B pricing rules, multi-warehouse ERP integration, high traffic, or strict UX/performance goals.",
+    },
+    {
+      q: "Can you integrate our e-commerce store with SAP, Tally, or warehouse systems?",
+      a: "Yes. We build reliable two-way integrations for SKU updates, stock levels, customer accounts, orders, and invoices.",
+    },
+    {
+      q: "Do you build B2B ordering portals with net terms and quote workflows?",
+      a: "Yes. We build B2B portals supporting RFQ-to-order conversion, tiered contract pricing, bulk SKU upload, and approval hierarchies.",
+    },
+    {
+      q: "Can we expand the store internationally later?",
+      a: "Yes. Our commerce architectures support multi-currency, localized catalogs, and hreflang SEO from day one.",
+    },
+  ],
+  "staff-augmentation": [
+    {
+      "q": "How is Roacs IT staff augmentation different from traditional body shopping?",
+      "a": "Traditional body shopping places unvetted resumes with minimal oversight. Roacs pre-vets engineers through senior architectural reviews, provides ongoing engineering support, ensures real timezone overlap, and includes replacement protection."
+    },
+    {
+      "q": "How quickly can dedicated developers from India onboard into our team?",
+      "a": "We typically share vetted, role-matched profiles within 3–5 business days and complete onboarding into your repositories, Jira, and communication channels within 1–2 weeks."
+    },
+    {
+      "q": "What timezone overlap do you provide for USA, UAE, Singapore, and LatAm?",
+      "a": "Our Coimbatore engineering hub overlaps 4–6 hours daily with US/Canada morning windows, full business hours with UAE/GCC, Singapore/Malaysia, and East/South Africa, and structured async + overlap handoffs for Mexico and Chile."
+    },
+    {
+      "q": "Who owns the code, IP, and security access?",
+      "a": "Your company retains 100% ownership of all source code and intellectual property under signed NDA and MSA agreements. Engineers work directly inside your Git repositories and access-controlled environments."
+    }
+  ],
+  "hire-full-stack-developers": [
+    {
+      "q": "What seniority levels of full stack developers can we hire?",
+      "a": "We provide Mid-Level (3–5 years), Senior (5–8 years), and Lead/Principal (8+ years) full stack engineers depending on whether you need feature velocity or architectural ownership."
+    },
+    {
+      "q": "Do your full stack developers write automated tests and handle deployments?",
+      "a": "Yes. Every vetted full stack developer is tested on unit/integration coverage, database migrations, and CI/CD container workflows—not only UI components."
+    },
+    {
+      "q": "Can we interview engineers directly before onboarding?",
+      "a": "Yes. You review anonymized capability profiles and run live technical/team-fit interviews with every shortlisted engineer before confirming."
+    },
+    {
+      "q": "Can we scale from 1 developer to a full pod later?",
+      "a": "Yes. Many clients start with one senior full stack engineer and add QA, DevOps, or mobile engineers seamlessly as product scope expands."
+    }
+  ],
+  "hire-java-developers": [
+    {
+      "q": "Are your Java developers experienced with legacy monolith modernization?",
+      "a": "Yes. Our senior Java engineers specialize in incremental Strangler Fig migrations, CDC database sync, and extracting clean Spring Boot APIs without disrupting daily operations."
+    },
+    {
+      "q": "Do your Java engineers cover concurrency, caching, and SQL tuning?",
+      "a": "Yes. Technical screening tests JVM memory/thread profiling, connection pooling, JPA N+1 prevention, indexing strategies, and Redis caching patterns."
+    },
+    {
+      "q": "Can Java engineers work alongside our existing DevOps or frontend teams?",
+      "a": "Yes. They follow your OpenAPI contracts, Git branching model, CI quality gates, and Agile ceremonies seamlessly."
+    },
+    {
+      "q": "How fast can we onboard a dedicated Java team?",
+      "a": "Shortlisted Java profiles are typically ready within 3–5 business days, with onboarding completed in 1–2 weeks."
+    }
+  ],
+  "hire-dotnet-developers": [
+    {
+      "q": "Can your .NET developers migrate legacy .NET Framework apps to .NET 8?",
+      "a": "Yes. Our engineers handle incremental upgrades from legacy WebForms/WCF/.NET Framework to cross-platform ASP.NET Core and .NET 8 without big-bang downtime."
+    },
+    {
+      "q": "Do they have experience with SQL Server performance tuning?",
+      "a": "Yes. Candidates are screened on execution plans, indexing, stored procedure optimization, and avoiding Entity Framework query bottlenecks."
+    },
+    {
+      "q": "Can they integrate Microsoft Entra ID (Azure AD) and enterprise SSO?",
+      "a": "Yes. We regularly implement Entra ID, OAuth2/OIDC, SAML SSO, and role-based permissions in .NET enterprise portals."
+    },
+    {
+      "q": "How does ongoing support work after onboarding?",
+      "a": "Engineers join your daily standups and Azure DevOps/GitHub workflows directly, backed by Roacs delivery management and replacement coverage."
+    }
+  ],
+  "hire-aws-engineers": [
+    {
+      "q": "Should we hire a dedicated AWS engineer or book a Cloud & DevOps project?",
+      "a": "Hire dedicated AWS engineers when you want ongoing daily infrastructure, CI/CD, and FinOps support inside your sprint team; choose Cloud & DevOps consulting for scoped migrations or landing-zone builds."
+    },
+    {
+      "q": "Do your AWS engineers work with Terraform or OpenTofu?",
+      "a": "Yes. Infrastructure changes are managed declaratively in modular Terraform, OpenTofu, or CDK with automated plan checks in CI rather than manual console clicks."
+    },
+    {
+      "q": "How do you protect AWS account access and secrets?",
+      "a": "Engineers operate under least-privilege IAM roles, short-lived OIDC tokens, MFA enforcement, and centralized secret managers—all inside your AWS Organization."
+    },
+    {
+      "q": "Can they help optimize our monthly AWS bill?",
+      "a": "Yes. Our AWS engineers audit idle resources, storage tiers, NAT/egress traffic, and autoscaling policies to eliminate avoidable cloud spend."
+    }
+  ],
+  "hire-flutter-developers": [
+    {
+      "q": "What state management approaches do your Flutter developers use?",
+      "a": "Our engineers are experienced with Bloc/Cubit, Riverpod, and Provider—adapting cleanly to your existing architecture or recommending scalable modular patterns for greenfield apps."
+    },
+    {
+      "q": "Can your Flutter developers build native Swift or Kotlin bridges when needed?",
+      "a": "Yes. When an app needs custom Bluetooth, RFID, background location, or SDK wrappers, our engineers write clean MethodChannel/PlatformChannel integrations."
+    },
+    {
+      "q": "Do they handle offline sync and poor field connectivity?",
+      "a": "Yes. We use local SQLite/Drift databases with optimistic UI updates and reliable retry queues so field, fleet, and warehouse workflows keep working offline."
+    },
+    {
+      "q": "Should we hire Flutter developers or outsource full Flutter app delivery?",
+      "a": "Hire dedicated Flutter developers if you already have product/backend leadership and want daily sprint velocity; choose our Flutter App Development service for turnkey end-to-end delivery."
+    }
+  ],
+  "travel-software-development": [
+    {
+      "q": "Do we need our own IATA accreditation or GDS contract before building?",
+      "a": "You need an active GDS agreement (Amadeus Office ID / Travelport PCC) or an authorized consolidator/aggregator API contract to ticket live flights. We can start development using sandbox credentials while your commercial agreement is finalized."
+    },
+    {
+      "q": "Can one portal combine Amadeus, Galileo, and low-cost carrier (LCC) feeds?",
+      "a": "Yes. Our booking architecture normalizes multiple GDS and aggregator suppliers, deduplicates identical itineraries, and applies supplier-specific markup rules automatically."
+    },
+    {
+      "q": "Do B2B sub-agents get their own wallets, markups, and invoices?",
+      "a": "Yes. B2B portals include agency hierarchies, prepaid wallet/credit limits, commission tiers, and downloadable branded e-tickets and tax invoices."
+    },
+    {
+      "q": "How do you handle flight cancellations, voids, and schedule changes?",
+      "a": "We automate GDS queue polling, void-window checks, refund/reissue request tracking, and back-office reconciliation logs."
+    }
+  ],
+  "gds-api-integration": [
+    {
+      "q": "What prerequisites are needed before starting a GDS API integration?",
+      "a": "You need an active commercial relationship with the GDS provider (Amadeus, Travelport, etc.) or an authorized consolidator issuing your test PCC/Office ID and API credentials."
+    },
+    {
+      "q": "How do you manage GDS look-to-book ratio limits?",
+      "a": "We implement smart Redis caching for popular routes, debounce search requests, and optimize session pooling so you avoid excess search penalties while keeping fares accurate at checkout."
+    },
+    {
+      "q": "Do you handle GDS certification test scripts before going live?",
+      "a": "Yes. We execute all required certification scenarios—multi-pax bookings, SSRs, voids, cancellations, and error handling—and log XML/JSON traces for provider sign-off."
+    },
+    {
+      "q": "Can you integrate a GDS into our existing website or mobile app?",
+      "a": "Yes. We can expose a clean, unified REST/JSON flight API layer that plugs directly into your existing Next.js, React, mobile, or ERP stack."
+    }
+  ],
+  "amadeus-api-integration": [
+    {
+      "q": "Do you support both Amadeus Self-Service APIs and Amadeus Enterprise Web Services?",
+      "a": "Yes. We build integrations for both Amadeus Self-Service REST APIs and Enterprise XML/Web Services depending on your commercial contract and ticketing setup."
+    },
+    {
+      "q": "Is Roacs an official Amadeus partner?",
+      "a": "No—Roacs is an independent software engineering partner that integrates Amadeus APIs using the credentials and commercial access granted under your agency or consolidator contract."
+    },
+    {
+      "q": "How do you handle price changes between search and PNR booking?",
+      "a": "We run live Amadeus price confirmation right before payment/booking so fare shifts or sold-out classes are surfaced clearly to the user or agent before funds are captured."
+    },
+    {
+      "q": "Can Amadeus results be combined with low-cost carrier APIs?",
+      "a": "Yes. We can merge Amadeus full-service itineraries with LCC/NDC consolidator feeds inside a single unified search interface."
+    }
+  ],
+  "galileo-api-integration": [
+    {
+      "q": "Do you integrate Travelport Universal API (uAPI) as well as newer JSON APIs?",
+      "a": "Yes. We support Travelport Galileo Universal API (uAPI) XML workflows and Travelport JSON endpoints, normalizing both into clean internal APIs."
+    },
+    {
+      "q": "Is Roacs an official Travelport or Galileo partner?",
+      "a": "No—Roacs is an independent engineering team. We integrate Galileo using your licensed Travelport PCC and API credentials."
+    },
+    {
+      "q": "How do you keep Galileo search responses fast?",
+      "a": "Travelport XML responses can be large; we enable HTTP compression, stream-parse relevant segments, cache non-volatile fare metadata, and optimize payload sizes sent to the browser."
+    },
+    {
+      "q": "Can we run both Galileo and Amadeus in the same booking portal?",
+      "a": "Yes. Our multi-GDS aggregation layer lets you route or compare fares across both Galileo and Amadeus seamlessly."
+    }
+  ],
+  "flight-booking-engine-development": [
+    {
+      "q": "Do we own the flight booking engine source code?",
+      "a": "Yes. Unlike rented white-label SaaS tools that charge per-ticket fees or lock your customer data, Roacs delivers full repository and IP ownership."
+    },
+    {
+      "q": "Can we set different markups for B2B agents vs. B2C retail travelers?",
+      "a": "Yes. Our rules engine supports granular markups and commissions by user group, supplier, carrier, cabin class, route, and payment method."
+    },
+    {
+      "q": "Can agents pay using prepaid deposits or credit limits?",
+      "a": "Yes. Built-in wallet ledgers track deposits, credit caps, automatic balance holds at booking, and instant ledger adjustments on refunds."
+    },
+    {
+      "q": "Which payment gateways can be integrated?",
+      "a": "We integrate Stripe, Razorpay, PayTabs, Telr, M-Pesa, or regional acquiring banks required in UAE, USA, Africa, APAC, and Latin America."
+    }
+  ],
+  "flight-aggregator-integration": [
+    {
+      "q": "Why integrate both GDS and LCC/NDC aggregators?",
+      "a": "Combining GDS with NDC and LCC feeds gives your portal broader route coverage, competitive low-cost fares, and direct airline ancillaries without forcing agents to check multiple terminals."
+    },
+    {
+      "q": "What happens if one flight supplier API responds slowly or times out?",
+      "a": "Our parallel fan-out architecture applies strict per-supplier timeouts so results from healthy feeds render immediately without blocking the search page."
+    },
+    {
+      "q": "How do you prevent duplicate identical flights from cluttering search results?",
+      "a": "We fingerprint offers by marketing/operating carrier, flight numbers, timestamps, and fare rules, then keep the most competitive or preferred supplier option."
+    },
+    {
+      "q": "Can we add new consolidator or NDC feeds later without rewriting the UI?",
+      "a": "Yes. Every supplier connects behind one normalized internal schema, so adding new feeds requires only a new adapter module."
+    }
+  ],
 };
 
 export function getServiceFaqs(slug: string, serviceTitle: string): ServiceFaqItem[] {

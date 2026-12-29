@@ -582,11 +582,9 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
                 <div className="sd-lifecycle-card">
                   <svg
                     viewBox="0 0 560 390"
-                    width="100%"
-                    height="auto"
                     role="img"
                     aria-label={`${service.title} delivery lifecycle: Plan, Code, Build, Operate, Release, Monitor, Test, Deploy`}
-                    style={{ display: "block" }}
+                    style={{ display: "block", width: "100%", height: "auto" }}
                   >
                     {/* Subtle dashed guide lines */}
                     <line x1="40" y1="130" x2="135" y2="130" stroke="#101D35" strokeOpacity="0.22" strokeWidth="1.5" strokeDasharray="4 4" />

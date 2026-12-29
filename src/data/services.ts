@@ -2844,5 +2844,1493 @@ export const servicesData: ServiceItem[] = [
         img: "/images/services/cybersecurity.jpg"
       }
     ]
-  }
+  },
+  {
+    id: "private-llm-development",
+    slug: "private-llm-development",
+    title: "Private LLM Development Services",
+    seoTitle: "Private LLM Development Services",
+    metaDescription:
+      "Private LLM development with secure RAG over your company data, on-premise or VPC deployment, access control, audit logs and human review.",
+    shortDescription: "Deploy private language models and permission-aware RAG systems inside your own VPC or on-premise GPUs.",
+    fullDescription:
+      "Public AI tools expose sensitive files, source code, and customer data outside your security perimeter. We engineer private LLM deployments and permission-aware RAG pipelines inside your own cloud VPC or on-premise GPU servers—so every answer is grounded in verified internal documents with inline citations, role-based access control, and immutable audit logs.",
+    iconName: "BrainCircuit",
+    image: "/images/services/genai/private-models.jpg",
+    features: [
+      "VPC & Air-Gapped On-Prem Deployment",
+      "Hybrid Vector + Keyword Enterprise RAG",
+      "Document-Level RBAC & ACL Enforcement",
+      "Inline Page-Level Source Citations",
+      "PII Redaction & Prompt Guardrails",
+      "Golden Eval Suites & Token Budgets",
+    ],
+    capabilities: [
+      "vLLM & TGI Private Model Serving",
+      "SharePoint, Drive & SQL Incremental Ingestion",
+      "Cross-Encoder Semantic Re-Ranking",
+      "Zero External Data Retention Architecture",
+      "Human-in-the-Loop Verification Queues",
+      "Latency, Cost & Groundedness Telemetry",
+    ],
+    deliverables: [
+      "Private VPC or on-premise LLM inference stack",
+      "Permission-aware RAG ingestion and citation pipeline",
+      "Automated evaluation suite and security audit logs",
+      "Architecture diagrams, runbooks, and team handover",
+    ],
+    mosaicHeading: "Our Private LLM Development Capabilities",
+    mosaicCards: [
+      {
+        num: "01",
+        title: "VPC & Air-Gapped Deployment",
+        desc: "Run open-weight or private cloud models entirely inside your network boundary with zero external training retention.",
+        img: "/images/services/genai/private-models.jpg",
+      },
+      {
+        num: "02",
+        title: "Hybrid Enterprise RAG",
+        desc: "Combine dense vector search with BM25 keyword matching and cross-encoder re-ranking across PDFs, DOCX, and SQL.",
+        img: "/images/services/rag/contextual-chunking.jpg",
+      },
+      {
+        num: "03",
+        title: "Permission-Aware Retrieval",
+        desc: "Mirror SharePoint, Active Directory, and database ACLs so employees only retrieve answers from documents they can access.",
+        img: "/images/services/cybersecurity.jpg",
+      },
+      {
+        num: "04",
+        title: "Verifiable Source Citations",
+        desc: "Every generated answer links directly to the exact document title, section, and page number for instant human verification.",
+        img: "/images/services/rag/rag-evaluation.jpg",
+      },
+      {
+        num: "05",
+        title: "PII Redaction & Guardrails",
+        desc: "Scrub sensitive identifiers before inference and enforce structured output schemas with prompt-injection defenses.",
+        img: "/images/services/genai/llmops-evals.jpg",
+      },
+      {
+        num: "06",
+        title: "Golden Evaluation & Cost Control",
+        desc: "Benchmark groundedness against curated test sets and monitor token budgets, latency, and GPU utilization continuously.",
+        img: "/images/services/genai/mcp-tools.jpg",
+      },
+    ],
+    whyChooseHeading: "Why Choose ROACS for Private LLM Development",
+    whyChooseDescription: "Sovereign AI engineered for verifiable accuracy, strict access control, and predictable infrastructure cost.",
+    whyChooseSlides: [
+      {
+        num: "01",
+        title: "Zero Public Model Exposure",
+        desc: "Your proprietary documents, contracts, and code stay inside your private VPC or on-premise GPU environment—never sent to public AI training pipelines.",
+        img: "/images/services/genai/private-models.jpg",
+      },
+      {
+        num: "02",
+        title: "Citations Built Into Every Reply",
+        desc: "We eliminate blind trust by pairing every generated statement with clickable source citations and confidence checks.",
+        img: "/images/services/rag/rag-evaluation.jpg",
+      },
+      {
+        num: "03",
+        title: "Mirrors Your Existing Permissions",
+        desc: "Document-level RBAC ensures finance, HR, legal, and engineering teams only query records they are authorized to view.",
+        img: "/images/services/cybersecurity.jpg",
+      },
+      {
+        num: "04",
+        title: "Full Ownership & Maintainability",
+        desc: "You own all ingestion pipelines, prompt templates, evaluation datasets, and deployment scripts in your repositories.",
+        img: "/images/about/integrity.jpg",
+      },
+    ],
+  },
+  {
+    id: "ai-automation",
+    slug: "ai-automation",
+    title: "AI Automation Services",
+    seoTitle: "AI Automation Services",
+    metaDescription:
+      "AI automation services for document processing, approvals, support and operations workflows, integrated with ERP, CRM and existing business systems.",
+    shortDescription: "Eliminate manual data entry, document triage, and cross-system handoffs with human-in-the-loop AI automation.",
+    fullDescription:
+      "Repetitive document intake, invoice matching, ticket triage, and manual ERP updates slow down operations and introduce costly errors. We combine deterministic workflow orchestration with AI document extraction and human-in-the-loop review queues—plugging cleanly into your existing ERP, CRM, and messaging tools.",
+    iconName: "Zap",
+    image: "/images/services/ai-solutions.jpg",
+    features: [
+      "Invoice, PO & Customs Document OCR",
+      "Email & Support Ticket Triage",
+      "Confidence-Based Human Review Queues",
+      "Strict JSON Schema Validation",
+      "SAP, Tally, Zoho & CRM Integration",
+      "Execution Audit Logs & Cost Telemetry",
+    ],
+    capabilities: [
+      "Deterministic + AI Hybrid Orchestration",
+      "3-Way PO / GRN Variance Matching",
+      "Slack & Microsoft Teams Approval Cards",
+      "Idempotent Webhook & Queue Pipelines",
+      "Legacy SFTP & Database Adapter Bridges",
+      "Automated Exception Escalation",
+    ],
+    deliverables: [
+      "Production-connected workflow automation pipeline",
+      "Side-by-side human review console for exceptions",
+      "ERP/CRM API integration adapters and retry queues",
+      "Accuracy benchmarks, runbooks, and team training",
+    ],
+    mosaicHeading: "Our AI Automation Capabilities",
+    mosaicCards: [
+      {
+        num: "01",
+        title: "Document & Invoice Extraction",
+        desc: "Parse multi-page PDFs, purchase orders, bills of lading, and scanned forms into validated JSON records.",
+        img: "/images/services/rag/multimodal-ingestion.jpg",
+      },
+      {
+        num: "02",
+        title: "Support & Order Triage",
+        desc: "Classify inbound requests, enrich tickets with CRM/order context, and route urgent issues automatically.",
+        img: "/images/services/ai-solutions.jpg",
+      },
+      {
+        num: "03",
+        title: "Human-in-the-Loop Queues",
+        desc: "Auto-approve high-confidence items while routing edge cases to staff with highlighted source previews.",
+        img: "/images/services/rag/rag-evaluation.jpg",
+      },
+      {
+        num: "04",
+        title: "ERP & Accounting Sync",
+        desc: "Push verified entries straight into SAP, Tally, Zoho Books, or custom SQL databases with audit trails.",
+        img: "/images/services/api-microservices.jpg",
+      },
+    ],
+    whyChooseHeading: "Why Choose ROACS for AI Automation",
+    whyChooseDescription: "Practical automation that uses deterministic code for rules and AI only where unstructured data requires it.",
+    whyChooseSlides: [
+      {
+        num: "01",
+        title: "No Brittle RPA Scripts",
+        desc: "Layout-aware document AI and typed API connectors handle unseen vendor formats without breaking on minor template changes.",
+        img: "/images/services/ai-solutions.jpg",
+      },
+      {
+        num: "02",
+        title: "Human Control on Critical Actions",
+        desc: "Confidence thresholds and approval gates ensure financial postings and customer-facing actions stay accurate.",
+        img: "/images/services/cybersecurity.jpg",
+      },
+      {
+        num: "03",
+        title: "Fast 4–6 Week Pilots",
+        desc: "Start with one high-volume bottleneck—such as AP invoices or ticket triage—and measure cycle-time savings before scaling.",
+        img: "/images/highlights/highlight-team-v2.png",
+      },
+    ],
+  },
+  {
+    id: "enterprise-software-development",
+    slug: "enterprise-software-development",
+    title: "Enterprise Software Development Services",
+    seoTitle: "Enterprise Software Development Services",
+    metaDescription:
+      "Enterprise software development and legacy modernisation for secure, scalable ERP, CRM and workflow platforms integrated with your existing systems.",
+    shortDescription: "Mission-critical ERP, CRM, operations portals, and legacy modernizations built for security and full ownership.",
+    fullDescription:
+      "Growing enterprises outgrow brittle spreadsheets and rigid off-the-shelf suites. We architect and modernize core ERP, CRM, multi-entity approval portals, and high-volume integration backbones—combining clean modular boundaries, role-based access control, immutable audit trails, and 100% source code ownership.",
+    iconName: "Layers",
+    image: "/images/services/custom-software.avif",
+    features: [
+      "Custom ERP & Multi-Site Inventory",
+      "Enterprise CRM & Partner Portals",
+      "Strangler-Fig Legacy Modernization",
+      "SSO / SAML / OAuth2 & RBAC",
+      "Immutable Compliance Audit Trails",
+      "Zero-Downtime CDC Data Sync",
+    ],
+    capabilities: [
+      "Java Spring Boot, .NET Core & Node.js",
+      "PostgreSQL, SQL Server & Event Buses",
+      "SAP, Tally & Salesforce Integrations",
+      "Automated CI/CD & Security Scanning",
+      "Multi-Entity Reporting & Approvals",
+      "AWS, Azure & Kubernetes Hosting",
+    ],
+    deliverables: [
+      "Modular enterprise application in your Git repositories",
+      "API contracts, database schemas, and migration scripts",
+      "Automated test suites and CI/CD pipelines",
+      "Operations runbooks and internal team handover",
+    ],
+    mosaicHeading: "Our Enterprise Software Capabilities",
+    mosaicCards: [
+      {
+        num: "01",
+        title: "Custom ERP & Workflow Cores",
+        desc: "Procurement, inventory, finance approvals, and multi-entity reporting tailored to your exact business rules.",
+        img: "/images/services/custom-software.avif",
+      },
+      {
+        num: "02",
+        title: "Safe Legacy Modernization",
+        desc: "Replace aging monoliths incrementally behind clean APIs so daily operations continue without big-bang risk.",
+        img: "/images/about/cloud-infrastructure.jpg",
+      },
+      {
+        num: "03",
+        title: "Enterprise Security & SSO",
+        desc: "Enforce SAML/OIDC single sign-on, granular role permissions, and immutable audit logs across every module.",
+        img: "/images/services/cybersecurity.jpg",
+      },
+      {
+        num: "04",
+        title: "Partner & Customer Portals",
+        desc: "High-concurrency self-service portals synced directly with back-office ERPs and billing systems.",
+        img: "/images/services/web-app-development.jpg",
+      },
+    ],
+    whyChooseHeading: "Why Choose ROACS for Enterprise Software",
+    whyChooseDescription: "Built for multi-year maintainability, clean integrations, and complete intellectual property ownership.",
+    whyChooseSlides: [
+      {
+        num: "01",
+        title: "Zero Vendor Lock-In",
+        desc: "Every line of code, schema, and infrastructure script lives in your organization's repositories from commit one.",
+        img: "/images/about/integrity.jpg",
+      },
+      {
+        num: "02",
+        title: "Incremental Cutovers",
+        desc: "Strangler-fig migrations and CDC database sync let you retire legacy bottlenecks safely without halting teams.",
+        img: "/images/about/cloud-infrastructure.jpg",
+      },
+      {
+        num: "03",
+        title: "Co-Delivery With Internal IT",
+        desc: "We collaborate seamlessly with your internal architects, security leads, and product owners.",
+        img: "/images/highlights/highlight-team-v2.png",
+      },
+    ],
+  },
+  {
+    id: "saas-product-development",
+    slug: "saas-product-development",
+    title: "SaaS Product Development Company",
+    seoTitle: "SaaS Product Development Company",
+    metaDescription:
+      "SaaS product development from MVP to scale: multi-tenant architecture, billing, analytics, security and cloud operations by Roacs Corporation.",
+    shortDescription: "From focused v1 MVPs to multi-tenant enterprise SaaS platforms with billing, RBAC, and AI workflows.",
+    fullDescription:
+      "Building a lasting SaaS product requires more than shipping screens fast—it demands clean tenant isolation, reliable subscription billing, extensible APIs, and observability from day one. We partner with founders and product teams from MVP launch through enterprise scale-up.",
+    iconName: "Rocket",
+    image: "/images/industries/ind-saas.jpg",
+    features: [
+      "Multi-Tenant Data Isolation & RBAC",
+      "Subscription & Usage-Based Billing",
+      "Design Systems & Onboarding UX",
+      "SAML SSO & Enterprise Audit Logs",
+      "Background Queues & Webhooks",
+      "AI-Ready Copilots & Telemetry",
+    ],
+    capabilities: [
+      "Next.js, TypeScript & Node.js / Python",
+      "PostgreSQL Row-Level Security (RLS)",
+      "Stripe Billing, Seats & Metering",
+      "CI/CD Preview Environments",
+      "API Keys & Rate Limiting",
+      "Product Analytics & Error Tracking",
+    ],
+    deliverables: [
+      "Production multi-tenant SaaS application",
+      "Billing, tenant onboarding, and admin console",
+      "Automated test suite and preview/prod CI/CD",
+      "Full source code and infrastructure ownership",
+    ],
+    mosaicHeading: "Our SaaS Product Engineering Services",
+    mosaicCards: [
+      {
+        num: "01",
+        title: "Tenant Isolation & RBAC",
+        desc: "Strict PostgreSQL RLS and scoped middleware preventing cross-organization data leaks.",
+        img: "/images/services/cybersecurity.jpg",
+      },
+      {
+        num: "02",
+        title: "Subscription & Usage Billing",
+        desc: "Automated plan upgrades, seat quotas, metered events, and invoice webhooks via Stripe.",
+        img: "/images/industries/ind-saas.jpg",
+      },
+      {
+        num: "03",
+        title: "Clean Design Systems",
+        desc: "Token-driven UI components and guided onboarding flows that accelerate feature velocity.",
+        img: "/images/services/ui-ux-options/option-1-figma-workspace.jpg",
+      },
+      {
+        num: "04",
+        title: "AI-Ready SaaS Workflows",
+        desc: "Embed private RAG search and document automation cleanly with per-tenant usage caps.",
+        img: "/images/services/genai/mcp-tools.jpg",
+      },
+    ],
+    whyChooseHeading: "Why Choose ROACS for SaaS Product Development",
+    whyChooseDescription: "Launch fast without accumulating fragile architecture that forces a costly rewrite at Series A.",
+    whyChooseSlides: [
+      {
+        num: "01",
+        title: "6–10 Week Focused MVPs",
+        desc: "Validate core user workflows and paying pilots quickly with clean, modular foundations.",
+        img: "/images/industries/ind-saas.jpg",
+      },
+      {
+        num: "02",
+        title: "Enterprise-Ready When You Grow",
+        desc: "Add SAML SSO, audit logs, and custom roles cleanly when larger B2B buyers demand them.",
+        img: "/images/services/cybersecurity.jpg",
+      },
+      {
+        num: "03",
+        title: "Full Ownership & Clean Handover",
+        desc: "Scale with a dedicated Roacs pod or transition smoothly to your internal engineering team.",
+        img: "/images/about/integrity.jpg",
+      },
+    ],
+  },
+  {
+    id: "flutter-app-development",
+    slug: "flutter-app-development",
+    title: "Flutter App Development Company",
+    seoTitle: "Flutter App Development Company",
+    metaDescription:
+      "Flutter app development company building cross-platform iOS and Android apps from one Dart codebase, with secure APIs, offline sync and store release support.",
+    shortDescription: "Cross-platform iOS, Android, and web apps from a single Dart codebase with offline sync and store release support.",
+    fullDescription:
+      "Maintain one high-velocity Dart codebase without sacrificing native 60/120fps responsiveness. We build production Flutter applications with clean Riverpod/Bloc architecture, offline-first SQLite/Drift sync, Arabic RTL & multilingual support, hardware/payment integrations, and automated App Store and Play Store releases.",
+    iconName: "Smartphone",
+    image: "/images/services/mobile-development.webp",
+    features: [
+      "Flutter 3.x & Impeller Rendering",
+      "Clean Riverpod / Bloc Architecture",
+      "Offline-First SQLite / Drift Sync",
+      "Native Swift & Kotlin Channels",
+      "RTL (Arabic) & Multilingual Support",
+      "App Store & Play Store Release Ops",
+    ],
+    capabilities: [
+      "Single Dart Codebase (iOS, Android & Web)",
+      "Maps, GPS, Camera & Barcode Scanning",
+      "Stripe, Razorpay & Biometric Auth",
+      "FCM / APNs Push Notifications",
+      "Unit, Widget & Golden Test Suites",
+      "Fastlane & Codemagic CI/CD",
+    ],
+    deliverables: [
+      "Production Flutter codebase in your Git repository",
+      "Signed iOS & Android store builds and CI/CD pipelines",
+      "Offline sync, crash telemetry, and API integration",
+      "Store metadata handover and post-launch support",
+    ],
+    mosaicHeading: "Our Flutter App Development Services",
+    mosaicCards: [
+      {
+        num: "01",
+        title: "Single Dart Codebase",
+        desc: "Ship consistent, brand-accurate iOS and Android experiences faster with one shared engineering team.",
+        img: "/images/services/mobile-development.webp",
+      },
+      {
+        num: "02",
+        title: "Offline-First Field & Fleet Apps",
+        desc: "Queue-backed mutations and local Drift/SQLite storage keep field, warehouse, and driver apps working without signal.",
+        img: "/images/services/material-management.jpg",
+      },
+      {
+        num: "03",
+        title: "Clean State & Native Bridges",
+        desc: "Modular Riverpod/Bloc state management paired with Swift/Kotlin platform channels whenever hardware APIs demand it.",
+        img: "/images/services/api-microservices.jpg",
+      },
+      {
+        num: "04",
+        title: "Automated Store Releases",
+        desc: "TestFlight, Play Console tracks, Fastlane signing, and Crashlytics monitoring handled end to end.",
+        img: "/images/services/cloud-devops.jpg",
+      },
+    ],
+    whyChooseHeading: "Why Choose ROACS for Flutter Development",
+    whyChooseDescription: "Production Flutter engineering tested on real devices—from consumer booking apps to rugged field operations.",
+    whyChooseSlides: [
+      {
+        num: "01",
+        title: "Pragmatic Flutter vs. Native Advice",
+        desc: "We recommend Flutter where shared UI and speed shine, and add native Swift/Kotlin channels for deep device SDKs.",
+        img: "/images/services/mobile-development.webp",
+      },
+      {
+        num: "02",
+        title: "Built for Low-Connectivity Reality",
+        desc: "Offline queues, conflict resolution, and compressed media uploads keep field teams productive anywhere.",
+        img: "/images/services/material-management.jpg",
+      },
+      {
+        num: "03",
+        title: "Scale With Dedicated Flutter Devs",
+        desc: "Transition seamlessly after launch or add vetted engineers via our Hire Flutter Developers engagement model.",
+        img: "/images/highlights/highlight-team-v2.png",
+      },
+    ],
+  },
+  {
+    id: "multilingual-ecommerce-development",
+    slug: "multilingual-ecommerce-development",
+    title: "Multilingual E-commerce Development",
+    seoTitle: "Multilingual E-commerce Development",
+    metaDescription:
+      "Multilingual e-commerce development with localised catalogues, multi-currency checkout, hreflang SEO, RTL support and ERP and inventory integration.",
+    shortDescription: "Cross-border storefronts with localized catalogs, Arabic RTL UX, multi-currency checkout, and hreflang SEO.",
+    fullDescription:
+      "Expanding internationally shouldn't require managing separate websites for every country. We build unified multilingual e-commerce platforms with clean locale subdirectories, reciprocal hreflang SEO, Arabic RTL and multi-script layouts, regional currencies and payment gateways, and centralized multi-warehouse ERP inventory sync.",
+    iconName: "Globe",
+    image: "/images/services/web-app-development.jpg",
+    features: [
+      "Arabic RTL & Multi-Script Storefronts",
+      "Multi-Currency & Regional Tax Rules",
+      "Automated Reciprocal hreflang SEO",
+      "Local Payment Gateway Integrations",
+      "Unified Multi-Warehouse Inventory",
+      "B2B & D2C Localized Catalogs",
+    ],
+    capabilities: [
+      "Next.js Headless Commerce Architecture",
+      "Shopify Plus, Medusa & Custom APIs",
+      "VAT / GST & Cross-Border Shipping",
+      "SAP, Tally & PIM Synchronization",
+      "Edge Caching & Core Web Vitals",
+      "Localized JSON-LD Product Schema",
+    ],
+    deliverables: [
+      "Multi-locale storefront with RTL/LTR support",
+      "Multi-currency checkout and regional payment connectors",
+      "Hreflang sitemap and localized structured data",
+      "Centralized ERP inventory and order sync",
+    ],
+    mosaicHeading: "Our Multilingual E-commerce Capabilities",
+    mosaicCards: [
+      {
+        num: "01",
+        title: "True RTL & Multi-Script UX",
+        desc: "Bidirectional layouts, regional typography, and localized product attributes tailored for Arabic, Spanish, French, and English buyers.",
+        img: "/images/services/web-app-development.jpg",
+      },
+      {
+        num: "02",
+        title: "Multi-Currency & Local Payments",
+        desc: "Present local currencies, VAT/GST rules, and regional gateways cleanly without duplicating your backend.",
+        img: "/images/industries/ind-saas.jpg",
+      },
+      {
+        num: "03",
+        title: "International Hreflang SEO",
+        desc: "Clean subdirectory routing, reciprocal hreflang tags, and localized metadata so each market ranks properly.",
+        img: "/images/services/rag/rag-evaluation.jpg",
+      },
+      {
+        num: "04",
+        title: "Unified Multi-Hub Fulfillment",
+        desc: "Keep regional warehouse stock, pricing, and orders synchronized through one ERP integration layer.",
+        img: "/images/services/material-management.jpg",
+      },
+    ],
+    whyChooseHeading: "Why Choose ROACS for Global E-commerce",
+    whyChooseDescription: "One scalable commerce platform engineered to sell cleanly across the Middle East, LatAm, North America, and APAC.",
+    whyChooseSlides: [
+      {
+        num: "01",
+        title: "One Codebase, Every Market",
+        desc: "Manage catalogs, promotions, and inventory centrally while presenting authentic local experiences in each country.",
+        img: "/images/services/web-app-development.jpg",
+      },
+      {
+        num: "02",
+        title: "Search-Ready Localization",
+        desc: "Reciprocal hreflang pairs and localized product schema ensure Google serves the right regional URL to every buyer.",
+        img: "/images/services/rag/rag-evaluation.jpg",
+      },
+      {
+        num: "03",
+        title: "Connected to Your Back Office",
+        desc: "Direct ERP and warehouse synchronization prevents overselling across cross-border channels.",
+        img: "/images/services/material-management.jpg",
+      },
+    ],
+  },
+  {
+    id: "ecommerce-development",
+    slug: "ecommerce-development",
+    title: "E-commerce Development Company",
+    seoTitle: "E-commerce Development Company",
+    metaDescription:
+      "E-commerce development company building custom, headless and B2B commerce platforms with payments, inventory, order management and analytics.",
+    shortDescription: "Custom D2C storefronts, B2B ordering portals, and headless commerce platforms integrated with your ERP.",
+    fullDescription:
+      "When template stores hit limits on B2B contract pricing, multi-warehouse inventory, or checkout speed, custom commerce engineering pays off. We build headless Next.js storefronts, B2B dealer ordering portals, and omnichannel order management systems connected cleanly to your ERP and payment stack.",
+    iconName: "Globe",
+    image: "/images/industries/ind-saas.jpg",
+    features: [
+      "Headless Next.js Storefronts",
+      "B2B Dealer & Contract Portals",
+      "Fast Search & Faceted Filtering",
+      "Omnichannel Order & Returns Flow",
+      "Multi-Warehouse Stock Sync",
+      "Payment Gateways & Tax Automation",
+    ],
+    capabilities: [
+      "Custom Commerce & Medusa / Shopify Plus",
+      "RFQ-to-Order & Net Terms Workflows",
+      "Algolia / Meilisearch Instant Catalogs",
+      "SAP, Tally & Zoho Two-Way Sync",
+      "Webhook Bus & Carrier Integrations",
+      "Conversion & Core Web Vitals Tuning",
+    ],
+    deliverables: [
+      "Custom or headless e-commerce web platform",
+      "Admin order, catalog, and pricing management",
+      "ERP, payment, and shipping carrier integrations",
+      "Performance audit and full source code ownership",
+    ],
+    mosaicHeading: "Our E-commerce Development Services",
+    mosaicCards: [
+      {
+        num: "01",
+        title: "Headless Storefront Speed",
+        desc: "Sub-second Next.js product browsing, instant search, and SEO-ready structured data out of the box.",
+        img: "/images/industries/ind-saas.jpg",
+      },
+      {
+        num: "02",
+        title: "B2B Self-Service Portals",
+        desc: "Tiered contract pricing, bulk SKU ordering, credit limits, and RFQ-to-order workflows for dealers.",
+        img: "/images/services/custom-software.avif",
+      },
+      {
+        num: "03",
+        title: "Omnichannel Inventory Control",
+        desc: "Synchronize online orders, physical outlets, and warehouse stock in real time to prevent overselling.",
+        img: "/images/services/material-management.jpg",
+      },
+      {
+        num: "04",
+        title: "ERP & Payment Integration",
+        desc: "Reliable two-way sync for SKUs, invoices, tax lines, and multi-gateway checkouts.",
+        img: "/images/services/api-microservices.jpg",
+      },
+    ],
+    whyChooseHeading: "Why Choose ROACS for E-commerce",
+    whyChooseDescription: "Commerce engineering built for speed, complex pricing rules, and clean operational integration.",
+    whyChooseSlides: [
+      {
+        num: "01",
+        title: "Built Beyond Template Limits",
+        desc: "Support custom bundles, dealer tiers, and complex shipping logic without fragile plugin chains.",
+        img: "/images/industries/ind-saas.jpg",
+      },
+      {
+        num: "02",
+        title: "Real-Time ERP Synchronization",
+        desc: "Keep prices, stock levels, and invoices accurate across online and offline channels.",
+        img: "/images/services/material-management.jpg",
+      },
+      {
+        num: "03",
+        title: "Ready for Global Expansion",
+        desc: "Multi-currency and multi-language capabilities built cleanly into the core architecture.",
+        img: "/images/services/web-app-development.jpg",
+      },
+    ],
+  },
+  {
+    "id": "staff-augmentation",
+    "slug": "staff-augmentation",
+    "title": "IT Staff Augmentation Services in India",
+    "seoTitle": "IT Staff Augmentation Services India | Roacs Corporation",
+    "metaDescription": "IT staff augmentation services in India: vetted full stack, Java, .NET, Flutter and AWS engineers, fast onboarding, timezone overlap and replacement support.",
+    "shortDescription": "Extend your engineering team with vetted Full Stack, Java, .NET, Flutter, and AWS developers from India—with real timezone overlap, full IP ownership, and rapid onboarding.",
+    "fullDescription": "Extend your engineering team with vetted Full Stack, Java, .NET, Flutter, and AWS developers from India—with real timezone overlap, full IP ownership, and rapid onboarding. Individual Dedicated Engineer: Works directly inside your Slack, Jira, and Git repositories on a monthly allocation with full overlap hours. Managed Engineering Pod: A cross-functional squad led by a technical lead delivering sprint milestones with Roacs delivery governance. Scale-Up / Long-Term Extension: Predictable long-term engineering capacity with transparent billing, IP protection, and seamless knowledge retention.",
+    "iconName": "Users",
+    "image": "/images/highlights/highlight-team-v2.png",
+    "features": [
+      "TypeScript & Next.js",
+      "React & Node.js",
+      "PostgreSQL & Redis",
+      "GraphQL & REST APIs",
+      "Java & Spring Boot",
+      ".NET & ASP.NET Core"
+    ],
+    "capabilities": [
+      "Technical Architecture & Coding Review — Every candidate completes practical system design and live code review with Roacs senior engineers—no generic multiple-choice screening.",
+      "Production Readiness & Security Hygiene — We verify Git workflow discipline, automated testing habits, API error handling, and secure credential practices on real workloads.",
+      "Timezone Overlap & Communication Fit — Engineers are matched to your collaboration hours across USA, Canada, UAE, Singapore, Malaysia, Africa, or async LatAm workflows.",
+      "Fast Onboarding & Replacement Guarantee — Start with vetted profiles within days, backed by NDA/IP assignment and replacement support if project needs shift."
+    ],
+    "deliverables": [
+      "Individual Dedicated Engineer (Teams needing 1–3 specialists embedded in daily standups)",
+      "Managed Engineering Pod (Product roadmaps needing frontend, backend, QA & DevOps together)",
+      "Scale-Up / Long-Term Extension (Growing enterprises expanding capacity without local hiring delays)"
+    ],
+    "mosaicHeading": "Core Engineering Roles Available",
+    "mosaicCards": [
+      {
+        "num": "01",
+        "title": "Application & Web Engineering",
+        "desc": "TypeScript & Next.js · React & Node.js · PostgreSQL & Redis · GraphQL & REST APIs",
+        "img": "/images/highlights/highlight-team-v2.png"
+      },
+      {
+        "num": "02",
+        "title": "Enterprise Backend Systems",
+        "desc": "Java & Spring Boot · .NET & ASP.NET Core · Microservices & Kafka · SQL Server & Oracle",
+        "img": "/images/services/web-app-development.jpg"
+      },
+      {
+        "num": "03",
+        "title": "Mobile & Cross-Platform",
+        "desc": "Flutter & Dart · Riverpod & Bloc · iOS & Android Release · Offline-First Sync",
+        "img": "/images/services/api-microservices.jpg"
+      },
+      {
+        "num": "04",
+        "title": "Cloud & DevOps",
+        "desc": "AWS Architecture · Terraform & OpenTofu · Docker & Kubernetes · CI/CD & Observability",
+        "img": "/images/services/cloud-devops.jpg"
+      }
+    ],
+    "whyChooseHeading": "Why Choose ROACS for IT Staff Augmentation Services in India",
+    "whyChooseDescription": "Works directly inside your Slack, Jira, and Git repositories on a monthly allocation with full overlap hours.",
+    "whyChooseSlides": [
+      {
+        "num": "01",
+        "title": "Senior Full Stack Engineer",
+        "desc": "6+ Years Production Experience — Built multi-tenant B2B portals, Stripe billing, and high-throughput API gateways.",
+        "img": "/images/services/web-app-development.jpg"
+      },
+      {
+        "num": "02",
+        "title": "Lead Java & Spring Boot Architect",
+        "desc": "8+ Years Enterprise Experience — Led core banking/ERP API modernization and event-driven microservice cutovers.",
+        "img": "/images/services/api-microservices.jpg"
+      },
+      {
+        "num": "03",
+        "title": "Senior Flutter Mobile Developer",
+        "desc": "5+ Years Mobile Experience — Shipped cross-platform iOS/Android field apps with offline sync, maps, and payments.",
+        "img": "/images/services/cloud-devops.jpg"
+      }
+    ]
+  },
+  {
+    "id": "hire-full-stack-developers",
+    "slug": "hire-full-stack-developers",
+    "title": "Hire Full Stack Developers in India",
+    "seoTitle": "Hire Full Stack Developers India | Roacs Corporation",
+    "metaDescription": "Hire dedicated full stack developers in India skilled in modern frontend, backend APIs, databases and cloud deployment, with fast, managed onboarding.",
+    "shortDescription": "Dedicated TypeScript, React, Next.js, Node.js, and Python full stack engineers who ship end-to-end features—from responsive UI to relational databases and cloud CI/CD.",
+    "fullDescription": "Dedicated TypeScript, React, Next.js, Node.js, and Python full stack engineers who ship end-to-end features—from responsive UI to relational databases and cloud CI/CD. Individual Dedicated Engineer: Works directly inside your Slack, Jira, and Git repositories on a monthly allocation with full overlap hours. Managed Engineering Pod: A cross-functional squad led by a technical lead delivering sprint milestones with Roacs delivery governance. Scale-Up / Long-Term Extension: Predictable long-term engineering capacity with transparent billing, IP protection, and seamless knowledge retention.",
+    "iconName": "Users",
+    "image": "/images/highlights/highlight-team-v2.png",
+    "features": [
+      "React 19 & Next.js",
+      "TypeScript",
+      "Tailwind & Design Systems",
+      "Accessible WCAG UI",
+      "Node.js & NestJS",
+      "Python & FastAPI"
+    ],
+    "capabilities": [
+      "Technical Architecture & Coding Review — Every candidate completes practical system design and live code review with Roacs senior engineers—no generic multiple-choice screening.",
+      "Production Readiness & Security Hygiene — We verify Git workflow discipline, automated testing habits, API error handling, and secure credential practices on real workloads.",
+      "Timezone Overlap & Communication Fit — Engineers are matched to your collaboration hours across USA, Canada, UAE, Singapore, Malaysia, Africa, or async LatAm workflows.",
+      "Fast Onboarding & Replacement Guarantee — Start with vetted profiles within days, backed by NDA/IP assignment and replacement support if project needs shift."
+    ],
+    "deliverables": [
+      "Individual Dedicated Engineer (Teams needing 1–3 specialists embedded in daily standups)",
+      "Managed Engineering Pod (Product roadmaps needing frontend, backend, QA & DevOps together)",
+      "Scale-Up / Long-Term Extension (Growing enterprises expanding capacity without local hiring delays)"
+    ],
+    "mosaicHeading": "Full Stack Technology Matrix",
+    "mosaicCards": [
+      {
+        "num": "01",
+        "title": "Frontend & UI Systems",
+        "desc": "React 19 & Next.js · TypeScript · Tailwind & Design Systems · Accessible WCAG UI",
+        "img": "/images/highlights/highlight-team-v2.png"
+      },
+      {
+        "num": "02",
+        "title": "Backend & APIs",
+        "desc": "Node.js & NestJS · Python & FastAPI · REST, GraphQL & WebSockets · OAuth2 / RBAC Auth",
+        "img": "/images/services/web-app-development.jpg"
+      },
+      {
+        "num": "03",
+        "title": "Data & Persistence",
+        "desc": "PostgreSQL & Prisma · MySQL & SQL Tuning · MongoDB & Redis · Queue & Worker Jobs",
+        "img": "/images/services/api-microservices.jpg"
+      },
+      {
+        "num": "04",
+        "title": "Cloud & Quality",
+        "desc": "Docker & GitHub Actions · AWS / Vercel Deployments · Playwright & Vitest · OpenTelemetry Logging",
+        "img": "/images/services/cloud-devops.jpg"
+      }
+    ],
+    "whyChooseHeading": "Why Choose ROACS for Hire Full Stack Developers in India",
+    "whyChooseDescription": "Works directly inside your Slack, Jira, and Git repositories on a monthly allocation with full overlap hours.",
+    "whyChooseSlides": [
+      {
+        "num": "01",
+        "title": "Senior Next.js & Node.js Engineer",
+        "desc": "6+ Years Experience — Architected SaaS customer portals, SSR SEO optimization, and Stripe subscription billing.",
+        "img": "/images/services/web-app-development.jpg"
+      },
+      {
+        "num": "02",
+        "title": "Full Stack Python & React Developer",
+        "desc": "5+ Years Experience — Delivered internal operations dashboards, RAG integrations, and automated E2E test suites.",
+        "img": "/images/services/api-microservices.jpg"
+      }
+    ]
+  },
+  {
+    "id": "hire-java-developers",
+    "slug": "hire-java-developers",
+    "title": "Hire Java Developers in India",
+    "seoTitle": "Hire Java Developers India | Roacs Corporation",
+    "metaDescription": "Hire dedicated Java and Spring Boot developers in India for enterprise APIs, microservices and modernisation, vetted and ready to onboard quickly.",
+    "shortDescription": "Vetted Java 17/21, Spring Boot, microservices, and enterprise database engineers ready to modernize core APIs and build high-throughput backend systems.",
+    "fullDescription": "Vetted Java 17/21, Spring Boot, microservices, and enterprise database engineers ready to modernize core APIs and build high-throughput backend systems. Individual Dedicated Engineer: Works directly inside your Slack, Jira, and Git repositories on a monthly allocation with full overlap hours. Managed Engineering Pod: A cross-functional squad led by a technical lead delivering sprint milestones with Roacs delivery governance. Scale-Up / Long-Term Extension: Predictable long-term engineering capacity with transparent billing, IP protection, and seamless knowledge retention.",
+    "iconName": "Users",
+    "image": "/images/highlights/highlight-team-v2.png",
+    "features": [
+      "Java 17 / 21 LTS",
+      "Spring Boot 3 & Spring Security",
+      "Hibernate / JPA",
+      "Maven & Gradle",
+      "REST & gRPC Services",
+      "Apache Kafka & RabbitMQ"
+    ],
+    "capabilities": [
+      "Technical Architecture & Coding Review — Every candidate completes practical system design and live code review with Roacs senior engineers—no generic multiple-choice screening.",
+      "Production Readiness & Security Hygiene — We verify Git workflow discipline, automated testing habits, API error handling, and secure credential practices on real workloads.",
+      "Timezone Overlap & Communication Fit — Engineers are matched to your collaboration hours across USA, Canada, UAE, Singapore, Malaysia, Africa, or async LatAm workflows.",
+      "Fast Onboarding & Replacement Guarantee — Start with vetted profiles within days, backed by NDA/IP assignment and replacement support if project needs shift."
+    ],
+    "deliverables": [
+      "Individual Dedicated Engineer (Teams needing 1–3 specialists embedded in daily standups)",
+      "Managed Engineering Pod (Product roadmaps needing frontend, backend, QA & DevOps together)",
+      "Scale-Up / Long-Term Extension (Growing enterprises expanding capacity without local hiring delays)"
+    ],
+    "mosaicHeading": "Java & Backend Ecosystem",
+    "mosaicCards": [
+      {
+        "num": "01",
+        "title": "Core Java & Frameworks",
+        "desc": "Java 17 / 21 LTS · Spring Boot 3 & Spring Security · Hibernate / JPA · Maven & Gradle",
+        "img": "/images/highlights/highlight-team-v2.png"
+      },
+      {
+        "num": "02",
+        "title": "Distributed Systems",
+        "desc": "REST & gRPC Services · Apache Kafka & RabbitMQ · Resilience4j & Circuit Breakers · OAuth2 / Keycloak",
+        "img": "/images/services/web-app-development.jpg"
+      },
+      {
+        "num": "03",
+        "title": "Databases & Caching",
+        "desc": "PostgreSQL & Oracle · SQL Query Optimization · Redis Distributed Cache · Flyway / Liquibase",
+        "img": "/images/services/api-microservices.jpg"
+      },
+      {
+        "num": "04",
+        "title": "Testing & Containers",
+        "desc": "JUnit 5 & Mockito · Testcontainers · Docker & Kubernetes · OpenTelemetry Tracing",
+        "img": "/images/services/cloud-devops.jpg"
+      }
+    ],
+    "whyChooseHeading": "Why Choose ROACS for Hire Java Developers in India",
+    "whyChooseDescription": "Works directly inside your Slack, Jira, and Git repositories on a monthly allocation with full overlap hours.",
+    "whyChooseSlides": [
+      {
+        "num": "01",
+        "title": "Senior Java Spring Boot Engineer",
+        "desc": "7+ Years Experience — Built multi-currency payment & booking APIs with idempotency and sub-50ms p95 latency.",
+        "img": "/images/services/web-app-development.jpg"
+      },
+      {
+        "num": "02",
+        "title": "Lead Java Modernization Architect",
+        "desc": "9+ Years Experience — Migrated monolithic ERP modules into fault-tolerant microservices via Strangler Fig.",
+        "img": "/images/services/api-microservices.jpg"
+      }
+    ]
+  },
+  {
+    "id": "hire-dotnet-developers",
+    "slug": "hire-dotnet-developers",
+    "title": "Hire .NET Developers in India",
+    "seoTitle": "Hire .NET Developers India | Roacs Corporation",
+    "metaDescription": "Hire dedicated .NET and ASP.NET Core developers in India for enterprise web apps, APIs and Azure-ready systems, with managed onboarding and support.",
+    "shortDescription": "Experienced C#, .NET 8, ASP.NET Core, Entity Framework, SQL Server, and Azure engineers for enterprise applications, API integrations, and legacy .NET Framework upgrades.",
+    "fullDescription": "Experienced C#, .NET 8, ASP.NET Core, Entity Framework, SQL Server, and Azure engineers for enterprise applications, API integrations, and legacy .NET Framework upgrades. Individual Dedicated Engineer: Works directly inside your Slack, Jira, and Git repositories on a monthly allocation with full overlap hours. Managed Engineering Pod: A cross-functional squad led by a technical lead delivering sprint milestones with Roacs delivery governance. Scale-Up / Long-Term Extension: Predictable long-term engineering capacity with transparent billing, IP protection, and seamless knowledge retention.",
+    "iconName": "Users",
+    "image": "/images/highlights/highlight-team-v2.png",
+    "features": [
+      "C# & .NET 8 LTS",
+      "ASP.NET Core Web API",
+      "Blazor & Razor Pages",
+      "gRPC & SignalR",
+      "SQL Server (T-SQL)",
+      "Entity Framework Core & Dapper"
+    ],
+    "capabilities": [
+      "Technical Architecture & Coding Review — Every candidate completes practical system design and live code review with Roacs senior engineers—no generic multiple-choice screening.",
+      "Production Readiness & Security Hygiene — We verify Git workflow discipline, automated testing habits, API error handling, and secure credential practices on real workloads.",
+      "Timezone Overlap & Communication Fit — Engineers are matched to your collaboration hours across USA, Canada, UAE, Singapore, Malaysia, Africa, or async LatAm workflows.",
+      "Fast Onboarding & Replacement Guarantee — Start with vetted profiles within days, backed by NDA/IP assignment and replacement support if project needs shift."
+    ],
+    "deliverables": [
+      "Individual Dedicated Engineer (Teams needing 1–3 specialists embedded in daily standups)",
+      "Managed Engineering Pod (Product roadmaps needing frontend, backend, QA & DevOps together)",
+      "Scale-Up / Long-Term Extension (Growing enterprises expanding capacity without local hiring delays)"
+    ],
+    "mosaicHeading": ".NET & Microsoft Stack Expertise",
+    "mosaicCards": [
+      {
+        "num": "01",
+        "title": ".NET & Web Frameworks",
+        "desc": "C# & .NET 8 LTS · ASP.NET Core Web API · Blazor & Razor Pages · gRPC & SignalR",
+        "img": "/images/highlights/highlight-team-v2.png"
+      },
+      {
+        "num": "02",
+        "title": "Data & Persistence",
+        "desc": "SQL Server (T-SQL) · Entity Framework Core & Dapper · PostgreSQL on .NET · Azure Service Bus",
+        "img": "/images/services/web-app-development.jpg"
+      },
+      {
+        "num": "03",
+        "title": "Frontend & Enterprise Integration",
+        "desc": "React / Angular + .NET · Microsoft Entra ID / SAML · SAP / ERP Connectors · Background Workers",
+        "img": "/images/services/api-microservices.jpg"
+      },
+      {
+        "num": "04",
+        "title": "Testing & Cloud",
+        "desc": "xUnit & Integration Tests · Azure DevOps & GitHub CI · Docker & AKS · Application Insights",
+        "img": "/images/services/cloud-devops.jpg"
+      }
+    ],
+    "whyChooseHeading": "Why Choose ROACS for Hire .NET Developers in India",
+    "whyChooseDescription": "Works directly inside your Slack, Jira, and Git repositories on a monthly allocation with full overlap hours.",
+    "whyChooseSlides": [
+      {
+        "num": "01",
+        "title": "Senior .NET & SQL Server Engineer",
+        "desc": "7+ Years Experience — Delivered high-volume logistics, invoicing, and multi-tenant ERP portals on Azure.",
+        "img": "/images/services/web-app-development.jpg"
+      },
+      {
+        "num": "02",
+        "title": "Full Stack .NET & React Developer",
+        "desc": "5+ Years Experience — Modernized legacy .NET Framework applications to clean .NET Core APIs + React UI.",
+        "img": "/images/services/api-microservices.jpg"
+      }
+    ]
+  },
+  {
+    "id": "hire-aws-engineers",
+    "slug": "hire-aws-engineers",
+    "title": "Hire AWS Engineers in India",
+    "seoTitle": "Hire AWS Engineers India | Roacs Corporation",
+    "metaDescription": "Hire dedicated AWS and DevOps engineers in India for cloud migration, Kubernetes, CI/CD, security and cost optimisation, with flexible engagement models.",
+    "shortDescription": "Dedicated AWS cloud, Infrastructure as Code, Kubernetes, CI/CD, and FinOps engineers who harden production infrastructure, cut cloud waste, and automate zero-downtime releases.",
+    "fullDescription": "Dedicated AWS cloud, Infrastructure as Code, Kubernetes, CI/CD, and FinOps engineers who harden production infrastructure, cut cloud waste, and automate zero-downtime releases. Individual Dedicated Engineer: Works directly inside your Slack, Jira, and Git repositories on a monthly allocation with full overlap hours. Managed Engineering Pod: A cross-functional squad led by a technical lead delivering sprint milestones with Roacs delivery governance. Scale-Up / Long-Term Extension: Predictable long-term engineering capacity with transparent billing, IP protection, and seamless knowledge retention.",
+    "iconName": "Cloud",
+    "image": "/images/services/cloud-devops.jpg",
+    "features": [
+      "VPC, EC2, ECS & Lambda",
+      "RDS PostgreSQL & Aurora",
+      "S3, CloudFront & WAF",
+      "IAM & KMS Governance",
+      "Amazon EKS & Karpenter",
+      "Terraform & OpenTofu"
+    ],
+    "capabilities": [
+      "Technical Architecture & Coding Review — Every candidate completes practical system design and live code review with Roacs senior engineers—no generic multiple-choice screening.",
+      "Production Readiness & Security Hygiene — We verify Git workflow discipline, automated testing habits, API error handling, and secure credential practices on real workloads.",
+      "Timezone Overlap & Communication Fit — Engineers are matched to your collaboration hours across USA, Canada, UAE, Singapore, Malaysia, Africa, or async LatAm workflows.",
+      "Fast Onboarding & Replacement Guarantee — Start with vetted profiles within days, backed by NDA/IP assignment and replacement support if project needs shift."
+    ],
+    "deliverables": [
+      "Individual Dedicated Engineer (Teams needing 1–3 specialists embedded in daily standups)",
+      "Managed Engineering Pod (Product roadmaps needing frontend, backend, QA & DevOps together)",
+      "Scale-Up / Long-Term Extension (Growing enterprises expanding capacity without local hiring delays)"
+    ],
+    "mosaicHeading": "AWS & Cloud Engineering Capabilities",
+    "mosaicCards": [
+      {
+        "num": "01",
+        "title": "Core AWS Services",
+        "desc": "VPC, EC2, ECS & Lambda · RDS PostgreSQL & Aurora · S3, CloudFront & WAF · IAM & KMS Governance",
+        "img": "/images/highlights/highlight-team-v2.png"
+      },
+      {
+        "num": "02",
+        "title": "Containers & IaC",
+        "desc": "Amazon EKS & Karpenter · Terraform & OpenTofu · Docker & Helm · Crossplane & GitOps",
+        "img": "/images/services/web-app-development.jpg"
+      },
+      {
+        "num": "03",
+        "title": "CI/CD & Automation",
+        "desc": "GitHub Actions & GitLab CI · CodePipeline & ArgoCD · OIDC Workload Identity · Blue/Green Deployments",
+        "img": "/images/services/api-microservices.jpg"
+      },
+      {
+        "num": "04",
+        "title": "Security & Observability",
+        "desc": "CloudWatch & OpenTelemetry · Prometheus & Grafana · GuardDuty & Security Hub · FinOps Cost Controls",
+        "img": "/images/services/cloud-devops.jpg"
+      }
+    ],
+    "whyChooseHeading": "Why Choose ROACS for Hire AWS Engineers in India",
+    "whyChooseDescription": "Works directly inside your Slack, Jira, and Git repositories on a monthly allocation with full overlap hours.",
+    "whyChooseSlides": [
+      {
+        "num": "01",
+        "title": "Senior AWS & Terraform Engineer",
+        "desc": "6+ Years Cloud Experience — Designed multi-account AWS landing zones, automated CI/CD, and zero-downtime RDS cutovers.",
+        "img": "/images/services/web-app-development.jpg"
+      },
+      {
+        "num": "02",
+        "title": "Cloud FinOps & SRE Specialist",
+        "desc": "7+ Years DevOps Experience — Reduced compute/egress overhead with Karpenter autoscaling and SLO burn-rate alerting.",
+        "img": "/images/services/api-microservices.jpg"
+      }
+    ]
+  },
+  {
+    "id": "hire-flutter-developers",
+    "slug": "hire-flutter-developers",
+    "title": "Hire Flutter Developers in India",
+    "seoTitle": "Hire Flutter Developers India | Roacs Corporation",
+    "metaDescription": "Hire dedicated Flutter developers in India for cross-platform iOS and Android apps, vetted for Dart, state management and API integration, ready to onboard.",
+    "shortDescription": "Vetted Dart and Flutter engineers skilled in Riverpod/Bloc architecture, offline-first sync, native platform channels, payments, maps, and smooth Play Store & App Store releases.",
+    "fullDescription": "Vetted Dart and Flutter engineers skilled in Riverpod/Bloc architecture, offline-first sync, native platform channels, payments, maps, and smooth Play Store & App Store releases. Individual Dedicated Engineer: Works directly inside your Slack, Jira, and Git repositories on a monthly allocation with full overlap hours. Managed Engineering Pod: A cross-functional squad led by a technical lead delivering sprint milestones with Roacs delivery governance. Scale-Up / Long-Term Extension: Predictable long-term engineering capacity with transparent billing, IP protection, and seamless knowledge retention.",
+    "iconName": "Smartphone",
+    "image": "/images/services/mobile-development.webp",
+    "features": [
+      "Flutter 3.x & Impeller",
+      "Dart 3 Null-Safe Patterns",
+      "Riverpod, Bloc & Provider",
+      "Clean Feature Modules",
+      "Drift / SQLite Local DB",
+      "Background Queue Sync"
+    ],
+    "capabilities": [
+      "Technical Architecture & Coding Review — Every candidate completes practical system design and live code review with Roacs senior engineers—no generic multiple-choice screening.",
+      "Production Readiness & Security Hygiene — We verify Git workflow discipline, automated testing habits, API error handling, and secure credential practices on real workloads.",
+      "Timezone Overlap & Communication Fit — Engineers are matched to your collaboration hours across USA, Canada, UAE, Singapore, Malaysia, Africa, or async LatAm workflows.",
+      "Fast Onboarding & Replacement Guarantee — Start with vetted profiles within days, backed by NDA/IP assignment and replacement support if project needs shift."
+    ],
+    "deliverables": [
+      "Individual Dedicated Engineer (Teams needing 1–3 specialists embedded in daily standups)",
+      "Managed Engineering Pod (Product roadmaps needing frontend, backend, QA & DevOps together)",
+      "Scale-Up / Long-Term Extension (Growing enterprises expanding capacity without local hiring delays)"
+    ],
+    "mosaicHeading": "Flutter & Dart Technical Matrix",
+    "mosaicCards": [
+      {
+        "num": "01",
+        "title": "Dart & Architecture",
+        "desc": "Flutter 3.x & Impeller · Dart 3 Null-Safe Patterns · Riverpod, Bloc & Provider · Clean Feature Modules",
+        "img": "/images/highlights/highlight-team-v2.png"
+      },
+      {
+        "num": "02",
+        "title": "Offline, Maps & Hardware",
+        "desc": "Drift / SQLite Local DB · Background Queue Sync · Google Maps & Geolocation · Camera, QR & Biometrics",
+        "img": "/images/services/web-app-development.jpg"
+      },
+      {
+        "num": "03",
+        "title": "Integrations & Auth",
+        "desc": "REST, GraphQL & WebSockets · Firebase Auth & FCM Push · Stripe / Razorpay / Apple Pay · OAuth2 & Secure Storage",
+        "img": "/images/services/api-microservices.jpg"
+      },
+      {
+        "num": "04",
+        "title": "Testing & App Store Ops",
+        "desc": "Widget & Integration Tests · Fastlane & Codemagic CI · Crashlytics & Telemetry · App Store & Play Console",
+        "img": "/images/services/cloud-devops.jpg"
+      }
+    ],
+    "whyChooseHeading": "Why Choose ROACS for Hire Flutter Developers in India",
+    "whyChooseDescription": "Works directly inside your Slack, Jira, and Git repositories on a monthly allocation with full overlap hours.",
+    "whyChooseSlides": [
+      {
+        "num": "01",
+        "title": "Senior Flutter Mobile Architect",
+        "desc": "6+ Years Mobile / 5+ Years Flutter — Built offline-capable field dispatch and warehouse scanning apps for Android and iOS.",
+        "img": "/images/services/web-app-development.jpg"
+      },
+      {
+        "num": "02",
+        "title": "Dedicated Flutter UI & API Engineer",
+        "desc": "4+ Years Flutter Experience — Delivered multi-language consumer booking apps with custom animations and automated CI releases.",
+        "img": "/images/services/api-microservices.jpg"
+      }
+    ]
+  },
+  {
+    "id": "travel-software-development",
+    "slug": "travel-software-development",
+    "title": "Travel Portal Development Company",
+    "seoTitle": "Travel Portal Development Company | Roacs Corporation",
+    "metaDescription": "Travel portal development company building B2B and B2C flight booking portals with Amadeus, Galileo, LCC and NDC aggregation for travel agents.",
+    "shortDescription": "Roacs builds high-conversion B2B and B2C flight booking portals, agent wallet systems, markup engines, and GDS/NDC integrations engineered for travel agencies and OTAs.",
+    "fullDescription": "Roacs builds high-conversion B2B and B2C flight booking portals, agent wallet systems, markup engines, and GDS/NDC integrations engineered for travel agencies and OTAs. B2B Sub-Agent Portal: Multi-tier agent hierarchy with credit limits, deposit wallets, custom markups/commissions, and GST/VAT invoice exports. B2C Online Travel Agency (OTA): Fast Next.js or Flutter storefront with instant fare filters, multi-currency checkout, passenger self-service, and mobile tickets. API & Middleware Integration: Standalone booking/aggregation microservice integrating cleanly with your current frontend, CRM, and accounting ERP.",
+    "iconName": "Globe",
+    "image": "/images/services/travel-healthcare.jpg",
+    "features": [
+      "Amadeus & Galileo GDS",
+      "LCC & NDC Aggregators",
+      "Fare Family & Baggage Rules",
+      "Multi-City & Calendar Search",
+      "Multi-Tier Sub-Agent Hierarchy",
+      "Prepaid Wallets & Credit Limits"
+    ],
+    "capabilities": [
+      "GDS Contract & PCC / Office ID Setup — You establish your commercial GDS/aggregator agreement (IATA or consolidator PCC/Office ID). We configure sandbox credentials and API keys cleanly.",
+      "Search, Fare Rules & Repricing Flow — We build normalized flight shopping, cabin/baggage parsing, fare-family upsells, and live repricing checks before booking.",
+      "PNR, SSR, Payments & Ticketing — Implement passenger PNR creation, meal/seat/baggage SSRs, agent credit wallets or card gateways, and automated e-ticket issuance.",
+      "Certification, Refunds & Go-Live — Complete GDS test-case certification, void/cancel/refund/reissue webhooks, queue monitoring, and production cutover."
+    ],
+    "deliverables": [
+      "B2B Sub-Agent Portal (Travel agencies, consolidators & corporate TMCs)",
+      "B2C Online Travel Agency (OTA) (Consumer flight & itinerary booking brands)",
+      "API & Middleware Integration (Existing travel platforms adding Amadeus, Galileo, or NDC)"
+    ],
+    "mosaicHeading": "Core Modules in Every Travel Portal",
+    "mosaicCards": [
+      {
+        "num": "01",
+        "title": "Flight Content & Aggregation",
+        "desc": "Amadeus & Galileo GDS · LCC & NDC Aggregators · Fare Family & Baggage Rules · Multi-City & Calendar Search",
+        "img": "/images/services/travel-healthcare.jpg"
+      },
+      {
+        "num": "02",
+        "title": "B2B Agent Management",
+        "desc": "Multi-Tier Sub-Agent Hierarchy · Prepaid Wallets & Credit Limits · Rule-Based Markups & Commissions · White-Label Agent Microsites",
+        "img": "/images/services/api-microservices.jpg"
+      },
+      {
+        "num": "03",
+        "title": "Booking & Post-Ticketing",
+        "desc": "PNR & SSR Seat/Meal Selection · Automated E-Ticket Issuance · Void, Cancel & Refund Flows · Schedule Change & Queue Alerts",
+        "img": "/images/services/web-app-development.jpg"
+      },
+      {
+        "num": "04",
+        "title": "Payments & Back Office",
+        "desc": "Multi-Currency Checkouts · Automated Ledger & Tax Invoices · MIS Sales & Margin Reports · Role-Based Ops Console",
+        "img": "/images/services/cloud-devops.jpg"
+      }
+    ],
+    "whyChooseHeading": "Production Travel Workflows",
+    "whyChooseDescription": "Multi-tier agent hierarchy with credit limits, deposit wallets, custom markups/commissions, and GST/VAT invoice exports.",
+    "whyChooseSlides": [
+      {
+        "num": "01",
+        "title": "Multi-GDS B2B Agent Consolidation Portal",
+        "desc": "High-Throughput Search & Ticketing — Unified B2B flight booking portal with agent wallets, dynamic markups, and automated invoicing.",
+        "img": "/images/services/api-microservices.jpg"
+      },
+      {
+        "num": "02",
+        "title": "Mobile & Web OTA Booking Experience",
+        "desc": "Cross-Platform B2C Storefront — Fast consumer flight search, saved traveler profiles, multi-currency payments, and instant PNR updates.",
+        "img": "/images/services/web-app-development.jpg"
+      }
+    ]
+  },
+  {
+    "id": "gds-api-integration",
+    "slug": "gds-api-integration",
+    "title": "GDS API Integration Services",
+    "seoTitle": "GDS API Integration Services | Roacs Corporation",
+    "metaDescription": "GDS API integration services for Amadeus, Galileo and aggregator flight content: search, PNR, ticketing, SSR, cancellation and refund workflows.",
+    "shortDescription": "End-to-end engineering for Amadeus, Travelport Galileo, and multi-source flight APIs—covering low-fare shopping, PNR creation, SSRs, e-ticketing, and GDS certification.",
+    "fullDescription": "End-to-end engineering for Amadeus, Travelport Galileo, and multi-source flight APIs—covering low-fare shopping, PNR creation, SSRs, e-ticketing, and GDS certification. B2B Sub-Agent Portal: Multi-tier agent hierarchy with credit limits, deposit wallets, custom markups/commissions, and GST/VAT invoice exports. B2C Online Travel Agency (OTA): Fast Next.js or Flutter storefront with instant fare filters, multi-currency checkout, passenger self-service, and mobile tickets. API & Middleware Integration: Standalone booking/aggregation microservice integrating cleanly with your current frontend, CRM, and accounting ERP.",
+    "iconName": "Globe",
+    "image": "/images/services/travel-healthcare.jpg",
+    "features": [
+      "Air Shopping & Matrix Search",
+      "Fare Family & Cabin Parsing",
+      "Baggage & Penalty Rules",
+      "Live Repricing Validation",
+      "Passenger PNR Creation",
+      "Seat Map & Paid Seat SSRs"
+    ],
+    "capabilities": [
+      "GDS Contract & PCC / Office ID Setup — You establish your commercial GDS/aggregator agreement (IATA or consolidator PCC/Office ID). We configure sandbox credentials and API keys cleanly.",
+      "Search, Fare Rules & Repricing Flow — We build normalized flight shopping, cabin/baggage parsing, fare-family upsells, and live repricing checks before booking.",
+      "PNR, SSR, Payments & Ticketing — Implement passenger PNR creation, meal/seat/baggage SSRs, agent credit wallets or card gateways, and automated e-ticket issuance.",
+      "Certification, Refunds & Go-Live — Complete GDS test-case certification, void/cancel/refund/reissue webhooks, queue monitoring, and production cutover."
+    ],
+    "deliverables": [
+      "B2B Sub-Agent Portal (Travel agencies, consolidators & corporate TMCs)",
+      "B2C Online Travel Agency (OTA) (Consumer flight & itinerary booking brands)",
+      "API & Middleware Integration (Existing travel platforms adding Amadeus, Galileo, or NDC)"
+    ],
+    "mosaicHeading": "Full GDS Booking & Servicing Lifecycle",
+    "mosaicCards": [
+      {
+        "num": "01",
+        "title": "Search & Fare Rules",
+        "desc": "Air Shopping & Matrix Search · Fare Family & Cabin Parsing · Baggage & Penalty Rules · Live Repricing Validation",
+        "img": "/images/services/travel-healthcare.jpg"
+      },
+      {
+        "num": "02",
+        "title": "Booking & SSRs",
+        "desc": "Passenger PNR Creation · Seat Map & Paid Seat SSRs · Meal, Baggage & Wheelchairs · Split & Synced PNR Handling",
+        "img": "/images/services/api-microservices.jpg"
+      },
+      {
+        "num": "03",
+        "title": "Ticketing & Post-Booking",
+        "desc": "Automated E-Ticket Issue · Same-Day Void Processing · Cancel, Refund & Exchange · GDS Queue Management",
+        "img": "/images/services/web-app-development.jpg"
+      },
+      {
+        "num": "04",
+        "title": "Reliability & Certification",
+        "desc": "Look-to-Book Ratio Control · Redis Fare Caching · Idempotent Retry Handling · GDS Certification Test Packs",
+        "img": "/images/services/cloud-devops.jpg"
+      }
+    ],
+    "whyChooseHeading": "Production GDS Best Practices",
+    "whyChooseDescription": "Multi-tier agent hierarchy with credit limits, deposit wallets, custom markups/commissions, and GST/VAT invoice exports.",
+    "whyChooseSlides": [
+      {
+        "num": "01",
+        "title": "Look-to-Book & Cache Optimization",
+        "desc": "API Quota Protection — Reduces redundant GDS search hits while revalidating live seat availability before PNR commit.",
+        "img": "/images/services/api-microservices.jpg"
+      },
+      {
+        "num": "02",
+        "title": "Fault-Tolerant Ticketing State Machine",
+        "desc": "Zero Orphan PNRs — Guarantees payment capture, PNR creation, and ticket issuance stay strictly synchronized.",
+        "img": "/images/services/web-app-development.jpg"
+      }
+    ]
+  },
+  {
+    "id": "amadeus-api-integration",
+    "slug": "amadeus-api-integration",
+    "title": "Amadeus API Integration Services",
+    "seoTitle": "Amadeus API Integration Services | Roacs Corporation",
+    "metaDescription": "Amadeus API integration services for flight search, pricing, PNR creation, ticketing, SSR and refunds in B2B and B2C travel booking portals.",
+    "shortDescription": "Specialized engineering for Amadeus Self-Service and Enterprise flight APIs—delivering fast offer search, branded fares, PNR order management, SSRs, and reliable ticketing flows.",
+    "fullDescription": "Specialized engineering for Amadeus Self-Service and Enterprise flight APIs—delivering fast offer search, branded fares, PNR order management, SSRs, and reliable ticketing flows. B2B Sub-Agent Portal: Multi-tier agent hierarchy with credit limits, deposit wallets, custom markups/commissions, and GST/VAT invoice exports. B2C Online Travel Agency (OTA): Fast Next.js or Flutter storefront with instant fare filters, multi-currency checkout, passenger self-service, and mobile tickets. API & Middleware Integration: Standalone booking/aggregation microservice integrating cleanly with your current frontend, CRM, and accounting ERP.",
+    "iconName": "Globe",
+    "image": "/images/services/travel-healthcare.jpg",
+    "features": [
+      "Flight Offers Search",
+      "Flight Offers Price Revalidation",
+      "Branded Fares & Upsell",
+      "Seatmap Display",
+      "Flight Create Orders (PNR)",
+      "Passport & SSR Data"
+    ],
+    "capabilities": [
+      "GDS Contract & PCC / Office ID Setup — You establish your commercial GDS/aggregator agreement (IATA or consolidator PCC/Office ID). We configure sandbox credentials and API keys cleanly.",
+      "Search, Fare Rules & Repricing Flow — We build normalized flight shopping, cabin/baggage parsing, fare-family upsells, and live repricing checks before booking.",
+      "PNR, SSR, Payments & Ticketing — Implement passenger PNR creation, meal/seat/baggage SSRs, agent credit wallets or card gateways, and automated e-ticket issuance.",
+      "Certification, Refunds & Go-Live — Complete GDS test-case certification, void/cancel/refund/reissue webhooks, queue monitoring, and production cutover."
+    ],
+    "deliverables": [
+      "B2B Sub-Agent Portal (Travel agencies, consolidators & corporate TMCs)",
+      "B2C Online Travel Agency (OTA) (Consumer flight & itinerary booking brands)",
+      "API & Middleware Integration (Existing travel platforms adding Amadeus, Galileo, or NDC)"
+    ],
+    "mosaicHeading": "Amadeus API Capabilities We Implement",
+    "mosaicCards": [
+      {
+        "num": "01",
+        "title": "Shopping & Pricing",
+        "desc": "Flight Offers Search · Flight Offers Price Revalidation · Branded Fares & Upsell · Seatmap Display",
+        "img": "/images/services/travel-healthcare.jpg"
+      },
+      {
+        "num": "02",
+        "title": "Booking & Orders",
+        "desc": "Flight Create Orders (PNR) · Passport & SSR Data · Payment & Hold PNR Flows · Order Management & Retrieve",
+        "img": "/images/services/api-microservices.jpg"
+      },
+      {
+        "num": "03",
+        "title": "Ticketing & Servicing",
+        "desc": "Automated Ticket Issuance · Cancel & Refund Requests · Queue & Schedule Monitoring · Multi-Currency Pricing",
+        "img": "/images/services/web-app-development.jpg"
+      },
+      {
+        "num": "04",
+        "title": "Operations & Resilience",
+        "desc": "Token Lifecycle & Retries · XML/JSON Audit Logging · Test-to-Prod Certification · Markup & Tax Engine",
+        "img": "/images/services/cloud-devops.jpg"
+      }
+    ],
+    "whyChooseHeading": "Reliable Amadeus Booking Architecture",
+    "whyChooseDescription": "Multi-tier agent hierarchy with credit limits, deposit wallets, custom markups/commissions, and GST/VAT invoice exports.",
+    "whyChooseSlides": [
+      {
+        "num": "01",
+        "title": "Amadeus Enterprise & NDC-Ready Middleware",
+        "desc": "High-Availability Booking API — Clean wrapper handling auth tokens, rate limits, repricing errors, and automated PNR audit logs.",
+        "img": "/images/services/api-microservices.jpg"
+      },
+      {
+        "num": "02",
+        "title": "B2B Agent Ticketing & Wallet Integration",
+        "desc": "Agency & Consolidator Ready — Connects Amadeus booking workflows to agent credit controls, markups, and automated ticket PDFs.",
+        "img": "/images/services/web-app-development.jpg"
+      }
+    ]
+  },
+  {
+    "id": "galileo-api-integration",
+    "slug": "galileo-api-integration",
+    "title": "Galileo API Integration Services",
+    "seoTitle": "Galileo API Integration Services | Roacs Corporation",
+    "metaDescription": "Galileo and Travelport API integration services for flight search, fares, PNR, ticketing and servicing in travel-agent and consumer booking portals.",
+    "shortDescription": "Robust Travelport Galileo Universal API (uAPI) and JSON flight integrations—supporting low-fare shopping, fare rules, PNR creation, ticketing, and travel-agent servicing.",
+    "fullDescription": "Robust Travelport Galileo Universal API (uAPI) and JSON flight integrations—supporting low-fare shopping, fare rules, PNR creation, ticketing, and travel-agent servicing. B2B Sub-Agent Portal: Multi-tier agent hierarchy with credit limits, deposit wallets, custom markups/commissions, and GST/VAT invoice exports. B2C Online Travel Agency (OTA): Fast Next.js or Flutter storefront with instant fare filters, multi-currency checkout, passenger self-service, and mobile tickets. API & Middleware Integration: Standalone booking/aggregation microservice integrating cleanly with your current frontend, CRM, and accounting ERP.",
+    "iconName": "Globe",
+    "image": "/images/services/travel-healthcare.jpg",
+    "features": [
+      "LowFareSearchReq / Shop",
+      "AirPrice & Fare Rules",
+      "Branded Fares & Baggage",
+      "Multi-Origin / Open-Jaw",
+      "UniversalRecord / AirCreate",
+      "Traveler Docs & Frequent Flyer"
+    ],
+    "capabilities": [
+      "GDS Contract & PCC / Office ID Setup — You establish your commercial GDS/aggregator agreement (IATA or consolidator PCC/Office ID). We configure sandbox credentials and API keys cleanly.",
+      "Search, Fare Rules & Repricing Flow — We build normalized flight shopping, cabin/baggage parsing, fare-family upsells, and live repricing checks before booking.",
+      "PNR, SSR, Payments & Ticketing — Implement passenger PNR creation, meal/seat/baggage SSRs, agent credit wallets or card gateways, and automated e-ticket issuance.",
+      "Certification, Refunds & Go-Live — Complete GDS test-case certification, void/cancel/refund/reissue webhooks, queue monitoring, and production cutover."
+    ],
+    "deliverables": [
+      "B2B Sub-Agent Portal (Travel agencies, consolidators & corporate TMCs)",
+      "B2C Online Travel Agency (OTA) (Consumer flight & itinerary booking brands)",
+      "API & Middleware Integration (Existing travel platforms adding Amadeus, Galileo, or NDC)"
+    ],
+    "mosaicHeading": "Galileo API Workflows We Build",
+    "mosaicCards": [
+      {
+        "num": "01",
+        "title": "Air Shopping & Pricing",
+        "desc": "LowFareSearchReq / Shop · AirPrice & Fare Rules · Branded Fares & Baggage · Multi-Origin / Open-Jaw",
+        "img": "/images/services/travel-healthcare.jpg"
+      },
+      {
+        "num": "02",
+        "title": "Reservations & SSRs",
+        "desc": "UniversalRecord / AirCreate · Traveler Docs & Frequent Flyer · Seat Maps & Paid Ancillaries · Passive & Queue Sync",
+        "img": "/images/services/api-microservices.jpg"
+      },
+      {
+        "num": "03",
+        "title": "Ticketing & Exchanges",
+        "desc": "AirTicketing Automated Issue · Void & Cancel Segment Flows · Refund & Reissue Handling · EMD Ancillary Issuance",
+        "img": "/images/services/web-app-development.jpg"
+      },
+      {
+        "num": "04",
+        "title": "Performance & Tracing",
+        "desc": "GZIP XML / JSON Optimization · PCC Credential Isolation · Certification Trace Logs · Error & Timeout Recovery",
+        "img": "/images/services/cloud-devops.jpg"
+      }
+    ],
+    "whyChooseHeading": "Galileo Integration Architecture",
+    "whyChooseDescription": "Multi-tier agent hierarchy with credit limits, deposit wallets, custom markups/commissions, and GST/VAT invoice exports.",
+    "whyChooseSlides": [
+      {
+        "num": "01",
+        "title": "Travelport uAPI XML/JSON Adapter",
+        "desc": "High-Speed Parsing & Caching — Compresses and parses heavy Galileo XML payloads into fast, clean JSON for web and mobile portals.",
+        "img": "/images/services/api-microservices.jpg"
+      },
+      {
+        "num": "02",
+        "title": "Multi-PCC Agency Fulfillment Engine",
+        "desc": "Regional Consolidator Ready — Routes shopping and ticketing across region-specific PCCs with automated commission calculation.",
+        "img": "/images/services/web-app-development.jpg"
+      }
+    ]
+  },
+  {
+    "id": "flight-booking-engine-development",
+    "slug": "flight-booking-engine-development",
+    "title": "Flight Booking Engine Development",
+    "seoTitle": "Flight Booking Engine Development | Roacs Corporation",
+    "metaDescription": "Flight booking engine development with multi-source aggregation, markup and commission rules, agent wallets, payments, ticketing and back-office reporting.",
+    "shortDescription": "Launch a complete B2B or B2C flight booking engine featuring multi-GDS aggregation, dynamic markups, agent wallets, payment gateways, automated ticketing, and back-office reporting.",
+    "fullDescription": "Launch a complete B2B or B2C flight booking engine featuring multi-GDS aggregation, dynamic markups, agent wallets, payment gateways, automated ticketing, and back-office reporting. B2B Sub-Agent Portal: Multi-tier agent hierarchy with credit limits, deposit wallets, custom markups/commissions, and GST/VAT invoice exports. B2C Online Travel Agency (OTA): Fast Next.js or Flutter storefront with instant fare filters, multi-currency checkout, passenger self-service, and mobile tickets. API & Middleware Integration: Standalone booking/aggregation microservice integrating cleanly with your current frontend, CRM, and accounting ERP.",
+    "iconName": "Globe",
+    "image": "/images/services/travel-healthcare.jpg",
+    "features": [
+      "Real-Time Multi-Supplier Search",
+      "Airline, Stops & Baggage Filters",
+      "Calendar / Flexible Date Grid",
+      "Multi-Currency Conversion",
+      "Route, Airline & Class Markups",
+      "Agent Commission Tiers"
+    ],
+    "capabilities": [
+      "GDS Contract & PCC / Office ID Setup — You establish your commercial GDS/aggregator agreement (IATA or consolidator PCC/Office ID). We configure sandbox credentials and API keys cleanly.",
+      "Search, Fare Rules & Repricing Flow — We build normalized flight shopping, cabin/baggage parsing, fare-family upsells, and live repricing checks before booking.",
+      "PNR, SSR, Payments & Ticketing — Implement passenger PNR creation, meal/seat/baggage SSRs, agent credit wallets or card gateways, and automated e-ticket issuance.",
+      "Certification, Refunds & Go-Live — Complete GDS test-case certification, void/cancel/refund/reissue webhooks, queue monitoring, and production cutover."
+    ],
+    "deliverables": [
+      "B2B Sub-Agent Portal (Travel agencies, consolidators & corporate TMCs)",
+      "B2C Online Travel Agency (OTA) (Consumer flight & itinerary booking brands)",
+      "API & Middleware Integration (Existing travel platforms adding Amadeus, Galileo, or NDC)"
+    ],
+    "mosaicHeading": "Everything Inside the Flight Booking Engine",
+    "mosaicCards": [
+      {
+        "num": "01",
+        "title": "Search & Fare Display",
+        "desc": "Real-Time Multi-Supplier Search · Airline, Stops & Baggage Filters · Calendar / Flexible Date Grid · Multi-Currency Conversion",
+        "img": "/images/services/travel-healthcare.jpg"
+      },
+      {
+        "num": "02",
+        "title": "Commercial & Markup Rules",
+        "desc": "Route, Airline & Class Markups · Agent Commission Tiers · Convenience & Service Fees · Promo Codes & Corporate Caps",
+        "img": "/images/services/api-microservices.jpg"
+      },
+      {
+        "num": "03",
+        "title": "Wallets & Payments",
+        "desc": "Agent Credit & Deposit Wallets · Stripe, Razorpay & Local Gateways · Partial / Split Payment Support · Automated Payment Reconciliation",
+        "img": "/images/services/web-app-development.jpg"
+      },
+      {
+        "num": "04",
+        "title": "Back-Office & Operations",
+        "desc": "PNR & Ticket Management Desk · Cancellation & Refund Queue · GST/VAT Branded Invoices · Margin & Settlement Reports",
+        "img": "/images/services/cloud-devops.jpg"
+      }
+    ],
+    "whyChooseHeading": "Built for Travel Businesses Scaling Margins",
+    "whyChooseDescription": "Multi-tier agent hierarchy with credit limits, deposit wallets, custom markups/commissions, and GST/VAT invoice exports.",
+    "whyChooseSlides": [
+      {
+        "num": "01",
+        "title": "Full-Ownership B2B Travel Agent Engine",
+        "desc": "Zero SaaS Per-Booking Tax — Gives travel companies 100% ownership of source code, agent networks, and supplier contracts.",
+        "img": "/images/services/api-microservices.jpg"
+      },
+      {
+        "num": "02",
+        "title": "Mobile-First Agent & Consumer App",
+        "desc": "Web + Flutter Synchronized — Lets agents and travelers search, approve, and manage PNRs from desktop or mobile.",
+        "img": "/images/services/web-app-development.jpg"
+      }
+    ]
+  },
+  {
+    "id": "flight-aggregator-integration",
+    "slug": "flight-aggregator-integration",
+    "title": "Flight Aggregator API Integration",
+    "seoTitle": "Flight Aggregator API Integration | Roacs Corporation",
+    "metaDescription": "Flight aggregator API integration combining GDS, LCC, NDC and consolidator content into one deduplicated search, pricing and booking experience.",
+    "shortDescription": "Unify GDS, NDC, low-cost carrier (LCC), and consolidator flight feeds into one fast, deduplicated search and booking pipeline with smart supplier routing.",
+    "fullDescription": "Unify GDS, NDC, low-cost carrier (LCC), and consolidator flight feeds into one fast, deduplicated search and booking pipeline with smart supplier routing. B2B Sub-Agent Portal: Multi-tier agent hierarchy with credit limits, deposit wallets, custom markups/commissions, and GST/VAT invoice exports. B2C Online Travel Agency (OTA): Fast Next.js or Flutter storefront with instant fare filters, multi-currency checkout, passenger self-service, and mobile tickets. API & Middleware Integration: Standalone booking/aggregation microservice integrating cleanly with your current frontend, CRM, and accounting ERP.",
+    "iconName": "Globe",
+    "image": "/images/services/travel-healthcare.jpg",
+    "features": [
+      "Unified Flight Offer Schema",
+      "Cabin & Fare-Class Mapping",
+      "Baggage Allowance Normalization",
+      "Airline & Airport Master Sync",
+      "Flight Key Deduplication",
+      "Lowest-Cost Supplier Selection"
+    ],
+    "capabilities": [
+      "GDS Contract & PCC / Office ID Setup — You establish your commercial GDS/aggregator agreement (IATA or consolidator PCC/Office ID). We configure sandbox credentials and API keys cleanly.",
+      "Search, Fare Rules & Repricing Flow — We build normalized flight shopping, cabin/baggage parsing, fare-family upsells, and live repricing checks before booking.",
+      "PNR, SSR, Payments & Ticketing — Implement passenger PNR creation, meal/seat/baggage SSRs, agent credit wallets or card gateways, and automated e-ticket issuance.",
+      "Certification, Refunds & Go-Live — Complete GDS test-case certification, void/cancel/refund/reissue webhooks, queue monitoring, and production cutover."
+    ],
+    "deliverables": [
+      "B2B Sub-Agent Portal (Travel agencies, consolidators & corporate TMCs)",
+      "B2C Online Travel Agency (OTA) (Consumer flight & itinerary booking brands)",
+      "API & Middleware Integration (Existing travel platforms adding Amadeus, Galileo, or NDC)"
+    ],
+    "mosaicHeading": "How Multi-Source Flight Aggregation Works",
+    "mosaicCards": [
+      {
+        "num": "01",
+        "title": "Schema Normalization",
+        "desc": "Unified Flight Offer Schema · Cabin & Fare-Class Mapping · Baggage Allowance Normalization · Airline & Airport Master Sync",
+        "img": "/images/services/travel-healthcare.jpg"
+      },
+      {
+        "num": "02",
+        "title": "Deduplication & Ranking",
+        "desc": "Flight Key Deduplication · Lowest-Cost Supplier Selection · Preferred Carrier Pinning · Margin-Aware Ranking Rules",
+        "img": "/images/services/api-microservices.jpg"
+      },
+      {
+        "num": "03",
+        "title": "Caching & Latency Control",
+        "desc": "Parallel Async Fan-Out · Per-Supplier Timeout Guards · Short-TTL Fare Caching · Instant Checkout Revalidation",
+        "img": "/images/services/web-app-development.jpg"
+      },
+      {
+        "num": "04",
+        "title": "Servicing & Fallback",
+        "desc": "Supplier-Specific Booking Handoff · Unified PNR & Ticket Storage · Refund / Void Status Sync · Error Telemetry per Feed",
+        "img": "/images/services/cloud-devops.jpg"
+      }
+    ],
+    "whyChooseHeading": "Fast, Deduplicated Search Results",
+    "whyChooseDescription": "Multi-tier agent hierarchy with credit limits, deposit wallets, custom markups/commissions, and GST/VAT invoice exports.",
+    "whyChooseSlides": [
+      {
+        "num": "01",
+        "title": "Parallel Multi-Supplier Fan-Out Engine",
+        "desc": "Sub-3s Unified Search — Queries GDS, NDC, and LCC APIs concurrently with per-provider timeouts so one slow supplier never stalls search.",
+        "img": "/images/services/api-microservices.jpg"
+      },
+      {
+        "num": "02",
+        "title": "Best-Price Deduplication Layer",
+        "desc": "Higher Margin & Conversion — Groups identical flight segments and surfaces the best net-fare or highest-margin supplier automatically.",
+        "img": "/images/services/web-app-development.jpg"
+      }
+    ]
+  },
 ];

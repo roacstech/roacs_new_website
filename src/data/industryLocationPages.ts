@@ -165,7 +165,7 @@ export const INDUSTRY_LOCATION_PAGES: Record<string, StaffingPageConfig> = {
       },
       {
         label: "Manufacturing Industry Overview",
-        href: "/industries/manufacturing",
+        href: "/industries/manufacturing-iot",
         type: "Overview",
       },
       {
@@ -338,8 +338,8 @@ export const INDUSTRY_LOCATION_PAGES: Record<string, StaffingPageConfig> = {
         type: "Safety",
       },
       {
-        label: "Construction Industry Overview",
-        href: "/industries/construction",
+        label: "Prefab & Smart Housing",
+        href: "/industries/smart-housing",
         type: "Overview",
       },
       {
@@ -837,7 +837,7 @@ export const INDUSTRY_LOCATION_PAGES: Record<string, StaffingPageConfig> = {
     ],
     relatedTitle: "Explore Core Services & Regional Pages",
     relatedLinks: [
-      { label: "IT Staff Augmentation India", href: "/staff-augmentation", type: "Hiring" },
+      { label: "IT Staff Augmentation India", href: "/services/staff-augmentation", type: "Hiring" },
       { label: "Software Company Coimbatore", href: "/software-development-company-coimbatore", type: "HQ" },
       { label: "Custom Software Development", href: "/services/custom-software-development", type: "Service" },
       { label: "Contact Roacs", href: "/contact", type: "Enquiry" },

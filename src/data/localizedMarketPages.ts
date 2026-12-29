@@ -1221,8 +1221,8 @@ export const LOCALIZED_MARKET_PAGES: Record<string, LocalizedPageEntry> = {
     ogLocale: "ar_AE",
     languages: {
       ar: "/ar/travel-software-development",
-      en: "/travel-software-development",
-      "x-default": "/travel-software-development",
+      en: "/services/travel-software-development",
+      "x-default": "/services/travel-software-development",
     },
     parentBreadcrumb: { name: "الإمارات", path: "/ar/software-development-company-uae" },
     config: {
@@ -1381,7 +1381,7 @@ export const LOCALIZED_MARKET_PAGES: Record<string, LocalizedPageEntry> = {
       ],
       relatedTitle: "روابط السفر والخدمات",
       relatedLinks: [
-        { label: "Travel Portal (English)", href: "/travel-software-development", type: "EN" },
+        { label: "Travel Portal (English)", href: "/services/travel-software-development", type: "EN" },
         { label: "خدمات الإمارات (بالعربية)", href: "/ar/software-development-company-uae", type: "UAE" },
         { label: "قائمة فحص تكامل GDS", href: "/tools/gds-integration-checklist", type: "أداة" },
         { label: "تواصل معنا", href: "/contact", type: "استفسار" },

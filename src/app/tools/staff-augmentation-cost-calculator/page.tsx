@@ -31,7 +31,7 @@ export default function StaffAugmentationCalculatorPage() {
     }),
     generateBreadcrumbSchema([
       { name: "Home", path: "/" },
-      { name: "Staff Augmentation", path: "/staff-augmentation" },
+      { name: "Staff Augmentation", path: "/services/staff-augmentation" },
       { name: "Cost Calculator", path: PATH },
     ]),
   ];
@@ -59,16 +59,16 @@ export default function StaffAugmentationCalculatorPage() {
         <Container wide>
           <strong>Explore Staff Augmentation Pages</strong>
           <div className="rtl-related-links">
-            <Link href="/staff-augmentation" className="rtl-related-link">
+            <Link href="/services/staff-augmentation" className="rtl-related-link">
               IT Staff Augmentation India <ArrowUpRight size={14} />
             </Link>
-            <Link href="/hire-full-stack-developers" className="rtl-related-link">
+            <Link href="/services/hire-full-stack-developers" className="rtl-related-link">
               Hire Full Stack Developers <ArrowUpRight size={14} />
             </Link>
-            <Link href="/hire-flutter-developers" className="rtl-related-link">
+            <Link href="/services/hire-flutter-developers" className="rtl-related-link">
               Hire Flutter Developers <ArrowUpRight size={14} />
             </Link>
-            <Link href="/hire-aws-engineers" className="rtl-related-link">
+            <Link href="/services/hire-aws-engineers" className="rtl-related-link">
               Hire AWS Engineers <ArrowUpRight size={14} />
             </Link>
           </div>

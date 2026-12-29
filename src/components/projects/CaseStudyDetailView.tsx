@@ -441,15 +441,15 @@ export function CaseStudyDetailView({
       </section>
 
       {/* Related Services, Products & Industries (SEO internal linking) */}
-      <section className="csd-related" aria-label="Related services and platforms">
+      <section className="csd-related" aria-label={t.detail.relatedSectionAria}>
         <div className="csd-wrap">
-          <p className="csd-related-eyebrow">Related Capabilities</p>
+          <p className="csd-related-eyebrow">{t.detail.relatedCapabilitiesLabel}</p>
           <div className="csd-related-grid">
             {(CASE_STUDY_RELATED_LINKS[study.slug] ?? DEFAULT_RELATED_LINKS).map((item) => (
               <Link key={item.href} href={item.href} className="csd-related-card">
-                <span className="csd-related-type">{item.type}</span>
+                <span className="csd-related-type">{t.detail.relatedTypes[item.type]}</span>
                 <span className="csd-related-title">
-                  <span>{item.label}</span>
+                  <span>{t.detail.relatedLabels[item.label] ?? item.label}</span>
                   {isRTL ? <ArrowUpLeft size={15} aria-hidden="true" /> : <ArrowUpRight size={15} aria-hidden="true" />}
                 </span>
               </Link>

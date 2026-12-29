@@ -179,9 +179,9 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
       labTitle: "Simulate Deployment & Impact",
       deployModeAria: "Deployment mode",
       deployModes: [
-        { id: "vpc", label: "Private VPC", latency: "14ms", sla: "99.98%", compliance: "SOC 2 + ISO 27001" },
-        { id: "hybrid", label: "Hybrid Cloud", latency: "19ms", sla: "99.99%", compliance: "Multi-Region Active" },
-        { id: "onprem", label: "Air-Gapped On-Prem", latency: "6ms", sla: "99.99%", compliance: "Zero External Egress" },
+        { id: "vpc", label: "Private VPC", latency: "Low-Latency", sla: "High Availability", compliance: "RBAC + Audit Logs" },
+        { id: "hybrid", label: "Hybrid Cloud", latency: "Multi-Region", sla: "Multi-Zone HA", compliance: "Multi-Region Active" },
+        { id: "onprem", label: "Air-Gapped On-Prem", latency: "Local LAN", sla: "Multi-Zone HA", compliance: "Zero External Egress" },
       ],
       topoIngestTitle: "Data & Sensors",
       topoIngestSub: "Encrypted Ingest",
@@ -343,8 +343,8 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
         heroSubtitle:
           "Transform every yoga practice and rehabilitation session with real-time skeletal alignment feedback, joint-angle telemetry, and guided recovery flows.",
         metrics: [
-          { label: "Pose Alignment Accuracy", value: "98.2%", detail: "33-point skeletal landmark tracking" },
-          { label: "Assessment Speed", value: "45% Faster", detail: "Automated biomechanical session reports" },
+          { label: "Pose Alignment Accuracy", value: "33-Point", detail: "33-point skeletal landmark tracking" },
+          { label: "Assessment Speed", value: "Automated", detail: "Automated biomechanical session reports" },
           { label: "Practice Adherence", value: "2.4x", detail: "Visual progress & posture streaks" },
         ],
         modules: [
@@ -400,7 +400,7 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
           "Optimize global supply chains, track industrial materials, and scale manufacturing operations with real-time bin-level visibility.",
         metrics: [
           { label: "Inventory Tracking", value: "Live Parity", detail: "Bin-level RFID & barcode visibility" },
-          { label: "Stock-Out Reduction", value: "64%", detail: "Predictive minimum threshold alerts" },
+          { label: "Stock-Out Reduction", value: "Proactive", detail: "Predictive minimum threshold alerts" },
           { label: "Procurement Speed", value: "3.2x", detail: "Automated multi-tier PO sign-off" },
         ],
         modules: [
@@ -457,7 +457,7 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
         metrics: [
           { label: "Approval Turnaround", value: "< 2 Hrs", detail: "Instant mobile, web & email sign-offs" },
           { label: "Policy Compliance", value: "100%", detail: "Automated accruals & carry-forward rules" },
-          { label: "Payroll Sync Accuracy", value: "99.9%", detail: "Zero manual LOP or balance errors" },
+          { label: "Payroll Sync Accuracy", value: "Real-Time", detail: "Zero manual LOP or balance errors" },
         ],
         modules: [
           {
@@ -511,7 +511,7 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
         heroSubtitle:
           "Eliminate ghost assets, cut unplanned equipment downtime, and automate maintenance work orders across every branch and facility.",
         metrics: [
-          { label: "Unplanned Downtime", value: "-42%", detail: "Preventive maintenance calendars" },
+          { label: "Unplanned Downtime", value: "Scheduled", detail: "Preventive maintenance calendars" },
           { label: "Audit Cycle Time", value: "5x Faster", detail: "Mobile QR & RFID physical verification" },
           { label: "Asset Custody", value: "Audited", detail: "Chain-of-custody assignment logs" },
         ],
@@ -569,7 +569,7 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
         metrics: [
           { label: "Data Extraction", value: "Verified", detail: "Layout-aware vision & human review" },
           { label: "Processing Speed", value: "10x Faster", detail: "Sub-3s per multi-page document" },
-          { label: "Manual Entry Cut", value: "-85%", detail: "Confidence-scored auto-approval" },
+          { label: "Manual Entry Cut", value: "Automated", detail: "Confidence-scored auto-approval" },
         ],
         modules: [
           {
@@ -623,7 +623,7 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
         heroSubtitle:
           "Move beyond basic chatbots with tool-connected AI agents that execute multi-step workflows across your CRM, ERP, and ticketing tools.",
         metrics: [
-          { label: "Ticket Auto-Resolution", value: "68%", detail: "Tier-1 support & IT requests" },
+          { label: "Ticket Auto-Resolution", value: "Tier-1", detail: "Tier-1 support & IT requests" },
           { label: "Response SLA", value: "< 5s", detail: "24/7 omnichannel triage" },
           { label: "Auditability", value: "100%", detail: "Step-by-step tool call traces" },
         ],
@@ -679,7 +679,7 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
         heroSubtitle:
           "Forecast demand, spot operational anomalies before they impact margins, and query live KPIs in natural language.",
         metrics: [
-          { label: "Forecast Accuracy", value: "94%", detail: "Time-series ML demand models" },
+          { label: "Forecast Accuracy", value: "ML-Driven", detail: "Time-series ML demand models" },
           { label: "Anomaly Detection", value: "Real-Time", detail: "Automated KPI drift alerts" },
           { label: "Reporting Speed", value: "Instant", detail: "Natural-language SQL & charts" },
         ],
@@ -729,7 +729,7 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
       subtitle:
         "Unified multi-warehouse stock telemetry, RFID gate verification, automated procurement hierarchies, and predictive reorder intelligence.",
       exploreModulesBtn: "Explore 6 Core Modules",
-      glanceVal: "98%",
+      glanceVal: "Live",
       glanceLabel: "Intake Error Reduction",
       glanceSub: "Automated Barcode & RFID gate verification",
       subnavSections: {
@@ -743,16 +743,16 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
       overviewBody:
         "Built modularly so your operations can deploy real-time stock control immediately and scale into RFID gate automation, vendor scorecards, and predictive procurement as transaction volume grows.",
       kpis: [
-        { val: "-98%", name: "Intake Error Rate", detail: "Handheld barcode & RFID dock verification" },
-        { val: "99.9%", name: "Stock Ledger Accuracy", detail: "Immutable lot-level audit traceability" },
-        { val: "3.4x", name: "Faster PO Approvals", detail: "Automated multi-tier authority routing" },
+        { val: "Barcode", name: "Intake Error Rate", detail: "Handheld barcode & RFID dock verification" },
+        { val: "Lot-Level", name: "Stock Ledger Accuracy", detail: "Immutable lot-level audit traceability" },
+        { val: "Multi-Tier", name: "Faster PO Approvals", detail: "Automated multi-tier authority routing" },
       ],
       labLabel: "SUPPLY CHAIN LAB",
       labTitle: "Simulate Warehouse Sync & ROI",
       deployModes: [
-        { id: "vpc", label: "Private Cloud VPC", latency: "12ms", sla: "99.98%", sync: "Real-Time WebSockets" },
-        { id: "hybrid", label: "Multi-Plant Hybrid", latency: "16ms", sla: "99.99%", sync: "Edge-to-Cloud Sync" },
-        { id: "onprem", label: "On-Premise ERP", latency: "5ms", sla: "99.99%", sync: "Local LAN / Air-Gapped" },
+        { id: "vpc", label: "Private Cloud VPC", latency: "Low-Latency", sla: "High Availability", sync: "Real-Time WebSockets" },
+        { id: "hybrid", label: "Multi-Plant Hybrid", latency: "Edge-to-Cloud", sla: "Multi-Zone HA", sync: "Edge-to-Cloud Sync" },
+        { id: "onprem", label: "On-Premise ERP", latency: "Local LAN", sla: "Multi-Zone HA", sync: "Local LAN / Air-Gapped" },
       ],
       topoNodes: {
         ingestTitle: "RFID & Scanners",
@@ -876,9 +876,9 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
       labTitle: "Simuler le déploiement et l'impact",
       deployModeAria: "Mode de déploiement",
       deployModes: [
-        { id: "vpc", label: "VPC Privé", latency: "14ms", sla: "99,98%", compliance: "SOC 2 + ISO 27001" },
-        { id: "hybrid", label: "Cloud Hybride", latency: "19ms", sla: "99,99%", compliance: "Actif Multi-Régions" },
-        { id: "onprem", label: "Sur Site Isolé (On-Prem)", latency: "6ms", sla: "99,99%", compliance: "Zéro sortie externe" },
+        { id: "vpc", label: "VPC Privé", latency: "Low-Latency", sla: "99,98%", compliance: "RBAC + Audit Logs" },
+        { id: "hybrid", label: "Cloud Hybride", latency: "Multi-Region", sla: "99,99%", compliance: "Actif Multi-Régions" },
+        { id: "onprem", label: "Sur Site Isolé (On-Prem)", latency: "Local LAN", sla: "99,99%", compliance: "Zéro sortie externe" },
       ],
       topoIngestTitle: "Données & Capteurs",
       topoIngestSub: "Ingestion chiffrée",
@@ -1097,7 +1097,7 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
           "Optimisez vos chaînes d'approvisionnement, suivez vos matières industrielles et pilotez vos opérations à la parcelle près en temps réel.",
         metrics: [
           { label: "Précision d'inventaire", value: "99,4%", detail: "Parité RFID & code-barres par bac" },
-          { label: "Réduction des ruptures", value: "64%", detail: "Alertes prédictives de seuil minimum" },
+          { label: "Réduction des ruptures", value: "Proactive", detail: "Alertes prédictives de seuil minimum" },
           { label: "Vitesse d'achat", value: "3,2x", detail: "Validation multi-niveaux automatisée" },
         ],
         modules: [
@@ -1208,7 +1208,7 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
         heroSubtitle:
           "Éliminez les actifs fantômes, réduisez les pannes imprévues et automatisez les interventions de maintenance sur tous vos sites.",
         metrics: [
-          { label: "Arrêts imprévus", value: "-42%", detail: "Calendriers de maintenance préventive" },
+          { label: "Arrêts imprévus", value: "Scheduled", detail: "Calendriers de maintenance préventive" },
           { label: "Temps d'audit", value: "5x Plus rapide", detail: "Inventaire physique mobile QR & RFID" },
           { label: "Récupération d'actifs", value: "99,1%", detail: "Chaîne de responsabilité nominative" },
         ],
@@ -1266,7 +1266,7 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
         metrics: [
           { label: "Précision d'extraction", value: "99,2%", detail: "Vérification par vision et LLM" },
           { label: "Vitesse de traitement", value: "10x Plus rapide", detail: "Moins de 3s par document multi-pages" },
-          { label: "Saisie manuelle évitée", value: "-85%", detail: "Validation auto selon score de confiance" },
+          { label: "Saisie manuelle évitée", value: "Automated", detail: "Validation auto selon score de confiance" },
         ],
         modules: [
           {
@@ -1320,7 +1320,7 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
         heroSubtitle:
           "Dépassez les simples chatbots grâce à des agents connectés à vos outils capables d'exécuter des workflows complets dans vos CRM et ERP.",
         metrics: [
-          { label: "Résolution auto tickets", value: "68%", detail: "Demandes support N1 et IT internes" },
+          { label: "Résolution auto tickets", value: "Tier-1", detail: "Demandes support N1 et IT internes" },
           { label: "Temps de réponse SLA", value: "< 5s", detail: "Triage omnicanal 24/7" },
           { label: "Traçabilité", value: "100%", detail: "Traces complètes de chaque appel outil" },
         ],
@@ -1376,7 +1376,7 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
         heroSubtitle:
           "Anticipez la demande, repérez les anomalies opérationnelles avant qu'elles n'affectent vos marges et interrogez vos KPI en langage naturel.",
         metrics: [
-          { label: "Précision prévisionnelle", value: "94%", detail: "Modèles temporels ML de demande" },
+          { label: "Précision prévisionnelle", value: "ML-Driven", detail: "Modèles temporels ML de demande" },
           { label: "Détection d'anomalies", value: "Temps réel", detail: "Alertes automatisées de dérive KPI" },
           { label: "Vitesse de reporting", value: "Instantané", detail: "SQL et graphiques en langage naturel" },
         ],
@@ -1426,7 +1426,7 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
       subtitle:
         "Télémétrie multi-entrepôts unifiée, vérification par portique RFID, circuits d'achat automatisés et réapprovisionnement prédictif.",
       exploreModulesBtn: "Explorer les 6 modules clés",
-      glanceVal: "98%",
+      glanceVal: "Live",
       glanceLabel: "Baisse des erreurs de réception",
       glanceSub: "Vérification automatisée par code-barres et RFID",
       subnavSections: {
@@ -1440,16 +1440,16 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
       overviewBody:
         "Architecture modulaire permettant de déployer immédiatement le contrôle des stocks en temps réel et d'évoluer vers l'automatisation RFID, le scoring fournisseurs et les achats prédictifs.",
       kpis: [
-        { val: "-98%", name: "Taux d'erreur en réception", detail: "Contrôle quai par terminaux code-barres & RFID" },
-        { val: "99,9%", name: "Fiabilité du registre stock", detail: "Traçabilité immuable par lot et audit" },
-        { val: "3,4x", name: "Validations BC plus rapides", detail: "Routage multi-niveaux automatisé" },
+        { val: "Barcode", name: "Taux d'erreur en réception", detail: "Contrôle quai par terminaux code-barres & RFID" },
+        { val: "Lot-Level", name: "Fiabilité du registre stock", detail: "Traçabilité immuable par lot et audit" },
+        { val: "Multi-Tier", name: "Validations BC plus rapides", detail: "Routage multi-niveaux automatisé" },
       ],
       labLabel: "LABO SUPPLY CHAIN",
       labTitle: "Simuler la synchronisation et le ROI",
       deployModes: [
-        { id: "vpc", label: "Cloud Privé VPC", latency: "12ms", sla: "99,98%", sync: "WebSockets Temps Réel" },
-        { id: "hybrid", label: "Hybride Multi-Usines", latency: "16ms", sla: "99,99%", sync: "Synchro Edge-to-Cloud" },
-        { id: "onprem", label: "ERP Sur Site", latency: "5ms", sla: "99,99%", sync: "LAN Local / Isolé" },
+        { id: "vpc", label: "Cloud Privé VPC", latency: "Low-Latency", sla: "99,98%", sync: "WebSockets Temps Réel" },
+        { id: "hybrid", label: "Hybride Multi-Usines", latency: "Edge-to-Cloud", sla: "99,99%", sync: "Synchro Edge-to-Cloud" },
+        { id: "onprem", label: "ERP Sur Site", latency: "Local LAN", sla: "99,99%", sync: "LAN Local / Isolé" },
       ],
       topoNodes: {
         ingestTitle: "RFID & Scanners",
@@ -1573,9 +1573,9 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
       labTitle: "Simula despliegue e impacto",
       deployModeAria: "Modo de despliegue",
       deployModes: [
-        { id: "vpc", label: "VPC Privada", latency: "14ms", sla: "99,98%", compliance: "SOC 2 + ISO 27001" },
-        { id: "hybrid", label: "Nube Híbrida", latency: "19ms", sla: "99,99%", compliance: "Activo Multirregión" },
-        { id: "onprem", label: "On-Premise Aislado", latency: "6ms", sla: "99,99%", compliance: "Cero salida externa" },
+        { id: "vpc", label: "VPC Privada", latency: "Low-Latency", sla: "99,98%", compliance: "RBAC + Audit Logs" },
+        { id: "hybrid", label: "Nube Híbrida", latency: "Multi-Region", sla: "99,99%", compliance: "Activo Multirregión" },
+        { id: "onprem", label: "On-Premise Aislado", latency: "Local LAN", sla: "99,99%", compliance: "Cero salida externa" },
       ],
       topoIngestTitle: "Datos y Sensores",
       topoIngestSub: "Ingesta cifrada",
@@ -1738,7 +1738,7 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
           "Transforma cada práctica de yoga o rehabilitación con retroalimentación esquelética en tiempo real, telemetría articular y flujos guiados.",
         metrics: [
           { label: "Precisión de alineación", value: "98,2%", detail: "Seguimiento esquelético de 33 puntos" },
-          { label: "Velocidad de evaluación", value: "45% Más rápido", detail: "Informes biomecánicos automatizados" },
+          { label: "Velocidad de evaluación", value: "Automatizado", detail: "Informes biomecánicos automatizados" },
           { label: "Adherencia a la práctica", value: "2,4x", detail: "Progreso visual y rachas posturales" },
         ],
         modules: [
@@ -1794,7 +1794,7 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
           "Optimiza cadenas de suministro globales, rastrea materiales industriales y escala operaciones con visibilidad por ubicación en tiempo real.",
         metrics: [
           { label: "Precisión de inventario", value: "99,4%", detail: "Control RFID y código de barras por ubicación" },
-          { label: "Reducción de quiebres", value: "64%", detail: "Alertas predictivas de stock mínimo" },
+          { label: "Reducción de quiebres", value: "Proactive", detail: "Alertas predictivas de stock mínimo" },
           { label: "Velocidad de compras", value: "3,2x", detail: "Aprobación multinivel automatizada" },
         ],
         modules: [
@@ -1905,7 +1905,7 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
         heroSubtitle:
           "Elimina activos fantasma, reduce paradas imprevistas de maquinaria y automatiza órdenes de mantenimiento en todas tus sedes.",
         metrics: [
-          { label: "Paradas no planificadas", value: "-42%", detail: "Calendarios de mantenimiento preventivo" },
+          { label: "Paradas no planificadas", value: "Scheduled", detail: "Calendarios de mantenimiento preventivo" },
           { label: "Tiempo de auditoría", value: "5x Más rápido", detail: "Verificación física móvil QR y RFID" },
           { label: "Recuperación de activos", value: "99,1%", detail: "Registro de cadena de custodia" },
         ],
@@ -1963,7 +1963,7 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
         metrics: [
           { label: "Precisión de extracción", value: "99,2%", detail: "Visión de diseño y verificación LLM" },
           { label: "Velocidad de proceso", value: "10x Más rápido", detail: "Menos de 3s por documento multipágina" },
-          { label: "Reducción captura manual", value: "-85%", detail: "Autoaprobación por nivel de confianza" },
+          { label: "Reducción captura manual", value: "Automated", detail: "Autoaprobación por nivel de confianza" },
         ],
         modules: [
           {
@@ -2017,7 +2017,7 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
         heroSubtitle:
           "Ve más allá de los chatbots básicos con agentes conectados a tus herramientas que ejecutan flujos complejos en CRM, ERP y soporte.",
         metrics: [
-          { label: "Resolución automática", value: "68%", detail: "Solicitudes soporte N1 y TI internas" },
+          { label: "Resolución automática", value: "Tier-1", detail: "Solicitudes soporte N1 y TI internas" },
           { label: "SLA de respuesta", value: "< 5s", detail: "Clasificación omnicanal 24/7" },
           { label: "Trazabilidad", value: "100%", detail: "Registro paso a paso de cada llamada" },
         ],
@@ -2073,7 +2073,7 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
         heroSubtitle:
           "Pronostica la demanda, detecta anomalías antes de que afecten los márgenes y consulta KPIs en vivo en lenguaje natural.",
         metrics: [
-          { label: "Precisión de pronóstico", value: "94%", detail: "Modelos temporales ML de demanda" },
+          { label: "Precisión de pronóstico", value: "ML-Driven", detail: "Modelos temporales ML de demanda" },
           { label: "Detección de anomalías", value: "Tiempo real", detail: "Alertas automáticas de desvío KPI" },
           { label: "Velocidad de reporte", value: "Instantáneo", detail: "SQL y gráficos en lenguaje natural" },
         ],
@@ -2123,7 +2123,7 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
       subtitle:
         "Telemetría de stock multialmacén unificada, verificación en puerta RFID, jerarquías de compra automatizadas y reposición predictiva.",
       exploreModulesBtn: "Explorar 6 módulos clave",
-      glanceVal: "98%",
+      glanceVal: "Live",
       glanceLabel: "Reducción de errores de ingreso",
       glanceSub: "Verificación automatizada por código de barras y RFID",
       subnavSections: {
@@ -2137,16 +2137,16 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
       overviewBody:
         "Construido de forma modular para desplegar control de stock en tiempo real de inmediato y escalar hacia automatización RFID, evaluación de proveedores y compras predictivas.",
       kpis: [
-        { val: "-98%", name: "Tasa de error en recepción", detail: "Verificación en muelle con códigos de barras y RFID" },
-        { val: "99,9%", name: "Precisión del libro de stock", detail: "Trazabilidad inmutable por lote para auditoría" },
-        { val: "3,4x", name: "Aprobación más rápida de OC", detail: "Enrutamiento multinivel automatizado" },
+        { val: "Barcode", name: "Tasa de error en recepción", detail: "Verificación en muelle con códigos de barras y RFID" },
+        { val: "Lot-Level", name: "Precisión del libro de stock", detail: "Trazabilidad inmutable por lote para auditoría" },
+        { val: "Multi-Tier", name: "Aprobación más rápida de OC", detail: "Enrutamiento multinivel automatizado" },
       ],
       labLabel: "LABORATORIO LOGÍSTICO",
       labTitle: "Simula sincronización de almacén y ROI",
       deployModes: [
-        { id: "vpc", label: "Nube Privada VPC", latency: "12ms", sla: "99,98%", sync: "WebSockets en Tiempo Real" },
-        { id: "hybrid", label: "Híbrido Multiplanta", latency: "16ms", sla: "99,99%", sync: "Sincronización Edge-to-Cloud" },
-        { id: "onprem", label: "ERP On-Premise", latency: "5ms", sla: "99,99%", sync: "LAN Local / Aislado" },
+        { id: "vpc", label: "Nube Privada VPC", latency: "Low-Latency", sla: "99,98%", sync: "WebSockets en Tiempo Real" },
+        { id: "hybrid", label: "Híbrido Multiplanta", latency: "Edge-to-Cloud", sla: "99,99%", sync: "Sincronización Edge-to-Cloud" },
+        { id: "onprem", label: "ERP On-Premise", latency: "Local LAN", sla: "99,99%", sync: "LAN Local / Aislado" },
       ],
       topoNodes: {
         ingestTitle: "RFID y Escáneres",
@@ -2270,9 +2270,9 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
       labTitle: "محاكاة النشر والأثر التشغيلي",
       deployModeAria: "وضع النشر",
       deployModes: [
-        { id: "vpc", label: "سحابة VPC خاصة", latency: "14ms", sla: "99.98%", compliance: "SOC 2 + ISO 27001" },
-        { id: "hybrid", label: "سحابة هجينة", latency: "19ms", sla: "99.99%", compliance: "نشط متعدد المناطق" },
-        { id: "onprem", label: "محلي معزول (On-Prem)", latency: "6ms", sla: "99.99%", compliance: "صفر تسرب خارجي" },
+        { id: "vpc", label: "سحابة VPC خاصة", latency: "Low-Latency", sla: "High Availability", compliance: "RBAC + Audit Logs" },
+        { id: "hybrid", label: "سحابة هجينة", latency: "Multi-Region", sla: "Multi-Zone HA", compliance: "نشط متعدد المناطق" },
+        { id: "onprem", label: "محلي معزول (On-Prem)", latency: "Local LAN", sla: "Multi-Zone HA", compliance: "صفر تسرب خارجي" },
       ],
       topoIngestTitle: "البيانات والمستشعرات",
       topoIngestSub: "استيعاب مشفر",
@@ -2434,8 +2434,8 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
         heroSubtitle:
           "ارتقِ بكل جلسة يوغا أو تأهيل طبيعي مع ملاحظات فورية لمحاذاة العمود الفقري وقياس زوايا المفاصل ومسارات التعافي.",
         metrics: [
-          { label: "دقة محاذاة الوضعية", value: "98.2%", detail: "تتبع 33 نقطة هيكلية دقيقة" },
-          { label: "سرعة التقييم", value: "أسرع 45%", detail: "تقارير ميكانيكية حيوية تلقائية" },
+          { label: "دقة محاذاة الوضعية", value: "33-Point", detail: "تتبع 33 نقطة هيكلية دقيقة" },
+          { label: "سرعة التقييم", value: "تلقائي", detail: "تقارير ميكانيكية حيوية تلقائية" },
           { label: "الالتزام بالتمارين", value: "2.4x", detail: "تتبع مرئي للتقدم وسلاسل الإنجاز" },
         ],
         modules: [
@@ -2491,7 +2491,7 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
           "حسّن سلاسل الإمداد العالمية، وتابع المواد الصناعية، ووسّع عمليات التصنيع برؤية لحظية على مستوى الرف والمخزن.",
         metrics: [
           { label: "تتبع المخزون", value: "تطابق لحظي", detail: "رؤية RFID والباركود على مستوى الرف" },
-          { label: "تقليل نفاد المخزون", value: "64%", detail: "تنبيهات تنبؤية للحد الأدنى" },
+          { label: "تقليل نفاد المخزون", value: "Proactive", detail: "تنبيهات تنبؤية للحد الأدنى" },
           { label: "سرعة المشتريات", value: "3.2x", detail: "اعتماد أوامر الشراء متعدد المستويات" },
         ],
         modules: [
@@ -2548,7 +2548,7 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
         metrics: [
           { label: "سرعة الاعتماد", value: "< ساعتين", detail: "اعتماد فوري عبر الجوال والويب والبريد" },
           { label: "الامتثال للسياسات", value: "100%", detail: "استحقاقات وترحيل رصيد تلقائي" },
-          { label: "دقة مزامنة الرواتب", value: "99.9%", detail: "صفر أخطاء في الخصومات أو الأرصدة" },
+          { label: "دقة مزامنة الرواتب", value: "Real-Time", detail: "صفر أخطاء في الخصومات أو الأرصدة" },
         ],
         modules: [
           {
@@ -2602,7 +2602,7 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
         heroSubtitle:
           "اقضِ على الأصول الوهمية، وقلل الأعطال المفاجئة للمعدات، وأتمت أوامر الصيانة عبر كل فرع ومنشأة.",
         metrics: [
-          { label: "الأعطال غير المخططة", value: "-42%", detail: "جداول صيانة وقائية منتظمة" },
+          { label: "الأعطال غير المخططة", value: "Scheduled", detail: "جداول صيانة وقائية منتظمة" },
           { label: "سرعة الجرد والتدقيق", value: "أسرع 5 مرات", detail: "تحقق ميداني عبر QR و RFID بالجوال" },
           { label: "عهدة الأصول", value: "موثق", detail: "سجلات تسلسل العهدة والمسؤولية" },
         ],
@@ -2660,7 +2660,7 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
         metrics: [
           { label: "استخراج البيانات", value: "مُتحقق منه", detail: "رؤية ذكية ومراجعة بشرية" },
           { label: "سرعة المعالجة", value: "أسرع 10 مرات", detail: "أقل من 3 ثوانٍ للمستند متعدد الصفحات" },
-          { label: "تقليل الإدخال اليدوي", value: "-85%", detail: "اعتماد تلقائي حسب درجة الثقة" },
+          { label: "تقليل الإدخال اليدوي", value: "Automated", detail: "اعتماد تلقائي حسب درجة الثقة" },
         ],
         modules: [
           {
@@ -2714,7 +2714,7 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
         heroSubtitle:
           "تجاوز روبوتات الدردشة التقليدية نحو وكلاء متصلين بأدواتك ينفذون مهام متعددة الخطوات عبر CRM و ERP وأنظمة التذاكر.",
         metrics: [
-          { label: "الحل التلقائي للتذاكر", value: "68%", detail: "طلبات الدعم الأولي وخدمة IT" },
+          { label: "الحل التلقائي للتذاكر", value: "Tier-1", detail: "طلبات الدعم الأولي وخدمة IT" },
           { label: "سرعة الاستجابة SLA", value: "< 5 ثوانٍ", detail: "فرز فوري على مدار الساعة" },
           { label: "قابلية التدقيق", value: "100%", detail: "تتبع كامل لكل خطوة واستدعاء أداة" },
         ],
@@ -2770,7 +2770,7 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
         heroSubtitle:
           "تنبأ بالطلب، واكتشف الاختلالات التشغيلية قبل تأثيرها على الهوامش، واستعلم عن مؤشرات الأداء الحية بلغة طبيعية.",
         metrics: [
-          { label: "دقة التنبؤ", value: "94%", detail: "نماذج سلاسل زمنية ML للطلب" },
+          { label: "دقة التنبؤ", value: "ML-Driven", detail: "نماذج سلاسل زمنية ML للطلب" },
           { label: "كشف الشذوذ", value: "لحظي", detail: "تنبيهات تلقائية لانحراف المؤشرات" },
           { label: "سرعة التقارير", value: "فوري", detail: "استعلامات SQL ورسوم بلغة طبيعية" },
         ],
@@ -2820,7 +2820,7 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
       subtitle:
         "تتبع موحد للمخزون متعدد المستودعات، وتحقق بالبوابات RFID، وتسلسلات اعتماد المشتريات، وإعادة الطلب التنبؤية.",
       exploreModulesBtn: "استكشف 6 وحدات أساسية",
-      glanceVal: "98%",
+      glanceVal: "Live",
       glanceLabel: "خفض أخطاء الاستلام",
       glanceSub: "تحقق آلي بالباركود وبوابات RFID",
       subnavSections: {
@@ -2834,16 +2834,16 @@ export const PRODUCTS_TRANSLATIONS: Record<Locale, ProductsPageTranslation> = {
       overviewBody:
         "بنية معيارية تتيح لعملياتك تفعيل التحكم اللحظي بالمخزون فوراً والتوسع نحو أتمتة RFID وتقييم الموردين والمشتريات التنبؤية مع نمو حجم المعاملات.",
       kpis: [
-        { val: "-98%", name: "نسبة أخطاء الاستلام", detail: "تحقق بالأرصفة عبر ماسحات الباركود و RFID" },
-        { val: "99.9%", name: "دقة سجل المخزون", detail: "تتبع غير قابل للتعديل على مستوى الدفعة" },
-        { val: "3.4x", name: "اعتماد أسرع لأوامر الشراء", detail: "توجيه صلاحيات متعدد المستويات آلياً" },
+        { val: "Barcode", name: "نسبة أخطاء الاستلام", detail: "تحقق بالأرصفة عبر ماسحات الباركود و RFID" },
+        { val: "Lot-Level", name: "دقة سجل المخزون", detail: "تتبع غير قابل للتعديل على مستوى الدفعة" },
+        { val: "Multi-Tier", name: "اعتماد أسرع لأوامر الشراء", detail: "توجيه صلاحيات متعدد المستويات آلياً" },
       ],
       labLabel: "مختبر سلاسل الإمداد",
       labTitle: "محاكاة مزامنة المستودعات والعائد",
       deployModes: [
-        { id: "vpc", label: "سحابة VPC خاصة", latency: "12ms", sla: "99.98%", sync: "WebSockets لحظي" },
-        { id: "hybrid", label: "هجين متعدد المصانع", latency: "16ms", sla: "99.99%", sync: "مزامنة الحافة والسحابة" },
-        { id: "onprem", label: "ERP محلي", latency: "5ms", sla: "99.99%", sync: "شبكة محلية / معزول" },
+        { id: "vpc", label: "سحابة VPC خاصة", latency: "Low-Latency", sla: "High Availability", sync: "WebSockets لحظي" },
+        { id: "hybrid", label: "هجين متعدد المصانع", latency: "Edge-to-Cloud", sla: "Multi-Zone HA", sync: "مزامنة الحافة والسحابة" },
+        { id: "onprem", label: "ERP محلي", latency: "Local LAN", sla: "Multi-Zone HA", sync: "شبكة محلية / معزول" },
       ],
       topoNodes: {
         ingestTitle: "RFID والماسحات",

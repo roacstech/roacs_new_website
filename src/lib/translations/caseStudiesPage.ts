@@ -43,6 +43,10 @@ export interface CaseStudiesPageTranslation {
     ctaButton: string;
     prevStudy: string;
     nextStudy: string;
+    relatedCapabilitiesLabel: string;
+    relatedSectionAria: string;
+    relatedTypes: Record<"Service" | "Product" | "Industry", string>;
+    relatedLabels: Record<string, string>;
   };
   studies: Record<string, LocalizedCaseStudyContent>;
 }
@@ -96,6 +100,31 @@ export const CASE_STUDIES_TRANSLATIONS: Record<Locale, CaseStudiesPageTranslatio
       ctaButton: "Start a Conversation",
       prevStudy: "Previous Case Study",
       nextStudy: "Next Case Study",
+      relatedCapabilitiesLabel: "Related Capabilities",
+      relatedSectionAria: "Related services and platforms",
+      relatedTypes: {
+        Service: "Service",
+        Product: "Product",
+        Industry: "Industry",
+      },
+      relatedLabels: {
+        "Web Application Development": "Web Application Development",
+        "UI/UX & Product Design": "UI/UX & Product Design",
+        "Prefab & Smart Housing": "Prefab & Smart Housing",
+        "AI & Intelligent Automation": "AI & Intelligent Automation",
+        "Custom Software Development": "Custom Software Development",
+        "Global Trade & Export": "Global Trade & Export",
+        "PPE Detection & Safety AI": "PPE Detection & Safety AI",
+        "Industrial Safety & EHS": "Industrial Safety & EHS",
+        "Cloud Architecture & DevOps": "Cloud Architecture & DevOps",
+        "Enterprise SaaS Platforms": "Enterprise SaaS Platforms",
+        "Accupose Posture AI": "Accupose Posture AI",
+        "Computer Vision & OCR": "Computer Vision & OCR",
+        "Healthcare & Wellness": "Healthcare & Wellness",
+        "Mobile App Development": "Mobile App Development",
+        "Media & Streaming": "Media & Streaming",
+        "Enterprise AI Platforms": "Enterprise AI Platforms",
+      },
     },
     studies: {},
   },
@@ -147,6 +176,31 @@ export const CASE_STUDIES_TRANSLATIONS: Record<Locale, CaseStudiesPageTranslatio
       ctaButton: "Démarrer une conversation",
       prevStudy: "Étude de cas précédente",
       nextStudy: "Étude de cas suivante",
+      relatedCapabilitiesLabel: "Capacités associées",
+      relatedSectionAria: "Services et plateformes associés",
+      relatedTypes: {
+        Service: "Service",
+        Product: "Produit",
+        Industry: "Secteur",
+      },
+      relatedLabels: {
+        "Web Application Development": "Développement d'applications web",
+        "UI/UX & Product Design": "Design UI/UX et produit",
+        "Prefab & Smart Housing": "Habitat préfabriqué et intelligent",
+        "AI & Intelligent Automation": "IA et automatisation intelligente",
+        "Custom Software Development": "Développement logiciel sur mesure",
+        "Global Trade & Export": "Commerce international et export",
+        "PPE Detection & Safety AI": "Détection EPI et IA sécurité",
+        "Industrial Safety & EHS": "Sécurité industrielle et HSE",
+        "Cloud Architecture & DevOps": "Architecture cloud et DevOps",
+        "Enterprise SaaS Platforms": "Plateformes SaaS d'entreprise",
+        "Accupose Posture AI": "Accupose IA Posture",
+        "Computer Vision & OCR": "Vision par ordinateur et OCR",
+        "Healthcare & Wellness": "Santé et bien-être",
+        "Mobile App Development": "Développement d'applications mobiles",
+        "Media & Streaming": "Médias et streaming",
+        "Enterprise AI Platforms": "Plateformes d'IA d'entreprise",
+      },
     },
     studies: {
       "cazanoo-prefab-smart-housing": {
@@ -318,6 +372,31 @@ export const CASE_STUDIES_TRANSLATIONS: Record<Locale, CaseStudiesPageTranslatio
       ctaButton: "Iniciar una conversación",
       prevStudy: "Caso de éxito anterior",
       nextStudy: "Siguiente caso de éxito",
+      relatedCapabilitiesLabel: "Capacidades relacionadas",
+      relatedSectionAria: "Servicios y plataformas relacionados",
+      relatedTypes: {
+        Service: "Servicio",
+        Product: "Producto",
+        Industry: "Industria",
+      },
+      relatedLabels: {
+        "Web Application Development": "Desarrollo de aplicaciones web",
+        "UI/UX & Product Design": "Diseño UI/UX y de producto",
+        "Prefab & Smart Housing": "Vivienda prefabricada e inteligente",
+        "AI & Intelligent Automation": "IA y automatización inteligente",
+        "Custom Software Development": "Desarrollo de software a medida",
+        "Global Trade & Export": "Comercio global y exportación",
+        "PPE Detection & Safety AI": "Detección de EPP e IA de seguridad",
+        "Industrial Safety & EHS": "Seguridad industrial y EHS",
+        "Cloud Architecture & DevOps": "Arquitectura cloud y DevOps",
+        "Enterprise SaaS Platforms": "Plataformas SaaS empresariales",
+        "Accupose Posture AI": "Accupose IA de postura",
+        "Computer Vision & OCR": "Visión por computadora y OCR",
+        "Healthcare & Wellness": "Salud y bienestar",
+        "Mobile App Development": "Desarrollo de aplicaciones móviles",
+        "Media & Streaming": "Medios y streaming",
+        "Enterprise AI Platforms": "Plataformas de IA empresarial",
+      },
     },
     studies: {
       "cazanoo-prefab-smart-housing": {
@@ -489,6 +568,31 @@ export const CASE_STUDIES_TRANSLATIONS: Record<Locale, CaseStudiesPageTranslatio
       ctaButton: "ابدأ محادثة",
       prevStudy: "دراسة الحالة السابقة",
       nextStudy: "دراسة الحالة التالية",
+      relatedCapabilitiesLabel: "القدرات ذات الصلة",
+      relatedSectionAria: "الخدمات والمنصات ذات الصلة",
+      relatedTypes: {
+        Service: "الخدمة",
+        Product: "المنتج",
+        Industry: "القطاع",
+      },
+      relatedLabels: {
+        "Web Application Development": "تطوير تطبيقات الويب",
+        "UI/UX & Product Design": "تصميم واجهة وتجربة المستخدم",
+        "Prefab & Smart Housing": "الإسكان الذكي والمسبق الصنع",
+        "AI & Intelligent Automation": "الذكاء الاصطناعي والأتمتة الذكية",
+        "Custom Software Development": "تطوير البرمجيات المخصصة",
+        "Global Trade & Export": "التجارة العالمية والتصدير",
+        "PPE Detection & Safety AI": "كشف معدات الحماية وذكاء السلامة",
+        "Industrial Safety & EHS": "السلامة الصناعية وEHS",
+        "Cloud Architecture & DevOps": "البنية السحابية وDevOps",
+        "Enterprise SaaS Platforms": "منصات SaaS للمؤسسات",
+        "Accupose Posture AI": "Accupose لتحليل القوام بالذكاء الاصطناعي",
+        "Computer Vision & OCR": "الرؤية الحاسوبية وOCR",
+        "Healthcare & Wellness": "الرعاية الصحية والعافية",
+        "Mobile App Development": "تطوير تطبيقات الجوال",
+        "Media & Streaming": "الإعلام والبث الرقمي",
+        "Enterprise AI Platforms": "منصات الذكاء الاصطناعي للمؤسسات",
+      },
     },
     studies: {
       "cazanoo-prefab-smart-housing": {
@@ -570,7 +674,7 @@ export const CASE_STUDIES_TRANSLATIONS: Record<Locale, CaseStudiesPageTranslatio
         solution:
           "تطوير بوابة سريرية مريحة تضم مخططات الزوايا الحيوية، وتتبع التعافي الزمني، والتقارير المشفرة.",
         results: [
-          "تسريع وقت التوثيق السريري بنسبة 45%",
+          "تسريع وتبسيط التوثيق السريري وتقارير المرضى",
           "تغذية راجعة بصرية واضحة لتحسن القوام للمرضى",
           "عزل البيانات المصمم للخصوصية والتحكم بالوصول عبر RBAC",
         ],

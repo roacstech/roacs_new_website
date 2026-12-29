@@ -18,7 +18,7 @@ interface StaffingLandingViewProps {
 
 export function StaffingLandingView({
   config,
-  parentBreadcrumb = { name: "Staff Augmentation", path: "/staff-augmentation" },
+  parentBreadcrumb = { name: "Staff Augmentation", path: "/services/staff-augmentation" },
 }: StaffingLandingViewProps) {
   const homeLabel = config.homeBreadcrumbLabel ?? "Home";
   const breadcrumbs =
@@ -61,18 +61,115 @@ export function StaffingLandingView({
 
       <section className="stf-hero">
         <Container wide>
-          <span className="stf-eyebrow">{config.eyebrow}</span>
-          <h1 className="stf-h1">{config.h1}</h1>
-          <p className="stf-lead">{config.lead}</p>
-          <div className="stf-hero-actions">
-            <Link href="/contact" className="stf-btn-primary">
-              <span>{config.ctaLabel}</span>
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-            <Link href="/case-studies" className="stf-btn-ghost">
-              <span>{config.secondaryCtaLabel ?? "See Client Outcomes"}</span>
-              <ArrowUpRight size={16} aria-hidden="true" />
-            </Link>
+          <div className="stf-hero-grid">
+            <div>
+              <span className="stf-eyebrow">{config.eyebrow}</span>
+              <div className="stf-hero-title-wrap">
+                <span className="stf-hero-bar" aria-hidden="true" />
+                <h1 className="stf-h1">{config.h1}</h1>
+              </div>
+              <div className="stf-hero-tagline">
+                <div className="stf-slash-top" aria-hidden="true" />
+                <p className="stf-lead">{config.lead}</p>
+                <div className="stf-slash-bot" aria-hidden="true" />
+              </div>
+              <div className="stf-hero-actions">
+                <Link href="/contact" className="stf-btn-primary">
+                  <span>{config.ctaLabel}</span>
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+                <Link href="/case-studies" className="stf-btn-ghost">
+                  <span>{config.secondaryCtaLabel ?? "See Client Outcomes"}</span>
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+
+            <div className="stf-lifecycle-card">
+              <svg
+                viewBox="0 0 560 390"
+                role="img"
+                aria-label={`${config.h1} delivery lifecycle: Plan, Code, Build, Operate, Release, Monitor, Test, Deploy`}
+                style={{ display: "block", width: "100%", height: "auto" }}
+              >
+                <line x1="40" y1="130" x2="135" y2="130" stroke="#101D35" strokeOpacity="0.22" strokeWidth="1.5" strokeDasharray="4 4" />
+                <line x1="165" y1="185" x2="225" y2="185" stroke="#101D35" strokeOpacity="0.3" strokeWidth="1.5" />
+                <line x1="345" y1="185" x2="395" y2="185" stroke="#101D35" strokeOpacity="0.3" strokeWidth="1.5" />
+                <line x1="170" y1="268" x2="240" y2="268" stroke="#101D35" strokeOpacity="0.22" strokeWidth="1.5" strokeDasharray="4 4" />
+                <line x1="455" y1="220" x2="455" y2="285" stroke="#101D35" strokeOpacity="0.22" strokeWidth="1.5" strokeDasharray="4 4" />
+
+                <path d="M 145 112 Q 160 165 232 162" fill="none" stroke="#101D35" strokeWidth="1.6" strokeOpacity="0.7" className="stf-flow-anim" />
+                <path d="M 226 158 L 234 162 L 228 168" fill="none" stroke="#101D35" strokeWidth="1.6" strokeOpacity="0.7" />
+                <path d="M 332 88 Q 355 128 395 102" fill="none" stroke="#c8a27a" strokeWidth="1.8" className="stf-flow-anim" />
+                <path d="M 388 99 L 396 101 L 392 109" fill="none" stroke="#c8a27a" strokeWidth="1.8" />
+                <path d="M 435 66 Q 485 78 475 125" fill="none" stroke="#101D35" strokeWidth="1.6" strokeOpacity="0.75" className="stf-flow-anim" />
+                <path d="M 470 119 L 475 127 L 481 120" fill="none" stroke="#101D35" strokeWidth="1.6" strokeOpacity="0.75" />
+                <path d="M 495 190 Q 505 225 462 232" fill="none" stroke="#c8a27a" strokeWidth="1.8" className="stf-flow-anim" />
+                <path d="M 468 227 L 460 232 L 468 237" fill="none" stroke="#c8a27a" strokeWidth="1.8" />
+                <path d="M 410 325 Q 375 352 342 325" fill="none" stroke="#c8a27a" strokeWidth="1.6" className="stf-flow-anim" />
+                <path d="M 318 292 Q 285 268 248 295" fill="none" stroke="#c8a27a" strokeWidth="1.8" className="stf-flow-anim" />
+                <path d="M 255 296 L 246 296 L 250 288" fill="none" stroke="#c8a27a" strokeWidth="1.8" />
+                <path d="M 135 322 Q 168 352 200 324" fill="none" stroke="#c8a27a" strokeWidth="1.8" className="stf-flow-anim" />
+                <path d="M 92 222 Q 62 248 86 286" fill="none" stroke="#101D35" strokeWidth="1.6" strokeOpacity="0.7" className="stf-flow-anim" />
+                <path d="M 80 283 L 87 288 L 89 279" fill="none" stroke="#101D35" strokeWidth="1.6" strokeOpacity="0.7" />
+
+                <circle cx="202" cy="70" r="6" fill="#c8a27a" opacity="0.65" />
+                <circle cx="308" cy="134" r="5" fill="#101D35" opacity="0.35" />
+                <circle cx="154" cy="312" r="9" fill="#c8a27a" opacity="0.5" />
+                <circle cx="378" cy="316" r="6" fill="#101D35" opacity="0.28" />
+
+                <text x="280" y="216" textAnchor="middle" fontFamily="inherit" letterSpacing="-0.04em">
+                  <tspan fill="#c8a27a" fontSize="22" fontWeight="800" dy="-14">AI-</tspan>
+                  <tspan fill="#101D35" fontSize="42" fontWeight="900" dy="14">Powered</tspan>
+                  <tspan fill="#101D35" fontSize="18" fontWeight="700" dx="4">Systems</tspan>
+                </text>
+
+                <g className="stf-node d1">
+                  <text x="82" y="82" textAnchor="end" fontSize="14" fontWeight="700" fill="#101D35">PLAN</text>
+                  <circle cx="122" cy="76" r="24" fill="#FFFFFF" stroke="#101D35" strokeWidth="1.6" strokeDasharray="4 3" />
+                  <path d="M114 82l3-8 7-7 3 3-7 7-6 5z M122 69l3 3" stroke="#101D35" strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                </g>
+                <g className="stf-node d2">
+                  <text x="208" y="130" textAnchor="end" fontSize="14" fontWeight="700" fill="#101D35">CODE</text>
+                  <circle cx="248" cy="122" r="24" fill="#FFFFFF" stroke="#101D35" strokeWidth="1.7" />
+                  <path d="M242 117l-5 5 5 5 M254 117l5 5-5 5 M250 115l-4 14" stroke="#101D35" strokeWidth="1.7" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                </g>
+                <g className="stf-node d3">
+                  <text x="345" y="76" textAnchor="end" fontSize="14" fontWeight="700" fill="#101D35">BUILD</text>
+                  <circle cx="408" cy="60" r="24" fill="#FFFFFF" stroke="#101D35" strokeWidth="1.6" strokeDasharray="4 3" />
+                  <path d="M400 68h16 M403 68v-7l6-5 5 4 M412 60v4" stroke="#101D35" strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                </g>
+                <g className="stf-node d4">
+                  <text x="455" y="168" textAnchor="end" fontSize="14" fontWeight="700" fill="#101D35">OPERATE</text>
+                  <circle cx="496" cy="160" r="24" fill="#FFFFFF" stroke="#101D35" strokeWidth="1.7" />
+                  <path d="M492 165a6 6 0 1 1 8 0c-1 1-1.5 2-1.5 3h-5c0-1-.5-2-1.5-3z M493.5 170h5" stroke="#101D35" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+                </g>
+                <g className="stf-node d1">
+                  <text x="466" y="316" textAnchor="start" fontSize="14" fontWeight="700" fill="#101D35">RELEASE</text>
+                  <circle cx="432" cy="310" r="24" fill="#FFFFFF" stroke="#101D35" strokeWidth="1.7" />
+                  <path d="M432 299c3 3 4 7 4 11l-4 3-4-3c0-4 1-8 4-11z M428 310l-3 3 M436 310l3 3" stroke="#101D35" strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                </g>
+                <g className="stf-node d2">
+                  <text x="275" y="366" textAnchor="middle" fontSize="14" fontWeight="700" fill="#101D35">MONITOR</text>
+                  <circle cx="332" cy="316" r="24" fill="#FFFFFF" stroke="#101D35" strokeWidth="1.6" strokeDasharray="4 3" />
+                  <rect x="322" y="308" width="20" height="13" rx="2" stroke="#101D35" strokeWidth="1.6" fill="none" />
+                  <path d="M328 325h8 M332 321v4 M325 315l4-3 3 3 5-4" stroke="#101D35" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+                </g>
+                <g className="stf-node d3">
+                  <text x="172" y="348" textAnchor="middle" fontSize="14" fontWeight="700" fill="#101D35">TEST</text>
+                  <circle cx="222" cy="312" r="24" fill="#FFFFFF" stroke="#101D35" strokeWidth="1.7" />
+                  <path d="M219 304h6 M220 304v5l-5 8a1.5 1.5 0 0 0 1.3 2.2h11.4a1.5 1.5 0 0 0 1.3-2.2l-5-8v-5" stroke="#101D35" strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                </g>
+                <g className="stf-node d4">
+                  <text x="92" y="362" textAnchor="middle" fontSize="14" fontWeight="700" fill="#101D35">DEPLOY</text>
+                  <circle cx="96" cy="308" r="24" fill="#FFFFFF" stroke="#101D35" strokeWidth="1.7" />
+                  <circle cx="96" cy="302" r="2.5" stroke="#101D35" strokeWidth="1.5" fill="none" />
+                  <circle cx="90" cy="313" r="2.5" stroke="#101D35" strokeWidth="1.5" fill="none" />
+                  <circle cx="102" cy="313" r="2.5" stroke="#101D35" strokeWidth="1.5" fill="none" />
+                  <path d="M94.5 304l-3 7 M97.5 304l3 7 M92.5 313h7" stroke="#101D35" strokeWidth="1.4" fill="none" />
+                </g>
+              </svg>
+            </div>
           </div>
         </Container>
       </section>

@@ -31,7 +31,7 @@ export default function GdsIntegrationChecklistPage() {
     }),
     generateBreadcrumbSchema([
       { name: "Home", path: "/" },
-      { name: "GDS API Integration", path: "/gds-api-integration" },
+      { name: "GDS API Integration", path: "/services/gds-api-integration" },
       { name: "Readiness Checklist", path: PATH },
     ]),
   ];
@@ -59,16 +59,16 @@ export default function GdsIntegrationChecklistPage() {
         <Container wide>
           <strong>Explore Travel &amp; GDS Engineering</strong>
           <div className="rtl-related-links">
-            <Link href="/travel-software-development" className="rtl-related-link">
+            <Link href="/services/travel-software-development" className="rtl-related-link">
               Travel Portal Development <ArrowUpRight size={14} />
             </Link>
-            <Link href="/gds-api-integration" className="rtl-related-link">
+            <Link href="/services/gds-api-integration" className="rtl-related-link">
               GDS API Integration <ArrowUpRight size={14} />
             </Link>
-            <Link href="/amadeus-api-integration" className="rtl-related-link">
+            <Link href="/services/amadeus-api-integration" className="rtl-related-link">
               Amadeus Integration <ArrowUpRight size={14} />
             </Link>
-            <Link href="/galileo-api-integration" className="rtl-related-link">
+            <Link href="/services/galileo-api-integration" className="rtl-related-link">
               Galileo Integration <ArrowUpRight size={14} />
             </Link>
           </div>

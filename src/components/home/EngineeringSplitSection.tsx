@@ -181,13 +181,11 @@ export function EngineeringSplitSection() {
           font-weight: 600;
           color: #ffffff;
           text-decoration: none;
-          padding-bottom: 4px;
-          border-bottom: 1px solid rgba(255, 255, 255, 0.3);
-          transition: border-color 0.25s ease;
+          transition: opacity 0.25s ease;
         }
 
         .eng-split-cta:hover {
-          border-color: #ffffff;
+          opacity: 0.85;
         }
 
         .eng-split-cta-arrow {

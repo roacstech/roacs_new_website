@@ -98,7 +98,7 @@ const SHARED_ENGAGEMENT_MODELS = [
 
 export const STAFF_AUGMENTATION_HUB: StaffingPageConfig = {
   slug: "staff-augmentation",
-  path: "/staff-augmentation",
+  path: "/services/staff-augmentation",
   eyebrow: "Dedicated Engineering Teams",
   seoTitle: "IT Staff Augmentation Services India | Roacs Corporation",
   metaDescription:
@@ -176,11 +176,11 @@ export const STAFF_AUGMENTATION_HUB: StaffingPageConfig = {
     },
   ],
   relatedLinks: [
-    { type: "Role", label: "Hire Full Stack Developers India", href: "/hire-full-stack-developers" },
-    { type: "Role", label: "Hire Java Developers India", href: "/hire-java-developers" },
-    { type: "Role", label: "Hire .NET Developers India", href: "/hire-dotnet-developers" },
-    { type: "Role", label: "Hire AWS Engineers India", href: "/hire-aws-engineers" },
-    { type: "Role", label: "Hire Flutter Developers India", href: "/hire-flutter-developers" },
+    { type: "Role", label: "Hire Full Stack Developers India", href: "/services/hire-full-stack-developers" },
+    { type: "Role", label: "Hire Java Developers India", href: "/services/hire-java-developers" },
+    { type: "Role", label: "Hire .NET Developers India", href: "/services/hire-dotnet-developers" },
+    { type: "Role", label: "Hire AWS Engineers India", href: "/services/hire-aws-engineers" },
+    { type: "Role", label: "Hire Flutter Developers India", href: "/services/hire-flutter-developers" },
     { type: "Service", label: "Custom Software Development", href: "/services/custom-software-development" },
   ],
 };
@@ -188,7 +188,7 @@ export const STAFF_AUGMENTATION_HUB: StaffingPageConfig = {
 export const STAFF_ROLE_PAGES: Record<string, StaffingPageConfig> = {
   "hire-full-stack-developers": {
     slug: "hire-full-stack-developers",
-    path: "/hire-full-stack-developers",
+    path: "/services/hire-full-stack-developers",
     eyebrow: "Dedicated Full Stack Engineers",
     seoTitle: "Hire Full Stack Developers India | Roacs Corporation",
     metaDescription:
@@ -260,15 +260,15 @@ export const STAFF_ROLE_PAGES: Record<string, StaffingPageConfig> = {
       },
     ],
     relatedLinks: [
-      { type: "Pillar", label: "IT Staff Augmentation Services India", href: "/staff-augmentation" },
-      { type: "Role", label: "Hire Java Developers India", href: "/hire-java-developers" },
-      { type: "Role", label: "Hire .NET Developers India", href: "/hire-dotnet-developers" },
+      { type: "Pillar", label: "IT Staff Augmentation Services India", href: "/services/staff-augmentation" },
+      { type: "Role", label: "Hire Java Developers India", href: "/services/hire-java-developers" },
+      { type: "Role", label: "Hire .NET Developers India", href: "/services/hire-dotnet-developers" },
       { type: "Service", label: "Web Application Development", href: "/services/web-development" },
     ],
   },
   "hire-java-developers": {
     slug: "hire-java-developers",
-    path: "/hire-java-developers",
+    path: "/services/hire-java-developers",
     eyebrow: "Dedicated Java & Spring Boot Engineers",
     seoTitle: "Hire Java Developers India | Roacs Corporation",
     metaDescription:
@@ -340,15 +340,15 @@ export const STAFF_ROLE_PAGES: Record<string, StaffingPageConfig> = {
       },
     ],
     relatedLinks: [
-      { type: "Pillar", label: "IT Staff Augmentation Services India", href: "/staff-augmentation" },
-      { type: "Role", label: "Hire Full Stack Developers India", href: "/hire-full-stack-developers" },
+      { type: "Pillar", label: "IT Staff Augmentation Services India", href: "/services/staff-augmentation" },
+      { type: "Role", label: "Hire Full Stack Developers India", href: "/services/hire-full-stack-developers" },
       { type: "Service", label: "Legacy System Modernization", href: "/services/legacy-system-modernization" },
       { type: "Service", label: "API & System Integration", href: "/services/api-system-integration" },
     ],
   },
   "hire-dotnet-developers": {
     slug: "hire-dotnet-developers",
-    path: "/hire-dotnet-developers",
+    path: "/services/hire-dotnet-developers",
     eyebrow: "Dedicated .NET & ASP.NET Core Engineers",
     seoTitle: "Hire .NET Developers India | Roacs Corporation",
     metaDescription:
@@ -420,15 +420,15 @@ export const STAFF_ROLE_PAGES: Record<string, StaffingPageConfig> = {
       },
     ],
     relatedLinks: [
-      { type: "Pillar", label: "IT Staff Augmentation Services India", href: "/staff-augmentation" },
-      { type: "Role", label: "Hire Full Stack Developers India", href: "/hire-full-stack-developers" },
+      { type: "Pillar", label: "IT Staff Augmentation Services India", href: "/services/staff-augmentation" },
+      { type: "Role", label: "Hire Full Stack Developers India", href: "/services/hire-full-stack-developers" },
       { type: "Service", label: "Custom Software Development", href: "/services/custom-software-development" },
       { type: "Service", label: "Legacy System Modernization", href: "/services/legacy-system-modernization" },
     ],
   },
   "hire-aws-engineers": {
     slug: "hire-aws-engineers",
-    path: "/hire-aws-engineers",
+    path: "/services/hire-aws-engineers",
     eyebrow: "Dedicated AWS & DevOps Engineers",
     seoTitle: "Hire AWS Engineers India | Roacs Corporation",
     metaDescription:
@@ -500,7 +500,7 @@ export const STAFF_ROLE_PAGES: Record<string, StaffingPageConfig> = {
       },
     ],
     relatedLinks: [
-      { type: "Pillar", label: "IT Staff Augmentation Services India", href: "/staff-augmentation" },
+      { type: "Pillar", label: "IT Staff Augmentation Services India", href: "/services/staff-augmentation" },
       { type: "Service", label: "Cloud Architecture & DevOps", href: "/services/cloud-devops" },
       { type: "Service", label: "Kubernetes & Containerization", href: "/services/kubernetes-containerization" },
       { type: "Service", label: "Infrastructure as Code", href: "/services/infrastructure-as-code" },
@@ -508,7 +508,7 @@ export const STAFF_ROLE_PAGES: Record<string, StaffingPageConfig> = {
   },
   "hire-flutter-developers": {
     slug: "hire-flutter-developers",
-    path: "/hire-flutter-developers",
+    path: "/services/hire-flutter-developers",
     eyebrow: "Dedicated Flutter & Dart Engineers",
     seoTitle: "Hire Flutter Developers India | Roacs Corporation",
     metaDescription:
@@ -581,10 +581,10 @@ export const STAFF_ROLE_PAGES: Record<string, StaffingPageConfig> = {
       },
     ],
     relatedLinks: [
-      { type: "Pillar", label: "IT Staff Augmentation Services India", href: "/staff-augmentation" },
+      { type: "Pillar", label: "IT Staff Augmentation Services India", href: "/services/staff-augmentation" },
       { type: "Service", label: "Flutter App Development Company", href: "/services/flutter-app-development" },
       { type: "Service", label: "Mobile App Development", href: "/services/mobile-development" },
-      { type: "Role", label: "Hire Full Stack Developers India", href: "/hire-full-stack-developers" },
+      { type: "Role", label: "Hire Full Stack Developers India", href: "/services/hire-full-stack-developers" },
     ],
   },
 };
@@ -720,7 +720,7 @@ export const FLUTTER_SERVICE_PAGE: StaffingPageConfig = {
     },
   ],
   relatedLinks: [
-    { type: "Role", label: "Hire Flutter Developers India", href: "/hire-flutter-developers" },
+    { type: "Role", label: "Hire Flutter Developers India", href: "/services/hire-flutter-developers" },
     { type: "Service", label: "Mobile App Development", href: "/services/mobile-development" },
     { type: "Service", label: "Custom Software Development", href: "/services/custom-software-development" },
     { type: "Service", label: "UI/UX & Product Design", href: "/services/ui-ux-design" },

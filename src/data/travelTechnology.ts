@@ -51,7 +51,7 @@ const TRAVEL_ENGAGEMENT_MODELS = [
 export const TRAVEL_PAGES: Record<string, StaffingPageConfig> = {
   "travel-software-development": {
     slug: "travel-software-development",
-    path: "/travel-software-development",
+    path: "/services/travel-software-development",
     eyebrow: "Travel Technology Engineering",
     seoTitle: "Travel Portal Development Company | Roacs Corporation",
     metaDescription:
@@ -131,16 +131,16 @@ export const TRAVEL_PAGES: Record<string, StaffingPageConfig> = {
     ],
     relatedTitle: "Explore Travel & GDS Capabilities",
     relatedLinks: [
-      { type: "Service", label: "GDS API Integration Services", href: "/gds-api-integration" },
-      { type: "Service", label: "Amadeus API Integration Services", href: "/amadeus-api-integration" },
-      { type: "Service", label: "Galileo API Integration Services", href: "/galileo-api-integration" },
-      { type: "Service", label: "Flight Booking Engine Development", href: "/flight-booking-engine-development" },
-      { type: "Service", label: "Flight Aggregator API Integration", href: "/flight-aggregator-integration" },
+      { type: "Service", label: "GDS API Integration Services", href: "/services/gds-api-integration" },
+      { type: "Service", label: "Amadeus API Integration Services", href: "/services/amadeus-api-integration" },
+      { type: "Service", label: "Galileo API Integration Services", href: "/services/galileo-api-integration" },
+      { type: "Service", label: "Flight Booking Engine Development", href: "/services/flight-booking-engine-development" },
+      { type: "Service", label: "Flight Aggregator API Integration", href: "/services/flight-aggregator-integration" },
     ],
   },
   "gds-api-integration": {
     slug: "gds-api-integration",
-    path: "/gds-api-integration",
+    path: "/services/gds-api-integration",
     eyebrow: "GDS & Flight Connectivity",
     seoTitle: "GDS API Integration Services | Roacs Corporation",
     metaDescription:
@@ -220,15 +220,15 @@ export const TRAVEL_PAGES: Record<string, StaffingPageConfig> = {
     ],
     relatedTitle: "Related Travel & GDS Pages",
     relatedLinks: [
-      { type: "Pillar", label: "Travel Portal Development Company", href: "/travel-software-development" },
-      { type: "Service", label: "Amadeus API Integration Services", href: "/amadeus-api-integration" },
-      { type: "Service", label: "Galileo API Integration Services", href: "/galileo-api-integration" },
-      { type: "Service", label: "Flight Booking Engine Development", href: "/flight-booking-engine-development" },
+      { type: "Pillar", label: "Travel Portal Development Company", href: "/services/travel-software-development" },
+      { type: "Service", label: "Amadeus API Integration Services", href: "/services/amadeus-api-integration" },
+      { type: "Service", label: "Galileo API Integration Services", href: "/services/galileo-api-integration" },
+      { type: "Service", label: "Flight Booking Engine Development", href: "/services/flight-booking-engine-development" },
     ],
   },
   "amadeus-api-integration": {
     slug: "amadeus-api-integration",
-    path: "/amadeus-api-integration",
+    path: "/services/amadeus-api-integration",
     eyebrow: "Amadeus Flight APIs",
     seoTitle: "Amadeus API Integration Services | Roacs Corporation",
     metaDescription:
@@ -308,15 +308,15 @@ export const TRAVEL_PAGES: Record<string, StaffingPageConfig> = {
     ],
     relatedTitle: "Related Travel & GDS Pages",
     relatedLinks: [
-      { type: "Pillar", label: "Travel Portal Development Company", href: "/travel-software-development" },
-      { type: "Service", label: "GDS API Integration Services", href: "/gds-api-integration" },
-      { type: "Service", label: "Galileo API Integration Services", href: "/galileo-api-integration" },
-      { type: "Service", label: "Flight Booking Engine Development", href: "/flight-booking-engine-development" },
+      { type: "Pillar", label: "Travel Portal Development Company", href: "/services/travel-software-development" },
+      { type: "Service", label: "GDS API Integration Services", href: "/services/gds-api-integration" },
+      { type: "Service", label: "Galileo API Integration Services", href: "/services/galileo-api-integration" },
+      { type: "Service", label: "Flight Booking Engine Development", href: "/services/flight-booking-engine-development" },
     ],
   },
   "galileo-api-integration": {
     slug: "galileo-api-integration",
-    path: "/galileo-api-integration",
+    path: "/services/galileo-api-integration",
     eyebrow: "Travelport Galileo Flight APIs",
     seoTitle: "Galileo API Integration Services | Roacs Corporation",
     metaDescription:
@@ -396,15 +396,15 @@ export const TRAVEL_PAGES: Record<string, StaffingPageConfig> = {
     ],
     relatedTitle: "Related Travel & GDS Pages",
     relatedLinks: [
-      { type: "Pillar", label: "Travel Portal Development Company", href: "/travel-software-development" },
-      { type: "Service", label: "GDS API Integration Services", href: "/gds-api-integration" },
-      { type: "Service", label: "Amadeus API Integration Services", href: "/amadeus-api-integration" },
-      { type: "Service", label: "Flight Aggregator API Integration", href: "/flight-aggregator-integration" },
+      { type: "Pillar", label: "Travel Portal Development Company", href: "/services/travel-software-development" },
+      { type: "Service", label: "GDS API Integration Services", href: "/services/gds-api-integration" },
+      { type: "Service", label: "Amadeus API Integration Services", href: "/services/amadeus-api-integration" },
+      { type: "Service", label: "Flight Aggregator API Integration", href: "/services/flight-aggregator-integration" },
     ],
   },
   "flight-booking-engine-development": {
     slug: "flight-booking-engine-development",
-    path: "/flight-booking-engine-development",
+    path: "/services/flight-booking-engine-development",
     eyebrow: "Booking Engine Platform",
     seoTitle: "Flight Booking Engine Development | Roacs Corporation",
     metaDescription:
@@ -484,15 +484,15 @@ export const TRAVEL_PAGES: Record<string, StaffingPageConfig> = {
     ],
     relatedTitle: "Related Travel & GDS Pages",
     relatedLinks: [
-      { type: "Pillar", label: "Travel Portal Development Company", href: "/travel-software-development" },
-      { type: "Service", label: "GDS API Integration Services", href: "/gds-api-integration" },
-      { type: "Service", label: "Flight Aggregator API Integration", href: "/flight-aggregator-integration" },
-      { type: "Service", label: "Amadeus API Integration Services", href: "/amadeus-api-integration" },
+      { type: "Pillar", label: "Travel Portal Development Company", href: "/services/travel-software-development" },
+      { type: "Service", label: "GDS API Integration Services", href: "/services/gds-api-integration" },
+      { type: "Service", label: "Flight Aggregator API Integration", href: "/services/flight-aggregator-integration" },
+      { type: "Service", label: "Amadeus API Integration Services", href: "/services/amadeus-api-integration" },
     ],
   },
   "flight-aggregator-integration": {
     slug: "flight-aggregator-integration",
-    path: "/flight-aggregator-integration",
+    path: "/services/flight-aggregator-integration",
     eyebrow: "Multi-Source Flight Aggregation",
     seoTitle: "Flight Aggregator API Integration | Roacs Corporation",
     metaDescription:
@@ -572,10 +572,10 @@ export const TRAVEL_PAGES: Record<string, StaffingPageConfig> = {
     ],
     relatedTitle: "Related Travel & GDS Pages",
     relatedLinks: [
-      { type: "Pillar", label: "Travel Portal Development Company", href: "/travel-software-development" },
-      { type: "Service", label: "GDS API Integration Services", href: "/gds-api-integration" },
-      { type: "Service", label: "Flight Booking Engine Development", href: "/flight-booking-engine-development" },
-      { type: "Service", label: "Amadeus API Integration Services", href: "/amadeus-api-integration" },
+      { type: "Pillar", label: "Travel Portal Development Company", href: "/services/travel-software-development" },
+      { type: "Service", label: "GDS API Integration Services", href: "/services/gds-api-integration" },
+      { type: "Service", label: "Flight Booking Engine Development", href: "/services/flight-booking-engine-development" },
+      { type: "Service", label: "Amadeus API Integration Services", href: "/services/amadeus-api-integration" },
     ],
   },
 };

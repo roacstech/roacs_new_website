@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import Link from "next/link";
 import { geoNaturalEarth1, geoPath } from "d3-geo";
 import { feature } from "topojson-client";
 import type { Topology, GeometryCollection } from "topojson-specification";
@@ -316,6 +317,63 @@ export function ContactInteractiveMap() {
               </a>
             </div>
           )}
+        </div>
+
+        {/* Inline Regions Legend (matches Global Presence map style) */}
+        <div
+          style={{
+            marginTop: "1.75rem",
+            paddingTop: "1.25rem",
+            borderTop: "1px solid rgba(11, 21, 40, 0.08)",
+            display: "flex",
+            flexWrap: "wrap",
+            alignItems: "center",
+            gap: "0.5rem 0.65rem",
+            fontSize: "0.75rem",
+            fontWeight: 500,
+            letterSpacing: isRTL ? "0" : "0.1em",
+            textTransform: isRTL ? "none" : "uppercase",
+            color: "#52525B",
+          }}
+        >
+          <span
+            aria-hidden="true"
+            style={{
+              width: "10px",
+              height: "10px",
+              backgroundColor: "#A81010",
+              display: "inline-block",
+              flexShrink: 0,
+            }}
+          />
+          <span>REGIONS WE SERVE</span>
+          {[
+            { label: "USA", href: "/software-development-company-usa" },
+            { label: "UAE", href: "/software-development-company-uae" },
+            { label: "Singapore", href: "/software-development-company-singapore" },
+            { label: "Canada", href: "/software-development-company-canada" },
+            { label: "South Africa", href: "/software-development-company-south-africa" },
+            { label: "Chile", href: "/software-development-company-chile" },
+            { label: "Mexico", href: "/software-development-company-mexico" },
+            { label: "Kenya", href: "/software-development-company-kenya" },
+            { label: "Malaysia", href: "/software-development-company-malaysia" },
+            { label: "India", href: "/software-development-company-india" },
+          ].map((region) => (
+            <React.Fragment key={region.href}>
+              <span aria-hidden="true" style={{ color: "#94A3B8" }}>
+                ·
+              </span>
+              <Link
+                href={region.href}
+                style={{
+                  color: "#52525B",
+                  textDecoration: "none",
+                }}
+              >
+                {region.label}
+              </Link>
+            </React.Fragment>
+          ))}
         </div>
       </div>
     </section>

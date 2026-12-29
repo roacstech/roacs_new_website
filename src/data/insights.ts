@@ -49,7 +49,7 @@ export const insightsData: InsightItem[] = [
     id: "how-cloud-deployment-improves-business-performance",
     slug: "how-cloud-deployment-improves-business-performance",
     title: "How Cloud Deployment Improves Business Performance",
-    excerpt: "Learn how migrating enterprise infrastructure to modern elastic cloud platforms reduces latency, optimizes server costs, and achieves continuous 99.99% availability.",
+    excerpt: "Learn how migrating enterprise infrastructure to modern elastic cloud platforms reduces latency, optimizes server costs, and supports high availability.",
     category: "Cloud Solutions",
     readTime: "5 min read",
     publishedDate: "05 Mar, 2026",

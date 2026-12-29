@@ -216,6 +216,87 @@ export function ProductsCatalogView() {
         })}
       </div>
 
+      {/* Specialized Industry Suites */}
+      <div
+        style={{
+          marginTop: "2.25rem",
+          padding: "1.5rem clamp(1.25rem, 2.5vw, 2rem)",
+          backgroundColor: "#FFFFFF",
+          border: "1px solid rgba(15, 23, 42, 0.08)",
+        }}
+      >
+        <div
+          style={{
+            fontSize: "0.72rem",
+            fontWeight: 700,
+            letterSpacing: "0.1em",
+            textTransform: "uppercase",
+            color: "#A81010",
+            marginBottom: "0.85rem",
+          }}
+        >
+          Industry-Specific Platforms
+        </div>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+            gap: "1rem",
+          }}
+        >
+          {[
+            {
+              title: "Towing Management Software",
+              desc: "Dispatch, driver mobile app, impound lot & motor-club billing.",
+              href: "/products/towing-management-software",
+            },
+            {
+              title: "Towing Dispatch Software",
+              desc: "Live fleet GPS map, smart job assignment & ETA updates.",
+              href: "/products/towing-management-software/dispatch",
+            },
+            {
+              title: "Impound Management Software",
+              desc: "Vehicle intake, storage clocks, notices & lien workflows.",
+              href: "/products/towing-management-software/impound-management",
+            },
+            {
+              title: "EHS AI Software",
+              desc: "Incident reporting, audits, CAPA, permits & AI PPE monitoring.",
+              href: "/products/ehs-ai-software",
+            },
+          ].map((suite) => (
+            <Link
+              key={suite.href}
+              href={suite.href}
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+                gap: "0.4rem",
+                padding: "1rem",
+                backgroundColor: "#FAF9F6",
+                border: "1px solid rgba(15, 23, 42, 0.08)",
+                textDecoration: "none",
+                color: "#091E42",
+              }}
+            >
+              <div>
+                <div style={{ fontSize: "0.98rem", fontWeight: 700, marginBottom: "0.25rem" }}>
+                  {suite.title}
+                </div>
+                <div style={{ fontSize: "0.82rem", color: "#475569", lineHeight: 1.5 }}>
+                  {suite.desc}
+                </div>
+              </div>
+              <span style={{ fontSize: "0.78rem", fontWeight: 600, color: "#A81010", marginTop: "0.25rem" }}>
+                Explore →
+              </span>
+            </Link>
+          ))}
+        </div>
+      </div>
+
       <style>{`
         .products-mosaic-grid {
           display: grid;

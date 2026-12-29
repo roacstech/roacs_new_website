@@ -1,10 +1,12 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { productsData, getProductBySlug } from "@/data/products";
+import { getProductFaqs } from "@/data/productFaqs";
 import { JsonLd } from "@/components/common/JsonLd";
 import {
   constructMetadata,
   generateBreadcrumbSchema,
+  generateFaqSchema,
   generateSoftwareApplicationSchema,
 } from "@/lib/metadata";
 import { ProductDetailClient } from "@/components/products/ProductDetailClient";
@@ -45,6 +47,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
   }
 
   const otherProducts = productsData.filter((p) => p.slug !== product.slug).slice(0, 3);
+  const faqs = getProductFaqs(product.slug, product.name);
   const jsonLd = [
     generateSoftwareApplicationSchema({
       name: product.name,
@@ -54,6 +57,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
       image: product.heroImage,
       features: product.keyBenefits,
     }),
+    generateFaqSchema(faqs.map((f) => ({ question: f.q, answer: f.a }))),
     generateBreadcrumbSchema([
       { name: "Home", path: "/" },
       { name: "Products", path: "/products" },
@@ -64,7 +68,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
   return (
     <>
       <JsonLd data={jsonLd} />
-      <ProductDetailClient product={product} otherProducts={otherProducts} />
+      <ProductDetailClient product={product} otherProducts={otherProducts} faqs={faqs} />
     </>
   );
 }

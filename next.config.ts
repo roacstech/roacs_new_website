@@ -124,6 +124,66 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/staff-augmentation",
+        destination: "/services/staff-augmentation",
+        permanent: true,
+      },
+      {
+        source: "/hire-full-stack-developers",
+        destination: "/services/hire-full-stack-developers",
+        permanent: true,
+      },
+      {
+        source: "/hire-java-developers",
+        destination: "/services/hire-java-developers",
+        permanent: true,
+      },
+      {
+        source: "/hire-dotnet-developers",
+        destination: "/services/hire-dotnet-developers",
+        permanent: true,
+      },
+      {
+        source: "/hire-aws-engineers",
+        destination: "/services/hire-aws-engineers",
+        permanent: true,
+      },
+      {
+        source: "/hire-flutter-developers",
+        destination: "/services/hire-flutter-developers",
+        permanent: true,
+      },
+      {
+        source: "/travel-software-development",
+        destination: "/services/travel-software-development",
+        permanent: true,
+      },
+      {
+        source: "/gds-api-integration",
+        destination: "/services/gds-api-integration",
+        permanent: true,
+      },
+      {
+        source: "/amadeus-api-integration",
+        destination: "/services/amadeus-api-integration",
+        permanent: true,
+      },
+      {
+        source: "/galileo-api-integration",
+        destination: "/services/galileo-api-integration",
+        permanent: true,
+      },
+      {
+        source: "/flight-booking-engine-development",
+        destination: "/services/flight-booking-engine-development",
+        permanent: true,
+      },
+      {
+        source: "/flight-aggregator-integration",
+        destination: "/services/flight-aggregator-integration",
+        permanent: true,
+      },
+      {
         source: "/contact.html",
         destination: "/contact",
         permanent: true,
@@ -191,6 +251,11 @@ const nextConfig: NextConfig = {
       {
         source: "/cloud-devops.html",
         destination: "/services/cloud-devops",
+        permanent: true,
+      },
+      {
+        source: "/industries/healthcare-software-development",
+        destination: "/industries/healthcare-wellness",
         permanent: true,
       },
     ];

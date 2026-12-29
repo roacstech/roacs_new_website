@@ -62,7 +62,7 @@ export default function FlutterCostCalculatorPage() {
             <Link href="/services/flutter-app-development" className="rtl-related-link">
               Flutter App Development <ArrowUpRight size={14} />
             </Link>
-            <Link href="/hire-flutter-developers" className="rtl-related-link">
+            <Link href="/services/hire-flutter-developers" className="rtl-related-link">
               Hire Flutter Developers <ArrowUpRight size={14} />
             </Link>
             <Link href="/services/mobile-development" className="rtl-related-link">

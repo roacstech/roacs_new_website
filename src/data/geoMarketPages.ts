@@ -42,7 +42,7 @@ const GEO_SPECS: GeoMarketSpec[] = [
     ],
     extraLinks: [
       { label: "Towing Management Software", href: "/products/towing-management-software", type: "Product" },
-      { label: "IT Staff Augmentation", href: "/staff-augmentation", type: "Hiring" },
+      { label: "IT Staff Augmentation", href: "/services/staff-augmentation", type: "Hiring" },
     ],
   },
   {
@@ -70,7 +70,7 @@ const GEO_SPECS: GeoMarketSpec[] = [
     ],
     extraLinks: [
       { label: "Multilingual E-commerce", href: "/services/multilingual-ecommerce-development", type: "Global" },
-      { label: "Hire Full Stack Developers", href: "/hire-full-stack-developers", type: "Hiring" },
+      { label: "Hire Full Stack Developers", href: "/services/hire-full-stack-developers", type: "Hiring" },
     ],
   },
   {
@@ -101,7 +101,7 @@ const GEO_SPECS: GeoMarketSpec[] = [
       { label: "Dubai Software Services", href: "/software-development-company-dubai", type: "Emirate" },
       { label: "Abu Dhabi Software Services", href: "/software-development-company-abu-dhabi", type: "Emirate" },
       { label: "Sharjah Software Services", href: "/software-development-company-sharjah", type: "Emirate" },
-      { label: "Travel & GDS Portals", href: "/travel-software-development", type: "Travel" },
+      { label: "Travel & GDS Portals", href: "/services/travel-software-development", type: "Travel" },
     ],
   },
   {
@@ -130,7 +130,7 @@ const GEO_SPECS: GeoMarketSpec[] = [
     ],
     extraLinks: [
       { label: "UAE Hub (All 7 Emirates)", href: "/software-development-company-uae", type: "UAE Hub" },
-      { label: "GDS API Integration", href: "/gds-api-integration", type: "Travel" },
+      { label: "GDS API Integration", href: "/services/gds-api-integration", type: "Travel" },
     ],
   },
   {
@@ -321,7 +321,7 @@ const GEO_SPECS: GeoMarketSpec[] = [
     ],
     extraLinks: [
       { label: "Private LLM Development", href: "/services/private-llm-development", type: "AI" },
-      { label: "IT Staff Augmentation", href: "/staff-augmentation", type: "Hiring" },
+      { label: "IT Staff Augmentation", href: "/services/staff-augmentation", type: "Hiring" },
     ],
   },
   {
@@ -376,7 +376,7 @@ const GEO_SPECS: GeoMarketSpec[] = [
       "AI solutions South Africa",
     ],
     extraLinks: [
-      { label: "Hire .NET Developers", href: "/hire-dotnet-developers", type: "Hiring" },
+      { label: "Hire .NET Developers", href: "/services/hire-dotnet-developers", type: "Hiring" },
       { label: "EHS AI Software", href: "/products/ehs-ai-software", type: "Product" },
     ],
   },
@@ -404,7 +404,7 @@ const GEO_SPECS: GeoMarketSpec[] = [
       "AI solutions Kenya",
     ],
     extraLinks: [
-      { label: "Travel Portal Development", href: "/travel-software-development", type: "Travel" },
+      { label: "Travel Portal Development", href: "/services/travel-software-development", type: "Travel" },
       { label: "Flutter App Development", href: "/services/flutter-app-development", type: "Mobile" },
     ],
   },

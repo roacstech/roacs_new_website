@@ -157,7 +157,7 @@ export const SERVICE_SEO_PAGES: Record<string, StaffingPageConfig> = {
       { label: "Custom Software Development", href: "/services/custom-software-development", type: "Pillar" },
       { label: "SaaS Product Development", href: "/services/saas-product-development", type: "Service" },
       { label: "Cloud & DevOps Consulting", href: "/services/cloud-devops", type: "Cloud" },
-      { label: "IT Staff Augmentation", href: "/staff-augmentation", type: "Hiring" },
+      { label: "IT Staff Augmentation", href: "/services/staff-augmentation", type: "Hiring" },
     ],
   },
 
@@ -316,7 +316,7 @@ export const SERVICE_SEO_PAGES: Record<string, StaffingPageConfig> = {
       { label: "UI/UX Design Services", href: "/services/ui-ux-design", type: "Design" },
       { label: "Enterprise Software Development", href: "/services/enterprise-software-development", type: "Service" },
       { label: "AI Automation Services", href: "/services/ai-automation", type: "AI" },
-      { label: "Hire Full Stack Developers", href: "/hire-full-stack-developers", type: "Hiring" },
+      { label: "Hire Full Stack Developers", href: "/services/hire-full-stack-developers", type: "Hiring" },
     ],
   },
 
@@ -1110,168 +1110,9 @@ export const SERVICE_SEO_PAGES: Record<string, StaffingPageConfig> = {
     relatedTitle: "Explore Healthcare & AI Solutions",
     relatedLinks: [
       { label: "Clinical Document AI", href: "/industries/clinical-document-ai", type: "Service" },
-      { label: "Healthcare Software Development", href: "/industries/healthcare-software-development", type: "Service" },
+      { label: "Healthcare & Wellness Solutions", href: "/industries/healthcare-wellness", type: "Industry" },
       { label: "Private LLM Development", href: "/services/private-llm-development", type: "AI" },
       { label: "Posture AI Product", href: "/products/posture-ai", type: "Product" },
-    ],
-  },
-
-  "healthcare-software-development": {
-    slug: "healthcare-software-development",
-    path: "/industries/healthcare-software-development",
-    eyebrow: "Healthcare Software Engineering",
-    seoTitle: "Healthcare Software Development Company | Roacs Corporation",
-    metaDescription:
-      "Healthcare software development for patient portals, hospital workflows and telehealth, built with privacy, audit trails and EHR integration in mind.",
-    h1: "Healthcare Software Development Company",
-    lead: "Engineer reliable patient portals, scheduling and telehealth apps, diagnostic workflows, and hospital operations platforms—built with privacy-by-design, audit trails, and clean APIs.",
-    ctaLabel: "Discuss Your Healthcare Build",
-    keywords: [
-      "healthcare software development company",
-      "custom healthcare software",
-      "hospital management software development",
-      "patient portal development",
-    ],
-    stackKicker: "Healthcare Platforms",
-    stackTitle: "End-to-End Digital Health & Clinic Systems",
-    stackGroups: [
-      {
-        group: "Patient-Facing Apps",
-        items: [
-          "Patient Portals & Mobile Apps",
-          "Appointment & Telehealth",
-          "Lab Report & Care Access",
-          "Multilingual Accessibility",
-        ],
-      },
-      {
-        group: "Clinic & Hospital Ops",
-        items: [
-          "OPD / Ward Workflows",
-          "Diagnostic & Lab Queues",
-          "Pharmacy & Medical Inventory",
-          "Billing & Claims Exports",
-        ],
-      },
-      {
-        group: "Interoperability",
-        items: [
-          "HL7 / FHIR Data Exchange",
-          "Lab Device & LIS Bridges",
-          "Payment & Insurance APIs",
-          "Single Sign-On (SSO)",
-        ],
-      },
-      {
-        group: "Security & Auditability",
-        items: [
-          "Encrypted Data at Rest & Transit",
-          "Granular Role Permissions",
-          "Access & Change Audit Logs",
-          "Automated Backup & DR",
-        ],
-      },
-    ],
-    stepsKicker: "Engineering Process",
-    stepsTitle: "Built for Reliability & Clinical Usability",
-    screeningSteps: [
-      {
-        step: "01",
-        title: "Clinical Workflow & Privacy Mapping",
-        detail:
-          "Shadow real staff and patient journeys to remove clicks while defining strict data-access boundaries.",
-      },
-      {
-        step: "02",
-        title: "Accessible Web & Mobile UX",
-        detail:
-          "Design clear, WCAG-conscious interfaces that work smoothly for patients, nurses, and physicians.",
-      },
-      {
-        step: "03",
-        title: "Modular Build & Integration",
-        detail:
-          "Engineer backend services, audit trails, and EHR/LIS integrations with thorough automated testing.",
-      },
-      {
-        step: "04",
-        title: "Secure Rollout & Support",
-        detail:
-          "Deploy into your cloud or on-premise environment with monitoring, documentation, and ongoing maintenance.",
-      },
-    ],
-    engagementKicker: "Who We Build For",
-    engagementTitle: "Supporting Providers, Labs & Health-Tech Founders",
-    engagementModels: [
-      {
-        title: "Custom Patient & Telehealth Platforms",
-        bestFor: "Clinics, specialty networks & digital health startups",
-        detail:
-          "Web and Flutter mobile apps for booking, video consults, care plans, and secure messaging.",
-      },
-      {
-        title: "Clinic & Diagnostic Operations",
-        bestFor: "Hospitals & lab networks replacing legacy tools",
-        detail:
-          "Streamlined scheduling, sample tracking, reporting, and medical supply inventory.",
-      },
-      {
-        title: "Dedicated Healthcare Engineering Pod",
-        bestFor: "Health-tech teams scaling product velocity",
-        detail:
-          "Senior full-stack, mobile, and QA engineers embedded directly in your roadmap.",
-      },
-    ],
-    profilesKicker: "Healthcare Builds",
-    profilesTitle: "Core Modules We Deliver",
-    sampleProfiles: [
-      {
-        title: "Patient Portal & Mobile App",
-        experience: "iOS, Android & Web",
-        coreStack: ["Flutter / Next.js", "Bookings", "Report Vault", "Notifications"],
-        highlights: "Accessible self-service scheduling, visit summaries, and secure patient-clinic communication.",
-      },
-      {
-        title: "Diagnostic & Lab Workflow",
-        experience: "High-Throughput Ops",
-        coreStack: ["Sample Barcodes", "LIS Sync", "Doctor Sign-Off", "PDF Reports"],
-        highlights: "End-to-end sample tracking from collection to verified diagnostic report delivery.",
-      },
-      {
-        title: "Medical Supply & Pharmacy Stock",
-        experience: "FEFO Inventory Control",
-        coreStack: ["Batch Expiry", "Reorder Alerts", "Multi-Branch", "Audit Logs"],
-        highlights: "Powered by Roacs Material Management for pharmacy, consumables, and multi-clinic stock.",
-      },
-    ],
-    faqs: [
-      {
-        question: "How do you approach data privacy and security in healthcare software?",
-        answer:
-          "We design with encryption in transit and at rest, strict role-based access control, immutable audit logs, and private VPC/on-premise hosting aligned with your regional regulatory requirements.",
-      },
-      {
-        question: "Can you build both web portals and mobile apps for patients?",
-        answer:
-          "Yes. We frequently pair a Next.js web portal for clinic staff with cross-platform Flutter iOS and Android apps for patients.",
-      },
-      {
-        question: "Can you integrate with our existing EHR, LIS, or billing software?",
-        answer:
-          "Yes. We build HL7/FHIR and REST API integrations to sync appointments, orders, and reports cleanly.",
-      },
-      {
-        question: "Do we own the source code of our custom healthcare platform?",
-        answer:
-          "Yes. You retain 100% ownership of the codebase, data schemas, and infrastructure configurations.",
-      },
-    ],
-    relatedTitle: "Related Healthcare & Platform Services",
-    relatedLinks: [
-      { label: "AI Solutions for Healthcare", href: "/industries/healthcare-ai-solutions", type: "AI" },
-      { label: "Clinical Document AI", href: "/industries/clinical-document-ai", type: "AI" },
-      { label: "Flutter App Development", href: "/services/flutter-app-development", type: "Mobile" },
-      { label: "Healthcare Industry Solutions", href: "/industries/healthcare", type: "Industry" },
     ],
   },
 
@@ -1428,7 +1269,7 @@ export const SERVICE_SEO_PAGES: Record<string, StaffingPageConfig> = {
     relatedTitle: "Explore Related Healthcare & AI Solutions",
     relatedLinks: [
       { label: "AI Solutions for Healthcare", href: "/industries/healthcare-ai-solutions", type: "Pillar" },
-      { label: "Healthcare Software Development", href: "/industries/healthcare-software-development", type: "Service" },
+      { label: "Healthcare & Wellness Solutions", href: "/industries/healthcare-wellness", type: "Industry" },
       { label: "Private LLM Development", href: "/services/private-llm-development", type: "AI" },
       { label: "Knowledge AI Product", href: "/products/knowledge-ai", type: "Product" },
     ],

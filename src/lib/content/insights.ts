@@ -1,6 +1,7 @@
 import { query } from "@/lib/db";
 import { getMediaPublicUrl } from "@/lib/storage";
 import type { InsightItem } from "@/data/insights";
+import { CONTENT_PLAN_ARTICLES } from "@/data/contentPlanArticles";
 import type { ArticleDetails } from "@/components/insights/articleContent";
 import type { ContentLocale } from "@/lib/content/types";
 
@@ -168,7 +169,7 @@ export async function getPublishedInsights(): Promise<DbInsightItem[]> {
       ORDER BY COALESCE(ci.published_at, ci.created_at) DESC, ci.created_at DESC`
     );
 
-    return res.rows.map((row) => {
+    const dbItems: DbInsightItem[] = res.rows.map((row) => {
       const meta = row.metadata ?? {};
       const resolvedImage =
         (row.cover_image_key ? getMediaPublicUrl(row.cover_image_key) : "") ||
@@ -185,7 +186,7 @@ export async function getPublishedInsights(): Promise<DbInsightItem[]> {
           publishedDate:
             b.displayDate?.trim() ||
             formatDate(row.published_at, String(meta.displayDate ?? "")),
-          author: b.author?.trim() || row.author || "Roacs Team",
+          author: b.author?.trim() || row.author || "Roacs Engineering Editorial",
           authorRole: b.authorRole?.trim() || row.author_role || "",
           tags:
             Array.isArray(b.tags) && b.tags.length > 0
@@ -206,7 +207,7 @@ export async function getPublishedInsights(): Promise<DbInsightItem[]> {
         category: en?.category || row.category || "Insights",
         readTime: en?.readTime || row.read_time || "5 min read",
         publishedDate: en?.publishedDate || formatDate(row.published_at),
-        author: en?.author || row.author || "Roacs Team",
+        author: en?.author || row.author || "Roacs Engineering Editorial",
         authorRole: en?.authorRole || row.author_role || "",
         image: resolvedImage,
         heroImage: resolvedImage,
@@ -216,10 +217,37 @@ export async function getPublishedInsights(): Promise<DbInsightItem[]> {
         translations: trMap,
       };
     });
+
+    return mergeFallbackInsights(dbItems);
   } catch (err) {
-    console.error("Failed to fetch insights from DB:", err);
-    return [];
+    console.error("Failed to fetch insights from DB, serving static fallback:", err);
+    return mergeFallbackInsights([]);
   }
+}
+
+function mergeFallbackInsights(dbItems: DbInsightItem[]): DbInsightItem[] {
+  const seen = new Set(dbItems.map((i) => i.slug));
+  const fallback: DbInsightItem[] = CONTENT_PLAN_ARTICLES.filter(
+    (entry) => !seen.has(entry.meta.slug)
+  ).map((entry) => ({
+    ...entry.meta,
+    kind: "insight",
+    translations: {
+      en: {
+        title: entry.meta.title,
+        excerpt: entry.meta.excerpt,
+        category: entry.meta.category,
+        readTime: entry.meta.readTime,
+        publishedDate: entry.meta.publishedDate,
+        author: entry.meta.author,
+        authorRole: entry.meta.authorRole,
+        tags: entry.meta.tags ?? [],
+        details: entry.details,
+      },
+    },
+  }));
+
+  return [...dbItems, ...fallback];
 }
 
 export async function getPublishedInsightBySlug(slug: string): Promise<{

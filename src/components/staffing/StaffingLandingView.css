@@ -5,11 +5,30 @@
 }
 
 .stf-hero {
-  background: radial-gradient(75% 85% at 80% 20%, rgba(30, 58, 138, 0.32) 0%, transparent 70%),
-    radial-gradient(50% 60% at 15% 85%, rgba(168, 16, 16, 0.18) 0%, transparent 65%),
-    #080d1a;
-  color: #ffffff;
-  padding: clamp(6.5rem, 11vw, 8.5rem) 0 clamp(3.75rem, 6vw, 5rem);
+  position: relative;
+  background: radial-gradient(
+    circle at 88% 42%,
+    rgba(200, 162, 122, 0.22) 0%,
+    rgba(200, 162, 122, 0.06) 36%,
+    #ffffff 68%
+  );
+  color: #101d35;
+  padding: clamp(5.5rem, 9vw, 7.5rem) 0 clamp(3rem, 5vw, 4.5rem);
+  overflow: hidden;
+  border-bottom: 1px solid rgba(11, 21, 40, 0.08);
+}
+
+.stf-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .stf-hero-grid {
+    grid-template-columns: 1fr 1.05fr;
+  }
 }
 
 .stf-eyebrow {
@@ -18,27 +37,118 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #c8a27a;
-  margin-bottom: 1rem;
+  color: #a81010;
+  margin-bottom: 0.9rem;
+}
+
+.stf-hero-title-wrap {
+  position: relative;
+  padding-inline-start: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.stf-hero-bar {
+  position: absolute;
+  inset-inline-start: 0;
+  top: -0.35rem;
+  bottom: -0.35rem;
+  width: 54px;
+  background: rgba(200, 162, 122, 0.28);
+  z-index: 0;
 }
 
 .stf-h1 {
+  position: relative;
+  z-index: 1;
   font-family: var(--font-bona-nova), Georgia, serif;
-  font-size: clamp(2.15rem, 4.4vw, 3.65rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  color: #ffffff;
-  max-width: 18ch;
-  margin: 0 0 1.25rem;
+  font-size: clamp(2.35rem, 4.8vw, 3.9rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: #101d35;
+  max-width: 15ch;
+  margin: 0;
+}
+
+.stf-hero-tagline {
+  position: relative;
+  display: inline-block;
+  margin: 0 0 1.75rem;
+  padding: 0.5rem 0;
+}
+
+.stf-slash-top {
+  width: 76px;
+  height: 8px;
+  background: #c8a27a;
+  transform: skewX(-28deg);
+  margin-bottom: 0.6rem;
+}
+
+.stf-slash-bot {
+  width: 84px;
+  height: 8px;
+  background: #101d35;
+  transform: skewX(-28deg);
+  margin-top: 0.6rem;
+  margin-inline-start: 2.5rem;
 }
 
 .stf-lead {
-  font-size: clamp(1.02rem, 1.3vw, 1.2rem);
-  line-height: 1.68;
-  color: rgba(255, 255, 255, 0.84);
-  max-width: 62ch;
-  margin: 0 0 2rem;
+  font-size: clamp(1.02rem, 1.35vw, 1.18rem);
+  font-weight: 600;
+  line-height: 1.55;
+  color: #101d35;
+  max-width: 52ch;
+  margin: 0;
+}
+
+.stf-lifecycle-card {
+  position: relative;
+  padding: 0;
+  background: transparent;
+}
+
+@keyframes stf-node-bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+@keyframes stf-dash-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.stf-node {
+  animation: stf-node-bob 5.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform;
+  filter: drop-shadow(0 10px 16px rgba(16, 29, 53, 0.14));
+}
+
+.stf-node.d1 {
+  animation-delay: 0s;
+}
+.stf-node.d2 {
+  animation-delay: 0.5s;
+}
+.stf-node.d3 {
+  animation-delay: 1s;
+}
+.stf-node.d4 {
+  animation-delay: 1.5s;
+}
+
+.stf-flow-anim {
+  stroke-dasharray: 5 4;
+  animation: stf-dash-flow 1.8s linear infinite;
 }
 
 .stf-hero-actions {
@@ -70,17 +180,18 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.85rem 1.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  color: #ffffff;
+  border: 1px solid rgba(11, 21, 40, 0.24);
+  background-color: #ffffff;
+  color: #0b1528;
   font-weight: 600;
   font-size: 0.92rem;
   text-decoration: none;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
 .stf-btn-ghost:hover {
-  border-color: #ffffff;
-  background-color: rgba(255, 255, 255, 0.08);
+  border-color: #0b1528;
+  background-color: #f1efe9;
 }
 
 .stf-sec {

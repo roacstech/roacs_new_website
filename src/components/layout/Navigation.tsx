@@ -34,6 +34,8 @@ const SERVICE_MEGA_COLUMNS: MegaMenuColumn[] = [
       { label: "AI & Intelligent Automation", href: "/services/ai-solutions" },
       { label: "Generative AI & LLM Systems", href: "/services/generative-ai-llm" },
       { label: "Domain RAG & Knowledge AI", href: "/services/domain-rag-knowledge-ai" },
+      { label: "Private LLM Development", href: "/services/private-llm-development" },
+      { label: "AI Automation Services", href: "/services/ai-automation" },
       { label: "Machine Learning & Analytics", href: "/services/machine-learning-analytics" },
       { label: "Computer Vision & OCR", href: "/services/computer-vision-ocr" },
     ],
@@ -42,8 +44,11 @@ const SERVICE_MEGA_COLUMNS: MegaMenuColumn[] = [
     title: "Development",
     items: [
       { label: "Custom Software Development", href: "/services/custom-software-development" },
+      { label: "Enterprise Software Development", href: "/services/enterprise-software-development" },
       { label: "Web Application Development", href: "/services/web-development" },
       { label: "Mobile App Development", href: "/services/mobile-development" },
+      { label: "Flutter App Development", href: "/services/flutter-app-development" },
+      { label: "Multilingual E-commerce", href: "/services/multilingual-ecommerce-development" },
       { label: "Multi-Tenant SaaS Platforms", href: "/services/multi-tenant-saas" },
       { label: "UI/UX & Product Design", href: "/services/ui-ux-design" },
       { label: "API & System Integration", href: "/services/api-system-integration" },
@@ -68,6 +73,9 @@ const SERVICE_MEGA_COLUMNS: MegaMenuColumn[] = [
       { label: "Digital Transformation Roadmap", href: "/services/digital-transformation-roadmap" },
       { label: "Startup & MVP Consulting", href: "/services/startup-mvp-consulting" },
       { label: "Legacy System Modernization", href: "/services/legacy-system-modernization" },
+      { label: "IT Staff Augmentation", href: "/services/staff-augmentation" },
+      { label: "Hire Dedicated Developers", href: "/services/hire-full-stack-developers" },
+      { label: "Travel & GDS Portals", href: "/services/travel-software-development" },
     ],
   },
 ];
@@ -77,6 +85,7 @@ const INDUSTRY_MEGA_COLUMNS = [
     title: "Essential Sectors",
     items: [
       { label: "Healthcare & Wellness", desc: "Clinical portals, telemedicine & privacy-first workflows", href: "/industries/healthcare-wellness" },
+      { label: "Healthcare AI Solutions", desc: "Clinical document AI & privacy-first triage", href: "/industries/healthcare-ai-solutions" },
       { label: "FinTech & Banking", desc: "Secure payment rails & compliance systems", href: "/industries/fintech-banking" },
       { label: "eCommerce & Retail", desc: "High-volume storefronts & omnichannel ERP", href: "/industries/ecommerce-retail" },
       { label: "Global Logistics", desc: "Fleet tracking & supply chain automation", href: "/industries/global-logistics" },
@@ -89,6 +98,8 @@ const INDUSTRY_MEGA_COLUMNS = [
       { label: "Prefab & Smart Housing", desc: "Modular construction & digital configurators", href: "/industries/smart-housing" },
       { label: "Manufacturing & IoT", desc: "Predictive maintenance & plant dashboards", href: "/industries/manufacturing-iot" },
       { label: "Industrial Safety & EHS", desc: "AI PPE detection & incident reporting", href: "/industries/industrial-safety" },
+      { label: "Construction Software", desc: "Jobsite material control & contractor safety", href: "/industries/construction-software-development" },
+      { label: "Textile & Cotton Software", desc: "Ginning, lot traceability & trading workflows", href: "/industries/textile-cotton-software" },
       { label: "Global Trade", desc: "Cross-border commerce & customs portals", href: "/industries/global-trade" },
     ],
   },
@@ -97,6 +108,7 @@ const INDUSTRY_MEGA_COLUMNS = [
     items: [
       { label: "AI & Intelligent Systems", desc: "Private RAG assistants & OCR pipelines", href: "/industries/ai-intelligent-systems" },
       { label: "Travel & Hospitality", desc: "Real-time booking engines & itinerary apps", href: "/industries/travel-hospitality" },
+      { label: "Travel & GDS Portals", desc: "Amadeus, Galileo & B2B flight booking systems", href: "/services/travel-software-development" },
       { label: "Digital Media & Streaming", desc: "Low-latency video & content platforms", href: "/industries/media-streaming" },
       { label: "Enterprise SaaS", desc: "Multi-tenant cloud platforms built to scale", href: "/industries/enterprise-saas" },
     ],
@@ -584,6 +596,44 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
                         </Link>
                       ))}
                     </div>
+
+                    <div
+                      style={{
+                        display: "flex",
+                        flexWrap: "wrap",
+                        alignItems: "center",
+                        gap: "0.75rem 1.5rem",
+                        marginTop: "0.85rem",
+                        paddingTop: "0.75rem",
+                        borderTop: "1px solid rgba(16, 29, 53, 0.08)",
+                      }}
+                    >
+                      <span
+                        style={{
+                          fontSize: "0.72rem",
+                          fontWeight: 700,
+                          letterSpacing: "0.08em",
+                          textTransform: "uppercase",
+                          color: "#64748B",
+                        }}
+                      >
+                        Specialized Suites:
+                      </span>
+                      <Link
+                        href="/products/towing-management-software"
+                        onClick={closeAll}
+                        style={{ fontSize: "0.86rem", fontWeight: 600, color: "#101D35", textDecoration: "none" }}
+                      >
+                        Towing Management Software →
+                      </Link>
+                      <Link
+                        href="/products/ehs-ai-software"
+                        onClick={closeAll}
+                        style={{ fontSize: "0.86rem", fontWeight: 600, color: "#101D35", textDecoration: "none" }}
+                      >
+                        EHS AI Software →
+                      </Link>
+                    </div>
                   </motion.div>
                 )}
 
@@ -673,6 +723,44 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
                         </Link>
                       </div>
                     </div>
+
+                    <div
+                      style={{
+                        display: "flex",
+                        flexWrap: "wrap",
+                        alignItems: "center",
+                        gap: "0.75rem 1.5rem",
+                        marginTop: "0.85rem",
+                        paddingTop: "0.75rem",
+                        borderTop: "1px solid rgba(16, 29, 53, 0.08)",
+                      }}
+                    >
+                      <span
+                        style={{
+                          fontSize: "0.72rem",
+                          fontWeight: 700,
+                          letterSpacing: "0.08em",
+                          textTransform: "uppercase",
+                          color: "#64748B",
+                        }}
+                      >
+                        Specialized Suites:
+                      </span>
+                      <Link
+                        href="/products/towing-management-software"
+                        onClick={closeAll}
+                        style={{ fontSize: "0.86rem", fontWeight: 600, color: "#101D35", textDecoration: "none" }}
+                      >
+                        Towing Management Software →
+                      </Link>
+                      <Link
+                        href="/products/ehs-ai-software"
+                        onClick={closeAll}
+                        style={{ fontSize: "0.86rem", fontWeight: 600, color: "#101D35", textDecoration: "none" }}
+                      >
+                        EHS AI Software →
+                      </Link>
+                    </div>
                   </motion.div>
                 )}
 
@@ -747,6 +835,8 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
                             style={{
                               display: "inline-flex",
                               alignItems: "center",
+                              alignSelf: "flex-start",
+                              width: "fit-content",
                               gap: "0.35rem",
                               fontSize: "0.84rem",
                               fontWeight: 600,
@@ -760,6 +850,58 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
                         </div>
                       );
                     })}
+
+                    <div
+                      style={{
+                        gridColumn: "1 / -1",
+                        display: "flex",
+                        flexWrap: "wrap",
+                        alignItems: "center",
+                        gap: "0.65rem 1.5rem",
+                        paddingTop: "0.85rem",
+                        borderTop: "1px solid rgba(16, 29, 53, 0.08)",
+                      }}
+                    >
+                      <span
+                        style={{
+                          fontSize: "0.72rem",
+                          fontWeight: 700,
+                          letterSpacing: "0.08em",
+                          textTransform: "uppercase",
+                          color: "#64748B",
+                        }}
+                      >
+                        Tools &amp; Calculators:
+                      </span>
+                      <Link
+                        href="/tools/staff-augmentation-cost-calculator"
+                        onClick={closeAll}
+                        style={{ fontSize: "0.84rem", fontWeight: 600, color: "#101D35", textDecoration: "none" }}
+                      >
+                        Staff Augmentation Calculator →
+                      </Link>
+                      <Link
+                        href="/tools/flutter-app-cost-calculator"
+                        onClick={closeAll}
+                        style={{ fontSize: "0.84rem", fontWeight: 600, color: "#101D35", textDecoration: "none" }}
+                      >
+                        Flutter Cost Calculator →
+                      </Link>
+                      <Link
+                        href="/tools/gds-integration-checklist"
+                        onClick={closeAll}
+                        style={{ fontSize: "0.84rem", fontWeight: 600, color: "#101D35", textDecoration: "none" }}
+                      >
+                        GDS Integration Checklist →
+                      </Link>
+                      <Link
+                        href="/tools/ehs-material-roi-calculator"
+                        onClick={closeAll}
+                        style={{ fontSize: "0.84rem", fontWeight: 600, color: "#101D35", textDecoration: "none" }}
+                      >
+                        EHS &amp; Material ROI Calculator →
+                      </Link>
+                    </div>
                   </motion.div>
                 )}
               </AnimatePresence>

@@ -323,9 +323,11 @@ export function GlobalPresenceSection() {
             display: "flex",
             flexWrap: "wrap",
             alignItems: "center",
-            gap: "2rem",
+            justifyContent: "space-between",
+            gap: "1rem 2rem",
             marginTop: "2rem",
             paddingTop: "1.25rem",
+            borderTop: "1px solid rgba(16, 29, 53, 0.08)",
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>

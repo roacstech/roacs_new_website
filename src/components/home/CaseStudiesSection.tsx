@@ -227,27 +227,28 @@ export function CaseStudiesSection({ studies }: CaseStudiesSectionProps) {
             marginBottom: "clamp(2.5rem, 4.5vw, 3.5rem)",
           }}
         >
-          <Link
-            href={`/case-studies/${featuredSlug}`}
-            className="cs-card-link"
-            style={{ textDecoration: "none", color: "inherit", display: "block" }}
-          >
-            <div className="cs-featured-grid">
-              {/* Image */}
-              <motion.div
-                initial={
-                  shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: isRTL ? 100 : -100 }
-                }
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: "0px 0px -120px 0px" }}
-                transition={{ duration: 0.9, ease: [0.25, 0.46, 0.45, 0.94] }}
+          <div className="cs-featured-grid">
+            {/* Image */}
+            <motion.div
+              initial={
+                shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: isRTL ? 100 : -100 }
+              }
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "0px 0px -120px 0px" }}
+              transition={{ duration: 0.9, ease: [0.25, 0.46, 0.45, 0.94] }}
+            >
+              <Link
+                href={`/case-studies/${featuredSlug}`}
+                className="cs-card-link"
                 style={{
                   position: "relative",
+                  display: "block",
                   width: "100%",
                   aspectRatio: "16 / 10",
                   borderRadius: 0,
                   overflow: "hidden",
                   backgroundColor: "#E7E5DF",
+                  textDecoration: "none",
                 }}
               >
                 <Image
@@ -258,95 +259,106 @@ export function CaseStudiesSection({ studies }: CaseStudiesSectionProps) {
                   className="cs-card-img"
                   style={{ objectFit: "cover" }}
                 />
-              </motion.div>
+              </Link>
+            </motion.div>
 
-              {/* Editorial Metric & Summary */}
-              <motion.div
-                initial={
-                  shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: isRTL ? -100 : 100 }
-                }
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: "0px 0px -120px 0px" }}
-                transition={{ duration: 0.9, ease: [0.25, 0.46, 0.45, 0.94] }}
+            {/* Editorial Metric & Summary */}
+            <motion.div
+              initial={
+                shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: isRTL ? -100 : 100 }
+              }
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "0px 0px -120px 0px" }}
+              transition={{ duration: 0.9, ease: [0.25, 0.46, 0.45, 0.94] }}
+            >
+              <div
+                style={{
+                  fontFamily: 'var(--font-bona-nova), Georgia, serif',
+                  fontSize: "clamp(2.4rem, 3.8vw, 3.5rem)",
+                  fontWeight: 400,
+                  lineHeight: 1.05,
+                  color: "#101D35",
+                  marginBottom: "0.45rem",
+                  textAlign: isRTL ? "right" : "left",
+                }}
               >
-                <div
-                  style={{
-                    fontFamily: 'var(--font-bona-nova), Georgia, serif',
-                    fontSize: "clamp(2.4rem, 3.8vw, 3.5rem)",
-                    fontWeight: 400,
-                    lineHeight: 1.05,
-                    color: "#101D35",
-                    marginBottom: "0.45rem",
-                    textAlign: isRTL ? "right" : "left",
-                  }}
-                >
-                  {t.metricValue}
-                </div>
-                <div
-                  className="cs-meta-label"
-                  style={{
-                    fontSize: "0.72rem",
-                    fontWeight: 600,
-                    letterSpacing: "0.12em",
-                    textTransform: "uppercase",
-                    color: "#64748B",
-                    paddingBottom: "1.25rem",
-                    marginBottom: "1.25rem",
-                    borderBottom: "1px solid rgba(16, 29, 53, 0.12)",
-                  }}
-                >
-                  {t.metricLabel}
-                </div>
+                {t.metricValue}
+              </div>
+              <div
+                className="cs-meta-label"
+                style={{
+                  fontSize: "0.72rem",
+                  fontWeight: 600,
+                  letterSpacing: "0.12em",
+                  textTransform: "uppercase",
+                  color: "#64748B",
+                  paddingBottom: "1.25rem",
+                  marginBottom: "1.25rem",
+                  borderBottom: "1px solid rgba(16, 29, 53, 0.12)",
+                }}
+              >
+                {t.metricLabel}
+              </div>
 
-                <div
-                  className="cs-meta-label"
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    fontSize: "0.72rem",
-                    fontWeight: 600,
-                    letterSpacing: "0.1em",
-                    textTransform: "uppercase",
-                    color: "#64748B",
-                    marginBottom: "0.75rem",
-                  }}
-                >
-                  <span>{featuredItem.category}</span>
-                  <span>{t.impactLabel}</span>
-                </div>
+              <div
+                className="cs-meta-label"
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  fontSize: "0.72rem",
+                  fontWeight: 600,
+                  letterSpacing: "0.1em",
+                  textTransform: "uppercase",
+                  color: "#64748B",
+                  marginBottom: "0.75rem",
+                }}
+              >
+                <span>{featuredItem.category}</span>
+                <span>{t.impactLabel}</span>
+              </div>
 
-                <h3
-                  style={{
-                    fontFamily: 'var(--font-bona-nova), Georgia, serif',
-                    fontSize: "clamp(1.75rem, 2.6vw, 2.35rem)",
-                    fontWeight: 400,
-                    lineHeight: 1.2,
-                    color: "#101D35",
-                    margin: "0 0 0.85rem",
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "0.45rem",
-                    flexWrap: "wrap",
-                  }}
+              <h3
+                style={{
+                  fontFamily: 'var(--font-bona-nova), Georgia, serif',
+                  fontSize: "clamp(1.75rem, 2.6vw, 2.35rem)",
+                  fontWeight: 400,
+                  lineHeight: 1.2,
+                  color: "#101D35",
+                  margin: "0 0 0.85rem",
+                }}
+              >
+                <Link
+                  href={`/case-studies/${featuredSlug}`}
+                  className="cs-card-link"
+                  style={{ textDecoration: "none", color: "inherit", display: "inline" }}
                 >
                   <span>{featuredItem.title}</span>
-                  <ArrowRight size={20} strokeWidth={1.6} className="cs-arrow-icon cs-inline-arrow" />
-                </h3>
+                  <ArrowRight
+                    size={20}
+                    strokeWidth={1.6}
+                    className="cs-arrow-icon cs-inline-arrow"
+                    style={{
+                      display: "inline-block",
+                      verticalAlign: "middle",
+                      marginInlineStart: "0.45rem",
+                    }}
+                  />
+                </Link>
+              </h3>
 
-                <p
-                  style={{
-                    fontSize: "0.95rem",
-                    lineHeight: 1.65,
-                    color: "#475569",
-                    margin: 0,
-                  }}
-                >
-                  {featuredItem.description}
-                </p>
-              </motion.div>
-            </div>
-          </Link>
+              <p
+                style={{
+                  fontSize: "0.95rem",
+                  lineHeight: 1.65,
+                  color: "#475569",
+                  margin: 0,
+                }}
+              >
+                {featuredItem.description}
+              </p>
+            </motion.div>
+          </div>
         </div>
 
         {/* Bottom 3-Column Case Studies Grid */}
@@ -368,77 +380,81 @@ export function CaseStudiesSection({ studies }: CaseStudiesSectionProps) {
               <Link
                 href={`/case-studies/${project.slug}`}
                 className="cs-card-link"
-                style={{ textDecoration: "none", color: "inherit", display: "block" }}
+                style={{
+                  position: "relative",
+                  display: "block",
+                  width: "100%",
+                  aspectRatio: "16 / 10",
+                  borderRadius: 0,
+                  overflow: "hidden",
+                  backgroundColor: "#E7E5DF",
+                  marginBottom: "1.1rem",
+                  textDecoration: "none",
+                }}
               >
-                <div
-                  style={{
-                    position: "relative",
-                    width: "100%",
-                    aspectRatio: "16 / 10",
-                    borderRadius: 0,
-                    overflow: "hidden",
-                    backgroundColor: "#E7E5DF",
-                    marginBottom: "1.1rem",
-                  }}
-                >
-                  <Image
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    sizes="(max-width: 767px) 100vw, 33vw"
-                    className="cs-card-img"
-                    style={{ objectFit: "cover" }}
-                  />
-                </div>
+                <Image
+                  src={project.image}
+                  alt={project.title}
+                  fill
+                  sizes="(max-width: 767px) 100vw, 33vw"
+                  className="cs-card-img"
+                  style={{ objectFit: "cover" }}
+                />
+              </Link>
 
-                <div
-                  className="cs-meta-label"
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    fontSize: "0.72rem",
-                    fontWeight: 600,
-                    letterSpacing: "0.1em",
-                    textTransform: "uppercase",
-                    color: "#64748B",
-                    paddingBottom: "0.75rem",
-                    marginBottom: "0.75rem",
-                    borderBottom: "1px solid rgba(16, 29, 53, 0.12)",
-                  }}
-                >
-                  <span>{project.category}</span>
-                  <span>{t.impactLabel}</span>
-                </div>
+              <div
+                className="cs-meta-label"
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  fontSize: "0.72rem",
+                  fontWeight: 600,
+                  letterSpacing: "0.1em",
+                  textTransform: "uppercase",
+                  color: "#64748B",
+                  paddingBottom: "0.75rem",
+                  marginBottom: "0.75rem",
+                  borderBottom: "1px solid rgba(16, 29, 53, 0.12)",
+                }}
+              >
+                <span>{project.category}</span>
+                <span>{t.impactLabel}</span>
+              </div>
 
-                <h3
-                  style={{
-                    fontFamily: 'var(--font-bona-nova), Georgia, serif',
-                    fontSize: "clamp(1.35rem, 1.8vw, 1.6rem)",
-                    fontWeight: 400,
-                    lineHeight: 1.25,
-                    color: "#101D35",
-                    margin: "0 0 0.55rem",
-                  }}
+              <h3
+                style={{
+                  fontFamily: 'var(--font-bona-nova), Georgia, serif',
+                  fontSize: "clamp(1.35rem, 1.8vw, 1.6rem)",
+                  fontWeight: 400,
+                  lineHeight: 1.25,
+                  color: "#101D35",
+                  margin: "0 0 0.55rem",
+                }}
+              >
+                <Link
+                  href={`/case-studies/${project.slug}`}
+                  className="cs-card-link"
+                  style={{ textDecoration: "none", color: "inherit", display: "inline" }}
                 >
                   {project.title}
-                </h3>
+                </Link>
+              </h3>
 
-                <p
-                  style={{
-                    fontSize: "0.9rem",
-                    lineHeight: 1.58,
-                    color: "#475569",
-                    margin: 0,
-                    display: "-webkit-box",
-                    WebkitLineClamp: 2,
-                    WebkitBoxOrient: "vertical",
-                    overflow: "hidden",
-                  }}
-                >
-                  {project.description}
-                </p>
-              </Link>
+              <p
+                style={{
+                  fontSize: "0.9rem",
+                  lineHeight: 1.58,
+                  color: "#475569",
+                  margin: 0,
+                  display: "-webkit-box",
+                  WebkitLineClamp: 2,
+                  WebkitBoxOrient: "vertical",
+                  overflow: "hidden",
+                }}
+              >
+                {project.description}
+              </p>
             </motion.article>
           ))}
         </div>
