@@ -1374,16 +1374,15 @@ export const LOCALIZED_MARKET_PAGES: Record<string, LocalizedPageEntry> = {
             "نعم، ندمج محتوى GDS مع شركات الطيران الاقتصادي LCC وواجهات NDC في محرك واحد.",
         },
         {
-          question: "هل لدينا قائمة جاهزية لفحص متطلبات GDS؟",
+          question: "هل تساعدوننا في فحص جاهزية متطلبات GDS؟",
           answer:
-            "نعم، يمكنك تجربة قائمة فحص تكامل GDS التفاعلية لدينا عبر /tools/gds-integration-checklist.",
+            "نعم، تواصل معنا عبر /contact لمراجعة جميع متطلبات الاعتماد والتكامل الفني مع فريق هندسة السفر لدينا.",
         },
       ],
       relatedTitle: "روابط السفر والخدمات",
       relatedLinks: [
         { label: "Travel Portal (English)", href: "/services/travel-software-development", type: "EN" },
         { label: "خدمات الإمارات (بالعربية)", href: "/ar/software-development-company-uae", type: "UAE" },
-        { label: "قائمة فحص تكامل GDS", href: "/tools/gds-integration-checklist", type: "أداة" },
         { label: "تواصل معنا", href: "/contact", type: "استفسار" },
       ],
     },
@@ -1556,7 +1555,6 @@ export const LOCALIZED_MARKET_PAGES: Record<string, LocalizedPageEntry> = {
       relatedLinks: [
         { label: "Canada (Version anglaise)", href: "/software-development-company-canada", type: "EN" },
         { label: "Développement sur mesure (FR)", href: "/fr-ca/custom-software-development", type: "Service" },
-        { label: "Calculateur Staff Augmentation", href: "/tools/staff-augmentation-cost-calculator", type: "Outil" },
         { label: "Contact", href: "/contact", type: "Demande" },
       ],
     },

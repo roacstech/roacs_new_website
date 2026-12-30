@@ -88,9 +88,9 @@ export const CONTENT_PLAN_ARTICLES: ContentPlanArticleEntry[] = [
           ],
         },
         {
-          title: "Use Our Interactive Cost Calculator",
+          title: "Request a Tailored Engagement Estimate",
           paragraphs: [
-            "To model multi-quarter budgets across team sizes and comparison regions (USA, Canada, UAE/Singapore, and Western Europe), explore the Roacs IT Staff Augmentation Cost Calculator at /tools/staff-augmentation-cost-calculator or speak with our IT staff augmentation team.",
+            "To model multi-quarter budgets across team sizes and comparison regions (USA, Canada, UAE/Singapore, and Western Europe), speak with our IT staff augmentation team or request a tailored proposal through /contact.",
           ],
         },
       ],
@@ -178,9 +178,9 @@ export const CONTENT_PLAN_ARTICLES: ContentPlanArticleEntry[] = [
           ],
         },
         {
-          title: "Interactive Checklist Tool",
+          title: "Get a Readiness Assessment",
           paragraphs: [
-            "Walk through all 16 prerequisites—and export a printable PDF for your team—on our GDS Integration Readiness Checklist at /tools/gds-integration-checklist.",
+            "Walk through all 16 prerequisites with our travel engineering team—reach out via /contact to schedule a GDS integration review.",
           ],
         },
       ],
@@ -400,7 +400,7 @@ export const CONTENT_PLAN_ARTICLES: ContentPlanArticleEntry[] = [
         {
           title: "Model Your Site Savings",
           paragraphs: [
-            "Estimate potential monthly and annual recovery across your active jobsites using our EHS & Material ROI Calculator at /tools/ehs-material-roi-calculator.",
+            "Estimate potential monthly and annual recovery across your active jobsites by speaking with our construction software team via /contact.",
           ],
         },
       ],
@@ -514,7 +514,7 @@ export const CONTENT_PLAN_ARTICLES: ContentPlanArticleEntry[] = [
         {
           title: "When Flutter Wins on Speed and Consistency",
           paragraphs: [
-            "For B2B field apps, consumer marketplaces, travel portals, and fintech/health products, Flutter delivers near-native 60/120fps performance from one clean Dart codebase—and teams can scope budgets quickly with our Flutter App Cost Calculator at /tools/flutter-app-cost-calculator.",
+            "For B2B field apps, consumer marketplaces, travel portals, and fintech/health products, Flutter delivers near-native 60/120fps performance from one clean Dart codebase—and teams can scope timelines and budgets with our Flutter engineers via /contact.",
           ],
         },
       ],

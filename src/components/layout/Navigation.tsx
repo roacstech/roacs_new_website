@@ -597,43 +597,6 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
                       ))}
                     </div>
 
-                    <div
-                      style={{
-                        display: "flex",
-                        flexWrap: "wrap",
-                        alignItems: "center",
-                        gap: "0.75rem 1.5rem",
-                        marginTop: "0.85rem",
-                        paddingTop: "0.75rem",
-                        borderTop: "1px solid rgba(16, 29, 53, 0.08)",
-                      }}
-                    >
-                      <span
-                        style={{
-                          fontSize: "0.72rem",
-                          fontWeight: 700,
-                          letterSpacing: "0.08em",
-                          textTransform: "uppercase",
-                          color: "#64748B",
-                        }}
-                      >
-                        Specialized Suites:
-                      </span>
-                      <Link
-                        href="/products/towing-management-software"
-                        onClick={closeAll}
-                        style={{ fontSize: "0.86rem", fontWeight: 600, color: "#101D35", textDecoration: "none" }}
-                      >
-                        Towing Management Software →
-                      </Link>
-                      <Link
-                        href="/products/ehs-ai-software"
-                        onClick={closeAll}
-                        style={{ fontSize: "0.86rem", fontWeight: 600, color: "#101D35", textDecoration: "none" }}
-                      >
-                        EHS AI Software →
-                      </Link>
-                    </div>
                   </motion.div>
                 )}
 
@@ -724,43 +687,6 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
                       </div>
                     </div>
 
-                    <div
-                      style={{
-                        display: "flex",
-                        flexWrap: "wrap",
-                        alignItems: "center",
-                        gap: "0.75rem 1.5rem",
-                        marginTop: "0.85rem",
-                        paddingTop: "0.75rem",
-                        borderTop: "1px solid rgba(16, 29, 53, 0.08)",
-                      }}
-                    >
-                      <span
-                        style={{
-                          fontSize: "0.72rem",
-                          fontWeight: 700,
-                          letterSpacing: "0.08em",
-                          textTransform: "uppercase",
-                          color: "#64748B",
-                        }}
-                      >
-                        Specialized Suites:
-                      </span>
-                      <Link
-                        href="/products/towing-management-software"
-                        onClick={closeAll}
-                        style={{ fontSize: "0.86rem", fontWeight: 600, color: "#101D35", textDecoration: "none" }}
-                      >
-                        Towing Management Software →
-                      </Link>
-                      <Link
-                        href="/products/ehs-ai-software"
-                        onClick={closeAll}
-                        style={{ fontSize: "0.86rem", fontWeight: 600, color: "#101D35", textDecoration: "none" }}
-                      >
-                        EHS AI Software →
-                      </Link>
-                    </div>
                   </motion.div>
                 )}
 
@@ -850,58 +776,6 @@ export function Navigation({ onMenuOpenChange }: NavigationProps = {}) {
                         </div>
                       );
                     })}
-
-                    <div
-                      style={{
-                        gridColumn: "1 / -1",
-                        display: "flex",
-                        flexWrap: "wrap",
-                        alignItems: "center",
-                        gap: "0.65rem 1.5rem",
-                        paddingTop: "0.85rem",
-                        borderTop: "1px solid rgba(16, 29, 53, 0.08)",
-                      }}
-                    >
-                      <span
-                        style={{
-                          fontSize: "0.72rem",
-                          fontWeight: 700,
-                          letterSpacing: "0.08em",
-                          textTransform: "uppercase",
-                          color: "#64748B",
-                        }}
-                      >
-                        Tools &amp; Calculators:
-                      </span>
-                      <Link
-                        href="/tools/staff-augmentation-cost-calculator"
-                        onClick={closeAll}
-                        style={{ fontSize: "0.84rem", fontWeight: 600, color: "#101D35", textDecoration: "none" }}
-                      >
-                        Staff Augmentation Calculator →
-                      </Link>
-                      <Link
-                        href="/tools/flutter-app-cost-calculator"
-                        onClick={closeAll}
-                        style={{ fontSize: "0.84rem", fontWeight: 600, color: "#101D35", textDecoration: "none" }}
-                      >
-                        Flutter Cost Calculator →
-                      </Link>
-                      <Link
-                        href="/tools/gds-integration-checklist"
-                        onClick={closeAll}
-                        style={{ fontSize: "0.84rem", fontWeight: 600, color: "#101D35", textDecoration: "none" }}
-                      >
-                        GDS Integration Checklist →
-                      </Link>
-                      <Link
-                        href="/tools/ehs-material-roi-calculator"
-                        onClick={closeAll}
-                        style={{ fontSize: "0.84rem", fontWeight: 600, color: "#101D35", textDecoration: "none" }}
-                      >
-                        EHS &amp; Material ROI Calculator →
-                      </Link>
-                    </div>
                   </motion.div>
                 )}
               </AnimatePresence>
