@@ -24,15 +24,15 @@ const GEO_SPECS: GeoMarketSpec[] = [
     metaDescription:
       "Roacs serves USA businesses with custom software, Flutter apps, AI systems and dedicated developers, delivered remotely from India.",
     lead: "With a US office in Saint Cloud, MN (+1 320-316-2929) and engineering headquarters in India, Roacs delivers custom software, private AI systems, Flutter apps, and dedicated developers with US timezone overlap.",
-    timezone: "EST / CST / PST overlap windows",
+    timezone: "9.5–15.5 hrs behind IST (by zone) · EST/CST morning overlap + overnight follow-the-sun delivery",
     localOffice: "3417 3rd St N, Saint Cloud, MN 56303",
     regionalFocus: [
-      "Custom Enterprise ERP & SaaS",
-      "Private LLM & RAG Systems",
-      "Towing & Fleet Dispatch Platforms",
-      "US-Aligned Staff Augmentation",
+      "Staff Augmentation (incl. Flutter, AWS, Java, .NET)",
+      "Towing Dispatch & Fleet Software",
+      "EHS AI & Healthcare AI Systems",
+      "Travel GDS Portals & Enterprise SaaS",
     ],
-    industries: ["Towing & Roadside", "Healthcare Ops", "Construction & Logistics", "B2B SaaS"],
+    industries: ["Towing & Roadside", "Healthcare Ops", "Construction & EHS", "Travel & B2B SaaS"],
     keywords: [
       "software development company in USA",
       "custom software development USA",
@@ -53,14 +53,14 @@ const GEO_SPECS: GeoMarketSpec[] = [
     metaDescription:
       "Roacs serves Canada businesses with custom software, Flutter apps, AI systems and dedicated developers, delivered remotely from India.",
     lead: "Roacs serves Canadian businesses across Toronto, Vancouver, Montreal, and Calgary with custom enterprise software, bilingual English/French web & Flutter apps, private AI, and dedicated engineering teams delivered remotely from India.",
-    timezone: "EST / MST / PST daily overlap",
+    timezone: "9.5–13.5 hrs behind IST (by zone) · EST/CST overlap + overnight delivery",
     regionalFocus: [
-      "Bilingual EN / FR-CA Platforms",
-      "Custom SaaS & Cloud Modernization",
-      "Private LLM & Document AI",
-      "Dedicated Full Stack & Flutter Pods",
+      "Staff Augmentation (incl. Flutter) & Dedicated Pods",
+      "Healthcare AI & Private VPC Knowledge Systems",
+      "EHS AI, Material Management & Towing Software",
+      "French (fr-CA) & English Bilingual E-commerce",
     ],
-    industries: ["SaaS & Fintech", "Healthcare Ops", "Construction & Trades", "E-commerce"],
+    industries: ["Healthcare Ops", "Construction & EHS", "Towing & Fleet", "Bilingual E-commerce"],
     keywords: [
       "software development company in Canada",
       "custom software development Canada",
@@ -112,14 +112,14 @@ const GEO_SPECS: GeoMarketSpec[] = [
     metaDescription:
       "Roacs serves Dubai businesses with custom software, Flutter apps, AI systems and dedicated developers, delivered remotely from India.",
     lead: "Roacs partners with Dubai travel agencies, real estate and construction groups, and enterprise teams—delivering custom platforms, B2B/B2C flight portals, Arabic RTL apps, AI automation, and dedicated developers remotely from India.",
-    timezone: "GST (UTC+4) — full business-day overlap with India",
+    timezone: "1.5 hrs behind IST (GST UTC+4) — full business-day overlap with India",
     regionalFocus: [
-      "B2B & B2C Travel Portals (GDS / NDC)",
+      "Amadeus & Galileo Travel Portals (GDS / NDC)",
       "Arabic RTL & Multilingual E-commerce",
-      "Construction EHS & Material Control",
-      "Flutter Mobile & Enterprise SaaS",
+      "Staff Augmentation (incl. Flutter) & Dedicated Teams",
+      "Healthcare AI & Enterprise Automation",
     ],
-    industries: ["Travel Agencies & TMCs", "Construction & Property", "Luxury Retail", "Logistics"],
+    industries: ["Travel Agencies & TMCs", "Healthcare & Clinics", "Retail & E-commerce", "Construction & Logistics"],
     keywords: [
       "software development company in Dubai",
       "custom software development Dubai",
@@ -141,12 +141,12 @@ const GEO_SPECS: GeoMarketSpec[] = [
     metaDescription:
       "Roacs serves Abu Dhabi businesses with custom software, Flutter apps, AI systems and dedicated developers, delivered remotely from India.",
     lead: "Serving Abu Dhabi enterprises, energy/industrial contractors, and service organizations with private VPC AI, custom ERP platforms, EHS safety software, and dedicated engineers delivered remotely from India.",
-    timezone: "GST (UTC+4) — full business-day overlap with India",
+    timezone: "1.5 hrs behind IST (GST UTC+4) — full business-day overlap with India",
     regionalFocus: [
-      "Private VPC LLM & Knowledge AI",
-      "Industrial EHS & PPE Vision",
-      "Arabic RTL Enterprise Portals",
-      "Dedicated Java, .NET & AWS Teams",
+      "EHS AI & PPE Vision Safety",
+      "Material Management (Construction & Manufacturing)",
+      "Enterprise Custom Software & Private VPC AI",
+      "Healthcare AI & Arabic RTL Portals",
     ],
     industries: ["Energy & Industrial", "Construction & EPC", "Healthcare Ops", "Travel & Hospitality"],
     keywords: [
@@ -196,12 +196,12 @@ const GEO_SPECS: GeoMarketSpec[] = [
     metaDescription:
       "Roacs serves Ajman businesses with custom software, Flutter apps, AI systems and dedicated developers, delivered remotely from India.",
     lead: "Serving growing businesses in Ajman with custom web portals, Flutter iOS/Android apps, multilingual e-commerce, AI workflow automation, and remote engineering support from India.",
-    timezone: "GST (UTC+4) — full business-day overlap with India",
+    timezone: "1.5 hrs behind IST (GST UTC+4) — full business-day overlap with India",
     regionalFocus: [
-      "Custom Web & Mobile Apps",
-      "Bilingual E-commerce Stores",
-      "Inventory & Billing Systems",
-      "AI Process Automation",
+      "E-commerce & Bilingual Stores",
+      "Custom Software for SMEs",
+      "Flutter Mobile Apps (iOS & Android)",
+      "Inventory & AI Process Automation",
     ],
     industries: ["SMEs & Trading", "Retail & E-commerce", "Travel Services", "Light Manufacturing"],
     keywords: [
@@ -250,11 +250,11 @@ const GEO_SPECS: GeoMarketSpec[] = [
     metaDescription:
       "Roacs serves Fujairah businesses with custom software, Flutter apps, AI systems and dedicated developers, delivered remotely from India.",
     lead: "Serving Fujairah logistics, marine/port support, construction, and trading companies with custom operations platforms, safety AI, Flutter apps, and dedicated developers delivered remotely from India.",
-    timezone: "GST (UTC+4) — full business-day overlap with India",
+    timezone: "1.5 hrs behind IST (GST UTC+4) — full business-day overlap with India",
     regionalFocus: [
-      "Logistics & Yard Inventory",
-      "Site Safety & PPE Monitoring",
-      "Custom Operations Portals",
+      "Logistics & Material Management",
+      "EHS AI & PPE Monitoring",
+      "Custom Software & Operations Portals",
       "Dedicated Engineering Support",
     ],
     industries: ["Logistics & Bunkering", "Construction", "Trading", "Travel"],
@@ -277,12 +277,12 @@ const GEO_SPECS: GeoMarketSpec[] = [
     metaDescription:
       "Roacs serves Umm Al Quwain businesses with custom software, Flutter apps, AI systems and dedicated developers, delivered remotely from India.",
     lead: "Roacs serves businesses in Umm Al Quwain with custom web and mobile software, inventory control, AI automation, and dedicated engineering capacity delivered remotely from India.",
-    timezone: "GST (UTC+4) — full business-day overlap with India",
+    timezone: "1.5 hrs behind IST (GST UTC+4) — full business-day overlap with India",
     regionalFocus: [
-      "Custom Business Portals",
-      "Flutter Mobile Applications",
+      "Custom Software & Business Portals",
+      "E-commerce for SMEs",
       "Inventory & Order Workflows",
-      "AI Workflow Automation",
+      "Flutter Mobile & AI Automation",
     ],
     industries: ["Industrial & SMEs", "Trading", "Marine & Logistics", "Services"],
     keywords: [
@@ -304,14 +304,14 @@ const GEO_SPECS: GeoMarketSpec[] = [
     metaDescription:
       "Roacs serves Singapore businesses with custom software, Flutter apps, AI systems and dedicated developers, delivered remotely from India.",
     lead: "Roacs partners with Singapore enterprises, fintechs, logistics operators, and startups—delivering custom software, private VPC AI systems, Flutter apps, and dedicated senior developers remotely from India with 2.5-hour timezone alignment.",
-    timezone: "SGT (UTC+8) — seamless 6+ hour daily overlap with India",
+    timezone: "2.5 hrs ahead of IST (SGT UTC+8) — seamless 6+ hour daily overlap with India",
     regionalFocus: [
-      "Enterprise SaaS & Cloud Platforms",
-      "Private LLM & Knowledge AI",
-      "Cross-Border Multilingual Commerce",
-      "Dedicated Senior Tech Pods",
+      "Staff Augmentation (AWS, Full Stack, Java, .NET, Flutter)",
+      "Healthcare AI & Private VPC Knowledge Systems",
+      "Travel Tech & GDS Booking Portals",
+      "Enterprise Custom Software & Cloud",
     ],
-    industries: ["Fintech & SaaS", "Supply Chain & Ports", "Travel Tech", "Enterprise Services"],
+    industries: ["Healthcare & MedTech", "Travel Tech", "Fintech & SaaS", "Supply Chain & Ports"],
     keywords: [
       "software development company in Singapore",
       "custom software development Singapore",
@@ -332,14 +332,14 @@ const GEO_SPECS: GeoMarketSpec[] = [
     metaDescription:
       "Roacs serves Malaysia businesses with custom software, Flutter apps, AI systems and dedicated developers, delivered remotely from India.",
     lead: "Serving Malaysian companies in Kuala Lumpur, Penang, and Johor with custom enterprise platforms, manufacturing material & EHS software, Flutter mobile apps, and dedicated developers delivered remotely from India.",
-    timezone: "MYT (UTC+8) — seamless 6+ hour daily overlap with India",
+    timezone: "2.5 hrs ahead of IST (MYT UTC+8) — seamless 6+ hour daily overlap with India",
     regionalFocus: [
-      "Manufacturing & Plant Software",
       "Multilingual E-commerce & Portals",
+      "Manufacturing EHS AI & Material Management",
+      "Healthcare AI & Document Automation",
       "Flutter iOS & Android Apps",
-      "AI Automation & Document OCR",
     ],
-    industries: ["Manufacturing & Electronics", "Construction", "Retail & E-commerce", "Travel"],
+    industries: ["Manufacturing & Electronics", "Healthcare & Clinics", "Retail & E-commerce", "Construction"],
     keywords: [
       "software development company in Malaysia",
       "custom software development Malaysia",
@@ -360,14 +360,14 @@ const GEO_SPECS: GeoMarketSpec[] = [
     metaDescription:
       "Roacs serves South Africa businesses with custom software, Flutter apps, AI systems and dedicated developers, delivered remotely from India.",
     lead: "Roacs supports South African enterprises across Johannesburg, Cape Town, and Durban with custom software, offline-first Flutter field apps, AI workflow automation, and dedicated engineering teams delivered remotely from India.",
-    timezone: "SAST (UTC+2) — 5+ hours daily overlap with India",
+    timezone: "3.5 hrs behind IST (SAST UTC+2) — 5+ hours daily overlap with India",
     regionalFocus: [
-      "Offline-First Field & Fleet Apps",
-      "Custom Enterprise & SaaS Builds",
-      "EHS & PPE Vision Safety",
-      "Dedicated Full Stack & .NET Pods",
+      "Towing Dispatch & Fleet Software",
+      "EHS AI & Material Management (Mining, Manufacturing, Construction)",
+      "Dedicated Staff Augmentation Teams",
+      "Healthcare AI & Enterprise Software",
     ],
-    industries: ["Logistics & Fleet", "Construction & Mining Support", "Financial Services", "Travel"],
+    industries: ["Towing & Fleet", "Mining, Manufacturing & Construction", "Healthcare", "Travel"],
     keywords: [
       "software development company in South Africa",
       "custom software development South Africa",
@@ -376,7 +376,7 @@ const GEO_SPECS: GeoMarketSpec[] = [
       "AI solutions South Africa",
     ],
     extraLinks: [
-      { label: "Hire .NET Developers", href: "/services/hire-dotnet-developers", type: "Hiring" },
+      { label: "Towing Management Software", href: "/products/towing-management-software", type: "Product" },
       { label: "EHS AI Software", href: "/products/ehs-ai-software", type: "Product" },
     ],
   },
@@ -388,12 +388,12 @@ const GEO_SPECS: GeoMarketSpec[] = [
     metaDescription:
       "Roacs serves Kenya businesses with custom software, Flutter apps, AI systems and dedicated developers, delivered remotely from India.",
     lead: "Serving Nairobi and East African businesses with lightweight, offline-capable Flutter mobile apps, travel & GDS booking portals, inventory management, and dedicated developers delivered remotely from India.",
-    timezone: "EAT (UTC+3) — 6+ hours daily overlap with India",
+    timezone: "2.5 hrs behind IST (EAT UTC+3) — 6+ hours daily overlap with India",
     regionalFocus: [
-      "Mobile-First Flutter & Offline Sync",
+      "Flutter & Mobile Apps (Offline-Ready)",
+      "E-commerce & Custom Software",
       "Travel Portals & Amadeus/Galileo GDS",
-      "Material & Supply Chain Software",
-      "AI Customer & Document Automation",
+      "Dedicated Staff Augmentation Teams",
     ],
     industries: ["Travel & Tours", "Logistics & Distribution", "Fintech & Retail", "Construction"],
     keywords: [
@@ -416,12 +416,12 @@ const GEO_SPECS: GeoMarketSpec[] = [
     metaDescription:
       "Roacs serves Tanzania businesses with custom software, Flutter apps, AI systems and dedicated developers, delivered remotely from India.",
     lead: "Roacs supports Tanzanian businesses in Dar es Salaam and Arusha with custom web platforms, offline-resilient Flutter mobile apps, material management, and dedicated engineering support delivered remotely from India.",
-    timezone: "EAT (UTC+3) — 6+ hours daily overlap with India",
+    timezone: "2.5 hrs behind IST (EAT UTC+3) — 6+ hours daily overlap with India",
     regionalFocus: [
-      "Offline-Capable Mobile Field Apps",
-      "Inventory & Warehouse Systems",
-      "Travel & Tour Booking Portals",
-      "Custom Enterprise Web Apps",
+      "Travel & Tourism Booking Portals",
+      "E-commerce & Multilingual Stores",
+      "Construction Material Management",
+      "Offline-Capable Flutter Mobile Apps",
     ],
     industries: ["Tourism & Travel", "Construction & Infrastructure", "Distribution", "Agriculture"],
     keywords: [
@@ -443,12 +443,12 @@ const GEO_SPECS: GeoMarketSpec[] = [
     metaDescription:
       "Roacs serves Ethiopia businesses with custom software, Flutter apps, AI systems and dedicated developers, delivered remotely from India.",
     lead: "Serving organizations in Ethiopia with custom software platforms, low-bandwidth Flutter mobile apps, inventory and operations workflows, and dedicated remote developers from India.",
-    timezone: "EAT (UTC+3) — 6+ hours daily overlap with India",
+    timezone: "2.5 hrs behind IST (EAT UTC+3) — 6+ hours daily overlap with India",
     regionalFocus: [
-      "Low-Bandwidth Web & Flutter Apps",
-      "Enterprise Inventory & ERP Modules",
-      "Document & Workflow Automation",
-      "Dedicated Engineering Capacity",
+      "Custom Software & Low-Bandwidth Apps",
+      "E-commerce & Bilingual Portals",
+      "Travel & Aviation Booking Portals",
+      "Construction Material Management",
     ],
     industries: ["Manufacturing & Textiles", "Logistics", "Enterprise Services", "Aviation & Travel"],
     keywords: [
@@ -470,14 +470,14 @@ const GEO_SPECS: GeoMarketSpec[] = [
     metaDescription:
       "Roacs serves Mexico businesses with custom software, Flutter apps, AI systems and dedicated developers, delivered remotely from India.",
     lead: "Roacs serves businesses in Mexico with bilingual Spanish/English software platforms, manufacturing and logistics systems, Flutter mobile apps, AI automation, and dedicated developers delivered remotely from India.",
-    timezone: "CST overlap windows + regional LatAm coordination",
+    timezone: "11.5–13.5 hrs behind IST · Follow-the-sun overnight delivery + CST handoff windows",
     regionalFocus: [
-      "Spanish / English Bilingual Apps",
-      "Manufacturing & Nearshoring ERP",
-      "Flutter iOS & Android Apps",
-      "AI Automation & Private RAG",
+      "Spanish / English Bilingual Apps & E-commerce",
+      "Manufacturing EHS AI & Material Control",
+      "Travel GDS Portals & Flutter Mobile Apps",
+      "Follow-the-Sun Staff Augmentation",
     ],
-    industries: ["Manufacturing & Auto Supply", "Logistics", "E-commerce", "SaaS"],
+    industries: ["Manufacturing & Auto Supply", "Logistics", "Travel & Hospitality", "E-commerce"],
     keywords: [
       "software development company in Mexico",
       "custom software development Mexico",
@@ -497,14 +497,14 @@ const GEO_SPECS: GeoMarketSpec[] = [
     seoTitle: "Software Development Company in Chile | Roacs",
     metaDescription:
       "Roacs serves Chile businesses with custom software, Flutter apps, AI systems and dedicated developers, delivered remotely from India.",
-    lead: "With a regional office in Santiago (860, Santiago, Región Metropolitana de Santiago) and engineering headquarters in India, Roacs delivers Spanish-ready custom software, EHS safety AI, material management, Flutter apps, and dedicated developers.",
-    timezone: "CLT overlap windows + local Santiago coordination",
+    lead: "With a regional office in Santiago (860, Santiago, Región Metropolitana de Santiago) and engineering headquarters in India, Roacs delivers Spanish-ready custom software, EHS safety AI, material management for industrial and mining supply chains, Flutter apps, Spanish e-commerce, and dedicated developers—with transparent USD/CLP billing options.",
+    timezone: "8.5–9.5 hrs behind IST · CLT overlap windows + local Santiago coordination",
     localOffice: "860, Santiago, Región Metropolitana de Santiago, Chile",
     regionalFocus: [
-      "Spanish-Language Enterprise Portals",
+      "Spanish E-commerce & Enterprise Portals",
       "Industrial EHS & PPE Vision AI",
       "Construction & Mining Material Control",
-      "Flutter Mobile & Dedicated Teams",
+      "Flutter Mobile & USD/CLP Billing Clarity",
     ],
     industries: ["Construction & Infrastructure", "Industrial Safety", "Logistics", "Retail & Travel"],
     keywords: [

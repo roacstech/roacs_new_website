@@ -217,7 +217,7 @@ export const LOCALIZED_MARKET_PAGES: Record<string, LocalizedPageEntry> = {
           group: "Industria y Operaciones",
           items: [
             "EHS IA y Detección de EPP",
-            "Gestión de Materiales en Obra y Planta",
+            "Gestión de Materiales en Minería y Obra",
             "Software para Manufactura y Construcción",
             "Integraciones ERP y Trazabilidad",
           ],
@@ -225,7 +225,7 @@ export const LOCALIZED_MARKET_PAGES: Record<string, LocalizedPageEntry> = {
         {
           group: "Desarrollo a Medida",
           items: [
-            "Plataformas Web y SaaS en Español",
+            "E-commerce Multilingüe en Español",
             "Aplicaciones Móviles Flutter Offline",
             "Portales de Viajes Amadeus y Galileo",
             "LLM Privados con Control de Acceso",
@@ -339,9 +339,14 @@ export const LOCALIZED_MARKET_PAGES: Record<string, LocalizedPageEntry> = {
             "Sí. Cada proyecto a medida y equipo dedicado trabaja directamente en tus repositorios con 100 % de propiedad intelectual para tu empresa.",
         },
         {
+          question: "¿Cómo manejan la facturación en USD/CLP y los medios de pago desde Chile?",
+          answer:
+            "Emitimos propuestas y facturación internacional en USD (con equivalencia referencial en CLP cuando se solicita) mediante transferencia bancaria internacional (SWIFT) o pago corporativo habilitado, con hitos claros por entregable.",
+        },
+        {
           question: "¿Cómo coordinamos una reunión desde Chile?",
           answer:
-            "Escríbenos a info@roacs.com, llama al +1 320-316-2929 o completa el formulario en la página de Contacto.",
+            "Escríbenos a info@roacs.com, llama al +1 320-316-2929 o completa el formulario en la página de Contacto (operamos con 8,5 a 9,5 horas de diferencia respecto a India, con ventanas de coordinación CLT/IST).",
         },
       ],
       relatedTitle: "Páginas Relacionadas",
@@ -926,16 +931,16 @@ export const LOCALIZED_MARKET_PAGES: Record<string, LocalizedPageEntry> = {
           group: "تطبيقات الجوال والذكاء الاصطناعي",
           items: [
             "تطبيقات Flutter لنظامي iOS و Android",
+            "حلول الذكاء الاصطناعي للرعاية الصحية",
+            "توفير مطورين مخصصين (Staff Augmentation)",
             "نماذج الذكاء الاصطناعي الخاصة (RAG)",
-            "أتمتة خدمة العملاء والمستندات",
-            "منصة إدارة المواد للمشاريع",
           ],
         },
         {
           group: "التسليم والتواصل",
           items: [
             "تسليم عن بُعد من المقر الهندسي في الهند",
-            "تداخل كامل مع ساعات العمل في دبي",
+            "فارق توقيت 1.5 ساعة عن الهند (تداخل كامل)",
             "الهاتف: +91 93632 82216",
             "البريد الإلكتروني: info@roacs.com",
           ],
@@ -1079,10 +1084,10 @@ export const LOCALIZED_MARKET_PAGES: Record<string, LocalizedPageEntry> = {
         {
           group: "الذكاء الاصطناعي الخاص",
           items: [
+            "حلول الذكاء الاصطناعي للرعاية الصحية",
             "نشر نماذج LLM داخل VPC",
             "بحث معرفي موثق بالمصادر (RAG)",
             "صلاحيات وصول وسجلات تدقيق",
-            "أتمتة المستندات والموافقات",
           ],
         },
         {
@@ -1107,7 +1112,7 @@ export const LOCALIZED_MARKET_PAGES: Record<string, LocalizedPageEntry> = {
           group: "التواصل والتسليم",
           items: [
             "تسليم عن بُعد من مقر الهند",
-            "تداخل كامل مع توقيت أبوظبي",
+            "فارق توقيت 1.5 ساعة عن الهند (تداخل كامل)",
             "الهاتف: +91 93632 82216",
             "البريد: info@roacs.com",
           ],
@@ -1430,11 +1435,11 @@ export const LOCALIZED_MARKET_PAGES: Record<string, LocalizedPageEntry> = {
           ],
         },
         {
-          group: "IA Privée & Données",
+          group: "IA Privée & Solutions Métier",
           items: [
-            "LLM privés en VPC ou sur site",
-            "Recherche RAG avec contrôle d'accès",
-            "Automatisation documentaire",
+            "IA Santé (Healthcare AI) & Données Privées",
+            "EHS IA, Gestion des Matériaux & Remorquage",
+            "LLM privés en VPC et recherche RAG",
             "Journaux d'audit et révision humaine",
           ],
         },
@@ -1443,7 +1448,7 @@ export const LOCALIZED_MARKET_PAGES: Record<string, LocalizedPageEntry> = {
           items: [
             "Développeurs Full Stack, Java & .NET",
             "Spécialistes Flutter et AWS",
-            "Chevauchement horaire EST / CST",
+            "9,5–13,5 h de décalage · EST/CST + livraison continue",
             "Propriété totale du code source",
           ],
         },
